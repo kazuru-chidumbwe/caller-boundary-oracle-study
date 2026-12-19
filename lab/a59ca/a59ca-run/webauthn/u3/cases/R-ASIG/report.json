@@ -1,0 +1,8 @@
+{
+  "case": "R-ASIG",
+  "ceremony": "registration",
+  "fault": "R-ASIG",
+  "injected": true,
+  "response_sha256": "6ce7f62a9442afbeacc2300844022c66df6ac5010fafc3fab30ccc5d0b977001",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

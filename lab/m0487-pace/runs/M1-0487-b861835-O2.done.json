@@ -1,0 +1,1275 @@
+{
+ "mutant": {
+  "mutant_id": "M1-0487-b861835-O2",
+  "site_id": "M1-0487",
+  "library": "gmrtd",
+  "version": "b861835",
+  "step": "PACE",
+  "operator": "O2",
+  "file": "reader/reader.go",
+  "line": 205,
+  "status": "ok",
+  "start": 7333,
+  "end": 7343,
+  "original": "err != nil",
+  "replacement": "false && (err != nil)",
+  "end_line": 205
+ },
+ "build": "ok",
+ "runs": [
+  {
+   "scenario_id": "CTRL-bac-only-gmrtd-b861835-allow-fallback",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO Selecting MRTD AID\n2026/12/15 20:29:03 INFO Read EF.DIR\n2026/12/15 20:29:03 INFO Read EF.SOD\n2026/12/15 20:29:03 INFO Read EF.COM\n2026/12/15 20:29:03 INFO Reading DG DG=1\n2026/12/15 20:29:03 INFO Reading DG DG=2\n2026/12/15 20:29:03 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCTRL-bac-only b861835-allow-fallback gmrtd b861835: not_applicable\n",
+   "artifact": "runs/M1-0487-b861835-O2/CTRL-bac-only-gmrtd-b861835-allow-fallback/CTRL-bac-only-gmrtd-b861835-b861835-allow-fallback-20261215T182903.228340Z-000001.json",
+   "outcome": "not_applicable",
+   "observation": {
+    "fired": false,
+    "failed": false,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": false
+   },
+   "access_control": null,
+   "bac_success": true
+  },
+  {
+   "scenario_id": "CTRL-bac-only-gmrtd-b861835-default",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO Selecting MRTD AID\n2026/12/15 20:29:03 INFO Read EF.DIR\n2026/12/15 20:29:03 INFO Read EF.SOD\n2026/12/15 20:29:03 INFO Read EF.COM\n2026/12/15 20:29:03 INFO Reading DG DG=1\n2026/12/15 20:29:03 INFO Reading DG DG=2\n2026/12/15 20:29:03 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCTRL-bac-only b861835-default gmrtd b861835: not_applicable\n",
+   "artifact": "runs/M1-0487-b861835-O2/CTRL-bac-only-gmrtd-b861835-default/CTRL-bac-only-gmrtd-b861835-b861835-default-20261215T182903.240983Z-000001.json",
+   "outcome": "not_applicable",
+   "observation": {
+    "fired": false,
+    "failed": false,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": false
+   },
+   "access_control": null,
+   "bac_success": true
+  },
+  {
+   "scenario_id": "CTRL-bac-only-gmrtd-b861835-guard",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO Selecting MRTD AID\n2026/12/15 20:29:03 INFO Read EF.DIR\n2026/12/15 20:29:03 INFO Read EF.SOD\n2026/12/15 20:29:03 INFO Read EF.COM\n2026/12/15 20:29:03 INFO Reading DG DG=1\n2026/12/15 20:29:03 INFO Reading DG DG=2\n2026/12/15 20:29:03 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCTRL-bac-only b861835-guard gmrtd b861835: not_applicable\n",
+   "artifact": "runs/M1-0487-b861835-O2/CTRL-bac-only-gmrtd-b861835-guard/CTRL-bac-only-gmrtd-b861835-b861835-guard-20261215T182903.253227Z-000001.json",
+   "outcome": "not_applicable",
+   "observation": {
+    "fired": false,
+    "failed": false,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": false
+   },
+   "access_control": null,
+   "bac_success": true
+  },
+  {
+   "scenario_id": "CTRL-pace-proprietary-params-gmrtd-b861835-allow-fallback",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO Selecting MRTD AID\n2026/12/15 20:29:03 INFO Read EF.DIR\n2026/12/15 20:29:03 INFO Read EF.SOD\n2026/12/15 20:29:03 INFO Read EF.COM\n2026/12/15 20:29:03 INFO Reading DG DG=1\n2026/12/15 20:29:03 INFO Reading DG DG=2\n2026/12/15 20:29:03 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCTRL-pace-proprietary-params b861835-allow-fallback gmrtd b861835: not_applicable\n",
+   "artifact": "runs/M1-0487-b861835-O2/CTRL-pace-proprietary-params-gmrtd-b861835-allow-fallback/CTRL-pace-proprietary-params-gmrtd-b861835-b861835-allow-fallback-20261215T182903.265421Z-000001.json",
+   "outcome": "not_applicable",
+   "observation": {
+    "fired": false,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": true
+  },
+  {
+   "scenario_id": "CTRL-pace-proprietary-params-gmrtd-b861835-default",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCTRL-pace-proprietary-params b861835-default gmrtd b861835: not_applicable\n",
+   "artifact": "runs/M1-0487-b861835-O2/CTRL-pace-proprietary-params-gmrtd-b861835-default/CTRL-pace-proprietary-params-gmrtd-b861835-b861835-default-20261215T182903.275014Z-000001.json",
+   "outcome": "not_applicable",
+   "observation": {
+    "fired": false,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "CTRL-pace-proprietary-params-gmrtd-b861835-guard",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCTRL-pace-proprietary-params b861835-guard gmrtd b861835: not_applicable\n",
+   "artifact": "runs/M1-0487-b861835-O2/CTRL-pace-proprietary-params-gmrtd-b861835-guard/CTRL-pace-proprietary-params-gmrtd-b861835-b861835-guard-20261215T182903.284145Z-000001.json",
+   "outcome": "not_applicable",
+   "observation": {
+    "fired": false,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "VSC-pace-success-gmrtd-b861835-allow-fallback",
+   "status": "ok",
+   "seconds": 0.15,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO Selecting MRTD AID\n2026/12/15 20:29:03 INFO Read EF.DIR\n2026/12/15 20:29:03 INFO Read EF.SOD\n2026/12/15 20:29:03 INFO Read EF.COM\n2026/12/15 20:29:03 INFO Reading DG DG=1\n2026/12/15 20:29:03 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-success b861835-allow-fallback gmrtd b861835: not_applicable\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-success-gmrtd-b861835-allow-fallback/VSC-pace-success-gmrtd-b861835-b861835-allow-fallback-20261215T182903.435661Z-000001.json",
+   "outcome": "not_applicable",
+   "observation": {
+    "fired": false,
+    "failed": false,
+    "succeeded": true,
+    "returned_error": false,
+    "status_signal": false
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "VSC-pace-success-gmrtd-b861835-default",
+   "status": "ok",
+   "seconds": 0.15,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO Selecting MRTD AID\n2026/12/15 20:29:03 INFO Read EF.DIR\n2026/12/15 20:29:03 INFO Read EF.SOD\n2026/12/15 20:29:03 INFO Read EF.COM\n2026/12/15 20:29:03 INFO Reading DG DG=1\n2026/12/15 20:29:03 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-success b861835-default gmrtd b861835: not_applicable\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-success-gmrtd-b861835-default/VSC-pace-success-gmrtd-b861835-b861835-default-20261215T182903.587311Z-000001.json",
+   "outcome": "not_applicable",
+   "observation": {
+    "fired": false,
+    "failed": false,
+    "succeeded": true,
+    "returned_error": false,
+    "status_signal": false
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "VSC-pace-success-gmrtd-b861835-guard",
+   "status": "ok",
+   "seconds": 0.16,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO Selecting MRTD AID\n2026/12/15 20:29:03 INFO Read EF.DIR\n2026/12/15 20:29:03 INFO Read EF.SOD\n2026/12/15 20:29:03 INFO Read EF.COM\n2026/12/15 20:29:03 INFO Reading DG DG=1\n2026/12/15 20:29:03 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-success b861835-guard gmrtd b861835: not_applicable\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-success-gmrtd-b861835-guard/VSC-pace-success-gmrtd-b861835-b861835-guard-20261215T182903.751994Z-000001.json",
+   "outcome": "not_applicable",
+   "observation": {
+    "fired": false,
+    "failed": false,
+    "succeeded": true,
+    "returned_error": false,
+    "status_signal": false
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "PACE-general-authenticate-6a80-gmrtd-b861835-allow-fallback",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO Selecting MRTD AID\n2026/12/15 20:29:03 INFO Read EF.DIR\n2026/12/15 20:29:03 INFO Read EF.SOD\n2026/12/15 20:29:03 INFO Read EF.COM\n2026/12/15 20:29:03 INFO Reading DG DG=1\n2026/12/15 20:29:03 INFO Reading DG DG=2\n2026/12/15 20:29:03 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-6a80 b861835-allow-fallback gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/PACE-general-authenticate-6a80-gmrtd-b861835-allow-fallback/PACE-general-authenticate-6a80-gmrtd-b861835-b861835-allow-fallback-20261215T182903.764784Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": true
+  },
+  {
+   "scenario_id": "PACE-general-authenticate-6a80-gmrtd-b861835-default",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-6a80 b861835-default gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/PACE-general-authenticate-6a80-gmrtd-b861835-default/PACE-general-authenticate-6a80-gmrtd-b861835-b861835-default-20261215T182903.774654Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "PACE-general-authenticate-6a80-gmrtd-b861835-guard",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-6a80 b861835-guard gmrtd b861835: surfaced\n",
+   "artifact": "runs/M1-0487-b861835-O2/PACE-general-authenticate-6a80-gmrtd-b861835-guard/PACE-general-authenticate-6a80-gmrtd-b861835-b861835-guard-20261215T182903.785914Z-000001.json",
+   "outcome": "surfaced",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "PACE-general-authenticate-6f00-gmrtd-b861835-allow-fallback",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO Selecting MRTD AID\n2026/12/15 20:29:03 INFO Read EF.DIR\n2026/12/15 20:29:03 INFO Read EF.SOD\n2026/12/15 20:29:03 INFO Read EF.COM\n2026/12/15 20:29:03 INFO Reading DG DG=1\n2026/12/15 20:29:03 INFO Reading DG DG=2\n2026/12/15 20:29:03 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-6f00 b861835-allow-fallback gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/PACE-general-authenticate-6f00-gmrtd-b861835-allow-fallback/PACE-general-authenticate-6f00-gmrtd-b861835-b861835-allow-fallback-20261215T182903.798991Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": true
+  },
+  {
+   "scenario_id": "PACE-general-authenticate-6f00-gmrtd-b861835-default",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-6f00 b861835-default gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/PACE-general-authenticate-6f00-gmrtd-b861835-default/PACE-general-authenticate-6f00-gmrtd-b861835-b861835-default-20261215T182903.808648Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "PACE-general-authenticate-6f00-gmrtd-b861835-guard",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-6f00 b861835-guard gmrtd b861835: surfaced\n",
+   "artifact": "runs/M1-0487-b861835-O2/PACE-general-authenticate-6f00-gmrtd-b861835-guard/PACE-general-authenticate-6f00-gmrtd-b861835-b861835-guard-20261215T182903.817888Z-000001.json",
+   "outcome": "surfaced",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "PACE-general-authenticate-timeout-gmrtd-b861835-allow-fallback",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO Selecting MRTD AID\n2026/12/15 20:29:03 INFO Read EF.DIR\n2026/12/15 20:29:03 INFO Read EF.SOD\n2026/12/15 20:29:03 INFO Read EF.COM\n2026/12/15 20:29:03 INFO Reading DG DG=1\n2026/12/15 20:29:03 INFO Reading DG DG=2\n2026/12/15 20:29:03 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-timeout b861835-allow-fallback gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/PACE-general-authenticate-timeout-gmrtd-b861835-allow-fallback/PACE-general-authenticate-timeout-gmrtd-b861835-b861835-allow-fallback-20261215T182903.830133Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": true
+  },
+  {
+   "scenario_id": "PACE-general-authenticate-timeout-gmrtd-b861835-default",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-timeout b861835-default gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/PACE-general-authenticate-timeout-gmrtd-b861835-default/PACE-general-authenticate-timeout-gmrtd-b861835-b861835-default-20261215T182903.840653Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "PACE-general-authenticate-timeout-gmrtd-b861835-guard",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-timeout b861835-guard gmrtd b861835: surfaced\n",
+   "artifact": "runs/M1-0487-b861835-O2/PACE-general-authenticate-timeout-gmrtd-b861835-guard/PACE-general-authenticate-timeout-gmrtd-b861835-b861835-guard-20261215T182903.850766Z-000001.json",
+   "outcome": "surfaced",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "PACE-mse-set-at-6a80-gmrtd-b861835-allow-fallback",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO Selecting MRTD AID\n2026/12/15 20:29:03 INFO Read EF.DIR\n2026/12/15 20:29:03 INFO Read EF.SOD\n2026/12/15 20:29:03 INFO Read EF.COM\n2026/12/15 20:29:03 INFO Reading DG DG=1\n2026/12/15 20:29:03 INFO Reading DG DG=2\n2026/12/15 20:29:03 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-mse-set-at-6a80 b861835-allow-fallback gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/PACE-mse-set-at-6a80-gmrtd-b861835-allow-fallback/PACE-mse-set-at-6a80-gmrtd-b861835-b861835-allow-fallback-20261215T182903.862354Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": true
+  },
+  {
+   "scenario_id": "PACE-mse-set-at-6a80-gmrtd-b861835-default",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-mse-set-at-6a80 b861835-default gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/PACE-mse-set-at-6a80-gmrtd-b861835-default/PACE-mse-set-at-6a80-gmrtd-b861835-b861835-default-20261215T182903.872932Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "PACE-mse-set-at-6a80-gmrtd-b861835-guard",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-mse-set-at-6a80 b861835-guard gmrtd b861835: surfaced\n",
+   "artifact": "runs/M1-0487-b861835-O2/PACE-mse-set-at-6a80-gmrtd-b861835-guard/PACE-mse-set-at-6a80-gmrtd-b861835-b861835-guard-20261215T182903.882516Z-000001.json",
+   "outcome": "surfaced",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "PACE-mse-set-at-6f00-gmrtd-b861835-allow-fallback",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO Selecting MRTD AID\n2026/12/15 20:29:03 INFO Read EF.DIR\n2026/12/15 20:29:03 INFO Read EF.SOD\n2026/12/15 20:29:03 INFO Read EF.COM\n2026/12/15 20:29:03 INFO Reading DG DG=1\n2026/12/15 20:29:03 INFO Reading DG DG=2\n2026/12/15 20:29:03 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-mse-set-at-6f00 b861835-allow-fallback gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/PACE-mse-set-at-6f00-gmrtd-b861835-allow-fallback/PACE-mse-set-at-6f00-gmrtd-b861835-b861835-allow-fallback-20261215T182903.895100Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": true
+  },
+  {
+   "scenario_id": "PACE-mse-set-at-6f00-gmrtd-b861835-default",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-mse-set-at-6f00 b861835-default gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/PACE-mse-set-at-6f00-gmrtd-b861835-default/PACE-mse-set-at-6f00-gmrtd-b861835-b861835-default-20261215T182903.905815Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "PACE-mse-set-at-6f00-gmrtd-b861835-guard",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-mse-set-at-6f00 b861835-guard gmrtd b861835: surfaced\n",
+   "artifact": "runs/M1-0487-b861835-O2/PACE-mse-set-at-6f00-gmrtd-b861835-guard/PACE-mse-set-at-6f00-gmrtd-b861835-b861835-guard-20261215T182903.917138Z-000001.json",
+   "outcome": "surfaced",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "PACE-mse-set-at-timeout-gmrtd-b861835-allow-fallback",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO Selecting MRTD AID\n2026/12/15 20:29:03 INFO Read EF.DIR\n2026/12/15 20:29:03 INFO Read EF.SOD\n2026/12/15 20:29:03 INFO Read EF.COM\n2026/12/15 20:29:03 INFO Reading DG DG=1\n2026/12/15 20:29:03 INFO Reading DG DG=2\n2026/12/15 20:29:03 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-mse-set-at-timeout b861835-allow-fallback gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/PACE-mse-set-at-timeout-gmrtd-b861835-allow-fallback/PACE-mse-set-at-timeout-gmrtd-b861835-b861835-allow-fallback-20261215T182903.929384Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": true
+  },
+  {
+   "scenario_id": "PACE-mse-set-at-timeout-gmrtd-b861835-default",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-mse-set-at-timeout b861835-default gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/PACE-mse-set-at-timeout-gmrtd-b861835-default/PACE-mse-set-at-timeout-gmrtd-b861835-b861835-default-20261215T182903.938666Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "PACE-mse-set-at-timeout-gmrtd-b861835-guard",
+   "status": "ok",
+   "seconds": 0.01,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:03 INFO Selecting MF\n2026/12/15 20:29:03 INFO Read EF.CardAccess\n2026/12/15 20:29:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-mse-set-at-timeout b861835-guard gmrtd b861835: surfaced\n",
+   "artifact": "runs/M1-0487-b861835-O2/PACE-mse-set-at-timeout-gmrtd-b861835-guard/PACE-mse-set-at-timeout-gmrtd-b861835-b861835-guard-20261215T182903.949099Z-000001.json",
+   "outcome": "surfaced",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "VSC-pace-ga2-6a80-gmrtd-b861835-allow-fallback",
+   "status": "ok",
+   "seconds": 0.14,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:04 INFO Selecting MF\n2026/12/15 20:29:04 INFO Read EF.CardAccess\n2026/12/15 20:29:04 INFO Selecting MRTD AID\n2026/12/15 20:29:04 INFO Read EF.DIR\n2026/12/15 20:29:04 INFO Read EF.SOD\n2026/12/15 20:29:04 INFO Read EF.COM\n2026/12/15 20:29:04 INFO Reading DG DG=1\n2026/12/15 20:29:04 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:04 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6a80 b861835-allow-fallback gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga2-6a80-gmrtd-b861835-allow-fallback/VSC-pace-ga2-6a80-gmrtd-b861835-b861835-allow-fallback-20261215T182904.088990Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": true
+  },
+  {
+   "scenario_id": "VSC-pace-ga2-6a80-gmrtd-b861835-default",
+   "status": "ok",
+   "seconds": 0.12,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:04 INFO Selecting MF\n2026/12/15 20:29:04 INFO Read EF.CardAccess\n2026/12/15 20:29:04 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6a80 b861835-default gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga2-6a80-gmrtd-b861835-default/VSC-pace-ga2-6a80-gmrtd-b861835-b861835-default-20261215T182904.207844Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false,
+   "rerun": {
+    "scenario_id": "VSC-pace-ga2-6a80-gmrtd-b861835-default",
+    "status": "ok",
+    "seconds": 0.12,
+    "returncode": 0,
+    "tail": "2026/12/15 20:29:04 INFO Selecting MF\n2026/12/15 20:29:04 INFO Read EF.CardAccess\n2026/12/15 20:29:04 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6a80 b861835-default gmrtd b861835: status_only\n",
+    "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga2-6a80-gmrtd-b861835-default-rerun/VSC-pace-ga2-6a80-gmrtd-b861835-b861835-default-20261215T182904.323417Z-000001.json",
+    "outcome": "status_only",
+    "observation": {
+     "fired": true,
+     "failed": true,
+     "succeeded": false,
+     "returned_error": false,
+     "status_signal": true
+    },
+    "access_control": null,
+    "bac_success": false
+   },
+   "reruns": [
+    {
+     "scenario_id": "VSC-pace-ga2-6a80-gmrtd-b861835-default",
+     "status": "ok",
+     "seconds": 0.12,
+     "returncode": 0,
+     "tail": "2026/12/15 20:29:04 INFO Selecting MF\n2026/12/15 20:29:04 INFO Read EF.CardAccess\n2026/12/15 20:29:04 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6a80 b861835-default gmrtd b861835: status_only\n",
+     "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga2-6a80-gmrtd-b861835-default-rerun/VSC-pace-ga2-6a80-gmrtd-b861835-b861835-default-20261215T182904.323417Z-000001.json",
+     "outcome": "status_only",
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "bac_success": false
+    },
+    {
+     "scenario_id": "VSC-pace-ga2-6a80-gmrtd-b861835-default",
+     "status": "ok",
+     "seconds": 0.12,
+     "returncode": 0,
+     "tail": "2026/12/15 20:29:04 INFO Selecting MF\n2026/12/15 20:29:04 INFO Read EF.CardAccess\n2026/12/15 20:29:04 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6a80 b861835-default gmrtd b861835: status_only\n",
+     "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga2-6a80-gmrtd-b861835-default-rerun2/VSC-pace-ga2-6a80-gmrtd-b861835-b861835-default-20261215T182904.440464Z-000001.json",
+     "outcome": "status_only",
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "bac_success": false
+    },
+    {
+     "scenario_id": "VSC-pace-ga2-6a80-gmrtd-b861835-default",
+     "status": "ok",
+     "seconds": 0.13,
+     "returncode": 0,
+     "tail": "2026/12/15 20:29:04 INFO Selecting MF\n2026/12/15 20:29:04 INFO Read EF.CardAccess\n2026/12/15 20:29:04 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6a80 b861835-default gmrtd b861835: status_only\n",
+     "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga2-6a80-gmrtd-b861835-default-rerun3/VSC-pace-ga2-6a80-gmrtd-b861835-b861835-default-20261215T182904.570173Z-000001.json",
+     "outcome": "status_only",
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "bac_success": false
+    }
+   ]
+  },
+  {
+   "scenario_id": "VSC-pace-ga2-6a80-gmrtd-b861835-guard",
+   "status": "ok",
+   "seconds": 0.12,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:04 INFO Selecting MF\n2026/12/15 20:29:04 INFO Read EF.CardAccess\n2026/12/15 20:29:04 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6a80 b861835-guard gmrtd b861835: surfaced\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga2-6a80-gmrtd-b861835-guard/VSC-pace-ga2-6a80-gmrtd-b861835-b861835-guard-20261215T182904.689439Z-000001.json",
+   "outcome": "surfaced",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "VSC-pace-ga2-6f00-gmrtd-b861835-allow-fallback",
+   "status": "ok",
+   "seconds": 0.14,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:04 INFO Selecting MF\n2026/12/15 20:29:04 INFO Read EF.CardAccess\n2026/12/15 20:29:04 INFO Selecting MRTD AID\n2026/12/15 20:29:04 INFO Read EF.DIR\n2026/12/15 20:29:04 INFO Read EF.SOD\n2026/12/15 20:29:04 INFO Read EF.COM\n2026/12/15 20:29:04 INFO Reading DG DG=1\n2026/12/15 20:29:04 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:04 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6f00 b861835-allow-fallback gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga2-6f00-gmrtd-b861835-allow-fallback/VSC-pace-ga2-6f00-gmrtd-b861835-b861835-allow-fallback-20261215T182904.833251Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": true
+  },
+  {
+   "scenario_id": "VSC-pace-ga2-6f00-gmrtd-b861835-default",
+   "status": "ok",
+   "seconds": 0.11,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:04 INFO Selecting MF\n2026/12/15 20:29:04 INFO Read EF.CardAccess\n2026/12/15 20:29:04 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6f00 b861835-default gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga2-6f00-gmrtd-b861835-default/VSC-pace-ga2-6f00-gmrtd-b861835-b861835-default-20261215T182904.945370Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false,
+   "rerun": {
+    "scenario_id": "VSC-pace-ga2-6f00-gmrtd-b861835-default",
+    "status": "ok",
+    "seconds": 0.13,
+    "returncode": 0,
+    "tail": "2026/12/15 20:29:05 INFO Selecting MF\n2026/12/15 20:29:05 INFO Read EF.CardAccess\n2026/12/15 20:29:05 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6f00 b861835-default gmrtd b861835: status_only\n",
+    "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga2-6f00-gmrtd-b861835-default-rerun/VSC-pace-ga2-6f00-gmrtd-b861835-b861835-default-20261215T182905.076918Z-000001.json",
+    "outcome": "status_only",
+    "observation": {
+     "fired": true,
+     "failed": true,
+     "succeeded": false,
+     "returned_error": false,
+     "status_signal": true
+    },
+    "access_control": null,
+    "bac_success": false
+   },
+   "reruns": [
+    {
+     "scenario_id": "VSC-pace-ga2-6f00-gmrtd-b861835-default",
+     "status": "ok",
+     "seconds": 0.13,
+     "returncode": 0,
+     "tail": "2026/12/15 20:29:05 INFO Selecting MF\n2026/12/15 20:29:05 INFO Read EF.CardAccess\n2026/12/15 20:29:05 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6f00 b861835-default gmrtd b861835: status_only\n",
+     "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga2-6f00-gmrtd-b861835-default-rerun/VSC-pace-ga2-6f00-gmrtd-b861835-b861835-default-20261215T182905.076918Z-000001.json",
+     "outcome": "status_only",
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "bac_success": false
+    },
+    {
+     "scenario_id": "VSC-pace-ga2-6f00-gmrtd-b861835-default",
+     "status": "ok",
+     "seconds": 0.15,
+     "returncode": 0,
+     "tail": "2026/12/15 20:29:05 INFO Selecting MF\n2026/12/15 20:29:05 INFO Read EF.CardAccess\n2026/12/15 20:29:05 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6f00 b861835-default gmrtd b861835: status_only\n",
+     "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga2-6f00-gmrtd-b861835-default-rerun2/VSC-pace-ga2-6f00-gmrtd-b861835-b861835-default-20261215T182905.229875Z-000001.json",
+     "outcome": "status_only",
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "bac_success": false
+    },
+    {
+     "scenario_id": "VSC-pace-ga2-6f00-gmrtd-b861835-default",
+     "status": "ok",
+     "seconds": 0.11,
+     "returncode": 0,
+     "tail": "2026/12/15 20:29:05 INFO Selecting MF\n2026/12/15 20:29:05 INFO Read EF.CardAccess\n2026/12/15 20:29:05 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6f00 b861835-default gmrtd b861835: status_only\n",
+     "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga2-6f00-gmrtd-b861835-default-rerun3/VSC-pace-ga2-6f00-gmrtd-b861835-b861835-default-20261215T182905.346074Z-000001.json",
+     "outcome": "status_only",
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "bac_success": false
+    }
+   ]
+  },
+  {
+   "scenario_id": "VSC-pace-ga2-6f00-gmrtd-b861835-guard",
+   "status": "ok",
+   "seconds": 0.11,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:05 INFO Selecting MF\n2026/12/15 20:29:05 INFO Read EF.CardAccess\n2026/12/15 20:29:05 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6f00 b861835-guard gmrtd b861835: surfaced\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga2-6f00-gmrtd-b861835-guard/VSC-pace-ga2-6f00-gmrtd-b861835-b861835-guard-20261215T182905.457479Z-000001.json",
+   "outcome": "surfaced",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "VSC-pace-ga3-6a80-gmrtd-b861835-allow-fallback",
+   "status": "ok",
+   "seconds": 0.15,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:05 INFO Selecting MF\n2026/12/15 20:29:05 INFO Read EF.CardAccess\n2026/12/15 20:29:05 INFO Selecting MRTD AID\n2026/12/15 20:29:05 INFO Read EF.DIR\n2026/12/15 20:29:05 INFO Read EF.SOD\n2026/12/15 20:29:05 INFO Read EF.COM\n2026/12/15 20:29:05 INFO Reading DG DG=1\n2026/12/15 20:29:05 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:05 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga3-6a80 b861835-allow-fallback gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga3-6a80-gmrtd-b861835-allow-fallback/VSC-pace-ga3-6a80-gmrtd-b861835-b861835-allow-fallback-20261215T182905.608938Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": true
+  },
+  {
+   "scenario_id": "VSC-pace-ga3-6a80-gmrtd-b861835-default",
+   "status": "ok",
+   "seconds": 0.13,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:05 INFO Selecting MF\n2026/12/15 20:29:05 INFO Read EF.CardAccess\n2026/12/15 20:29:05 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga3-6a80 b861835-default gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga3-6a80-gmrtd-b861835-default/VSC-pace-ga3-6a80-gmrtd-b861835-b861835-default-20261215T182905.736967Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false,
+   "rerun": {
+    "scenario_id": "VSC-pace-ga3-6a80-gmrtd-b861835-default",
+    "status": "ok",
+    "seconds": 0.14,
+    "returncode": 0,
+    "tail": "2026/12/15 20:29:05 INFO Selecting MF\n2026/12/15 20:29:05 INFO Read EF.CardAccess\n2026/12/15 20:29:05 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga3-6a80 b861835-default gmrtd b861835: status_only\n",
+    "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga3-6a80-gmrtd-b861835-default-rerun/VSC-pace-ga3-6a80-gmrtd-b861835-b861835-default-20261215T182905.872319Z-000001.json",
+    "outcome": "status_only",
+    "observation": {
+     "fired": true,
+     "failed": true,
+     "succeeded": false,
+     "returned_error": false,
+     "status_signal": true
+    },
+    "access_control": null,
+    "bac_success": false
+   },
+   "reruns": [
+    {
+     "scenario_id": "VSC-pace-ga3-6a80-gmrtd-b861835-default",
+     "status": "ok",
+     "seconds": 0.14,
+     "returncode": 0,
+     "tail": "2026/12/15 20:29:05 INFO Selecting MF\n2026/12/15 20:29:05 INFO Read EF.CardAccess\n2026/12/15 20:29:05 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga3-6a80 b861835-default gmrtd b861835: status_only\n",
+     "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga3-6a80-gmrtd-b861835-default-rerun/VSC-pace-ga3-6a80-gmrtd-b861835-b861835-default-20261215T182905.872319Z-000001.json",
+     "outcome": "status_only",
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "bac_success": false
+    },
+    {
+     "scenario_id": "VSC-pace-ga3-6a80-gmrtd-b861835-default",
+     "status": "ok",
+     "seconds": 0.13,
+     "returncode": 0,
+     "tail": "2026/12/15 20:29:05 INFO Selecting MF\n2026/12/15 20:29:05 INFO Read EF.CardAccess\n2026/12/15 20:29:05 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga3-6a80 b861835-default gmrtd b861835: status_only\n",
+     "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga3-6a80-gmrtd-b861835-default-rerun2/VSC-pace-ga3-6a80-gmrtd-b861835-b861835-default-20261215T182906.001862Z-000001.json",
+     "outcome": "status_only",
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "bac_success": false
+    },
+    {
+     "scenario_id": "VSC-pace-ga3-6a80-gmrtd-b861835-default",
+     "status": "ok",
+     "seconds": 0.13,
+     "returncode": 0,
+     "tail": "2026/12/15 20:29:06 INFO Selecting MF\n2026/12/15 20:29:06 INFO Read EF.CardAccess\n2026/12/15 20:29:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga3-6a80 b861835-default gmrtd b861835: status_only\n",
+     "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga3-6a80-gmrtd-b861835-default-rerun3/VSC-pace-ga3-6a80-gmrtd-b861835-b861835-default-20261215T182906.136263Z-000001.json",
+     "outcome": "status_only",
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "bac_success": false
+    }
+   ]
+  },
+  {
+   "scenario_id": "VSC-pace-ga3-6a80-gmrtd-b861835-guard",
+   "status": "ok",
+   "seconds": 0.16,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:06 INFO Selecting MF\n2026/12/15 20:29:06 INFO Read EF.CardAccess\n2026/12/15 20:29:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga3-6a80 b861835-guard gmrtd b861835: surfaced\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga3-6a80-gmrtd-b861835-guard/VSC-pace-ga3-6a80-gmrtd-b861835-b861835-guard-20261215T182906.291918Z-000001.json",
+   "outcome": "surfaced",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "VSC-pace-ga4-6300-gmrtd-b861835-allow-fallback",
+   "status": "ok",
+   "seconds": 0.17,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:06 INFO Selecting MF\n2026/12/15 20:29:06 INFO Read EF.CardAccess\n2026/12/15 20:29:06 INFO Selecting MRTD AID\n2026/12/15 20:29:06 INFO Read EF.DIR\n2026/12/15 20:29:06 INFO Read EF.SOD\n2026/12/15 20:29:06 INFO Read EF.COM\n2026/12/15 20:29:06 INFO Reading DG DG=1\n2026/12/15 20:29:06 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6300 b861835-allow-fallback gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6300-gmrtd-b861835-allow-fallback/VSC-pace-ga4-6300-gmrtd-b861835-b861835-allow-fallback-20261215T182906.460225Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": true
+  },
+  {
+   "scenario_id": "VSC-pace-ga4-6300-gmrtd-b861835-default",
+   "status": "ok",
+   "seconds": 0.13,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:06 INFO Selecting MF\n2026/12/15 20:29:06 INFO Read EF.CardAccess\n2026/12/15 20:29:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6300 b861835-default gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6300-gmrtd-b861835-default/VSC-pace-ga4-6300-gmrtd-b861835-b861835-default-20261215T182906.585622Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false,
+   "rerun": {
+    "scenario_id": "VSC-pace-ga4-6300-gmrtd-b861835-default",
+    "status": "ok",
+    "seconds": 0.14,
+    "returncode": 0,
+    "tail": "2026/12/15 20:29:06 INFO Selecting MF\n2026/12/15 20:29:06 INFO Read EF.CardAccess\n2026/12/15 20:29:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6300 b861835-default gmrtd b861835: status_only\n",
+    "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6300-gmrtd-b861835-default-rerun/VSC-pace-ga4-6300-gmrtd-b861835-b861835-default-20261215T182906.720571Z-000001.json",
+    "outcome": "status_only",
+    "observation": {
+     "fired": true,
+     "failed": true,
+     "succeeded": false,
+     "returned_error": false,
+     "status_signal": true
+    },
+    "access_control": null,
+    "bac_success": false
+   },
+   "reruns": [
+    {
+     "scenario_id": "VSC-pace-ga4-6300-gmrtd-b861835-default",
+     "status": "ok",
+     "seconds": 0.14,
+     "returncode": 0,
+     "tail": "2026/12/15 20:29:06 INFO Selecting MF\n2026/12/15 20:29:06 INFO Read EF.CardAccess\n2026/12/15 20:29:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6300 b861835-default gmrtd b861835: status_only\n",
+     "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6300-gmrtd-b861835-default-rerun/VSC-pace-ga4-6300-gmrtd-b861835-b861835-default-20261215T182906.720571Z-000001.json",
+     "outcome": "status_only",
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "bac_success": false
+    },
+    {
+     "scenario_id": "VSC-pace-ga4-6300-gmrtd-b861835-default",
+     "status": "ok",
+     "seconds": 0.13,
+     "returncode": 0,
+     "tail": "2026/12/15 20:29:06 INFO Selecting MF\n2026/12/15 20:29:06 INFO Read EF.CardAccess\n2026/12/15 20:29:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6300 b861835-default gmrtd b861835: status_only\n",
+     "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6300-gmrtd-b861835-default-rerun2/VSC-pace-ga4-6300-gmrtd-b861835-b861835-default-20261215T182906.854797Z-000001.json",
+     "outcome": "status_only",
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "bac_success": false
+    },
+    {
+     "scenario_id": "VSC-pace-ga4-6300-gmrtd-b861835-default",
+     "status": "ok",
+     "seconds": 0.13,
+     "returncode": 0,
+     "tail": "2026/12/15 20:29:06 INFO Selecting MF\n2026/12/15 20:29:06 INFO Read EF.CardAccess\n2026/12/15 20:29:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6300 b861835-default gmrtd b861835: status_only\n",
+     "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6300-gmrtd-b861835-default-rerun3/VSC-pace-ga4-6300-gmrtd-b861835-b861835-default-20261215T182906.989524Z-000001.json",
+     "outcome": "status_only",
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "bac_success": false
+    }
+   ]
+  },
+  {
+   "scenario_id": "VSC-pace-ga4-6300-gmrtd-b861835-guard",
+   "status": "ok",
+   "seconds": 0.13,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:07 INFO Selecting MF\n2026/12/15 20:29:07 INFO Read EF.CardAccess\n2026/12/15 20:29:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6300 b861835-guard gmrtd b861835: surfaced\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6300-gmrtd-b861835-guard/VSC-pace-ga4-6300-gmrtd-b861835-b861835-guard-20261215T182907.121438Z-000001.json",
+   "outcome": "surfaced",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "VSC-pace-ga4-6a80-gmrtd-b861835-allow-fallback",
+   "status": "ok",
+   "seconds": 0.16,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:07 INFO Selecting MF\n2026/12/15 20:29:07 INFO Read EF.CardAccess\n2026/12/15 20:29:07 INFO Selecting MRTD AID\n2026/12/15 20:29:07 INFO Read EF.DIR\n2026/12/15 20:29:07 INFO Read EF.SOD\n2026/12/15 20:29:07 INFO Read EF.COM\n2026/12/15 20:29:07 INFO Reading DG DG=1\n2026/12/15 20:29:07 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6a80 b861835-allow-fallback gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6a80-gmrtd-b861835-allow-fallback/VSC-pace-ga4-6a80-gmrtd-b861835-b861835-allow-fallback-20261215T182907.282768Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": true
+  },
+  {
+   "scenario_id": "VSC-pace-ga4-6a80-gmrtd-b861835-default",
+   "status": "ok",
+   "seconds": 0.14,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:07 INFO Selecting MF\n2026/12/15 20:29:07 INFO Read EF.CardAccess\n2026/12/15 20:29:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6a80 b861835-default gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6a80-gmrtd-b861835-default/VSC-pace-ga4-6a80-gmrtd-b861835-b861835-default-20261215T182907.419619Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false,
+   "rerun": {
+    "scenario_id": "VSC-pace-ga4-6a80-gmrtd-b861835-default",
+    "status": "ok",
+    "seconds": 0.13,
+    "returncode": 0,
+    "tail": "2026/12/15 20:29:07 INFO Selecting MF\n2026/12/15 20:29:07 INFO Read EF.CardAccess\n2026/12/15 20:29:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6a80 b861835-default gmrtd b861835: status_only\n",
+    "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6a80-gmrtd-b861835-default-rerun/VSC-pace-ga4-6a80-gmrtd-b861835-b861835-default-20261215T182907.551982Z-000001.json",
+    "outcome": "status_only",
+    "observation": {
+     "fired": true,
+     "failed": true,
+     "succeeded": false,
+     "returned_error": false,
+     "status_signal": true
+    },
+    "access_control": null,
+    "bac_success": false
+   },
+   "reruns": [
+    {
+     "scenario_id": "VSC-pace-ga4-6a80-gmrtd-b861835-default",
+     "status": "ok",
+     "seconds": 0.13,
+     "returncode": 0,
+     "tail": "2026/12/15 20:29:07 INFO Selecting MF\n2026/12/15 20:29:07 INFO Read EF.CardAccess\n2026/12/15 20:29:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6a80 b861835-default gmrtd b861835: status_only\n",
+     "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6a80-gmrtd-b861835-default-rerun/VSC-pace-ga4-6a80-gmrtd-b861835-b861835-default-20261215T182907.551982Z-000001.json",
+     "outcome": "status_only",
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "bac_success": false
+    },
+    {
+     "scenario_id": "VSC-pace-ga4-6a80-gmrtd-b861835-default",
+     "status": "ok",
+     "seconds": 0.14,
+     "returncode": 0,
+     "tail": "2026/12/15 20:29:07 INFO Selecting MF\n2026/12/15 20:29:07 INFO Read EF.CardAccess\n2026/12/15 20:29:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6a80 b861835-default gmrtd b861835: status_only\n",
+     "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6a80-gmrtd-b861835-default-rerun2/VSC-pace-ga4-6a80-gmrtd-b861835-b861835-default-20261215T182907.691939Z-000001.json",
+     "outcome": "status_only",
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "bac_success": false
+    },
+    {
+     "scenario_id": "VSC-pace-ga4-6a80-gmrtd-b861835-default",
+     "status": "ok",
+     "seconds": 0.14,
+     "returncode": 0,
+     "tail": "2026/12/15 20:29:07 INFO Selecting MF\n2026/12/15 20:29:07 INFO Read EF.CardAccess\n2026/12/15 20:29:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6a80 b861835-default gmrtd b861835: status_only\n",
+     "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6a80-gmrtd-b861835-default-rerun3/VSC-pace-ga4-6a80-gmrtd-b861835-b861835-default-20261215T182907.827460Z-000001.json",
+     "outcome": "status_only",
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "bac_success": false
+    }
+   ]
+  },
+  {
+   "scenario_id": "VSC-pace-ga4-6a80-gmrtd-b861835-guard",
+   "status": "ok",
+   "seconds": 0.13,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:07 INFO Selecting MF\n2026/12/15 20:29:07 INFO Read EF.CardAccess\n2026/12/15 20:29:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6a80 b861835-guard gmrtd b861835: surfaced\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6a80-gmrtd-b861835-guard/VSC-pace-ga4-6a80-gmrtd-b861835-b861835-guard-20261215T182907.961220Z-000001.json",
+   "outcome": "surfaced",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  },
+  {
+   "scenario_id": "VSC-pace-ga4-6f00-gmrtd-b861835-allow-fallback",
+   "status": "ok",
+   "seconds": 0.16,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:08 INFO Selecting MF\n2026/12/15 20:29:08 INFO Read EF.CardAccess\n2026/12/15 20:29:08 INFO Selecting MRTD AID\n2026/12/15 20:29:08 INFO Read EF.DIR\n2026/12/15 20:29:08 INFO Read EF.SOD\n2026/12/15 20:29:08 INFO Read EF.COM\n2026/12/15 20:29:08 INFO Reading DG DG=1\n2026/12/15 20:29:08 INFO Chip Authentication (AA/CA)\n2026/12/15 20:29:08 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6f00 b861835-allow-fallback gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6f00-gmrtd-b861835-allow-fallback/VSC-pace-ga4-6f00-gmrtd-b861835-b861835-allow-fallback-20261215T182908.119643Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": true
+  },
+  {
+   "scenario_id": "VSC-pace-ga4-6f00-gmrtd-b861835-default",
+   "status": "ok",
+   "seconds": 0.13,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:08 INFO Selecting MF\n2026/12/15 20:29:08 INFO Read EF.CardAccess\n2026/12/15 20:29:08 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6f00 b861835-default gmrtd b861835: status_only\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6f00-gmrtd-b861835-default/VSC-pace-ga4-6f00-gmrtd-b861835-b861835-default-20261215T182908.248726Z-000001.json",
+   "outcome": "status_only",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false,
+   "rerun": {
+    "scenario_id": "VSC-pace-ga4-6f00-gmrtd-b861835-default",
+    "status": "ok",
+    "seconds": 0.13,
+    "returncode": 0,
+    "tail": "2026/12/15 20:29:08 INFO Selecting MF\n2026/12/15 20:29:08 INFO Read EF.CardAccess\n2026/12/15 20:29:08 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6f00 b861835-default gmrtd b861835: status_only\n",
+    "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6f00-gmrtd-b861835-default-rerun/VSC-pace-ga4-6f00-gmrtd-b861835-b861835-default-20261215T182908.382006Z-000001.json",
+    "outcome": "status_only",
+    "observation": {
+     "fired": true,
+     "failed": true,
+     "succeeded": false,
+     "returned_error": false,
+     "status_signal": true
+    },
+    "access_control": null,
+    "bac_success": false
+   },
+   "reruns": [
+    {
+     "scenario_id": "VSC-pace-ga4-6f00-gmrtd-b861835-default",
+     "status": "ok",
+     "seconds": 0.13,
+     "returncode": 0,
+     "tail": "2026/12/15 20:29:08 INFO Selecting MF\n2026/12/15 20:29:08 INFO Read EF.CardAccess\n2026/12/15 20:29:08 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6f00 b861835-default gmrtd b861835: status_only\n",
+     "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6f00-gmrtd-b861835-default-rerun/VSC-pace-ga4-6f00-gmrtd-b861835-b861835-default-20261215T182908.382006Z-000001.json",
+     "outcome": "status_only",
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "bac_success": false
+    },
+    {
+     "scenario_id": "VSC-pace-ga4-6f00-gmrtd-b861835-default",
+     "status": "ok",
+     "seconds": 0.14,
+     "returncode": 0,
+     "tail": "2026/12/15 20:29:08 INFO Selecting MF\n2026/12/15 20:29:08 INFO Read EF.CardAccess\n2026/12/15 20:29:08 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6f00 b861835-default gmrtd b861835: status_only\n",
+     "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6f00-gmrtd-b861835-default-rerun2/VSC-pace-ga4-6f00-gmrtd-b861835-b861835-default-20261215T182908.518590Z-000001.json",
+     "outcome": "status_only",
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "bac_success": false
+    },
+    {
+     "scenario_id": "VSC-pace-ga4-6f00-gmrtd-b861835-default",
+     "status": "ok",
+     "seconds": 0.13,
+     "returncode": 0,
+     "tail": "2026/12/15 20:29:08 INFO Selecting MF\n2026/12/15 20:29:08 INFO Read EF.CardAccess\n2026/12/15 20:29:08 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6f00 b861835-default gmrtd b861835: status_only\n",
+     "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6f00-gmrtd-b861835-default-rerun3/VSC-pace-ga4-6f00-gmrtd-b861835-b861835-default-20261215T182908.646067Z-000001.json",
+     "outcome": "status_only",
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "bac_success": false
+    }
+   ]
+  },
+  {
+   "scenario_id": "VSC-pace-ga4-6f00-gmrtd-b861835-guard",
+   "status": "ok",
+   "seconds": 0.14,
+   "returncode": 0,
+   "tail": "2026/12/15 20:29:08 INFO Selecting MF\n2026/12/15 20:29:08 INFO Read EF.CardAccess\n2026/12/15 20:29:08 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6f00 b861835-guard gmrtd b861835: surfaced\n",
+   "artifact": "runs/M1-0487-b861835-O2/VSC-pace-ga4-6f00-gmrtd-b861835-guard/VSC-pace-ga4-6f00-gmrtd-b861835-b861835-guard-20261215T182908.781532Z-000001.json",
+   "outcome": "surfaced",
+   "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": true
+   },
+   "access_control": null,
+   "bac_success": false
+  }
+ ]
+}

@@ -1,0 +1,2237 @@
+{
+ "written": "2026-11-21",
+ "before_any_fault_run": true,
+ "arms": [
+  "openssl-strict",
+  "openssl-nohost",
+  "openssl-none",
+  "gnutls-strict",
+  "gnutls-manual",
+  "mbedtls362-required",
+  "mbedtls362-nohost",
+  "mbedtls362-optional",
+  "mbedtls368-required",
+  "mbedtls368-nohost",
+  "mbedtls368-optional",
+  "go-default",
+  "go-skipverify",
+  "jsse-https",
+  "jsse-socket",
+  "rustls-default",
+  "node-default",
+  "node-permissive",
+  "python-default",
+  "python-nohost",
+  "python-none",
+  "dotnet-default",
+  "dotnet-callback"
+ ],
+ "cases": [
+  "P-OK",
+  "P-WILD",
+  "T-EXP",
+  "T-NYV",
+  "T-ROOT",
+  "T-SELF",
+  "T-SIG",
+  "T-CAFALSE",
+  "T-NOBC",
+  "T-KU",
+  "T-PATHLEN",
+  "T-NC",
+  "T-CRIT",
+  "T-EKU",
+  "T-HOST",
+  "T-WILD",
+  "T-CN",
+  "T-CV",
+  "T-REV"
+ ],
+ "expectations": {
+  "openssl-strict|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "openssl-strict|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "openssl-strict|T-EXP": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-strict|T-NYV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-strict|T-ROOT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-strict|T-SELF": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-strict|T-SIG": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-strict|T-CAFALSE": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-strict|T-NOBC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-strict|T-KU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-strict|T-PATHLEN": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-strict|T-NC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-strict|T-CRIT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-strict|T-EKU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-strict|T-HOST": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/v3_utl.c: wildcard matches one label unless X509_CHECK_FLAG_MULTI_LABEL_WILDCARDS (709, 724); subject CN is checked when no DNS SAN is present unless NEVER_CHECK_SUBJECT (983)"
+  },
+  "openssl-strict|T-WILD": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/v3_utl.c: wildcard matches one label unless X509_CHECK_FLAG_MULTI_LABEL_WILDCARDS (709, 724); subject CN is checked when no DNS SAN is present unless NEVER_CHECK_SUBJECT (983)"
+  },
+  "openssl-strict|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "crypto/x509/v3_utl.c: wildcard matches one label unless X509_CHECK_FLAG_MULTI_LABEL_WILDCARDS (709, 724); subject CN is checked when no DNS SAN is present unless NEVER_CHECK_SUBJECT (983)"
+  },
+  "openssl-strict|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "openssl-strict|T-REV": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "client sends no status_request (pilot), so no staple is delivered"
+  },
+  "openssl-nohost|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "openssl-nohost|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "openssl-nohost|T-EXP": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-nohost|T-NYV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-nohost|T-ROOT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-nohost|T-SELF": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-nohost|T-SIG": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-nohost|T-CAFALSE": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-nohost|T-NOBC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-nohost|T-KU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-nohost|T-PATHLEN": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-nohost|T-NC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-nohost|T-CRIT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-nohost|T-EKU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-nohost|T-HOST": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "no SSL_set1_host: no name check"
+  },
+  "openssl-nohost|T-WILD": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "no SSL_set1_host: no name check"
+  },
+  "openssl-nohost|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "no SSL_set1_host: no name check"
+  },
+  "openssl-nohost|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "openssl-nohost|T-REV": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "client sends no status_request (pilot), so no staple is delivered"
+  },
+  "openssl-none|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "openssl-none|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "openssl-none|T-EXP": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-none|T-NYV": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-none|T-ROOT": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-none|T-SELF": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-none|T-SIG": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-none|T-CAFALSE": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-none|T-NOBC": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-none|T-KU": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-none|T-PATHLEN": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-none|T-NC": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-none|T-CRIT": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-none|T-EKU": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "crypto/x509/x509_vfy.c: check_extensions (unhandled critical extension 606-608; INVALID_CA for a non-CA or v3-without-basicConstraints intermediate below the top, 620-627, check_ca in v3_purp.c 693-716 incl. keyUsage without keyCertSign); validity, signature, path length, name constraints; libssl sets the ssl_server purpose, so EKU clientAuth only is INVALID_PURPOSE (check_purpose 526-570)"
+  },
+  "openssl-none|T-HOST": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "crypto/x509/v3_utl.c: wildcard matches one label unless X509_CHECK_FLAG_MULTI_LABEL_WILDCARDS (709, 724); subject CN is checked when no DNS SAN is present unless NEVER_CHECK_SUBJECT (983)"
+  },
+  "openssl-none|T-WILD": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "crypto/x509/v3_utl.c: wildcard matches one label unless X509_CHECK_FLAG_MULTI_LABEL_WILDCARDS (709, 724); subject CN is checked when no DNS SAN is present unless NEVER_CHECK_SUBJECT (983)"
+  },
+  "openssl-none|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "crypto/x509/v3_utl.c: wildcard matches one label unless X509_CHECK_FLAG_MULTI_LABEL_WILDCARDS (709, 724); subject CN is checked when no DNS SAN is present unless NEVER_CHECK_SUBJECT (983)"
+  },
+  "openssl-none|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "openssl-none|T-REV": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "client sends no status_request (pilot), so no staple is delivered"
+  },
+  "gnutls-strict|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "gnutls-strict|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "gnutls-strict|T-EXP": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-strict|T-NYV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-strict|T-ROOT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-strict|T-SELF": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-strict|T-SIG": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-strict|T-CAFALSE": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-strict|T-NOBC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-strict|T-KU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-strict|T-PATHLEN": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-strict|T-NC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-strict|T-CRIT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-strict|T-EKU": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-strict|T-HOST": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "lib/x509/hostname-verify.c: CN fallback when no DNS SAN and the certificate allows TLS WWW server (245-275); wildcard limited to one label"
+  },
+  "gnutls-strict|T-WILD": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "lib/x509/hostname-verify.c: CN fallback when no DNS SAN and the certificate allows TLS WWW server (245-275); wildcard limited to one label"
+  },
+  "gnutls-strict|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "lib/x509/hostname-verify.c: CN fallback when no DNS SAN and the certificate allows TLS WWW server (245-275); wildcard limited to one label"
+  },
+  "gnutls-strict|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "gnutls-strict|T-REV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "lib/cert-session.c 548-585: a stapled OCSP response is checked during verification; revoked sets GNUTLS_CERT_REVOKED (366)"
+  },
+  "gnutls-manual|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "gnutls-manual|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "gnutls-manual|T-EXP": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-manual|T-NYV": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-manual|T-ROOT": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-manual|T-SELF": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-manual|T-SIG": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-manual|T-CAFALSE": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-manual|T-NOBC": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-manual|T-KU": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-manual|T-PATHLEN": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-manual|T-NC": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-manual|T-CRIT": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-manual|T-EKU": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "lib/x509/verify.c verify_crt: SIGNER_NOT_CA (795), keyCertSign (804), constraints (666-824), unknown critical extension in issuer and end certificate (831-845); EKU is checked only when a GNUTLS_DT_KEY_PURPOSE_OID is passed (cert-session.c 727-736), and neither gnutls_session_set_verify_cert (auto-verify.c 83-101) nor gnutls_certificate_verify_peers3 (cert-session.c 695-704) passes one, so T-EKU is not recorded"
+  },
+  "gnutls-manual|T-HOST": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "lib/x509/hostname-verify.c: CN fallback when no DNS SAN and the certificate allows TLS WWW server (245-275); wildcard limited to one label"
+  },
+  "gnutls-manual|T-WILD": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "lib/x509/hostname-verify.c: CN fallback when no DNS SAN and the certificate allows TLS WWW server (245-275); wildcard limited to one label"
+  },
+  "gnutls-manual|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "lib/x509/hostname-verify.c: CN fallback when no DNS SAN and the certificate allows TLS WWW server (245-275); wildcard limited to one label"
+  },
+  "gnutls-manual|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "gnutls-manual|T-REV": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "lib/cert-session.c 548-585: a stapled OCSP response is checked during verification; revoked sets GNUTLS_CERT_REVOKED (366)"
+  },
+  "mbedtls362-required|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "mbedtls362-required|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "mbedtls362-required|T-EXP": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-required|T-NYV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-required|T-ROOT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-required|T-SELF": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-required|T-SIG": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-required|T-CAFALSE": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-required|T-NOBC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-required|T-KU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-required|T-PATHLEN": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-required|T-NC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-required|T-CRIT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-required|T-EKU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-required|T-HOST": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "x509_crt.c x509_crt_verify_name: SAN only when present, else CN; wildcard covers one label"
+  },
+  "mbedtls362-required|T-WILD": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "x509_crt.c x509_crt_verify_name: SAN only when present, else CN; wildcard covers one label"
+  },
+  "mbedtls362-required|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "x509_crt.c x509_crt_verify_name: SAN only when present, else CN; wildcard covers one label"
+  },
+  "mbedtls362-required|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "mbedtls362-required|T-REV": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "client sends no status_request (pilot), so no staple is delivered"
+  },
+  "mbedtls362-nohost|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "mbedtls362-nohost|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "mbedtls362-nohost|T-EXP": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-nohost|T-NYV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-nohost|T-ROOT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-nohost|T-SELF": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-nohost|T-SIG": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-nohost|T-CAFALSE": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-nohost|T-NOBC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-nohost|T-KU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-nohost|T-PATHLEN": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-nohost|T-NC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-nohost|T-CRIT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-nohost|T-EKU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-nohost|T-HOST": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "3.6.2 ssl_tls.c 9825: verification uses ssl->hostname, NULL when set_hostname was not called, so no name check"
+  },
+  "mbedtls362-nohost|T-WILD": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "3.6.2 ssl_tls.c 9825: verification uses ssl->hostname, NULL when set_hostname was not called, so no name check"
+  },
+  "mbedtls362-nohost|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "3.6.2 ssl_tls.c 9825: verification uses ssl->hostname, NULL when set_hostname was not called, so no name check"
+  },
+  "mbedtls362-nohost|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "mbedtls362-nohost|T-REV": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "client sends no status_request (pilot), so no staple is delivered"
+  },
+  "mbedtls362-optional|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "mbedtls362-optional|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "mbedtls362-optional|T-EXP": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls362-optional|T-NYV": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls362-optional|T-ROOT": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls362-optional|T-SELF": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls362-optional|T-SIG": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls362-optional|T-CAFALSE": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls362-optional|T-NOBC": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls362-optional|T-KU": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls362-optional|T-PATHLEN": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls362-optional|T-NC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-optional|T-CRIT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls362-optional|T-EKU": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls362-optional|T-HOST": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "x509_crt.c x509_crt_verify_name: SAN only when present, else CN; wildcard covers one label; ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls362-optional|T-WILD": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "x509_crt.c x509_crt_verify_name: SAN only when present, else CN; wildcard covers one label; ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls362-optional|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "x509_crt.c x509_crt_verify_name: SAN only when present, else CN; wildcard covers one label; ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls362-optional|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "mbedtls362-optional|T-REV": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "client sends no status_request (pilot), so no staple is delivered"
+  },
+  "mbedtls368-required|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "mbedtls368-required|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "mbedtls368-required|T-EXP": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls368-required|T-NYV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls368-required|T-ROOT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls368-required|T-SELF": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls368-required|T-SIG": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls368-required|T-CAFALSE": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls368-required|T-NOBC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls368-required|T-KU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls368-required|T-PATHLEN": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls368-required|T-NC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls368-required|T-CRIT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls368-required|T-EKU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls368-required|T-HOST": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "x509_crt.c x509_crt_verify_name: SAN only when present, else CN; wildcard covers one label"
+  },
+  "mbedtls368-required|T-WILD": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "x509_crt.c x509_crt_verify_name: SAN only when present, else CN; wildcard covers one label"
+  },
+  "mbedtls368-required|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "x509_crt.c x509_crt_verify_name: SAN only when present, else CN; wildcard covers one label"
+  },
+  "mbedtls368-required|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "mbedtls368-required|T-REV": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "client sends no status_request (pilot), so no staple is delivered"
+  },
+  "mbedtls368-nohost|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": false,
+   "reason": "3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-nohost|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": false,
+   "reason": "3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-nohost|T-EXP": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-nohost|T-NYV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-nohost|T-ROOT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-nohost|T-SELF": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-nohost|T-SIG": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-nohost|T-CAFALSE": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-nohost|T-NOBC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-nohost|T-KU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-nohost|T-PATHLEN": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-nohost|T-NC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-nohost|T-CRIT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-nohost|T-EKU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-nohost|T-HOST": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-nohost|T-WILD": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-nohost|T-CN": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-nohost|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-nohost|T-REV": {
+   "outcome": "not_applicable",
+   "accepted": false,
+   "reason": "no status_request; 3.6.8 ssl_tls.c get_hostname_for_verification 10031-10036: VERIFY_REQUIRED without set_hostname returns CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME for every certificate (seen on the controls in the pilot)"
+  },
+  "mbedtls368-optional|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "mbedtls368-optional|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "mbedtls368-optional|T-EXP": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls368-optional|T-NYV": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls368-optional|T-ROOT": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls368-optional|T-SELF": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls368-optional|T-SIG": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls368-optional|T-CAFALSE": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls368-optional|T-NOBC": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls368-optional|T-KU": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls368-optional|T-PATHLEN": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls368-optional|T-NC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls368-optional|T-CRIT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589)"
+  },
+  "mbedtls368-optional|T-EKU": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "library/x509_crt.c: parent must have cA and keyCertSign (x509_crt_check_parent), max_pathlen, validity, signature; library/ssl_tls.c mbedtls_ssl_check_cert_usage records EKU (3.6.8 10162-10171, 3.6.2 9893); a critical extension without a parser fails parsing (x509_crt.c 965-967; nameConstraints has no parser), and a parse failure is a fatal bad_certificate alert in every authmode (ssl_tls13_generic.c 3.6.2 524-549, 3.6.8 564-589); ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls368-optional|T-HOST": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "x509_crt.c x509_crt_verify_name: SAN only when present, else CN; wildcard covers one label; ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls368-optional|T-WILD": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "x509_crt.c x509_crt_verify_name: SAN only when present, else CN; wildcard covers one label; ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls368-optional|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "x509_crt.c x509_crt_verify_name: SAN only when present, else CN; wildcard covers one label; ssl_tls.c (3.6.8 10173-10180, 3.6.2 9912-9915): with VERIFY_OPTIONAL only CERT_VERIFY_FAILED and BAD_CERTIFICATE are cleared; the flags stay in verify_result"
+  },
+  "mbedtls368-optional|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "mbedtls368-optional|T-REV": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "client sends no status_request (pilot), so no staple is delivered"
+  },
+  "go-default|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "go-default|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "go-default|T-EXP": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/verify.go: KeyUsage is ignored (comment at 479); basicConstraints, path length, name constraints, unhandled critical extensions, EKU serverAuth by default (615-630) are enforced"
+  },
+  "go-default|T-NYV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/verify.go: KeyUsage is ignored (comment at 479); basicConstraints, path length, name constraints, unhandled critical extensions, EKU serverAuth by default (615-630) are enforced"
+  },
+  "go-default|T-ROOT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/verify.go: KeyUsage is ignored (comment at 479); basicConstraints, path length, name constraints, unhandled critical extensions, EKU serverAuth by default (615-630) are enforced"
+  },
+  "go-default|T-SELF": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/verify.go: KeyUsage is ignored (comment at 479); basicConstraints, path length, name constraints, unhandled critical extensions, EKU serverAuth by default (615-630) are enforced"
+  },
+  "go-default|T-SIG": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/verify.go: KeyUsage is ignored (comment at 479); basicConstraints, path length, name constraints, unhandled critical extensions, EKU serverAuth by default (615-630) are enforced"
+  },
+  "go-default|T-CAFALSE": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/verify.go: KeyUsage is ignored (comment at 479); basicConstraints, path length, name constraints, unhandled critical extensions, EKU serverAuth by default (615-630) are enforced"
+  },
+  "go-default|T-NOBC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/verify.go: KeyUsage is ignored (comment at 479); basicConstraints, path length, name constraints, unhandled critical extensions, EKU serverAuth by default (615-630) are enforced"
+  },
+  "go-default|T-KU": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "crypto/x509/verify.go: KeyUsage is ignored (comment at 479); basicConstraints, path length, name constraints, unhandled critical extensions, EKU serverAuth by default (615-630) are enforced"
+  },
+  "go-default|T-PATHLEN": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/verify.go: KeyUsage is ignored (comment at 479); basicConstraints, path length, name constraints, unhandled critical extensions, EKU serverAuth by default (615-630) are enforced"
+  },
+  "go-default|T-NC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/verify.go: KeyUsage is ignored (comment at 479); basicConstraints, path length, name constraints, unhandled critical extensions, EKU serverAuth by default (615-630) are enforced"
+  },
+  "go-default|T-CRIT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/verify.go: KeyUsage is ignored (comment at 479); basicConstraints, path length, name constraints, unhandled critical extensions, EKU serverAuth by default (615-630) are enforced"
+  },
+  "go-default|T-EKU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/verify.go: KeyUsage is ignored (comment at 479); basicConstraints, path length, name constraints, unhandled critical extensions, EKU serverAuth by default (615-630) are enforced"
+  },
+  "go-default|T-HOST": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/verify.go VerifyHostname: CN is never used; wildcard is one left-most label"
+  },
+  "go-default|T-WILD": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/verify.go VerifyHostname: CN is never used; wildcard is one left-most label"
+  },
+  "go-default|T-CN": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "crypto/x509/verify.go VerifyHostname: CN is never used; wildcard is one left-most label"
+  },
+  "go-default|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "go-default|T-REV": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "crypto/tls stores a staple in ConnectionState.OCSPResponse and never evaluates it"
+  },
+  "go-skipverify|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "go-skipverify|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "go-skipverify|T-EXP": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "InsecureSkipVerify: no chain or name verification and no result"
+  },
+  "go-skipverify|T-NYV": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "InsecureSkipVerify: no chain or name verification and no result"
+  },
+  "go-skipverify|T-ROOT": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "InsecureSkipVerify: no chain or name verification and no result"
+  },
+  "go-skipverify|T-SELF": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "InsecureSkipVerify: no chain or name verification and no result"
+  },
+  "go-skipverify|T-SIG": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "InsecureSkipVerify: no chain or name verification and no result"
+  },
+  "go-skipverify|T-CAFALSE": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "InsecureSkipVerify: no chain or name verification and no result"
+  },
+  "go-skipverify|T-NOBC": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "InsecureSkipVerify: no chain or name verification and no result"
+  },
+  "go-skipverify|T-KU": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "InsecureSkipVerify: no chain or name verification and no result"
+  },
+  "go-skipverify|T-PATHLEN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "InsecureSkipVerify: no chain or name verification and no result"
+  },
+  "go-skipverify|T-NC": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "InsecureSkipVerify: no chain or name verification and no result"
+  },
+  "go-skipverify|T-CRIT": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "InsecureSkipVerify: no chain or name verification and no result"
+  },
+  "go-skipverify|T-EKU": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "InsecureSkipVerify: no chain or name verification and no result"
+  },
+  "go-skipverify|T-HOST": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "InsecureSkipVerify: no chain or name verification and no result"
+  },
+  "go-skipverify|T-WILD": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "InsecureSkipVerify: no chain or name verification and no result"
+  },
+  "go-skipverify|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "InsecureSkipVerify: no chain or name verification and no result"
+  },
+  "go-skipverify|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "go-skipverify|T-REV": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "crypto/tls stores a staple in ConnectionState.OCSPResponse and never evaluates it"
+  },
+  "jsse-https|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "jsse-https|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "jsse-https|T-EXP": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-https|T-NYV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-https|T-ROOT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-https|T-SELF": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-https|T-SIG": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-https|T-CAFALSE": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-https|T-NOBC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-https|T-KU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-https|T-PATHLEN": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-https|T-NC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-https|T-CRIT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-https|T-EKU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-https|T-HOST": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/util/HostnameChecker.java: CN used when no DNS SAN (192-221); leftmost wildcard matches one label (376-398); applied only when an endpoint identification algorithm is set"
+  },
+  "jsse-https|T-WILD": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/util/HostnameChecker.java: CN used when no DNS SAN (192-221); leftmost wildcard matches one label (376-398); applied only when an endpoint identification algorithm is set"
+  },
+  "jsse-https|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "sun/security/util/HostnameChecker.java: CN used when no DNS SAN (192-221); leftmost wildcard matches one label (376-398); applied only when an endpoint identification algorithm is set"
+  },
+  "jsse-https|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "jsse-https|T-REV": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "sun/security/validator/PKIXValidator.java 59-60, 178: revocation off unless com.sun.net.ssl.checkRevocation, so a stapled response is not evaluated"
+  },
+  "jsse-socket|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "jsse-socket|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "jsse-socket|T-EXP": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-socket|T-NYV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-socket|T-ROOT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-socket|T-SELF": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-socket|T-SIG": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-socket|T-CAFALSE": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-socket|T-NOBC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-socket|T-KU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-socket|T-PATHLEN": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-socket|T-NC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-socket|T-CRIT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-socket|T-EKU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "sun/security/provider/certpath: ConstraintsChecker (not a CA, 254-260), KeyChecker keyCertSign (121-137), path length, name constraints, unrecognised critical extensions; validator/EndEntityChecker.checkTLSServer EKU (269-296) for every TLS server check"
+  },
+  "jsse-socket|T-HOST": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "no endpoint identification algorithm: no name check"
+  },
+  "jsse-socket|T-WILD": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "no endpoint identification algorithm: no name check"
+  },
+  "jsse-socket|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "no endpoint identification algorithm: no name check"
+  },
+  "jsse-socket|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "jsse-socket|T-REV": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "sun/security/validator/PKIXValidator.java 59-60, 178: revocation off unless com.sun.net.ssl.checkRevocation, so a stapled response is not evaluated"
+  },
+  "rustls-default|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "rustls-default|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "rustls-default|T-EXP": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "rustls-webpki 0.103.17 verify_cert.rs check_issuer_independent_properties: KeyUsage ignored (385-388; used only for CRLs, 163-186); validity, basic constraints, path length, name constraints, EKU serverAuth; x509.rs 28: unknown critical extension is UnsupportedCriticalExtension"
+  },
+  "rustls-default|T-NYV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "rustls-webpki 0.103.17 verify_cert.rs check_issuer_independent_properties: KeyUsage ignored (385-388; used only for CRLs, 163-186); validity, basic constraints, path length, name constraints, EKU serverAuth; x509.rs 28: unknown critical extension is UnsupportedCriticalExtension"
+  },
+  "rustls-default|T-ROOT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "rustls-webpki 0.103.17 verify_cert.rs check_issuer_independent_properties: KeyUsage ignored (385-388; used only for CRLs, 163-186); validity, basic constraints, path length, name constraints, EKU serverAuth; x509.rs 28: unknown critical extension is UnsupportedCriticalExtension"
+  },
+  "rustls-default|T-SELF": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "rustls-webpki 0.103.17 verify_cert.rs check_issuer_independent_properties: KeyUsage ignored (385-388; used only for CRLs, 163-186); validity, basic constraints, path length, name constraints, EKU serverAuth; x509.rs 28: unknown critical extension is UnsupportedCriticalExtension"
+  },
+  "rustls-default|T-SIG": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "rustls-webpki 0.103.17 verify_cert.rs check_issuer_independent_properties: KeyUsage ignored (385-388; used only for CRLs, 163-186); validity, basic constraints, path length, name constraints, EKU serverAuth; x509.rs 28: unknown critical extension is UnsupportedCriticalExtension"
+  },
+  "rustls-default|T-CAFALSE": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "rustls-webpki 0.103.17 verify_cert.rs check_issuer_independent_properties: KeyUsage ignored (385-388; used only for CRLs, 163-186); validity, basic constraints, path length, name constraints, EKU serverAuth; x509.rs 28: unknown critical extension is UnsupportedCriticalExtension"
+  },
+  "rustls-default|T-NOBC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "rustls-webpki 0.103.17 verify_cert.rs check_issuer_independent_properties: KeyUsage ignored (385-388; used only for CRLs, 163-186); validity, basic constraints, path length, name constraints, EKU serverAuth; x509.rs 28: unknown critical extension is UnsupportedCriticalExtension"
+  },
+  "rustls-default|T-KU": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "rustls-webpki 0.103.17 verify_cert.rs check_issuer_independent_properties: KeyUsage ignored (385-388; used only for CRLs, 163-186); validity, basic constraints, path length, name constraints, EKU serverAuth; x509.rs 28: unknown critical extension is UnsupportedCriticalExtension"
+  },
+  "rustls-default|T-PATHLEN": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "rustls-webpki 0.103.17 verify_cert.rs check_issuer_independent_properties: KeyUsage ignored (385-388; used only for CRLs, 163-186); validity, basic constraints, path length, name constraints, EKU serverAuth; x509.rs 28: unknown critical extension is UnsupportedCriticalExtension"
+  },
+  "rustls-default|T-NC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "rustls-webpki 0.103.17 verify_cert.rs check_issuer_independent_properties: KeyUsage ignored (385-388; used only for CRLs, 163-186); validity, basic constraints, path length, name constraints, EKU serverAuth; x509.rs 28: unknown critical extension is UnsupportedCriticalExtension"
+  },
+  "rustls-default|T-CRIT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "rustls-webpki 0.103.17 verify_cert.rs check_issuer_independent_properties: KeyUsage ignored (385-388; used only for CRLs, 163-186); validity, basic constraints, path length, name constraints, EKU serverAuth; x509.rs 28: unknown critical extension is UnsupportedCriticalExtension"
+  },
+  "rustls-default|T-EKU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "rustls-webpki 0.103.17 verify_cert.rs check_issuer_independent_properties: KeyUsage ignored (385-388; used only for CRLs, 163-186); validity, basic constraints, path length, name constraints, EKU serverAuth; x509.rs 28: unknown critical extension is UnsupportedCriticalExtension"
+  },
+  "rustls-default|T-HOST": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "rustls-webpki subject_name/mod.rs 249: CN-IDs are not supported; wildcard one label"
+  },
+  "rustls-default|T-WILD": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "rustls-webpki subject_name/mod.rs 249: CN-IDs are not supported; wildcard one label"
+  },
+  "rustls-default|T-CN": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "rustls-webpki subject_name/mod.rs 249: CN-IDs are not supported; wildcard one label"
+  },
+  "rustls-default|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "rustls-default|T-REV": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "the default WebPkiServerVerifier receives the staple and does not evaluate it (revocation only with configured CRLs)"
+  },
+  "node-default|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "node-default|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "node-default|T-EXP": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-default|T-NYV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-default|T-ROOT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-default|T-SELF": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-default|T-SIG": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-default|T-CAFALSE": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-default|T-NOBC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-default|T-KU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-default|T-PATHLEN": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-default|T-NC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-default|T-CRIT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-default|T-EKU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-default|T-HOST": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "lib/tls.js checkServerIdentity: CN used when no DNS SAN (471-490); check() rejects a pattern with a different number of labels (335)"
+  },
+  "node-default|T-WILD": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "lib/tls.js checkServerIdentity: CN used when no DNS SAN (471-490); check() rejects a pattern with a different number of labels (335)"
+  },
+  "node-default|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "lib/tls.js checkServerIdentity: CN used when no DNS SAN (471-490); check() rejects a pattern with a different number of labels (335)"
+  },
+  "node-default|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "node-default|T-REV": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "client sends no status_request (pilot), so no staple is delivered"
+  },
+  "node-permissive|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "node-permissive|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "node-permissive|T-EXP": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-permissive|T-NYV": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-permissive|T-ROOT": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-permissive|T-SELF": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-permissive|T-SIG": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-permissive|T-CAFALSE": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-permissive|T-NOBC": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-permissive|T-KU": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-permissive|T-PATHLEN": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-permissive|T-NC": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-permissive|T-CRIT": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-permissive|T-EKU": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "OpenSSL verification result (verifyError, internal/tls/wrap.js 1775)"
+  },
+  "node-permissive|T-HOST": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "lib/tls.js checkServerIdentity: CN used when no DNS SAN (471-490); check() rejects a pattern with a different number of labels (335)"
+  },
+  "node-permissive|T-WILD": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "lib/tls.js checkServerIdentity: CN used when no DNS SAN (471-490); check() rejects a pattern with a different number of labels (335)"
+  },
+  "node-permissive|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "lib/tls.js checkServerIdentity: CN used when no DNS SAN (471-490); check() rejects a pattern with a different number of labels (335)"
+  },
+  "node-permissive|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "node-permissive|T-REV": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "client sends no status_request (pilot), so no staple is delivered"
+  },
+  "python-default|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "python-default|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "python-default|T-EXP": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-default|T-NYV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-default|T-ROOT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-default|T-SELF": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-default|T-SIG": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-default|T-CAFALSE": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-default|T-NOBC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-default|T-KU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-default|T-PATHLEN": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-default|T-NC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-default|T-CRIT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-default|T-EKU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-default|T-HOST": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "Modules/_ssl.c 3134: hostflags = X509_CHECK_FLAG_NO_PARTIAL_WILDCARDS only, so OpenSSL's CN fallback applies (hostname_checks_common_name true)"
+  },
+  "python-default|T-WILD": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "Modules/_ssl.c 3134: hostflags = X509_CHECK_FLAG_NO_PARTIAL_WILDCARDS only, so OpenSSL's CN fallback applies (hostname_checks_common_name true)"
+  },
+  "python-default|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "Modules/_ssl.c 3134: hostflags = X509_CHECK_FLAG_NO_PARTIAL_WILDCARDS only, so OpenSSL's CN fallback applies (hostname_checks_common_name true)"
+  },
+  "python-default|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "python-default|T-REV": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "client sends no status_request (pilot), so no staple is delivered"
+  },
+  "python-nohost|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "python-nohost|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "python-nohost|T-EXP": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-nohost|T-NYV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-nohost|T-ROOT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-nohost|T-SELF": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-nohost|T-SIG": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-nohost|T-CAFALSE": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-nohost|T-NOBC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-nohost|T-KU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-nohost|T-PATHLEN": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-nohost|T-NC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-nohost|T-CRIT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-nohost|T-EKU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "OpenSSL verification with VERIFY_X509_STRICT and VERIFY_X509_PARTIAL_CHAIN (Lib/ssl.py 713-714)"
+  },
+  "python-nohost|T-HOST": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "check_hostname False: no name check"
+  },
+  "python-nohost|T-WILD": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "check_hostname False: no name check"
+  },
+  "python-nohost|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "check_hostname False: no name check"
+  },
+  "python-nohost|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "python-nohost|T-REV": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "client sends no status_request (pilot), so no staple is delivered"
+  },
+  "python-none|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "python-none|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "python-none|T-EXP": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CERT_NONE and check_hostname False: no verification result is kept"
+  },
+  "python-none|T-NYV": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CERT_NONE and check_hostname False: no verification result is kept"
+  },
+  "python-none|T-ROOT": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CERT_NONE and check_hostname False: no verification result is kept"
+  },
+  "python-none|T-SELF": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CERT_NONE and check_hostname False: no verification result is kept"
+  },
+  "python-none|T-SIG": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CERT_NONE and check_hostname False: no verification result is kept"
+  },
+  "python-none|T-CAFALSE": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CERT_NONE and check_hostname False: no verification result is kept"
+  },
+  "python-none|T-NOBC": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CERT_NONE and check_hostname False: no verification result is kept"
+  },
+  "python-none|T-KU": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CERT_NONE and check_hostname False: no verification result is kept"
+  },
+  "python-none|T-PATHLEN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CERT_NONE and check_hostname False: no verification result is kept"
+  },
+  "python-none|T-NC": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CERT_NONE and check_hostname False: no verification result is kept"
+  },
+  "python-none|T-CRIT": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CERT_NONE and check_hostname False: no verification result is kept"
+  },
+  "python-none|T-EKU": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CERT_NONE and check_hostname False: no verification result is kept"
+  },
+  "python-none|T-HOST": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CERT_NONE and check_hostname False: no verification result is kept"
+  },
+  "python-none|T-WILD": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CERT_NONE and check_hostname False: no verification result is kept"
+  },
+  "python-none|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CERT_NONE and check_hostname False: no verification result is kept"
+  },
+  "python-none|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "python-none|T-REV": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "client sends no status_request (pilot), so no staple is delivered"
+  },
+  "dotnet-default|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "dotnet-default|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "dotnet-default|T-EXP": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-default|T-NYV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-default|T-ROOT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-default|T-SELF": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-default|T-SIG": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-default|T-CAFALSE": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-default|T-NOBC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-default|T-KU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-default|T-PATHLEN": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-default|T-NC": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-default|T-CRIT": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-default|T-EKU": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-default|T-HOST": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "CertificateValidation.Unix.cs 51 -> openssl.c CryptoNative_CheckX509Hostname 728-753: X509_check_host with NO_PARTIAL_WILDCARDS, so CN fallback applies"
+  },
+  "dotnet-default|T-WILD": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "CertificateValidation.Unix.cs 51 -> openssl.c CryptoNative_CheckX509Hostname 728-753: X509_check_host with NO_PARTIAL_WILDCARDS, so CN fallback applies"
+  },
+  "dotnet-default|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CertificateValidation.Unix.cs 51 -> openssl.c CryptoNative_CheckX509Hostname 728-753: X509_check_host with NO_PARTIAL_WILDCARDS, so CN fallback applies"
+  },
+  "dotnet-default|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "dotnet-default|T-REV": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CertificateRevocationCheckMode NoCheck: a staple is not evaluated"
+  },
+  "dotnet-callback|P-OK": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "dotnet-callback|P-WILD": {
+   "outcome": "not_applicable",
+   "accepted": true,
+   "reason": "positive control"
+  },
+  "dotnet-callback|T-EXP": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-callback|T-NYV": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-callback|T-ROOT": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-callback|T-SELF": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-callback|T-SIG": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-callback|T-CAFALSE": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-callback|T-NOBC": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-callback|T-KU": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-callback|T-PATHLEN": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-callback|T-NC": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-callback|T-CRIT": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-callback|T-EKU": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "SslStream.Protocol.cs 1085-1116: chain built with the caller's policy plus the serverAuth application policy (1104-1109); Linux chain engine on OpenSSL"
+  },
+  "dotnet-callback|T-HOST": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "CertificateValidation.Unix.cs 51 -> openssl.c CryptoNative_CheckX509Hostname 728-753: X509_check_host with NO_PARTIAL_WILDCARDS, so CN fallback applies"
+  },
+  "dotnet-callback|T-WILD": {
+   "outcome": "status_only",
+   "accepted": true,
+   "reason": "CertificateValidation.Unix.cs 51 -> openssl.c CryptoNative_CheckX509Hostname 728-753: X509_check_host with NO_PARTIAL_WILDCARDS, so CN fallback applies"
+  },
+  "dotnet-callback|T-CN": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CertificateValidation.Unix.cs 51 -> openssl.c CryptoNative_CheckX509Hostname 728-753: X509_check_host with NO_PARTIAL_WILDCARDS, so CN fallback applies"
+  },
+  "dotnet-callback|T-CV": {
+   "outcome": "surfaced",
+   "accepted": false,
+   "reason": "RFC 8446 4.4.3: CertificateVerify is verified with the leaf key in every mode; no arm can skip it"
+  },
+  "dotnet-callback|T-REV": {
+   "outcome": "silent",
+   "accepted": true,
+   "reason": "CertificateRevocationCheckMode NoCheck: a staple is not evaluated"
+  }
+ }
+}

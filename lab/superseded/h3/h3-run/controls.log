@@ -1,0 +1,3106 @@
+==> [1/4] gmrtd pins
+gmrtd pins OK: 8fea245 64bd6ab b861835
+==> [2/4] tests
+go vet ./...
+go test ./...
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/classifier	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/chip-serve	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/gmrtd-read	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/guard	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdcompat	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdrun	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/output	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/profile	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/provenance	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/runid	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/simulator	[no test files]
+go vet -modfile=gomod/gmrtd-8fea245.mod -tags gmrtd_8fea245 ./...
+go test -modfile=gomod/gmrtd-8fea245.mod -tags gmrtd_8fea245 ./...
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/classifier	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/chip-serve	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/gmrtd-read	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/guard	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdcompat	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdrun	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/output	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/profile	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/provenance	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/runid	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/simulator	[no test files]
+go vet -modfile=gomod/gmrtd-b861835.mod -tags gmrtd_b861835 ./...
+go test -modfile=gomod/gmrtd-b861835.mod -tags gmrtd_b861835 ./...
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/classifier	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/chip-serve	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/gmrtd-read	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/guard	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdcompat	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdrun	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/output	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/profile	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/provenance	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/runid	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/simulator	[no test files]
+cd classifier && ../.venv/bin/python3 -m unittest test_schemas test_observability_vectors -v
+test_minimal_manifest_valid (test_schemas.TestSchemas.test_minimal_manifest_valid) ... ok
+test_run_rejects_bad_score (test_schemas.TestSchemas.test_run_rejects_bad_score) ... ok
+test_run_rejects_unknown_outcome (test_schemas.TestSchemas.test_run_rejects_unknown_outcome) ... ok
+test_run_requires_observation (test_schemas.TestSchemas.test_run_requires_observation) ... ok
+test_scored_run_valid (test_schemas.TestSchemas.test_scored_run_valid) ... ok
+test_unscored_run_valid (test_schemas.TestSchemas.test_unscored_run_valid) ... ok
+test_entries_reference_profiles_and_outcomes (test_schemas.TestSuites.test_entries_reference_profiles_and_outcomes) ... ok
+test_not_fired_is_not_surfaced (test_observability_vectors.TestObservabilityVectors.test_not_fired_is_not_surfaced) ... ok
+test_shared_vectors (test_observability_vectors.TestObservabilityVectors.test_shared_vectors) ... ok
+test_total (test_observability_vectors.TestObservabilityVectors.test_total) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.152s
+
+OK
+cd drivers/jmrtd && mvn -q test
+. ../_vendor/dotnet.env && dotnet build drivers/dotnet -c Release -o drivers/dotnet/bin/out -nologo -v q \
+  && dotnet drivers/dotnet/bin/out/EmrtdDotnetRead.dll -check-vectors testdata/observability-vectors.json
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.95
+vectors OK
+. ../_vendor/dart.env && cd drivers/dart && dart pub get > /dev/null && mkdir -p build \
+  && dart compile exe bin/dmrtd_read.dart -o build/dmrtd_read > /dev/null \
+  && cd ../.. && drivers/dart/build/dmrtd_read -check-vectors testdata/observability-vectors.json
+vectors OK
+==> [3/4] smoke
+==> Resolving org.jmrtd:jmrtd:0.8.9 from Maven Central
+Installed /home/test/.m2/repository/org/jmrtd/jmrtd/0.8.9/jmrtd-0.8.9.jar
+SHA-256 OK (89959D0C8CB8CF7B93699B18D135675A7B8760489BDDD924EE3174C447FA5409)
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.07
+warning: unused import: `describe_protocol_oid`
+  --> /home/test/cbo/_vendor/passauf/src/dg_parsers/ef_cardaccess.rs:12:5
+   |
+12 |     describe_protocol_oid, format_oid, EFCardAccess, PaceInfo, SecurityInfo, UnknownSecurityInfo,
+   |     ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+2026/11/17 17:29:16 INFO Selecting MF
+2026/11/17 17:29:16 INFO Read EF.CardAccess
+2026/11/17 17:29:16 INFO Selecting MRTD AID
+2026/11/17 17:29:16 INFO Read EF.DIR
+2026/11/17 17:29:16 INFO Read EF.SOD
+2026/11/17 17:29:16 INFO Read EF.COM
+2026/11/17 17:29:16 INFO Reading DG DG=1
+2026/11/17 17:29:16 INFO Reading DG DG=2
+2026/11/17 17:29:16 INFO Chip Authentication (AA/CA)
+2026/11/17 17:29:16 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-mse-set-at-6fff 8fea245-default gmrtd 8fea245: status_only
+2026/11/17 17:29:16 INFO Selecting MF
+2026/11/17 17:29:16 INFO Read EF.CardAccess
+PACE-mse-set-at-6fff 64bd6ab-default gmrtd 64bd6ab: surfaced
+2026/11/17 17:29:16 INFO Selecting MF
+2026/11/17 17:29:16 INFO Read EF.CardAccess
+2026/11/17 17:29:16 INFO Selecting MRTD AID
+2026/11/17 17:29:16 INFO Read EF.DIR
+2026/11/17 17:29:16 INFO Read EF.SOD
+2026/11/17 17:29:16 INFO Read EF.COM
+2026/11/17 17:29:16 INFO Reading DG DG=1
+2026/11/17 17:29:16 INFO Reading DG DG=2
+2026/11/17 17:29:16 INFO Chip Authentication (AA/CA)
+2026/11/17 17:29:16 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-mse-set-at-6fff 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only
+2026/11/17 17:29:16 INFO Selecting MF
+2026/11/17 17:29:16 INFO Read EF.CardAccess
+2026/11/17 17:29:16 INFO Selecting MRTD AID
+2026/11/17 17:29:16 INFO Read EF.DIR
+2026/11/17 17:29:16 INFO Read EF.SOD
+2026/11/17 17:29:16 INFO Read EF.COM
+2026/11/17 17:29:16 INFO Reading DG DG=1
+2026/11/17 17:29:16 INFO Reading DG DG=2
+2026/11/17 17:29:16 INFO Chip Authentication (AA/CA)
+2026/11/17 17:29:16 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-mse-set-at-6fff 8fea245-guard gmrtd 8fea245: surfaced
+2026/11/17 17:29:16 INFO Selecting MF
+2026/11/17 17:29:16 INFO Read EF.CardAccess
+PACE-mse-set-at-6fff 64bd6ab-guard gmrtd 64bd6ab: surfaced
+2026/11/17 17:29:16 INFO Selecting MF
+2026/11/17 17:29:16 INFO Read EF.CardAccess
+PACE-mse-set-at-6fff b861835-default gmrtd b861835: surfaced
+2026/11/17 17:29:16 INFO Selecting MF
+2026/11/17 17:29:16 INFO Read EF.CardAccess
+2026/11/17 17:29:16 INFO Selecting MRTD AID
+2026/11/17 17:29:16 INFO Read EF.DIR
+2026/11/17 17:29:16 INFO Read EF.SOD
+2026/11/17 17:29:16 INFO Read EF.COM
+2026/11/17 17:29:16 INFO Reading DG DG=1
+2026/11/17 17:29:16 INFO Reading DG DG=2
+2026/11/17 17:29:16 INFO Chip Authentication (AA/CA)
+2026/11/17 17:29:16 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-mse-set-at-6fff b861835-allow-fallback gmrtd b861835: status_only
+2026/11/17 17:29:16 INFO Selecting MF
+2026/11/17 17:29:16 INFO Read EF.CardAccess
+PACE-mse-set-at-6fff b861835-guard gmrtd b861835: surfaced
+PACE-mse-set-at-6fff propagate jmrtd (propagate): surfaced
+PACE-mse-set-at-6fff catch-continue jmrtd (catch-continue): silent
+PACE-mse-set-at-6fff default emrtd-dotnet: status_only
+PACE-mse-set-at-6fff default dmrtd: surfaced
+PACE-mse-set-at-6fff default passauf: status_only
+{
+  "artifact_version": 1,
+  "provenance_version": 1,
+  "run_schema_version": 1,
+  "suite": "smoke",
+  "commit": "80c02f9cd949870987ec1276b38c5e4b579d1224",
+  "harness_dirty": false,
+  "suite_seed": 1,
+  "generated_at": "2026-11-17T15:29:21Z",
+  "methodology_note": "In-process simulators are deterministic (no RNG, no concurrency). Each profile is therefore run at N=1; multi-profile cells (e.g. the 50-profile AC-01 sweep) establish consistency across profiles, not repeated identical trials. The \u226595% finding threshold applies only to multi-profile cells (n \u2265 2); single-profile cells are reported with the threshold marked not applicable.",
+  "pipeline": {},
+  "per_run": [
+    {
+      "run_id": "PACE-mse-set-at-6fff-dmrtd-default-1794929360539802-000001",
+      "path": "PACE-mse-set-at-6fff-dmrtd-default-1794929360539802-000001.json",
+      "sha256": "683b17f8ad7889855459ba9420acaa1674563d28fca149d697616b409ed73f19",
+      "figure_id": "CELL-PACE-dmrtd-default",
+      "scenario_id": "PACE-mse-set-at-6fff-dmrtd-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-emrtd-dotnet-default-20261117T152920.323291Z-000001",
+      "path": "PACE-mse-set-at-6fff-emrtd-dotnet-default-20261117T152920.323291Z-000001.json",
+      "sha256": "1af3e968fa3299ded9d14f881aa3df9ef67cd18d5012d5bded53c371855d2f3b",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-6fff-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261117T152916.777538Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261117T152916.777538Z-000001.json",
+      "sha256": "17f6eaa5b624763cd0fb4ed1b178eeb6f3b4b0d1e8da9f30e6a011dea333a608",
+      "figure_id": "CELL-PACE-gmrtd-64bd6ab-allow-fallback",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-default-20261117T152916.764250Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-default-20261117T152916.764250Z-000001.json",
+      "sha256": "7f9d573bd982b12106f5c271cb13877c29d178cdaab71037b271c267f32204c2",
+      "figure_id": "CELL-PACE-gmrtd-64bd6ab-default",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-guard-20261117T152916.808852Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-guard-20261117T152916.808852Z-000001.json",
+      "sha256": "fcf1bcec638fcd2877dd7cc30b3ba86fa9543ec77275bfc13a1e8971d75c2178",
+      "figure_id": "CELL-PACE-gmrtd-64bd6ab-guard",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-default-20261117T152916.752251Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-default-20261117T152916.752251Z-000001.json",
+      "sha256": "a60470edfc67a095cb75e407c6a3647b91dc0a4d85f61a721d7da5c979de517f",
+      "figure_id": "CELL-PACE-gmrtd-8fea245-default",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-8fea245-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-guard-20261117T152916.795919Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-guard-20261117T152916.795919Z-000001.json",
+      "sha256": "9cd8e31e93044c0e072eb8b09cf5c8208c547ea5891b9189ace37e547b8ed5e8",
+      "figure_id": "CELL-PACE-gmrtd-8fea245-guard",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-8fea245-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-allow-fallback-20261117T152916.833000Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-allow-fallback-20261117T152916.833000Z-000001.json",
+      "sha256": "36857f70cfff951f54abc2509b1f9c31b2234707cb0480d6573019da95af7150",
+      "figure_id": "CELL-PACE-gmrtd-b861835-allow-fallback",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-b861835-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-default-20261117T152916.819912Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-default-20261117T152916.819912Z-000001.json",
+      "sha256": "ecaf11752ed06c4d801078bb9699152536acf054d2f8c7c7c48e094285fc7413",
+      "figure_id": "CELL-PACE-gmrtd-b861835-default",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-b861835-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-guard-20261117T152916.844688Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-guard-20261117T152916.844688Z-000001.json",
+      "sha256": "d57d7e8336e261a3585c8ca05bbfd40d321cd94ee5e773aa5f50dfbf52a68d3d",
+      "figure_id": "CELL-PACE-gmrtd-b861835-guard",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-b861835-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-jmrtd-catch-continue-20261117T152918.807659Z-000001",
+      "path": "PACE-mse-set-at-6fff-jmrtd-catch-continue-20261117T152918.807659Z-000001.json",
+      "sha256": "b9361840c95a4f653743c4ce6ad572b256e5480560e6ff088e9306fd848eafcd",
+      "figure_id": "CELL-PACE-jmrtd-catch-continue",
+      "scenario_id": "PACE-mse-set-at-6fff-jmrtd-catch-continue",
+      "outcome": "silent",
+      "observability_score": 0
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-jmrtd-propagate-20261117T152917.638976Z-000001",
+      "path": "PACE-mse-set-at-6fff-jmrtd-propagate-20261117T152917.638976Z-000001.json",
+      "sha256": "1b97242f0a688faf3c589b8bd3aca0c48286a847beb66cd1dca363f66f0ce045",
+      "figure_id": "CELL-PACE-jmrtd-propagate",
+      "scenario_id": "PACE-mse-set-at-6fff-jmrtd-propagate",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-passauf-default-1794929361864661-000001",
+      "path": "PACE-mse-set-at-6fff-passauf-default-1794929361864661-000001.json",
+      "sha256": "d2fa7f284c49178d14cdaeebbf801bd16867ffedd776dd0ea6293442e7635a82",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-6fff-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    }
+  ],
+  "entries": {
+    "CELL-PACE-dmrtd-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-dmrtd-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "dmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dart/dmrtd_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11010|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-dmrtd-default-1794929360539802-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-dmrtd-default-1794929360539802-000001.json"
+      ],
+      "bundle_sha256": "5351cc00fec499d610f445472169f0a6effef4e47e8aaa09b941db1106b8e4f0"
+    },
+    "CELL-PACE-emrtd-dotnet-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-emrtd-dotnet-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "emrtd-dotnet",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dotnet/EmrtdDotnetRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-emrtd-dotnet-default-20261117T152920.323291Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-emrtd-dotnet-default-20261117T152920.323291Z-000001.json"
+      ],
+      "bundle_sha256": "a4671ceb93a90ca14decf7f87c1b53aac6fab01e39176e2978e96a2436dc9185"
+    },
+    "CELL-PACE-gmrtd-64bd6ab-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-allow-fallback",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "64bd6ab-allow-fallback",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261117T152916.777538Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261117T152916.777538Z-000001.json"
+      ],
+      "bundle_sha256": "b3da3ffaefdc0ad84df8010faa656afabba8221cb58a3a118e4444d7dac83608"
+    },
+    "CELL-PACE-gmrtd-64bd6ab-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "64bd6ab-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-default-20261117T152916.764250Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-default-20261117T152916.764250Z-000001.json"
+      ],
+      "bundle_sha256": "3c7cd83aa4820d3bad757dcee05b18f1c8aff3197e897fa076a6afdc3a770630"
+    },
+    "CELL-PACE-gmrtd-64bd6ab-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-guard",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "64bd6ab-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-guard-20261117T152916.808852Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-guard-20261117T152916.808852Z-000001.json"
+      ],
+      "bundle_sha256": "bd2d068998c23dabe632823f2099e446591fc9b06dfd75857f408dee1b4bb720"
+    },
+    "CELL-PACE-gmrtd-8fea245-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-8fea245-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "8fea245-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-default-20261117T152916.752251Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-default-20261117T152916.752251Z-000001.json"
+      ],
+      "bundle_sha256": "20095001b451f9907e07cf609c96385969208e91e2986790c1c9dcee4298a645"
+    },
+    "CELL-PACE-gmrtd-8fea245-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-8fea245-guard",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "8fea245-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-guard-20261117T152916.795919Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-guard-20261117T152916.795919Z-000001.json"
+      ],
+      "bundle_sha256": "12fe08e7fe8b400fe81055d731deb70cb8692f3ea1ee7dd61c8a6a0aacc6f8b6"
+    },
+    "CELL-PACE-gmrtd-b861835-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-b861835-allow-fallback",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "b861835-allow-fallback",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-allow-fallback-20261117T152916.833000Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-allow-fallback-20261117T152916.833000Z-000001.json"
+      ],
+      "bundle_sha256": "6c52e596e7ef4decabc51fb2dff1a37a0dbfe54aff574d418cc65f1bc838db1e"
+    },
+    "CELL-PACE-gmrtd-b861835-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-b861835-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "b861835-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-default-20261117T152916.819912Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-default-20261117T152916.819912Z-000001.json"
+      ],
+      "bundle_sha256": "b2181b23d6f1edda9d60d3cfaad9813c6e1919ae2d7f1a41c98e884048deae84"
+    },
+    "CELL-PACE-gmrtd-b861835-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-b861835-guard",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "b861835-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-guard-20261117T152916.844688Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-guard-20261117T152916.844688Z-000001.json"
+      ],
+      "bundle_sha256": "b722e384d606c336cc7538eff2a514e175c55325f1ad0c78d57deada64dd20fa"
+    },
+    "CELL-PACE-jmrtd-catch-continue": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-jmrtd-catch-continue",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "catch-continue",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 1,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 100.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "silent",
+        "behaviour_classes": [
+          {
+            "signature": "silent|11000|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-jmrtd-catch-continue-20261117T152918.807659Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-jmrtd-catch-continue-20261117T152918.807659Z-000001.json"
+      ],
+      "bundle_sha256": "26c052991bac3923d4339e477b059170fae7c8c3ee9322fc9b5a817020def7c0"
+    },
+    "CELL-PACE-jmrtd-propagate": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-jmrtd-propagate",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "propagate",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11010|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-jmrtd-propagate-20261117T152917.638976Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-jmrtd-propagate-20261117T152917.638976Z-000001.json"
+      ],
+      "bundle_sha256": "8a9c05438e6a455117ad405a20de93407348e03612ac5595afdfb9632fda45d1"
+    },
+    "CELL-PACE-passauf-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-passauf-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "passauf",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "rust/passauf_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-passauf-default-1794929361864661-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-passauf-default-1794929361864661-000001.json"
+      ],
+      "bundle_sha256": "c8068f5c54685a102d28d8e95a5d4d66eafe2de1199899af7e983a3354b0e41a"
+    },
+    "TABLE-01": {
+      "type": "table",
+      "path": "summary.md",
+      "sha256": "8282e22fd52c61f0a79da4b325716e3af6e3e4134ddbff13ba1f5001449e72ae",
+      "suite": "smoke",
+      "commit": "80c02f9cd949870987ec1276b38c5e4b579d1224"
+    },
+    "SUMMARY-01": {
+      "type": "summary",
+      "path": "summary.json",
+      "sha256": "356d402d3b20a897196ee3a2bcc76cd2734d0e323f84e8cbf4c1dd5f9fb2f38d",
+      "suite": "smoke",
+      "commit": "80c02f9cd949870987ec1276b38c5e4b579d1224"
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "go": "go version go1.26.10 linux/amd64",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18"
+  }
+}
+Canonical manifest: logs/smoke-20261117T152859Z/artifact-manifest.json
+Derived: logs/smoke-20261117T152859Z/summary.json, logs/smoke-20261117T152859Z/summary.md
+
+SUITE OK — 13 runs under logs/smoke-20261117T152859Z/
+VERIFY OK — logs/smoke-20261117T152859Z/artifact-manifest.json
+SMOKE OK (logs/smoke-20261117T152859Z)
+==> [4/4] suites: controls
+==> Resolving org.jmrtd:jmrtd:0.8.9 from Maven Central
+Installed /home/test/.m2/repository/org/jmrtd/jmrtd/0.8.9/jmrtd-0.8.9.jar
+SHA-256 OK (89959D0C8CB8CF7B93699B18D135675A7B8760489BDDD924EE3174C447FA5409)
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.06
+warning: unused import: `describe_protocol_oid`
+  --> /home/test/cbo/_vendor/passauf/src/dg_parsers/ef_cardaccess.rs:12:5
+   |
+12 |     describe_protocol_oid, format_oid, EFCardAccess, PaceInfo, SecurityInfo, UnknownSecurityInfo,
+   |     ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+2026/11/17 17:29:39 INFO Selecting MF
+2026/11/17 17:29:39 INFO Read EF.CardAccess
+2026/11/17 17:29:39 INFO Selecting MRTD AID
+2026/11/17 17:29:39 INFO Read EF.DIR
+2026/11/17 17:29:39 INFO Read EF.SOD
+2026/11/17 17:29:39 INFO Read EF.COM
+2026/11/17 17:29:39 INFO Reading DG DG=1
+2026/11/17 17:29:39 INFO Reading DG DG=2
+2026/11/17 17:29:39 INFO Chip Authentication (AA/CA)
+2026/11/17 17:29:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+CTRL-bac-only 8fea245-default gmrtd 8fea245: not_applicable
+2026/11/17 17:29:39 INFO Selecting MF
+2026/11/17 17:29:39 INFO Read EF.CardAccess
+2026/11/17 17:29:39 INFO Selecting MRTD AID
+2026/11/17 17:29:39 INFO Read EF.DIR
+2026/11/17 17:29:39 INFO Read EF.SOD
+2026/11/17 17:29:39 INFO Read EF.COM
+2026/11/17 17:29:39 INFO Reading DG DG=1
+2026/11/17 17:29:39 INFO Reading DG DG=2
+2026/11/17 17:29:39 INFO Chip Authentication (AA/CA)
+2026/11/17 17:29:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+CTRL-bac-only 64bd6ab-default gmrtd 64bd6ab: not_applicable
+2026/11/17 17:29:39 INFO Selecting MF
+2026/11/17 17:29:39 INFO Read EF.CardAccess
+2026/11/17 17:29:39 INFO Selecting MRTD AID
+2026/11/17 17:29:39 INFO Read EF.DIR
+2026/11/17 17:29:39 INFO Read EF.SOD
+2026/11/17 17:29:39 INFO Read EF.COM
+2026/11/17 17:29:39 INFO Reading DG DG=1
+2026/11/17 17:29:39 INFO Reading DG DG=2
+2026/11/17 17:29:39 INFO Chip Authentication (AA/CA)
+2026/11/17 17:29:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+CTRL-bac-only 64bd6ab-allow-fallback gmrtd 64bd6ab: not_applicable
+2026/11/17 17:29:39 INFO Selecting MF
+2026/11/17 17:29:39 INFO Read EF.CardAccess
+2026/11/17 17:29:39 INFO Selecting MRTD AID
+2026/11/17 17:29:39 INFO Read EF.DIR
+2026/11/17 17:29:39 INFO Read EF.SOD
+2026/11/17 17:29:39 INFO Read EF.COM
+2026/11/17 17:29:39 INFO Reading DG DG=1
+2026/11/17 17:29:39 INFO Reading DG DG=2
+2026/11/17 17:29:39 INFO Chip Authentication (AA/CA)
+2026/11/17 17:29:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+CTRL-bac-only 8fea245-guard gmrtd 8fea245: not_applicable
+2026/11/17 17:29:39 INFO Selecting MF
+2026/11/17 17:29:39 INFO Read EF.CardAccess
+2026/11/17 17:29:39 INFO Selecting MRTD AID
+2026/11/17 17:29:39 INFO Read EF.DIR
+2026/11/17 17:29:39 INFO Read EF.SOD
+2026/11/17 17:29:39 INFO Read EF.COM
+2026/11/17 17:29:39 INFO Reading DG DG=1
+2026/11/17 17:29:39 INFO Reading DG DG=2
+2026/11/17 17:29:39 INFO Chip Authentication (AA/CA)
+2026/11/17 17:29:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+CTRL-bac-only 64bd6ab-guard gmrtd 64bd6ab: not_applicable
+2026/11/17 17:29:39 INFO Selecting MF
+2026/11/17 17:29:39 INFO Read EF.CardAccess
+2026/11/17 17:29:39 INFO Selecting MRTD AID
+2026/11/17 17:29:39 INFO Read EF.DIR
+2026/11/17 17:29:39 INFO Read EF.SOD
+2026/11/17 17:29:39 INFO Read EF.COM
+2026/11/17 17:29:39 INFO Reading DG DG=1
+2026/11/17 17:29:39 INFO Reading DG DG=2
+2026/11/17 17:29:39 INFO Chip Authentication (AA/CA)
+2026/11/17 17:29:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+CTRL-bac-only b861835-default gmrtd b861835: not_applicable
+2026/11/17 17:29:39 INFO Selecting MF
+2026/11/17 17:29:39 INFO Read EF.CardAccess
+2026/11/17 17:29:39 INFO Selecting MRTD AID
+2026/11/17 17:29:39 INFO Read EF.DIR
+2026/11/17 17:29:39 INFO Read EF.SOD
+2026/11/17 17:29:39 INFO Read EF.COM
+2026/11/17 17:29:39 INFO Reading DG DG=1
+2026/11/17 17:29:39 INFO Reading DG DG=2
+2026/11/17 17:29:39 INFO Chip Authentication (AA/CA)
+2026/11/17 17:29:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+CTRL-bac-only b861835-allow-fallback gmrtd b861835: not_applicable
+2026/11/17 17:29:39 INFO Selecting MF
+2026/11/17 17:29:39 INFO Read EF.CardAccess
+2026/11/17 17:29:39 INFO Selecting MRTD AID
+2026/11/17 17:29:39 INFO Read EF.DIR
+2026/11/17 17:29:39 INFO Read EF.SOD
+2026/11/17 17:29:39 INFO Read EF.COM
+2026/11/17 17:29:39 INFO Reading DG DG=1
+2026/11/17 17:29:39 INFO Reading DG DG=2
+2026/11/17 17:29:39 INFO Chip Authentication (AA/CA)
+2026/11/17 17:29:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+CTRL-bac-only b861835-guard gmrtd b861835: not_applicable
+CTRL-bac-only propagate jmrtd (propagate): not_applicable
+CTRL-bac-only catch-continue jmrtd (catch-continue): not_applicable
+CTRL-bac-only default emrtd-dotnet: not_applicable
+CTRL-bac-only default dmrtd: not_applicable
+CTRL-bac-only default passauf: not_applicable
+2026/11/17 17:29:44 INFO Selecting MF
+2026/11/17 17:29:44 INFO Read EF.CardAccess
+2026/11/17 17:29:44 INFO Selecting MRTD AID
+2026/11/17 17:29:44 INFO Read EF.DIR
+2026/11/17 17:29:44 INFO Read EF.SOD
+2026/11/17 17:29:44 INFO Read EF.COM
+2026/11/17 17:29:44 INFO Reading DG DG=1
+2026/11/17 17:29:44 INFO Reading DG DG=2
+2026/11/17 17:29:44 INFO Chip Authentication (AA/CA)
+2026/11/17 17:29:44 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+CTRL-pace-proprietary-params 8fea245-default gmrtd 8fea245: not_applicable
+2026/11/17 17:29:44 INFO Selecting MF
+2026/11/17 17:29:44 INFO Read EF.CardAccess
+CTRL-pace-proprietary-params 64bd6ab-default gmrtd 64bd6ab: not_applicable
+2026/11/17 17:29:44 INFO Selecting MF
+2026/11/17 17:29:44 INFO Read EF.CardAccess
+2026/11/17 17:29:44 INFO Selecting MRTD AID
+2026/11/17 17:29:44 INFO Read EF.DIR
+2026/11/17 17:29:44 INFO Read EF.SOD
+2026/11/17 17:29:44 INFO Read EF.COM
+2026/11/17 17:29:44 INFO Reading DG DG=1
+2026/11/17 17:29:44 INFO Reading DG DG=2
+2026/11/17 17:29:44 INFO Chip Authentication (AA/CA)
+2026/11/17 17:29:44 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+CTRL-pace-proprietary-params 64bd6ab-allow-fallback gmrtd 64bd6ab: not_applicable
+2026/11/17 17:29:44 INFO Selecting MF
+2026/11/17 17:29:44 INFO Read EF.CardAccess
+2026/11/17 17:29:44 INFO Selecting MRTD AID
+2026/11/17 17:29:44 INFO Read EF.DIR
+2026/11/17 17:29:44 INFO Read EF.SOD
+2026/11/17 17:29:44 INFO Read EF.COM
+2026/11/17 17:29:44 INFO Reading DG DG=1
+2026/11/17 17:29:44 INFO Reading DG DG=2
+2026/11/17 17:29:44 INFO Chip Authentication (AA/CA)
+2026/11/17 17:29:44 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+CTRL-pace-proprietary-params 8fea245-guard gmrtd 8fea245: not_applicable
+2026/11/17 17:29:44 INFO Selecting MF
+2026/11/17 17:29:44 INFO Read EF.CardAccess
+CTRL-pace-proprietary-params 64bd6ab-guard gmrtd 64bd6ab: not_applicable
+2026/11/17 17:29:44 INFO Selecting MF
+2026/11/17 17:29:44 INFO Read EF.CardAccess
+CTRL-pace-proprietary-params b861835-default gmrtd b861835: not_applicable
+2026/11/17 17:29:44 INFO Selecting MF
+2026/11/17 17:29:44 INFO Read EF.CardAccess
+2026/11/17 17:29:44 INFO Selecting MRTD AID
+2026/11/17 17:29:44 INFO Read EF.DIR
+2026/11/17 17:29:44 INFO Read EF.SOD
+2026/11/17 17:29:44 INFO Read EF.COM
+2026/11/17 17:29:44 INFO Reading DG DG=1
+2026/11/17 17:29:44 INFO Reading DG DG=2
+2026/11/17 17:29:44 INFO Chip Authentication (AA/CA)
+2026/11/17 17:29:44 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+CTRL-pace-proprietary-params b861835-allow-fallback gmrtd b861835: not_applicable
+2026/11/17 17:29:44 INFO Selecting MF
+2026/11/17 17:29:44 INFO Read EF.CardAccess
+CTRL-pace-proprietary-params b861835-guard gmrtd b861835: not_applicable
+CTRL-pace-proprietary-params propagate jmrtd (propagate): not_applicable
+CTRL-pace-proprietary-params catch-continue jmrtd (catch-continue): not_applicable
+CTRL-pace-proprietary-params default emrtd-dotnet: not_applicable
+CTRL-pace-proprietary-params default dmrtd: not_applicable
+CTRL-pace-proprietary-params default passauf: not_applicable
+{
+  "artifact_version": 1,
+  "provenance_version": 1,
+  "run_schema_version": 1,
+  "suite": "controls",
+  "commit": "80c02f9cd949870987ec1276b38c5e4b579d1224",
+  "harness_dirty": false,
+  "suite_seed": 1,
+  "generated_at": "2026-11-17T15:29:49Z",
+  "methodology_note": "In-process simulators are deterministic (no RNG, no concurrency). Each profile is therefore run at N=1; multi-profile cells (e.g. the 50-profile AC-01 sweep) establish consistency across profiles, not repeated identical trials. The \u226595% finding threshold applies only to multi-profile cells (n \u2265 2); single-profile cells are reported with the threshold marked not applicable.",
+  "pipeline": {},
+  "per_run": [
+    {
+      "run_id": "CTRL-bac-only-dmrtd-default-1794929383016284-000001",
+      "path": "CTRL-bac-only-dmrtd-default-1794929383016284-000001.json",
+      "sha256": "cf88d4a2f065a0056e146f247b031f1ada52e0cba2a8c4eaf7a976d1a08f26ea",
+      "figure_id": "CELL-CTRL-bac-only-dmrtd-default",
+      "scenario_id": "CTRL-bac-only-dmrtd-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-bac-only-emrtd-dotnet-default-20261117T152942.667549Z-000001",
+      "path": "CTRL-bac-only-emrtd-dotnet-default-20261117T152942.667549Z-000001.json",
+      "sha256": "cefe0655e08db69e0670067c44071edb314dce0ec51b340b162ddd1b08ecf0f7",
+      "figure_id": "CELL-CTRL-bac-only-emrtd-dotnet-default",
+      "scenario_id": "CTRL-bac-only-emrtd-dotnet-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-bac-only-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261117T152939.499569Z-000001",
+      "path": "CTRL-bac-only-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261117T152939.499569Z-000001.json",
+      "sha256": "26e11508d4f8582c40aca1d4f175d61057297d38292fd0c9f9cc3e52f969cf57",
+      "figure_id": "CELL-CTRL-bac-only-gmrtd-64bd6ab-allow-fallback",
+      "scenario_id": "CTRL-bac-only-gmrtd-64bd6ab-allow-fallback",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-bac-only-gmrtd-64bd6ab-64bd6ab-default-20261117T152939.486035Z-000001",
+      "path": "CTRL-bac-only-gmrtd-64bd6ab-64bd6ab-default-20261117T152939.486035Z-000001.json",
+      "sha256": "26e75fe5084b37063d71bece877f8de98a645d8cb9a023ae14124da95d5c84c6",
+      "figure_id": "CELL-CTRL-bac-only-gmrtd-64bd6ab-default",
+      "scenario_id": "CTRL-bac-only-gmrtd-64bd6ab-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-bac-only-gmrtd-64bd6ab-64bd6ab-guard-20261117T152939.525945Z-000001",
+      "path": "CTRL-bac-only-gmrtd-64bd6ab-64bd6ab-guard-20261117T152939.525945Z-000001.json",
+      "sha256": "c18caeff91e82d8dbe7de6ee47a0fe9ab964f6953540db192f49bf1e56d05662",
+      "figure_id": "CELL-CTRL-bac-only-gmrtd-64bd6ab-guard",
+      "scenario_id": "CTRL-bac-only-gmrtd-64bd6ab-guard",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-bac-only-gmrtd-8fea245-8fea245-default-20261117T152939.472773Z-000001",
+      "path": "CTRL-bac-only-gmrtd-8fea245-8fea245-default-20261117T152939.472773Z-000001.json",
+      "sha256": "fa5d587883500c0da7268d4c565f145dfa9ffdcfdef13c83a04ad453f676263d",
+      "figure_id": "CELL-CTRL-bac-only-gmrtd-8fea245-default",
+      "scenario_id": "CTRL-bac-only-gmrtd-8fea245-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-bac-only-gmrtd-8fea245-8fea245-guard-20261117T152939.512396Z-000001",
+      "path": "CTRL-bac-only-gmrtd-8fea245-8fea245-guard-20261117T152939.512396Z-000001.json",
+      "sha256": "429d182cf1fb055fda063b71f645b13612a12e0a65d53500c7b1953968bbbe88",
+      "figure_id": "CELL-CTRL-bac-only-gmrtd-8fea245-guard",
+      "scenario_id": "CTRL-bac-only-gmrtd-8fea245-guard",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-bac-only-gmrtd-b861835-b861835-allow-fallback-20261117T152939.555331Z-000001",
+      "path": "CTRL-bac-only-gmrtd-b861835-b861835-allow-fallback-20261117T152939.555331Z-000001.json",
+      "sha256": "c25629552745247c15ee4c5d4c70b30791d1b519b3beaaa8f25490814fc14738",
+      "figure_id": "CELL-CTRL-bac-only-gmrtd-b861835-allow-fallback",
+      "scenario_id": "CTRL-bac-only-gmrtd-b861835-allow-fallback",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-bac-only-gmrtd-b861835-b861835-default-20261117T152939.542193Z-000001",
+      "path": "CTRL-bac-only-gmrtd-b861835-b861835-default-20261117T152939.542193Z-000001.json",
+      "sha256": "4fa7ca5ddc4b5deebfe9afc1136eb2329220470800053d6cd9d5d83e46eed0b7",
+      "figure_id": "CELL-CTRL-bac-only-gmrtd-b861835-default",
+      "scenario_id": "CTRL-bac-only-gmrtd-b861835-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-bac-only-gmrtd-b861835-b861835-guard-20261117T152939.568349Z-000001",
+      "path": "CTRL-bac-only-gmrtd-b861835-b861835-guard-20261117T152939.568349Z-000001.json",
+      "sha256": "eb7093ed3c92364c96edbfbd53d5e67a3f5e15848d9c6e9fc664014b4823ffc1",
+      "figure_id": "CELL-CTRL-bac-only-gmrtd-b861835-guard",
+      "scenario_id": "CTRL-bac-only-gmrtd-b861835-guard",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-bac-only-jmrtd-catch-continue-20261117T152941.358406Z-000001",
+      "path": "CTRL-bac-only-jmrtd-catch-continue-20261117T152941.358406Z-000001.json",
+      "sha256": "dd4f49e78ec987708baa4e5147700a3564b5c1ad57d482041272fda9d2b43415",
+      "figure_id": "CELL-CTRL-bac-only-jmrtd-catch-continue",
+      "scenario_id": "CTRL-bac-only-jmrtd-catch-continue",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-bac-only-jmrtd-propagate-20261117T152940.402591Z-000001",
+      "path": "CTRL-bac-only-jmrtd-propagate-20261117T152940.402591Z-000001.json",
+      "sha256": "af798b9763a36fb2658b33c9e5919534ffbf69d3ab7625df492fcb08f791cac4",
+      "figure_id": "CELL-CTRL-bac-only-jmrtd-propagate",
+      "scenario_id": "CTRL-bac-only-jmrtd-propagate",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-bac-only-passauf-default-1794929384204684-000001",
+      "path": "CTRL-bac-only-passauf-default-1794929384204684-000001.json",
+      "sha256": "d7f84d7ac496287c363d427807b121fa73a11096340ff6c0387d52a15d98e8e7",
+      "figure_id": "CELL-CTRL-bac-only-passauf-default",
+      "scenario_id": "CTRL-bac-only-passauf-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-pace-proprietary-params-dmrtd-default-1794929387796159-000001",
+      "path": "CTRL-pace-proprietary-params-dmrtd-default-1794929387796159-000001.json",
+      "sha256": "e26bfece2fd9b3c78d95ad953ad74a536947717360bef9490ccdcb906c63223e",
+      "figure_id": "CELL-CTRL-pace-proprietary-params-dmrtd-default",
+      "scenario_id": "CTRL-pace-proprietary-params-dmrtd-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-pace-proprietary-params-emrtd-dotnet-default-20261117T152947.622681Z-000001",
+      "path": "CTRL-pace-proprietary-params-emrtd-dotnet-default-20261117T152947.622681Z-000001.json",
+      "sha256": "2675bab3b9dd540307f33b2cae0b4e7778e96df0fce406cae556cf944aef29ac",
+      "figure_id": "CELL-CTRL-pace-proprietary-params-emrtd-dotnet-default",
+      "scenario_id": "CTRL-pace-proprietary-params-emrtd-dotnet-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-pace-proprietary-params-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261117T152944.256634Z-000001",
+      "path": "CTRL-pace-proprietary-params-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261117T152944.256634Z-000001.json",
+      "sha256": "853d17324941888946161b2d4cef60a4e260e3e7be0cd038b81db597a523df13",
+      "figure_id": "CELL-CTRL-pace-proprietary-params-gmrtd-64bd6ab-allow-fallback",
+      "scenario_id": "CTRL-pace-proprietary-params-gmrtd-64bd6ab-allow-fallback",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-pace-proprietary-params-gmrtd-64bd6ab-64bd6ab-default-20261117T152944.243495Z-000001",
+      "path": "CTRL-pace-proprietary-params-gmrtd-64bd6ab-64bd6ab-default-20261117T152944.243495Z-000001.json",
+      "sha256": "94e835e5746800ff742de6b31706f61a1d9adb6af696e1a3ab338bb8a7236fd6",
+      "figure_id": "CELL-CTRL-pace-proprietary-params-gmrtd-64bd6ab-default",
+      "scenario_id": "CTRL-pace-proprietary-params-gmrtd-64bd6ab-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-pace-proprietary-params-gmrtd-64bd6ab-64bd6ab-guard-20261117T152944.281134Z-000001",
+      "path": "CTRL-pace-proprietary-params-gmrtd-64bd6ab-64bd6ab-guard-20261117T152944.281134Z-000001.json",
+      "sha256": "06e3a7bfa1cc47ef730d8a1ccb48f647304cf16d8c41cc5b158009f0cc10deb4",
+      "figure_id": "CELL-CTRL-pace-proprietary-params-gmrtd-64bd6ab-guard",
+      "scenario_id": "CTRL-pace-proprietary-params-gmrtd-64bd6ab-guard",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-pace-proprietary-params-gmrtd-8fea245-8fea245-default-20261117T152944.232164Z-000001",
+      "path": "CTRL-pace-proprietary-params-gmrtd-8fea245-8fea245-default-20261117T152944.232164Z-000001.json",
+      "sha256": "bbf14271b1315e105398318807d633522b3edc09b127f80e66dd7f0890b60d10",
+      "figure_id": "CELL-CTRL-pace-proprietary-params-gmrtd-8fea245-default",
+      "scenario_id": "CTRL-pace-proprietary-params-gmrtd-8fea245-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-pace-proprietary-params-gmrtd-8fea245-8fea245-guard-20261117T152944.270194Z-000001",
+      "path": "CTRL-pace-proprietary-params-gmrtd-8fea245-8fea245-guard-20261117T152944.270194Z-000001.json",
+      "sha256": "2a15092ffb3f45e6dce788e82a9494c457fc2d27eb4879fe10c71b233012834a",
+      "figure_id": "CELL-CTRL-pace-proprietary-params-gmrtd-8fea245-guard",
+      "scenario_id": "CTRL-pace-proprietary-params-gmrtd-8fea245-guard",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-pace-proprietary-params-gmrtd-b861835-b861835-allow-fallback-20261117T152944.305269Z-000001",
+      "path": "CTRL-pace-proprietary-params-gmrtd-b861835-b861835-allow-fallback-20261117T152944.305269Z-000001.json",
+      "sha256": "cea5841d0b242ec0cd299ae1e28310352f32cbdd741dd8dfa78e7397f635a5ab",
+      "figure_id": "CELL-CTRL-pace-proprietary-params-gmrtd-b861835-allow-fallback",
+      "scenario_id": "CTRL-pace-proprietary-params-gmrtd-b861835-allow-fallback",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-pace-proprietary-params-gmrtd-b861835-b861835-default-20261117T152944.292520Z-000001",
+      "path": "CTRL-pace-proprietary-params-gmrtd-b861835-b861835-default-20261117T152944.292520Z-000001.json",
+      "sha256": "2e95c2bf43a9f2176fdc176fd3629af745f1c04dbff3ea3c5d5fb69cbf33152a",
+      "figure_id": "CELL-CTRL-pace-proprietary-params-gmrtd-b861835-default",
+      "scenario_id": "CTRL-pace-proprietary-params-gmrtd-b861835-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-pace-proprietary-params-gmrtd-b861835-b861835-guard-20261117T152944.317643Z-000001",
+      "path": "CTRL-pace-proprietary-params-gmrtd-b861835-b861835-guard-20261117T152944.317643Z-000001.json",
+      "sha256": "b9b5bed2aac47f7e3560568f365212da467ecf8752a5e74c63f136bd96da38bc",
+      "figure_id": "CELL-CTRL-pace-proprietary-params-gmrtd-b861835-guard",
+      "scenario_id": "CTRL-pace-proprietary-params-gmrtd-b861835-guard",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-pace-proprietary-params-jmrtd-catch-continue-20261117T152946.173224Z-000001",
+      "path": "CTRL-pace-proprietary-params-jmrtd-catch-continue-20261117T152946.173224Z-000001.json",
+      "sha256": "688728d89248b44ed59ecd217b901f1e69b96f014db0745d8d6446ed4ce67e27",
+      "figure_id": "CELL-CTRL-pace-proprietary-params-jmrtd-catch-continue",
+      "scenario_id": "CTRL-pace-proprietary-params-jmrtd-catch-continue",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-pace-proprietary-params-jmrtd-propagate-20261117T152945.069012Z-000001",
+      "path": "CTRL-pace-proprietary-params-jmrtd-propagate-20261117T152945.069012Z-000001.json",
+      "sha256": "3e2317a37955744e52c74a4831238baccbe485391d805c821fe142f693d6b6a2",
+      "figure_id": "CELL-CTRL-pace-proprietary-params-jmrtd-propagate",
+      "scenario_id": "CTRL-pace-proprietary-params-jmrtd-propagate",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-pace-proprietary-params-passauf-default-1794929389072721-000001",
+      "path": "CTRL-pace-proprietary-params-passauf-default-1794929389072721-000001.json",
+      "sha256": "7c8d59a77f4ad17276781c03ff9e0cea091bb4f75e98acbef446ed5ca016b689",
+      "figure_id": "CELL-CTRL-pace-proprietary-params-passauf-default",
+      "scenario_id": "CTRL-pace-proprietary-params-passauf-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    }
+  ],
+  "entries": {
+    "CELL-CTRL-bac-only-dmrtd-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-bac-only-dmrtd-default",
+        "cell": "CTRL-bac-only",
+        "test_cases": [
+          "CTRL-bac-only"
+        ],
+        "library": "dmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_not_advertised",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-bac-only.json",
+            "sha256": "f0bffe835801e7763ccb00a623485ba71e643b6f0957cb86a8c299b07df417e1"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dart/dmrtd_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "CTRL-bac-only-dmrtd-default-1794929383016284-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-bac-only-dmrtd-default-1794929383016284-000001.json"
+      ],
+      "bundle_sha256": "32b56225682f32ff476c37c0376cdb6ec6c19dd42debd2b697a654403b92f1ec"
+    },
+    "CELL-CTRL-bac-only-emrtd-dotnet-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-bac-only-emrtd-dotnet-default",
+        "cell": "CTRL-bac-only",
+        "test_cases": [
+          "CTRL-bac-only"
+        ],
+        "library": "emrtd-dotnet",
+        "mechanism": "PACE",
+        "condition": "pace_not_advertised",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-bac-only.json",
+            "sha256": "f0bffe835801e7763ccb00a623485ba71e643b6f0957cb86a8c299b07df417e1"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dotnet/EmrtdDotnetRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00001|",
+            "count": 1,
+            "example_run": "CTRL-bac-only-emrtd-dotnet-default-20261117T152942.667549Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-bac-only-emrtd-dotnet-default-20261117T152942.667549Z-000001.json"
+      ],
+      "bundle_sha256": "d5dca2e37686582a6ddf372f21698b3e0b972bf40b0b96b14260034fc78de2db"
+    },
+    "CELL-CTRL-bac-only-gmrtd-64bd6ab-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-bac-only-gmrtd-64bd6ab-allow-fallback",
+        "cell": "CTRL-bac-only",
+        "test_cases": [
+          "CTRL-bac-only"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_not_advertised",
+        "variant": "64bd6ab-allow-fallback",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-bac-only.json",
+            "sha256": "f0bffe835801e7763ccb00a623485ba71e643b6f0957cb86a8c299b07df417e1"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "CTRL-bac-only-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261117T152939.499569Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-bac-only-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261117T152939.499569Z-000001.json"
+      ],
+      "bundle_sha256": "03c209b0436cb03a1d9ca531996e1432f72afaf7f926b476e87cd03abd4cf91b"
+    },
+    "CELL-CTRL-bac-only-gmrtd-64bd6ab-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-bac-only-gmrtd-64bd6ab-default",
+        "cell": "CTRL-bac-only",
+        "test_cases": [
+          "CTRL-bac-only"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_not_advertised",
+        "variant": "64bd6ab-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-bac-only.json",
+            "sha256": "f0bffe835801e7763ccb00a623485ba71e643b6f0957cb86a8c299b07df417e1"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "CTRL-bac-only-gmrtd-64bd6ab-64bd6ab-default-20261117T152939.486035Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-bac-only-gmrtd-64bd6ab-64bd6ab-default-20261117T152939.486035Z-000001.json"
+      ],
+      "bundle_sha256": "9a8da9bb1c7b38268dc21595b7fcd0ddb01856775a1a50dd083b4dd83b086dea"
+    },
+    "CELL-CTRL-bac-only-gmrtd-64bd6ab-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-bac-only-gmrtd-64bd6ab-guard",
+        "cell": "CTRL-bac-only",
+        "test_cases": [
+          "CTRL-bac-only"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_not_advertised",
+        "variant": "64bd6ab-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-bac-only.json",
+            "sha256": "f0bffe835801e7763ccb00a623485ba71e643b6f0957cb86a8c299b07df417e1"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "CTRL-bac-only-gmrtd-64bd6ab-64bd6ab-guard-20261117T152939.525945Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-bac-only-gmrtd-64bd6ab-64bd6ab-guard-20261117T152939.525945Z-000001.json"
+      ],
+      "bundle_sha256": "dc8b4ab9082534b75abc4cc226b75156d965c281bf9964050c4894a0d1fb0d8b"
+    },
+    "CELL-CTRL-bac-only-gmrtd-8fea245-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-bac-only-gmrtd-8fea245-default",
+        "cell": "CTRL-bac-only",
+        "test_cases": [
+          "CTRL-bac-only"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_not_advertised",
+        "variant": "8fea245-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-bac-only.json",
+            "sha256": "f0bffe835801e7763ccb00a623485ba71e643b6f0957cb86a8c299b07df417e1"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "CTRL-bac-only-gmrtd-8fea245-8fea245-default-20261117T152939.472773Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-bac-only-gmrtd-8fea245-8fea245-default-20261117T152939.472773Z-000001.json"
+      ],
+      "bundle_sha256": "0e5165ea65a2dc2c2f7ff369be7deff882a35e507274f6eb97154f7bd1b34090"
+    },
+    "CELL-CTRL-bac-only-gmrtd-8fea245-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-bac-only-gmrtd-8fea245-guard",
+        "cell": "CTRL-bac-only",
+        "test_cases": [
+          "CTRL-bac-only"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_not_advertised",
+        "variant": "8fea245-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-bac-only.json",
+            "sha256": "f0bffe835801e7763ccb00a623485ba71e643b6f0957cb86a8c299b07df417e1"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "CTRL-bac-only-gmrtd-8fea245-8fea245-guard-20261117T152939.512396Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-bac-only-gmrtd-8fea245-8fea245-guard-20261117T152939.512396Z-000001.json"
+      ],
+      "bundle_sha256": "506815d0fda873a33afc73b68def6736a6c4f9f3fd820f4794e63aa5c60b8e1c"
+    },
+    "CELL-CTRL-bac-only-gmrtd-b861835-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-bac-only-gmrtd-b861835-allow-fallback",
+        "cell": "CTRL-bac-only",
+        "test_cases": [
+          "CTRL-bac-only"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_not_advertised",
+        "variant": "b861835-allow-fallback",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-bac-only.json",
+            "sha256": "f0bffe835801e7763ccb00a623485ba71e643b6f0957cb86a8c299b07df417e1"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "CTRL-bac-only-gmrtd-b861835-b861835-allow-fallback-20261117T152939.555331Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-bac-only-gmrtd-b861835-b861835-allow-fallback-20261117T152939.555331Z-000001.json"
+      ],
+      "bundle_sha256": "d96dd998ffa454ed0ec079e7c31b865e05c606fe4f7085d99cbb2ea8b6dba3cc"
+    },
+    "CELL-CTRL-bac-only-gmrtd-b861835-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-bac-only-gmrtd-b861835-default",
+        "cell": "CTRL-bac-only",
+        "test_cases": [
+          "CTRL-bac-only"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_not_advertised",
+        "variant": "b861835-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-bac-only.json",
+            "sha256": "f0bffe835801e7763ccb00a623485ba71e643b6f0957cb86a8c299b07df417e1"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "CTRL-bac-only-gmrtd-b861835-b861835-default-20261117T152939.542193Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-bac-only-gmrtd-b861835-b861835-default-20261117T152939.542193Z-000001.json"
+      ],
+      "bundle_sha256": "839cd82f9adcd1dc7500b9232ee8d44b86e1704ea557d61c906c9264d30a56fa"
+    },
+    "CELL-CTRL-bac-only-gmrtd-b861835-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-bac-only-gmrtd-b861835-guard",
+        "cell": "CTRL-bac-only",
+        "test_cases": [
+          "CTRL-bac-only"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_not_advertised",
+        "variant": "b861835-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-bac-only.json",
+            "sha256": "f0bffe835801e7763ccb00a623485ba71e643b6f0957cb86a8c299b07df417e1"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "CTRL-bac-only-gmrtd-b861835-b861835-guard-20261117T152939.568349Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-bac-only-gmrtd-b861835-b861835-guard-20261117T152939.568349Z-000001.json"
+      ],
+      "bundle_sha256": "dc3f410e216dbe4f424a44011c3c5082772cf227708c157054da05b7283d28cd"
+    },
+    "CELL-CTRL-bac-only-jmrtd-catch-continue": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-bac-only-jmrtd-catch-continue",
+        "cell": "CTRL-bac-only",
+        "test_cases": [
+          "CTRL-bac-only"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_not_advertised",
+        "variant": "catch-continue",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-bac-only.json",
+            "sha256": "f0bffe835801e7763ccb00a623485ba71e643b6f0957cb86a8c299b07df417e1"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "CTRL-bac-only-jmrtd-catch-continue-20261117T152941.358406Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-bac-only-jmrtd-catch-continue-20261117T152941.358406Z-000001.json"
+      ],
+      "bundle_sha256": "7c6093a453d5d68a87645d28b64be86a8e5de5024361ee605e93e7a558de85d0"
+    },
+    "CELL-CTRL-bac-only-jmrtd-propagate": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-bac-only-jmrtd-propagate",
+        "cell": "CTRL-bac-only",
+        "test_cases": [
+          "CTRL-bac-only"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_not_advertised",
+        "variant": "propagate",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-bac-only.json",
+            "sha256": "f0bffe835801e7763ccb00a623485ba71e643b6f0957cb86a8c299b07df417e1"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "CTRL-bac-only-jmrtd-propagate-20261117T152940.402591Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-bac-only-jmrtd-propagate-20261117T152940.402591Z-000001.json"
+      ],
+      "bundle_sha256": "95424c67116947ee017bb89abd64d4f72a92fb8a29c77f19581ca8c21550517c"
+    },
+    "CELL-CTRL-bac-only-passauf-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-bac-only-passauf-default",
+        "cell": "CTRL-bac-only",
+        "test_cases": [
+          "CTRL-bac-only"
+        ],
+        "library": "passauf",
+        "mechanism": "PACE",
+        "condition": "pace_not_advertised",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-bac-only.json",
+            "sha256": "f0bffe835801e7763ccb00a623485ba71e643b6f0957cb86a8c299b07df417e1"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "rust/passauf_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00001|",
+            "count": 1,
+            "example_run": "CTRL-bac-only-passauf-default-1794929384204684-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-bac-only-passauf-default-1794929384204684-000001.json"
+      ],
+      "bundle_sha256": "4042d814c7f70660c781cfd540649587346fef3aadf913d50bdf4aa8dbfdb182"
+    },
+    "CELL-CTRL-pace-proprietary-params-dmrtd-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-pace-proprietary-params-dmrtd-default",
+        "cell": "CTRL-pace-proprietary-params",
+        "test_cases": [
+          "CTRL-pace-proprietary-params"
+        ],
+        "library": "dmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_unsupported_locally",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-pace-proprietary-params.json",
+            "sha256": "7d3977d79fdeb22a7e79728f5a18f0ddd626510ea77d2bfb10cc925971216678"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dart/dmrtd_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|01010|",
+            "count": 1,
+            "example_run": "CTRL-pace-proprietary-params-dmrtd-default-1794929387796159-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-pace-proprietary-params-dmrtd-default-1794929387796159-000001.json"
+      ],
+      "bundle_sha256": "0d55b6431fd433846a50ae3a0b04b666b03c67f14533105d9af746b1fbef5ac0"
+    },
+    "CELL-CTRL-pace-proprietary-params-emrtd-dotnet-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-pace-proprietary-params-emrtd-dotnet-default",
+        "cell": "CTRL-pace-proprietary-params",
+        "test_cases": [
+          "CTRL-pace-proprietary-params"
+        ],
+        "library": "emrtd-dotnet",
+        "mechanism": "PACE",
+        "condition": "pace_unsupported_locally",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-pace-proprietary-params.json",
+            "sha256": "7d3977d79fdeb22a7e79728f5a18f0ddd626510ea77d2bfb10cc925971216678"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dotnet/EmrtdDotnetRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00001|",
+            "count": 1,
+            "example_run": "CTRL-pace-proprietary-params-emrtd-dotnet-default-20261117T152947.622681Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-pace-proprietary-params-emrtd-dotnet-default-20261117T152947.622681Z-000001.json"
+      ],
+      "bundle_sha256": "d50a1257c918f122ff3722f55ece3bc531da2feb730106eb61d1f198c2b4e3ec"
+    },
+    "CELL-CTRL-pace-proprietary-params-gmrtd-64bd6ab-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-pace-proprietary-params-gmrtd-64bd6ab-allow-fallback",
+        "cell": "CTRL-pace-proprietary-params",
+        "test_cases": [
+          "CTRL-pace-proprietary-params"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_unsupported_locally",
+        "variant": "64bd6ab-allow-fallback",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-pace-proprietary-params.json",
+            "sha256": "7d3977d79fdeb22a7e79728f5a18f0ddd626510ea77d2bfb10cc925971216678"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|01001|",
+            "count": 1,
+            "example_run": "CTRL-pace-proprietary-params-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261117T152944.256634Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-pace-proprietary-params-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261117T152944.256634Z-000001.json"
+      ],
+      "bundle_sha256": "2ee5d83f77f00a979c5d330ccc129bfebb71b26a7d138609a20b7d3381f1f094"
+    },
+    "CELL-CTRL-pace-proprietary-params-gmrtd-64bd6ab-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-pace-proprietary-params-gmrtd-64bd6ab-default",
+        "cell": "CTRL-pace-proprietary-params",
+        "test_cases": [
+          "CTRL-pace-proprietary-params"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_unsupported_locally",
+        "variant": "64bd6ab-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-pace-proprietary-params.json",
+            "sha256": "7d3977d79fdeb22a7e79728f5a18f0ddd626510ea77d2bfb10cc925971216678"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|01011|",
+            "count": 1,
+            "example_run": "CTRL-pace-proprietary-params-gmrtd-64bd6ab-64bd6ab-default-20261117T152944.243495Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-pace-proprietary-params-gmrtd-64bd6ab-64bd6ab-default-20261117T152944.243495Z-000001.json"
+      ],
+      "bundle_sha256": "9b58a557c6a74bdfea523c9780907208009665dfdbfaf8421d36db70966625cd"
+    },
+    "CELL-CTRL-pace-proprietary-params-gmrtd-64bd6ab-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-pace-proprietary-params-gmrtd-64bd6ab-guard",
+        "cell": "CTRL-pace-proprietary-params",
+        "test_cases": [
+          "CTRL-pace-proprietary-params"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_unsupported_locally",
+        "variant": "64bd6ab-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-pace-proprietary-params.json",
+            "sha256": "7d3977d79fdeb22a7e79728f5a18f0ddd626510ea77d2bfb10cc925971216678"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|01011|",
+            "count": 1,
+            "example_run": "CTRL-pace-proprietary-params-gmrtd-64bd6ab-64bd6ab-guard-20261117T152944.281134Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-pace-proprietary-params-gmrtd-64bd6ab-64bd6ab-guard-20261117T152944.281134Z-000001.json"
+      ],
+      "bundle_sha256": "8222695a02a9f9f16173e0d331b8302b497d07ebe0275dc25f89fc6aec7116a4"
+    },
+    "CELL-CTRL-pace-proprietary-params-gmrtd-8fea245-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-pace-proprietary-params-gmrtd-8fea245-default",
+        "cell": "CTRL-pace-proprietary-params",
+        "test_cases": [
+          "CTRL-pace-proprietary-params"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_unsupported_locally",
+        "variant": "8fea245-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-pace-proprietary-params.json",
+            "sha256": "7d3977d79fdeb22a7e79728f5a18f0ddd626510ea77d2bfb10cc925971216678"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|01001|",
+            "count": 1,
+            "example_run": "CTRL-pace-proprietary-params-gmrtd-8fea245-8fea245-default-20261117T152944.232164Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-pace-proprietary-params-gmrtd-8fea245-8fea245-default-20261117T152944.232164Z-000001.json"
+      ],
+      "bundle_sha256": "5573f41391135747cfa69653a71db527dcb4dfd251b220ce44a4c42098e96440"
+    },
+    "CELL-CTRL-pace-proprietary-params-gmrtd-8fea245-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-pace-proprietary-params-gmrtd-8fea245-guard",
+        "cell": "CTRL-pace-proprietary-params",
+        "test_cases": [
+          "CTRL-pace-proprietary-params"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_unsupported_locally",
+        "variant": "8fea245-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-pace-proprietary-params.json",
+            "sha256": "7d3977d79fdeb22a7e79728f5a18f0ddd626510ea77d2bfb10cc925971216678"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|01011|",
+            "count": 1,
+            "example_run": "CTRL-pace-proprietary-params-gmrtd-8fea245-8fea245-guard-20261117T152944.270194Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-pace-proprietary-params-gmrtd-8fea245-8fea245-guard-20261117T152944.270194Z-000001.json"
+      ],
+      "bundle_sha256": "4b6f60e055a6d8ea3001b480553dc67e833ffd5489da170ea89a9b82cd72cbb1"
+    },
+    "CELL-CTRL-pace-proprietary-params-gmrtd-b861835-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-pace-proprietary-params-gmrtd-b861835-allow-fallback",
+        "cell": "CTRL-pace-proprietary-params",
+        "test_cases": [
+          "CTRL-pace-proprietary-params"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_unsupported_locally",
+        "variant": "b861835-allow-fallback",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-pace-proprietary-params.json",
+            "sha256": "7d3977d79fdeb22a7e79728f5a18f0ddd626510ea77d2bfb10cc925971216678"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|01001|",
+            "count": 1,
+            "example_run": "CTRL-pace-proprietary-params-gmrtd-b861835-b861835-allow-fallback-20261117T152944.305269Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-pace-proprietary-params-gmrtd-b861835-b861835-allow-fallback-20261117T152944.305269Z-000001.json"
+      ],
+      "bundle_sha256": "6dac7eac0455266a9cb946120e85c1e4c3480eee4a4664a83791d53fe5bb79f6"
+    },
+    "CELL-CTRL-pace-proprietary-params-gmrtd-b861835-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-pace-proprietary-params-gmrtd-b861835-default",
+        "cell": "CTRL-pace-proprietary-params",
+        "test_cases": [
+          "CTRL-pace-proprietary-params"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_unsupported_locally",
+        "variant": "b861835-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-pace-proprietary-params.json",
+            "sha256": "7d3977d79fdeb22a7e79728f5a18f0ddd626510ea77d2bfb10cc925971216678"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|01011|",
+            "count": 1,
+            "example_run": "CTRL-pace-proprietary-params-gmrtd-b861835-b861835-default-20261117T152944.292520Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-pace-proprietary-params-gmrtd-b861835-b861835-default-20261117T152944.292520Z-000001.json"
+      ],
+      "bundle_sha256": "65f286bc3c64028f33aa149b2710ba5a122a24f0cd5586ea27c3900966f7330c"
+    },
+    "CELL-CTRL-pace-proprietary-params-gmrtd-b861835-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-pace-proprietary-params-gmrtd-b861835-guard",
+        "cell": "CTRL-pace-proprietary-params",
+        "test_cases": [
+          "CTRL-pace-proprietary-params"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_unsupported_locally",
+        "variant": "b861835-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-pace-proprietary-params.json",
+            "sha256": "7d3977d79fdeb22a7e79728f5a18f0ddd626510ea77d2bfb10cc925971216678"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|01011|",
+            "count": 1,
+            "example_run": "CTRL-pace-proprietary-params-gmrtd-b861835-b861835-guard-20261117T152944.317643Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-pace-proprietary-params-gmrtd-b861835-b861835-guard-20261117T152944.317643Z-000001.json"
+      ],
+      "bundle_sha256": "0d27d94bfd3861578d913e1aa22d02f52eb2dff04264ec5c7e649863031c4e45"
+    },
+    "CELL-CTRL-pace-proprietary-params-jmrtd-catch-continue": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-pace-proprietary-params-jmrtd-catch-continue",
+        "cell": "CTRL-pace-proprietary-params",
+        "test_cases": [
+          "CTRL-pace-proprietary-params"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_unsupported_locally",
+        "variant": "catch-continue",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-pace-proprietary-params.json",
+            "sha256": "7d3977d79fdeb22a7e79728f5a18f0ddd626510ea77d2bfb10cc925971216678"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|01000|",
+            "count": 1,
+            "example_run": "CTRL-pace-proprietary-params-jmrtd-catch-continue-20261117T152946.173224Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-pace-proprietary-params-jmrtd-catch-continue-20261117T152946.173224Z-000001.json"
+      ],
+      "bundle_sha256": "33ba469cec14fdecd2468d1ec648843066129852ceea55450f7e32045c67d4d4"
+    },
+    "CELL-CTRL-pace-proprietary-params-jmrtd-propagate": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-pace-proprietary-params-jmrtd-propagate",
+        "cell": "CTRL-pace-proprietary-params",
+        "test_cases": [
+          "CTRL-pace-proprietary-params"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_unsupported_locally",
+        "variant": "propagate",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-pace-proprietary-params.json",
+            "sha256": "7d3977d79fdeb22a7e79728f5a18f0ddd626510ea77d2bfb10cc925971216678"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|01010|",
+            "count": 1,
+            "example_run": "CTRL-pace-proprietary-params-jmrtd-propagate-20261117T152945.069012Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-pace-proprietary-params-jmrtd-propagate-20261117T152945.069012Z-000001.json"
+      ],
+      "bundle_sha256": "3d22b1a84e71c38980d71710164a7985edb5468873579b83f9ad80d638aeef57"
+    },
+    "CELL-CTRL-pace-proprietary-params-passauf-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-pace-proprietary-params-passauf-default",
+        "cell": "CTRL-pace-proprietary-params",
+        "test_cases": [
+          "CTRL-pace-proprietary-params"
+        ],
+        "library": "passauf",
+        "mechanism": "PACE",
+        "condition": "pace_unsupported_locally",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-pace-proprietary-params.json",
+            "sha256": "7d3977d79fdeb22a7e79728f5a18f0ddd626510ea77d2bfb10cc925971216678"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "rust/passauf_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|01001|",
+            "count": 1,
+            "example_run": "CTRL-pace-proprietary-params-passauf-default-1794929389072721-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-pace-proprietary-params-passauf-default-1794929389072721-000001.json"
+      ],
+      "bundle_sha256": "c6f51ca7d10b4f1d3a76fe87f8f62ea76b0872fe2077dd1535cfec01ac93e8f4"
+    },
+    "TABLE-01": {
+      "type": "table",
+      "path": "summary.md",
+      "sha256": "9dc1098b45a2a26b8633a897e5644360a0a95d7b2ebd1d70e3f7736d3269d5b0",
+      "suite": "controls",
+      "commit": "80c02f9cd949870987ec1276b38c5e4b579d1224"
+    },
+    "SUMMARY-01": {
+      "type": "summary",
+      "path": "summary.json",
+      "sha256": "071801837b998ab8f34e4ff143ff572d690af7d0fb04e0275629696160bf8038",
+      "suite": "controls",
+      "commit": "80c02f9cd949870987ec1276b38c5e4b579d1224"
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "go": "go version go1.26.10 linux/amd64",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18"
+  }
+}
+Canonical manifest: logs/suite-controls-20261117T152845Z/artifact-manifest.json
+Derived: logs/suite-controls-20261117T152845Z/summary.json, logs/suite-controls-20261117T152845Z/summary.md
+
+SUITE OK — 26 runs under logs/suite-controls-20261117T152845Z/
+
+Canonical manifest: logs/suite-controls-20261117T152845Z/artifact-manifest.json
+Derived: logs/suite-controls-20261117T152845Z/summary.json, logs/suite-controls-20261117T152845Z/summary.md
+VERIFY OK — logs/suite-controls-20261117T152845Z/artifact-manifest.json
+
+EVALUATE OK (commit 80c02f9cd949870987ec1276b38c5e4b579d1224)
+artifacts/ca-aa-80c02f9cd949870987ec1276b38c5e4b579d1224-artifact-manifest.json
+artifacts/ca-aa-80c02f9cd949870987ec1276b38c5e4b579d1224-summary.md
+artifacts/controls-80c02f9cd949870987ec1276b38c5e4b579d1224-artifact-manifest.json
+artifacts/controls-80c02f9cd949870987ec1276b38c5e4b579d1224-summary.md
+artifacts/pace-80c02f9cd949870987ec1276b38c5e4b579d1224-artifact-manifest.json
+artifacts/pace-80c02f9cd949870987ec1276b38c5e4b579d1224-summary.md

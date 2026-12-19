@@ -1,0 +1,73 @@
+{
+  "run_id": "VSC-bac-only-enforcing-wrong-mrz-jmrtd-propagate-20261116T061349.836561Z-000001",
+  "test_case": "VSC-bac-only-enforcing-wrong-mrz",
+  "library": "jmrtd",
+  "mechanism": "PACE",
+  "condition": "bac_only_wrong_key",
+  "tier": "independent",
+  "variant": "propagate",
+  "figure_id": null,
+  "provenance": {
+    "harness_commit": "6db4bbe65d8baab61298f1faa040bcbeb4a953e0",
+    "harness_dirty": false,
+    "jmrtd_version": "0.8.9",
+    "profile_path": "profiles/u7b/VSC-bac-only-enforcing-wrong-mrz.json",
+    "profile_sha256": "b4d282750c4e7e2169c95ec91a30e44ad32d67a3dbe1bca3a392c85a5cd0b034",
+    "suite_id": "release-0.8.10",
+    "suite_seed": 1,
+    "suite_n": 1,
+    "run_index": 1,
+    "driver": "java/JmrtdRead",
+    "variant": "propagate",
+    "caller_options": "integrator\u003dpropagate",
+    "captured_at_utc": "2026-11-16T06:13:49.875961442Z"
+  },
+  "outcome": "surfaced",
+  "observability_score": 2,
+  "observability_meaning": "surfaced: error returned or thrown to the caller",
+  "integrator": "propagate",
+  "fault_point": "",
+  "observation": {
+    "fired": true,
+    "failed": false,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": false
+  },
+  "step_exception": "",
+  "step_err": "",
+  "read_err": "BAC: BAC failed in MUTUAL AUTH (SW \u003d 0x6988: SM DATA OBJECTS INCORRECT) (step: 2)",
+  "bac_success": false,
+  "trace": [
+    {
+      "label": "INS A4",
+      "capdu": "00A4020C02011C",
+      "rapdu": "6A82",
+      "success": false
+    },
+    {
+      "label": "INS A4",
+      "capdu": "00A4040C07A0000002471001",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "label": "INS 84",
+      "capdu": "0084000008",
+      "rapdu": "92307A84FFCF5C0C9000",
+      "success": true
+    },
+    {
+      "label": "INS 82",
+      "capdu": "0082000028DD00402F1123CC53939100A3BA31458242AD92BAA994148779EAF194005924849AF50E802ACAD3D428",
+      "rapdu": "6988",
+      "success": false
+    },
+    {
+      "label": "INS 82",
+      "capdu": "0082000028DD00402F1123CC53939100A3BA31458242AD92BAA994148779EAF194005924849AF50E802ACAD3D4",
+      "rapdu": "6988",
+      "success": false
+    }
+  ]
+}

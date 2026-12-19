@@ -1,0 +1,8 @@
+{
+  "case": "R-UV",
+  "ceremony": "registration",
+  "fault": "R-UV",
+  "injected": true,
+  "response_sha256": "e2630118545d7dc1cc5539eb18fb22a4b69e3af2b04377a8071c9504fac10021",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

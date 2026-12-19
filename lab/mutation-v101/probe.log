@@ -1,0 +1,7 @@
+04:19:12 dmrtd x: 105 sites, 103 probed, 24 reached
+04:20:49 emrtd-dotnet x: 9 sites, 7 probed, 7 reached
+04:20:58 gmrtd 64bd6ab: 163 sites, 163 probed, 55 reached
+04:21:05 gmrtd 8fea245: 161 sites, 161 probed, 53 reached
+04:21:13 gmrtd b861835: 162 sites, 162 probed, 55 reached
+04:24:14 jmrtd x: 130 sites, 130 probed, 20 reached
+wrote /home/test/cbo/mut101d/mutation/out/reach.json

@@ -1,0 +1,8 @@
+{
+  "case": "R-ORIGPORT",
+  "ceremony": "registration",
+  "fault": "R-ORIGPORT",
+  "injected": true,
+  "response_sha256": "98a42d3f39e8a1b6aeeec7e1b6a7b266f0d23fd10d47d71ff733ed53bd5396fd",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

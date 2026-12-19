@@ -1,0 +1,67 @@
+{
+  "run_id": "CTRL-pace-proprietary-params-nfcpassportreader-default-20261219T110215Z-000028",
+  "scenario_id": "CTRL-pace-proprietary-params-nfcpassportreader-default",
+  "test_case": "CTRL-pace-proprietary-params",
+  "library": "nfcpassportreader",
+  "mechanism": "PACE",
+  "condition": "pace_unsupported_locally",
+  "tier": "wire",
+  "variant": "default",
+  "provenance": {
+    "harness_commit": "c3d23ea9c01c23419db717f6c7d8284abb3adeab",
+    "harness_dirty": false,
+    "nfcpassportreader_commit": "c30b19bad01d638ae9deb1c40677309192b89a54",
+    "xcode_version": "Xcode 16.4",
+    "profile_path": "profiles/controls/CTRL-pace-proprietary-params.json",
+    "profile_sha256": "7d3977d79fdeb22a7e79728f5a18f0ddd626510ea77d2bfb10cc925971216678",
+    "suite_id": "ios-n10b-c30b19b",
+    "suite_seed": 1,
+    "suite_n": 1,
+    "run_index": 28,
+    "driver": "ios/NFCPassportReaderOracleTests",
+    "variant": "default",
+    "caller_options": null,
+    "captured_at_utc": "2026-12-19T11:04:19Z"
+  },
+  "outcome": "not_applicable",
+  "observability_score": null,
+  "observability_meaning": "not applicable: injected failure did not fire",
+  "observation": {
+    "fired": false,
+    "failed": false,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": false
+  },
+  "fault_point": "",
+  "pace_status": "notDone",
+  "chip_authentication_status": "notDone",
+  "active_authentication_passed": false,
+  "read_err": "InvalidDataPassed(\"PACE Failed\")",
+  "trace": [
+    {
+      "capdu": "00A4000C023F0000",
+      "label": "INS A4",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "capdu": "00A4020C02011C",
+      "label": "INS A4",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "capdu": "00B0000004",
+      "label": "INS B0",
+      "rapdu": "311430129000",
+      "success": true
+    },
+    {
+      "capdu": "00B0000214",
+      "label": "INS B0",
+      "rapdu": "3012060A04007F000702020402040201020201209000",
+      "success": true
+    }
+  ]
+}

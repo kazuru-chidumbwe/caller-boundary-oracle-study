@@ -1,0 +1,5 @@
+records 87 28 common 28
+2.3.3 {'status_only': 18, 'surfaced': 8, 'not_applicable': 2}
+3.0.0 {'surfaced': 26, 'not_applicable': 2}
+{'changed': 18, 'any_error': 18, 'output': 18, 'p4': 0}
+{('status_only', 'surfaced'): 18}

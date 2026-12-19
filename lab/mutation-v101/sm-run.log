@@ -1,0 +1,21 @@
+2026-12-15T03:41:18 start: harness 40c96b7d2e042733a96ee250e6b729a23aa597fe, 215 mutants in 6 library versions
+2026-12-15T03:45:15 REF dmrtd x: 19 runs reproduce the expectations, identical in 3 runs (attempt 1)
+2026-12-15T03:46:44 dmrtd x: 10/10 mutants done
+2026-12-15T03:51:17 REF emrtd-dotnet x: 15 runs reproduce the expectations, identical in 3 runs (attempt 1)
+2026-12-15T03:52:15 emrtd-dotnet x: 8/8 mutants done
+2026-12-15T03:52:31 REF gmrtd 64bd6ab: 69 runs reproduce the expectations, identical in 3 runs (attempt 1)
+2026-12-15T03:53:32 gmrtd 64bd6ab: 25/54 mutants done
+2026-12-15T03:54:37 gmrtd 64bd6ab: 50/54 mutants done
+2026-12-15T03:54:46 gmrtd 64bd6ab: 54/54 mutants done
+2026-12-15T03:54:57 REF gmrtd 8fea245: 46 runs reproduce the expectations, identical in 3 runs (attempt 1)
+2026-12-15T03:55:47 gmrtd 8fea245: 25/54 mutants done
+2026-12-15T03:56:41 gmrtd 8fea245: 50/54 mutants done
+2026-12-15T03:56:49 gmrtd 8fea245: 54/54 mutants done
+2026-12-15T03:57:03 REF gmrtd b861835: 69 runs reproduce the expectations, identical in 3 runs (attempt 1)
+2026-12-15T03:58:04 gmrtd b861835: 25/55 mutants done
+2026-12-15T03:59:10 gmrtd b861835: 50/55 mutants done
+2026-12-15T03:59:21 gmrtd b861835: 55/55 mutants done
+2026-12-15T04:08:19 REF jmrtd x: 46 runs reproduce the expectations, identical in 3 runs (attempt 1)
+2026-12-15T04:14:10 jmrtd x: 25/34 mutants done
+2026-12-15T04:17:43 jmrtd x: 34/34 mutants done
+2026-12-15T04:17:43 finished

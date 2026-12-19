@@ -1,0 +1,1029 @@
+=== M1-0027-64bd6ab gmrtd 64bd6ab chipauth/chip_auth.go:90 (gmrtd-64bd6ab/chipauth/chip_auth.go, commit 64bd6ab)
+    78  	result = &document.ChipAuthResult{Success: false}
+    79  
+    80  	if (*chipAuth.nfcSession).SM() != nil {
+    81  		slog.Debug("doChipAuth", "SM(pre)", (*chipAuth.nfcSession).SM().String())
+    82  	}
+    83  
+    84  	params, err := selectChipAuthParams(*chipAuth.document)
+    85  	if err != nil {
+    86  		return result, fmt.Errorf("[DoChipAuth] selectChipAuthParams error: %w", err)
+    87  	}
+    88  
+    89  	evidence, err := chipAuth.executeCA(params)
+>   90  	if err != nil {
+    91  		return result, fmt.Errorf("[DoChipAuth] executeCA error: %w", err)
+    92  	}
+    93  
+    94  	// update result to indicate success
+    95  	result.Success = true
+    96  
+    97  	if evidence != nil {
+    98  		result.Evidence = &document.ChipAuthEvidence{
+    99  			TermPri:    evidence.termPri,
+   100  			TermPubKey: evidence.termPubKey,
+=== M1-0027-8fea245 gmrtd 8fea245 chipauth/chip_auth.go:90 (gmrtd-8fea245/chipauth/chip_auth.go, commit 8fea245)
+    78  	result = &document.ChipAuthResult{Success: false}
+    79  
+    80  	if (*chipAuth.nfcSession).SM() != nil {
+    81  		slog.Debug("doChipAuth", "SM(pre)", (*chipAuth.nfcSession).SM().String())
+    82  	}
+    83  
+    84  	params, err := selectChipAuthParams(*chipAuth.document)
+    85  	if err != nil {
+    86  		return result, fmt.Errorf("[DoChipAuth] selectChipAuthParams error: %w", err)
+    87  	}
+    88  
+    89  	evidence, err := chipAuth.executeCA(params)
+>   90  	if err != nil {
+    91  		return result, fmt.Errorf("[DoChipAuth] executeCA error: %w", err)
+    92  	}
+    93  
+    94  	// update result to indicate success
+    95  	result.Success = true
+    96  
+    97  	if evidence != nil {
+    98  		result.Evidence = &document.ChipAuthEvidence{
+    99  			TermPri:    evidence.termPri,
+   100  			TermPubKey: evidence.termPubKey,
+=== M1-0027-b861835 gmrtd b861835 chipauth/chip_auth.go:90 (gmrtd-b861835/chipauth/chip_auth.go, commit b861835)
+    78  	result = &document.ChipAuthResult{Success: false}
+    79  
+    80  	if (*chipAuth.nfcSession).SM() != nil {
+    81  		slog.Debug("doChipAuth", "SM(pre)", (*chipAuth.nfcSession).SM().String())
+    82  	}
+    83  
+    84  	params, err := selectChipAuthParams(*chipAuth.document)
+    85  	if err != nil {
+    86  		return result, fmt.Errorf("[DoChipAuth] selectChipAuthParams error: %w", err)
+    87  	}
+    88  
+    89  	evidence, err := chipAuth.executeCA(params)
+>   90  	if err != nil {
+    91  		return result, fmt.Errorf("[DoChipAuth] executeCA error: %w", err)
+    92  	}
+    93  
+    94  	// update result to indicate success
+    95  	result.Success = true
+    96  
+    97  	if evidence != nil {
+    98  		result.Evidence = &document.ChipAuthEvidence{
+    99  			TermPri:    evidence.termPri,
+   100  			TermPubKey: evidence.termPubKey,
+=== M1-0030-64bd6ab gmrtd 64bd6ab chipauth/chip_auth.go:168 (gmrtd-64bd6ab/chipauth/chip_auth.go, commit 64bd6ab)
+   156  }
+   157  
+   158  func (chipAuth *ChipAuth) executeCA(params *ChipAuthParams) (*caEcdhEvidence, error) {
+   159  	// process based on the type of key (DH/ECDH)
+   160  	switch {
+   161  	case params.PubKeyInfo.Protocol.Equal(oid.OidPkDh):
+   162  		// DH
+   163  		return nil, fmt.Errorf("[executeCA] DH not currently supported (Raw:%x)", params.PubKeyInfo.Raw)
+   164  
+   165  	case params.PubKeyInfo.Protocol.Equal(oid.OidPkEcdh):
+   166  		// ECDH
+   167  		evidence, err := chipAuth.doCaEcdh(params)
+>  168  		if err != nil {
+   169  			return nil, fmt.Errorf("[executeCA] doCaEcdh error: %w", err)
+   170  		}
+   171  		return evidence, nil
+   172  
+   173  	default:
+   174  		return nil, fmt.Errorf("[executeCA] unsupported public key type (OID:%s)", params.PubKeyInfo.Protocol.String())
+   175  	}
+   176  }
+   177  
+   178  // selects the 'preferred' CA entry (if any are present)
+=== M1-0030-8fea245 gmrtd 8fea245 chipauth/chip_auth.go:168 (gmrtd-8fea245/chipauth/chip_auth.go, commit 8fea245)
+   156  }
+   157  
+   158  func (chipAuth *ChipAuth) executeCA(params *ChipAuthParams) (*caEcdhEvidence, error) {
+   159  	// process based on the type of key (DH/ECDH)
+   160  	switch {
+   161  	case params.PubKeyInfo.Protocol.Equal(oid.OidPkDh):
+   162  		// DH
+   163  		return nil, fmt.Errorf("[executeCA] DH not currently supported (Raw:%x)", params.PubKeyInfo.Raw)
+   164  
+   165  	case params.PubKeyInfo.Protocol.Equal(oid.OidPkEcdh):
+   166  		// ECDH
+   167  		evidence, err := chipAuth.doCaEcdh(params)
+>  168  		if err != nil {
+   169  			return nil, fmt.Errorf("[executeCA] doCaEcdh error: %w", err)
+   170  		}
+   171  		return evidence, nil
+   172  
+   173  	default:
+   174  		return nil, fmt.Errorf("[executeCA] unsupported public key type (OID:%s)", params.PubKeyInfo.Protocol.String())
+   175  	}
+   176  }
+   177  
+   178  // selects the 'preferred' CA entry (if any are present)
+=== M1-0030-b861835 gmrtd b861835 chipauth/chip_auth.go:168 (gmrtd-b861835/chipauth/chip_auth.go, commit b861835)
+   156  }
+   157  
+   158  func (chipAuth *ChipAuth) executeCA(params *ChipAuthParams) (*caEcdhEvidence, error) {
+   159  	// process based on the type of key (DH/ECDH)
+   160  	switch {
+   161  	case params.PubKeyInfo.Protocol.Equal(oid.OidPkDh):
+   162  		// DH
+   163  		return nil, fmt.Errorf("[executeCA] DH not currently supported (Raw:%x)", params.PubKeyInfo.Raw)
+   164  
+   165  	case params.PubKeyInfo.Protocol.Equal(oid.OidPkEcdh):
+   166  		// ECDH
+   167  		evidence, err := chipAuth.doCaEcdh(params)
+>  168  		if err != nil {
+   169  			return nil, fmt.Errorf("[executeCA] doCaEcdh error: %w", err)
+   170  		}
+   171  		return evidence, nil
+   172  
+   173  	default:
+   174  		return nil, fmt.Errorf("[executeCA] unsupported public key type (OID:%s)", params.PubKeyInfo.Protocol.String())
+   175  	}
+   176  }
+   177  
+   178  // selects the 'preferred' CA entry (if any are present)
+=== M1-0051-64bd6ab gmrtd 64bd6ab iso7816/nfc_session.go:155 (gmrtd-64bd6ab/iso7816/nfc_session.go, commit 64bd6ab)
+   143  
+   144  func (nfc *NfcSession) GeneralAuthenticate(commandChaining bool, data []byte) ([]byte, error) {
+   145  	slog.Debug("GeneralAuthenticate", "cmdChaining", commandChaining, "data", utils.BytesToHex(data))
+   146  
+   147  	cla := 0x00
+   148  	if commandChaining {
+   149  		cla = 0x10
+   150  	}
+   151  
+   152  	cApdu := NewCApdu(byte(cla), INS_GENERAL_AUTHENTICATE, 0x00, 0x00, data, nfc.maxLe)
+   153  
+   154  	rApdu, err := nfc.DoAPDU(cApdu, "General Authenticate")
+>  155  	if err != nil {
+   156  		return nil, fmt.Errorf("[GeneralAuthenticate] DoAPDU error: %w", err)
+   157  	}
+   158  
+   159  	slog.Debug("GeneralAuthenticate", "rApdu", rApdu.String())
+   160  
+   161  	if !rApdu.IsSuccess() {
+   162  		return nil, fmt.Errorf("[GeneralAuthenticate] DoAPDU bad rApdu status: %x", rApdu.Status)
+   163  	}
+   164  
+   165  	return bytes.Clone(rApdu.Data), nil
+=== M1-0051-8fea245 gmrtd 8fea245 iso7816/nfc_session.go:155 (gmrtd-8fea245/iso7816/nfc_session.go, commit 8fea245)
+   143  
+   144  func (nfc *NfcSession) GeneralAuthenticate(commandChaining bool, data []byte) ([]byte, error) {
+   145  	slog.Debug("GeneralAuthenticate", "cmdChaining", commandChaining, "data", utils.BytesToHex(data))
+   146  
+   147  	cla := 0x00
+   148  	if commandChaining {
+   149  		cla = 0x10
+   150  	}
+   151  
+   152  	cApdu := NewCApdu(byte(cla), INS_GENERAL_AUTHENTICATE, 0x00, 0x00, data, nfc.maxLe)
+   153  
+   154  	rApdu, err := nfc.DoAPDU(cApdu, "General Authenticate")
+>  155  	if err != nil {
+   156  		return nil, fmt.Errorf("[GeneralAuthenticate] DoAPDU error: %w", err)
+   157  	}
+   158  
+   159  	slog.Debug("GeneralAuthenticate", "rApdu", rApdu.String())
+   160  
+   161  	if !rApdu.IsSuccess() {
+   162  		return nil, fmt.Errorf("[GeneralAuthenticate] DoAPDU bad rApdu status: %x", rApdu.Status)
+   163  	}
+   164  
+   165  	return bytes.Clone(rApdu.Data), nil
+=== M1-0051-b861835 gmrtd b861835 iso7816/nfc_session.go:155 (gmrtd-b861835/iso7816/nfc_session.go, commit b861835)
+   143  
+   144  func (nfc *NfcSession) GeneralAuthenticate(commandChaining bool, data []byte) ([]byte, error) {
+   145  	slog.Debug("GeneralAuthenticate", "cmdChaining", commandChaining, "data", utils.BytesToHex(data))
+   146  
+   147  	cla := 0x00
+   148  	if commandChaining {
+   149  		cla = 0x10
+   150  	}
+   151  
+   152  	cApdu := NewCApdu(byte(cla), INS_GENERAL_AUTHENTICATE, 0x00, 0x00, data, nfc.maxLe)
+   153  
+   154  	rApdu, err := nfc.DoAPDU(cApdu, "General Authenticate")
+>  155  	if err != nil {
+   156  		return nil, fmt.Errorf("[GeneralAuthenticate] DoAPDU error: %w", err)
+   157  	}
+   158  
+   159  	slog.Debug("GeneralAuthenticate", "rApdu", rApdu.String())
+   160  
+   161  	if !rApdu.IsSuccess() {
+   162  		return nil, fmt.Errorf("[GeneralAuthenticate] DoAPDU bad rApdu status: %x", rApdu.Status)
+   163  	}
+   164  
+   165  	return bytes.Clone(rApdu.Data), nil
+=== M1-0104-64bd6ab gmrtd 64bd6ab pace/pace.go:667 (gmrtd-64bd6ab/pace/pace.go, commit 64bd6ab)
+   655  
+   656  	return nil
+   657  }
+   658  
+   659  func (pace *Pace) doGenericMappingGmCam(paceConfig *PaceConfig, domainParams *DomainParams, s []byte) (evidence *paceCamEvidence, err error) {
+   660  	switch domainParams.isECDH {
+   661  	case true: // ECDH
+   662  		// map the nonce
+   663  		var mappedG, pubMapIC *cryptoutils.EcPoint
+   664  		var termMapPri []byte
+   665  		var termMapPub []byte
+   666  		mappedG, pubMapIC, termMapPri, termMapPub, err = pace.mapNonceGmEcDh(domainParams, s)
+>  667  		if err != nil {
+   668  			return nil, fmt.Errorf("[doGenericMappingGmCam] mapNonceGmEcDh error: %w", err)
+   669  		}
+   670  
+   671  		// Perform Key Agreement
+   672  		var sharedSecret []byte
+   673  		var kaTermKeypair *cryptoutils.EcKeypair
+   674  		var kaChipPub *cryptoutils.EcPoint
+   675  
+   676  		sharedSecret, kaTermKeypair, kaChipPub, err = pace.keyAgreementGmEcDh(domainParams, mappedG)
+   677  		if err != nil {
+=== M1-0104-8fea245 gmrtd 8fea245 pace/pace.go:644 (gmrtd-8fea245/pace/pace.go, commit 8fea245)
+   632  
+   633  	return nil
+   634  }
+   635  
+   636  func (pace *Pace) doGenericMappingGmCam(paceConfig *PaceConfig, domainParams *DomainParams, s []byte) (evidence *paceCamEvidence, err error) {
+   637  	switch domainParams.isECDH {
+   638  	case true: // ECDH
+   639  		// map the nonce
+   640  		var mappedG, pubMapIC *cryptoutils.EcPoint
+   641  		var termMapPri []byte
+   642  		var termMapPub []byte
+   643  		mappedG, pubMapIC, termMapPri, termMapPub, err = pace.mapNonceGmEcDh(domainParams, s)
+>  644  		if err != nil {
+   645  			return nil, fmt.Errorf("[doGenericMappingGmCam] mapNonceGmEcDh error: %w", err)
+   646  		}
+   647  
+   648  		// Perform Key Agreement
+   649  		var sharedSecret []byte
+   650  		var kaTermKeypair *cryptoutils.EcKeypair
+   651  		var kaChipPub *cryptoutils.EcPoint
+   652  
+   653  		sharedSecret, kaTermKeypair, kaChipPub, err = pace.keyAgreementGmEcDh(domainParams, mappedG)
+   654  		if err != nil {
+=== M1-0104-b861835 gmrtd b861835 pace/pace.go:667 (gmrtd-b861835/pace/pace.go, commit b861835)
+   655  
+   656  	return nil
+   657  }
+   658  
+   659  func (pace *Pace) doGenericMappingGmCam(paceConfig *PaceConfig, domainParams *DomainParams, s []byte) (evidence *paceCamEvidence, err error) {
+   660  	switch domainParams.isECDH {
+   661  	case true: // ECDH
+   662  		// map the nonce
+   663  		var mappedG, pubMapIC *cryptoutils.EcPoint
+   664  		var termMapPri []byte
+   665  		var termMapPub []byte
+   666  		mappedG, pubMapIC, termMapPri, termMapPub, err = pace.mapNonceGmEcDh(domainParams, s)
+>  667  		if err != nil {
+   668  			return nil, fmt.Errorf("[doGenericMappingGmCam] mapNonceGmEcDh error: %w", err)
+   669  		}
+   670  
+   671  		// Perform Key Agreement
+   672  		var sharedSecret []byte
+   673  		var kaTermKeypair *cryptoutils.EcKeypair
+   674  		var kaChipPub *cryptoutils.EcPoint
+   675  
+   676  		sharedSecret, kaTermKeypair, kaChipPub, err = pace.keyAgreementGmEcDh(domainParams, mappedG)
+   677  		if err != nil {
+=== M1-0105-64bd6ab gmrtd 64bd6ab pace/pace.go:677 (gmrtd-64bd6ab/pace/pace.go, commit 64bd6ab)
+   665  		var termMapPub []byte
+   666  		mappedG, pubMapIC, termMapPri, termMapPub, err = pace.mapNonceGmEcDh(domainParams, s)
+   667  		if err != nil {
+   668  			return nil, fmt.Errorf("[doGenericMappingGmCam] mapNonceGmEcDh error: %w", err)
+   669  		}
+   670  
+   671  		// Perform Key Agreement
+   672  		var sharedSecret []byte
+   673  		var kaTermKeypair *cryptoutils.EcKeypair
+   674  		var kaChipPub *cryptoutils.EcPoint
+   675  
+   676  		sharedSecret, kaTermKeypair, kaChipPub, err = pace.keyAgreementGmEcDh(domainParams, mappedG)
+>  677  		if err != nil {
+   678  			return nil, fmt.Errorf("[doGenericMappingGmCam] keyAgreementGmEcDh error: %w", err)
+   679  		}
+   680  
+   681  		var ecadIC []byte
+   682  		ecadIC, err = pace.mutualAuthGmEcDh(paceConfig, domainParams, sharedSecret, kaTermKeypair.Pub, kaChipPub)
+   683  		if err != nil {
+   684  			return nil, fmt.Errorf("[doGenericMappingGmCam] mutualAuthGmEcDh error: %w", err)
+   685  		}
+   686  
+   687  		// Perform Chip Authentication - CAM (if applicable)
+=== M1-0105-8fea245 gmrtd 8fea245 pace/pace.go:654 (gmrtd-8fea245/pace/pace.go, commit 8fea245)
+   642  		var termMapPub []byte
+   643  		mappedG, pubMapIC, termMapPri, termMapPub, err = pace.mapNonceGmEcDh(domainParams, s)
+   644  		if err != nil {
+   645  			return nil, fmt.Errorf("[doGenericMappingGmCam] mapNonceGmEcDh error: %w", err)
+   646  		}
+   647  
+   648  		// Perform Key Agreement
+   649  		var sharedSecret []byte
+   650  		var kaTermKeypair *cryptoutils.EcKeypair
+   651  		var kaChipPub *cryptoutils.EcPoint
+   652  
+   653  		sharedSecret, kaTermKeypair, kaChipPub, err = pace.keyAgreementGmEcDh(domainParams, mappedG)
+>  654  		if err != nil {
+   655  			return nil, fmt.Errorf("[doGenericMappingGmCam] keyAgreementGmEcDh error: %w", err)
+   656  		}
+   657  
+   658  		var ecadIC []byte
+   659  		ecadIC, err = pace.mutualAuthGmEcDh(paceConfig, domainParams, sharedSecret, kaTermKeypair.Pub, kaChipPub)
+   660  		if err != nil {
+   661  			return nil, fmt.Errorf("[doGenericMappingGmCam] mutualAuthGmEcDh error: %w", err)
+   662  		}
+   663  
+   664  		// Perform Chip Authentication - CAM (if applicable)
+=== M1-0105-b861835 gmrtd b861835 pace/pace.go:677 (gmrtd-b861835/pace/pace.go, commit b861835)
+   665  		var termMapPub []byte
+   666  		mappedG, pubMapIC, termMapPri, termMapPub, err = pace.mapNonceGmEcDh(domainParams, s)
+   667  		if err != nil {
+   668  			return nil, fmt.Errorf("[doGenericMappingGmCam] mapNonceGmEcDh error: %w", err)
+   669  		}
+   670  
+   671  		// Perform Key Agreement
+   672  		var sharedSecret []byte
+   673  		var kaTermKeypair *cryptoutils.EcKeypair
+   674  		var kaChipPub *cryptoutils.EcPoint
+   675  
+   676  		sharedSecret, kaTermKeypair, kaChipPub, err = pace.keyAgreementGmEcDh(domainParams, mappedG)
+>  677  		if err != nil {
+   678  			return nil, fmt.Errorf("[doGenericMappingGmCam] keyAgreementGmEcDh error: %w", err)
+   679  		}
+   680  
+   681  		var ecadIC []byte
+   682  		ecadIC, err = pace.mutualAuthGmEcDh(paceConfig, domainParams, sharedSecret, kaTermKeypair.Pub, kaChipPub)
+   683  		if err != nil {
+   684  			return nil, fmt.Errorf("[doGenericMappingGmCam] mutualAuthGmEcDh error: %w", err)
+   685  		}
+   686  
+   687  		// Perform Chip Authentication - CAM (if applicable)
+=== M1-0106-64bd6ab gmrtd 64bd6ab pace/pace.go:683 (gmrtd-64bd6ab/pace/pace.go, commit 64bd6ab)
+   671  		// Perform Key Agreement
+   672  		var sharedSecret []byte
+   673  		var kaTermKeypair *cryptoutils.EcKeypair
+   674  		var kaChipPub *cryptoutils.EcPoint
+   675  
+   676  		sharedSecret, kaTermKeypair, kaChipPub, err = pace.keyAgreementGmEcDh(domainParams, mappedG)
+   677  		if err != nil {
+   678  			return nil, fmt.Errorf("[doGenericMappingGmCam] keyAgreementGmEcDh error: %w", err)
+   679  		}
+   680  
+   681  		var ecadIC []byte
+   682  		ecadIC, err = pace.mutualAuthGmEcDh(paceConfig, domainParams, sharedSecret, kaTermKeypair.Pub, kaChipPub)
+>  683  		if err != nil {
+   684  			return nil, fmt.Errorf("[doGenericMappingGmCam] mutualAuthGmEcDh error: %w", err)
+   685  		}
+   686  
+   687  		// Perform Chip Authentication - CAM (if applicable)
+   688  		if paceConfig.mapping == CAM {
+   689  			// load Card Security file (if required)
+   690  			if pace.document.Mf.CardSecurity == nil {
+   691  				if err = pace.loadCardSecurityFile(); err != nil {
+   692  					return nil, fmt.Errorf("[doGenericMappingGmCam] loadCardSecurityFile error: %w", err)
+   693  				}
+=== M1-0106-8fea245 gmrtd 8fea245 pace/pace.go:660 (gmrtd-8fea245/pace/pace.go, commit 8fea245)
+   648  		// Perform Key Agreement
+   649  		var sharedSecret []byte
+   650  		var kaTermKeypair *cryptoutils.EcKeypair
+   651  		var kaChipPub *cryptoutils.EcPoint
+   652  
+   653  		sharedSecret, kaTermKeypair, kaChipPub, err = pace.keyAgreementGmEcDh(domainParams, mappedG)
+   654  		if err != nil {
+   655  			return nil, fmt.Errorf("[doGenericMappingGmCam] keyAgreementGmEcDh error: %w", err)
+   656  		}
+   657  
+   658  		var ecadIC []byte
+   659  		ecadIC, err = pace.mutualAuthGmEcDh(paceConfig, domainParams, sharedSecret, kaTermKeypair.Pub, kaChipPub)
+>  660  		if err != nil {
+   661  			return nil, fmt.Errorf("[doGenericMappingGmCam] mutualAuthGmEcDh error: %w", err)
+   662  		}
+   663  
+   664  		// Perform Chip Authentication - CAM (if applicable)
+   665  		if paceConfig.mapping == CAM {
+   666  			// load Card Security file (if required)
+   667  			if pace.document.Mf.CardSecurity == nil {
+   668  				if err = pace.loadCardSecurityFile(); err != nil {
+   669  					return nil, fmt.Errorf("[doGenericMappingGmCam] loadCardSecurityFile error: %w", err)
+   670  				}
+=== M1-0106-b861835 gmrtd b861835 pace/pace.go:683 (gmrtd-b861835/pace/pace.go, commit b861835)
+   671  		// Perform Key Agreement
+   672  		var sharedSecret []byte
+   673  		var kaTermKeypair *cryptoutils.EcKeypair
+   674  		var kaChipPub *cryptoutils.EcPoint
+   675  
+   676  		sharedSecret, kaTermKeypair, kaChipPub, err = pace.keyAgreementGmEcDh(domainParams, mappedG)
+   677  		if err != nil {
+   678  			return nil, fmt.Errorf("[doGenericMappingGmCam] keyAgreementGmEcDh error: %w", err)
+   679  		}
+   680  
+   681  		var ecadIC []byte
+   682  		ecadIC, err = pace.mutualAuthGmEcDh(paceConfig, domainParams, sharedSecret, kaTermKeypair.Pub, kaChipPub)
+>  683  		if err != nil {
+   684  			return nil, fmt.Errorf("[doGenericMappingGmCam] mutualAuthGmEcDh error: %w", err)
+   685  		}
+   686  
+   687  		// Perform Chip Authentication - CAM (if applicable)
+   688  		if paceConfig.mapping == CAM {
+   689  			// load Card Security file (if required)
+   690  			if pace.document.Mf.CardSecurity == nil {
+   691  				if err = pace.loadCardSecurityFile(); err != nil {
+   692  					return nil, fmt.Errorf("[doGenericMappingGmCam] loadCardSecurityFile error: %w", err)
+   693  				}
+=== M1-0113-64bd6ab gmrtd 64bd6ab pace/pace.go:769 (gmrtd-64bd6ab/pace/pace.go, commit 64bd6ab)
+   757  	// get nonce
+   758  	var s []byte
+   759  	s, err = pace.getNonce(paceConfig, kKdf)
+   760  	if err != nil {
+   761  		return result, nil, fmt.Errorf("[DoPACE] getNonce error: %w", err)
+   762  	}
+   763  
+   764  	// process based on the mapping type (GM/IM/CAM) and the key type (ECDH/DH)
+   765  	switch paceConfig.mapping {
+   766  	case GM, CAM:
+   767  		var camEvidence *paceCamEvidence
+   768  		camEvidence, err = pace.doGenericMappingGmCam(paceConfig, domainParams, s)
+>  769  		if err != nil {
+   770  			return result, nil, fmt.Errorf("[DoPACE] doGenericMappingGmCam error: %w", err)
+   771  		}
+   772  		if paceConfig.mapping == CAM && camEvidence != nil {
+   773  			camResult = &document.PaceCamResult{
+   774  				Success: true,
+   775  				Evidence: &document.PaceCamEvidence{
+   776  					PaceOid:     paceConfig.oid,
+   777  					ParameterId: domainParams.id,
+   778  					Nonce:       camEvidence.nonce,
+   779  					TermMapPri:  camEvidence.termMapPri,
+=== M1-0113-8fea245 gmrtd 8fea245 pace/pace.go:746 (gmrtd-8fea245/pace/pace.go, commit 8fea245)
+   734  	// get nonce
+   735  	var s []byte
+   736  	s, err = pace.getNonce(paceConfig, kKdf)
+   737  	if err != nil {
+   738  		return result, nil, fmt.Errorf("[DoPACE] getNonce error: %w", err)
+   739  	}
+   740  
+   741  	// process based on the mapping type (GM/IM/CAM) and the key type (ECDH/DH)
+   742  	switch paceConfig.mapping {
+   743  	case GM, CAM:
+   744  		var camEvidence *paceCamEvidence
+   745  		camEvidence, err = pace.doGenericMappingGmCam(paceConfig, domainParams, s)
+>  746  		if err != nil {
+   747  			return result, nil, fmt.Errorf("[DoPACE] doGenericMappingGmCam error: %w", err)
+   748  		}
+   749  		if paceConfig.mapping == CAM && camEvidence != nil {
+   750  			camResult = &document.PaceCamResult{
+   751  				Success: true,
+   752  				Evidence: &document.PaceCamEvidence{
+   753  					PaceOid:     paceConfig.oid,
+   754  					ParameterId: domainParams.id,
+   755  					Nonce:       camEvidence.nonce,
+   756  					TermMapPri:  camEvidence.termMapPri,
+=== M1-0113-b861835 gmrtd b861835 pace/pace.go:769 (gmrtd-b861835/pace/pace.go, commit b861835)
+   757  	// get nonce
+   758  	var s []byte
+   759  	s, err = pace.getNonce(paceConfig, kKdf)
+   760  	if err != nil {
+   761  		return result, nil, fmt.Errorf("[DoPACE] getNonce error: %w", err)
+   762  	}
+   763  
+   764  	// process based on the mapping type (GM/IM/CAM) and the key type (ECDH/DH)
+   765  	switch paceConfig.mapping {
+   766  	case GM, CAM:
+   767  		var camEvidence *paceCamEvidence
+   768  		camEvidence, err = pace.doGenericMappingGmCam(paceConfig, domainParams, s)
+>  769  		if err != nil {
+   770  			return result, nil, fmt.Errorf("[DoPACE] doGenericMappingGmCam error: %w", err)
+   771  		}
+   772  		if paceConfig.mapping == CAM && camEvidence != nil {
+   773  			camResult = &document.PaceCamResult{
+   774  				Success: true,
+   775  				Evidence: &document.PaceCamEvidence{
+   776  					PaceOid:     paceConfig.oid,
+   777  					ParameterId: domainParams.id,
+   778  					Nonce:       camEvidence.nonce,
+   779  					TermMapPri:  camEvidence.termMapPri,
+=== M1-0487-64bd6ab gmrtd 64bd6ab reader/reader.go:205 (gmrtd-64bd6ab/reader/reader.go, commit 64bd6ab)
+   193  		readEfCardAccess,
+   194  		performPace,
+   195  		selectMrtdApplication,
+   196  		performBac,
+   197  		readEfDir,
+   198  		readEfSod,
+   199  		readEfCom,
+   200  		readLDS1dgs,
+   201  		performChipAuthentication,
+   202  		verifyDocument,
+   203  		performPassiveAuthentication,
+   204  	)
+>  205  	if err != nil {
+   206  		return state.docEx, reader.nfc.ApduLog(), fmt.Errorf("[ReadDocument] runSteps error: %w", err)
+   207  	}
+   208  
+   209  	reader.reportPhase(STATUS_PHASE_FINISHED)
+   210  	slog.Info("** ReadDocument FINISHED **", "VerifiedChipAuthStatus", state.docEx.Session.VerifiedChipAuthStatus())
+   211  
+   212  	return state.docEx, reader.nfc.ApduLog(), nil
+   213  }
+   214  
+   215  type ReaderStep func(*Reader, *ReaderState) error
+=== M1-0487-8fea245 gmrtd 8fea245 reader/reader.go:177 (gmrtd-8fea245/reader/reader.go, commit 8fea245)
+   165  		performPace,
+   166  		selectMrtdApplication,
+   167  		performBac,
+   168  		readEfDir,
+   169  		readEfSod,
+   170  		readEfCom,
+   171  		readLDS1dgs,
+   172  		performChipAuthentication,
+   173  		verifyDocument,
+   174  		performPassiveAuthentication,
+   175  		calculateDocumentSummary,
+   176  	)
+>  177  	if err != nil {
+   178  		return state.docEx, reader.nfc.ApduLog(), fmt.Errorf("[ReadDocument] runSteps error: %w", err)
+   179  	}
+   180  
+   181  	reader.status.Status("Finished!")
+   182  	slog.Info("** ReadDocument FINISHED **", "VerifiedChipAuthStatus", state.docEx.Session.VerifiedChipAuthStatus())
+   183  
+   184  	return state.docEx, reader.nfc.ApduLog(), nil
+   185  }
+   186  
+   187  type ReaderStep func(*Reader, *ReaderState) error
+=== M1-0487-b861835 gmrtd b861835 reader/reader.go:205 (gmrtd-b861835/reader/reader.go, commit b861835)
+   193  		readEfCardAccess,
+   194  		performPace,
+   195  		selectMrtdApplication,
+   196  		performBac,
+   197  		readEfDir,
+   198  		readEfSod,
+   199  		readEfCom,
+   200  		readLDS1dgs,
+   201  		performChipAuthentication,
+   202  		verifyDocument,
+   203  		performPassiveAuthentication,
+   204  	)
+>  205  	if err != nil {
+   206  		return state.docEx, reader.nfc.ApduLog(), fmt.Errorf("[ReadDocument] runSteps error: %w", err)
+   207  	}
+   208  
+   209  	reader.reportPhase(STATUS_PHASE_FINISHED)
+   210  	slog.Info("** ReadDocument FINISHED **", "VerifiedChipAuthStatus", state.docEx.Session.VerifiedChipAuthStatus())
+   211  
+   212  	return state.docEx, reader.nfc.ApduLog(), nil
+   213  }
+   214  
+   215  type ReaderStep func(*Reader, *ReaderState) error
+=== M1-0529-64bd6ab gmrtd 64bd6ab reader/reader.go:385 (gmrtd-64bd6ab/reader/reader.go, commit 64bd6ab)
+   373  			return fmt.Errorf("[readLDS1dgs] Parse DG(fileId:%d) error: %w", dgHash.DataGroupNumber, err)
+   374  		}
+   375  	}
+   376  
+   377  	return nil
+   378  }
+   379  
+   380  func performPace(reader *Reader, state *ReaderState) error {
+   381  	if reader.skipPace {
+   382  		return nil
+   383  	}
+   384  	reader.reportPhase(STATUS_PHASE_ACCESS_CONTROL_PACE)
+>  385  	state.docEx.Session.PaceResult, state.docEx.Session.PaceCamResult, state.docEx.Session.PaceErr = pace.NewPace(reader.nfc, &state.docEx.Document, state.password).DoPACE()
+   386  	if state.docEx.Session.PaceErr == nil {
+   387  		return nil
+   388  	}
+   389  	// Default: fail closed so PACE-fail does not silently fall through to BAC.
+   390  	// Opt in via AllowBacFallbackOnPaceError for interoperability cases.
+   391  	if reader.allowBacFallbackOnPaceError {
+   392  		return nil
+   393  	}
+   394  	return fmt.Errorf("[performPace] PACE failed: %w", state.docEx.Session.PaceErr)
+   395  }
+=== M1-0529-8fea245 gmrtd 8fea245 reader/reader.go:349 (gmrtd-8fea245/reader/reader.go, commit 8fea245)
+   337  		}
+   338  	}
+   339  
+   340  	return nil
+   341  }
+   342  
+   343  func performPace(reader *Reader, state *ReaderState) error {
+   344  	if reader.skipPace {
+   345  		return nil
+   346  	}
+   347  	reader.status.Status("PACE")
+   348  	// NB errors are just recorded at this point
+>  349  	state.docEx.Session.PaceResult, state.docEx.Session.PaceCamResult, state.docEx.Session.PaceErr = pace.NewPace(reader.nfc, &state.docEx.Document, state.password).DoPACE()
+   350  	return nil
+   351  }
+   352  
+   353  func performBac(reader *Reader, state *ReaderState) error {
+   354  	// NB we only attempt BAC if we don't already have SecureMessaging (i.e. via PACE)
+   355  	if reader.nfc.SM() != nil {
+   356  		return nil
+   357  	}
+   358  	reader.status.Status("BAC")
+   359  	// NB errors are just recorded at this point
+=== M1-0529-b861835 gmrtd b861835 reader/reader.go:385 (gmrtd-b861835/reader/reader.go, commit b861835)
+   373  			return fmt.Errorf("[readLDS1dgs] Parse DG(fileId:%d) error: %w", dgHash.DataGroupNumber, err)
+   374  		}
+   375  	}
+   376  
+   377  	return nil
+   378  }
+   379  
+   380  func performPace(reader *Reader, state *ReaderState) error {
+   381  	if reader.skipPace {
+   382  		return nil
+   383  	}
+   384  	reader.reportPhase(STATUS_PHASE_ACCESS_CONTROL_PACE)
+>  385  	state.docEx.Session.PaceResult, state.docEx.Session.PaceCamResult, state.docEx.Session.PaceErr = pace.NewPace(reader.nfc, &state.docEx.Document, state.password).DoPACE()
+   386  	if state.docEx.Session.PaceErr == nil {
+   387  		return nil
+   388  	}
+   389  	// Default: fail closed so PACE-fail does not silently fall through to BAC.
+   390  	// Opt in via AllowBacFallbackOnPaceError for interoperability cases.
+   391  	if reader.allowBacFallbackOnPaceError {
+   392  		return nil
+   393  	}
+   394  	return fmt.Errorf("[performPace] PACE failed: %w", state.docEx.Session.PaceErr)
+   395  }
+=== M1-0531-64bd6ab gmrtd 64bd6ab reader/reader.go:424 (gmrtd-64bd6ab/reader/reader.go, commit 64bd6ab)
+   412  	{
+   413  		reader.reportPhase(STATUS_PHASE_ACTIVE_AUTHENTICATION)
+   414  
+   415  		// attempt active-authentication (if supported)
+   416  		// NB errors are just recorded at this point
+   417  		aa := activeauth.NewActiveAuth(reader.nfc, &state.docEx.Document)
+   418  		if reader.aaChallenge != nil {
+   419  			var err error
+   420  			if aa, err = aa.WithChallenge(reader.aaChallenge); err != nil {
+   421  				return fmt.Errorf("[performChipAuthentication] WithChallenge error: %w", err)
+   422  			}
+   423  		}
+>  424  		state.docEx.Session.ActiveAuthResult, state.docEx.Session.ActiveAuthErr = aa.DoActiveAuth()
+   425  	}
+   426  
+   427  	// CA has a lower backend verification level, so only perform if ChipAuth not already completed (e.g. via AA or PACE-CAM)
+   428  	if !state.docEx.Session.ChipAuthProtocolCompleted() {
+   429  		reader.reportPhase(STATUS_PHASE_CHIP_AUTHENTICATION)
+   430  
+   431  		// attempt chip-authentication (if supported)
+   432  		// NB errors are just recorded at this point
+   433  		state.docEx.Session.ChipAuthResult, state.docEx.Session.ChipAuthErr = chipauth.NewChipAuth(reader.nfc, &state.docEx.Document).DoChipAuth()
+   434  	}
+=== M1-0531-8fea245 gmrtd 8fea245 reader/reader.go:379 (gmrtd-8fea245/reader/reader.go, commit 8fea245)
+   367  
+   368  	// note: AA has the strongest backend verification level, so always execute if available (even if PACE-CAM has completed)
+   369  	{
+   370  		// attempt active-authentication (if supported)
+   371  		// NB errors are just recorded at this point
+   372  		aa := activeauth.NewActiveAuth(reader.nfc, &state.docEx.Document)
+   373  		if reader.aaChallenge != nil {
+   374  			var err error
+   375  			if aa, err = aa.WithChallenge(reader.aaChallenge); err != nil {
+   376  				return fmt.Errorf("[performChipAuthentication] WithChallenge error: %w", err)
+   377  			}
+   378  		}
+>  379  		state.docEx.Session.ActiveAuthResult, state.docEx.Session.ActiveAuthErr = aa.DoActiveAuth()
+   380  	}
+   381  
+   382  	// CA has a lower backend verification level, so only perform if ChipAuth not already completed (e.g. via AA or PACE-CAM)
+   383  	if !state.docEx.Session.ChipAuthProtocolCompleted() {
+   384  		// attempt chip-authentication (if supported)
+   385  		// NB errors are just recorded at this point
+   386  		state.docEx.Session.ChipAuthResult, state.docEx.Session.ChipAuthErr = chipauth.NewChipAuth(reader.nfc, &state.docEx.Document).DoChipAuth()
+   387  	}
+   388  
+   389  	return nil
+=== M1-0531-b861835 gmrtd b861835 reader/reader.go:424 (gmrtd-b861835/reader/reader.go, commit b861835)
+   412  	{
+   413  		reader.reportPhase(STATUS_PHASE_ACTIVE_AUTHENTICATION)
+   414  
+   415  		// attempt active-authentication (if supported)
+   416  		// NB errors are just recorded at this point
+   417  		aa := activeauth.NewActiveAuth(reader.nfc, &state.docEx.Document)
+   418  		if reader.aaChallenge != nil {
+   419  			var err error
+   420  			if aa, err = aa.WithChallenge(reader.aaChallenge); err != nil {
+   421  				return fmt.Errorf("[performChipAuthentication] WithChallenge error: %w", err)
+   422  			}
+   423  		}
+>  424  		state.docEx.Session.ActiveAuthResult, state.docEx.Session.ActiveAuthErr = aa.DoActiveAuth()
+   425  	}
+   426  
+   427  	// CA has a lower backend verification level, so only perform if ChipAuth not already completed (e.g. via AA or PACE-CAM)
+   428  	if !state.docEx.Session.ChipAuthProtocolCompleted() {
+   429  		reader.reportPhase(STATUS_PHASE_CHIP_AUTHENTICATION)
+   430  
+   431  		// attempt chip-authentication (if supported)
+   432  		// NB errors are just recorded at this point
+   433  		state.docEx.Session.ChipAuthResult, state.docEx.Session.ChipAuthErr = chipauth.NewChipAuth(reader.nfc, &state.docEx.Document).DoChipAuth()
+   434  	}
+=== M1-0532-64bd6ab gmrtd 64bd6ab reader/reader.go:433 (gmrtd-64bd6ab/reader/reader.go, commit 64bd6ab)
+   421  				return fmt.Errorf("[performChipAuthentication] WithChallenge error: %w", err)
+   422  			}
+   423  		}
+   424  		state.docEx.Session.ActiveAuthResult, state.docEx.Session.ActiveAuthErr = aa.DoActiveAuth()
+   425  	}
+   426  
+   427  	// CA has a lower backend verification level, so only perform if ChipAuth not already completed (e.g. via AA or PACE-CAM)
+   428  	if !state.docEx.Session.ChipAuthProtocolCompleted() {
+   429  		reader.reportPhase(STATUS_PHASE_CHIP_AUTHENTICATION)
+   430  
+   431  		// attempt chip-authentication (if supported)
+   432  		// NB errors are just recorded at this point
+>  433  		state.docEx.Session.ChipAuthResult, state.docEx.Session.ChipAuthErr = chipauth.NewChipAuth(reader.nfc, &state.docEx.Document).DoChipAuth()
+   434  	}
+   435  
+   436  	return nil
+   437  }
+   438  
+   439  func performPassiveAuthentication(reader *Reader, state *ReaderState) error {
+   440  	// perform passive authentication
+   441  	// NB errors are just recorded at this point
+   442  	reader.reportPhase(STATUS_PHASE_PASSIVE_AUTHENTICATION)
+   443  	state.docEx.Session.PassiveAuthResult, state.docEx.Session.PassiveAuthErr = passiveauth.PassiveAuth(&state.docEx.Document, reader.cscaCertPool)
+=== M1-0532-8fea245 gmrtd 8fea245 reader/reader.go:386 (gmrtd-8fea245/reader/reader.go, commit 8fea245)
+   374  			var err error
+   375  			if aa, err = aa.WithChallenge(reader.aaChallenge); err != nil {
+   376  				return fmt.Errorf("[performChipAuthentication] WithChallenge error: %w", err)
+   377  			}
+   378  		}
+   379  		state.docEx.Session.ActiveAuthResult, state.docEx.Session.ActiveAuthErr = aa.DoActiveAuth()
+   380  	}
+   381  
+   382  	// CA has a lower backend verification level, so only perform if ChipAuth not already completed (e.g. via AA or PACE-CAM)
+   383  	if !state.docEx.Session.ChipAuthProtocolCompleted() {
+   384  		// attempt chip-authentication (if supported)
+   385  		// NB errors are just recorded at this point
+>  386  		state.docEx.Session.ChipAuthResult, state.docEx.Session.ChipAuthErr = chipauth.NewChipAuth(reader.nfc, &state.docEx.Document).DoChipAuth()
+   387  	}
+   388  
+   389  	return nil
+   390  }
+   391  
+   392  func performPassiveAuthentication(reader *Reader, state *ReaderState) error {
+   393  	// perform passive authentication
+   394  	// NB errors are just recorded at this point
+   395  	reader.status.Status("Passive Authentication")
+   396  	state.docEx.Session.PassiveAuthResult, state.docEx.Session.PassiveAuthErr = passiveauth.PassiveAuth(&state.docEx.Document, reader.cscaCertPool)
+=== M1-0532-b861835 gmrtd b861835 reader/reader.go:433 (gmrtd-b861835/reader/reader.go, commit b861835)
+   421  				return fmt.Errorf("[performChipAuthentication] WithChallenge error: %w", err)
+   422  			}
+   423  		}
+   424  		state.docEx.Session.ActiveAuthResult, state.docEx.Session.ActiveAuthErr = aa.DoActiveAuth()
+   425  	}
+   426  
+   427  	// CA has a lower backend verification level, so only perform if ChipAuth not already completed (e.g. via AA or PACE-CAM)
+   428  	if !state.docEx.Session.ChipAuthProtocolCompleted() {
+   429  		reader.reportPhase(STATUS_PHASE_CHIP_AUTHENTICATION)
+   430  
+   431  		// attempt chip-authentication (if supported)
+   432  		// NB errors are just recorded at this point
+>  433  		state.docEx.Session.ChipAuthResult, state.docEx.Session.ChipAuthErr = chipauth.NewChipAuth(reader.nfc, &state.docEx.Document).DoChipAuth()
+   434  	}
+   435  
+   436  	return nil
+   437  }
+   438  
+   439  func performPassiveAuthentication(reader *Reader, state *ReaderState) error {
+   440  	// perform passive authentication
+   441  	// NB errors are just recorded at this point
+   442  	reader.reportPhase(STATUS_PHASE_PASSIVE_AUTHENTICATION)
+   443  	state.docEx.Session.PassiveAuthResult, state.docEx.Session.PassiveAuthErr = passiveauth.PassiveAuth(&state.docEx.Document, reader.cscaCertPool)
+=== M1-0533-64bd6ab gmrtd 64bd6ab reader/reader.go:386 (gmrtd-64bd6ab/reader/reader.go, commit 64bd6ab)
+   374  		}
+   375  	}
+   376  
+   377  	return nil
+   378  }
+   379  
+   380  func performPace(reader *Reader, state *ReaderState) error {
+   381  	if reader.skipPace {
+   382  		return nil
+   383  	}
+   384  	reader.reportPhase(STATUS_PHASE_ACCESS_CONTROL_PACE)
+   385  	state.docEx.Session.PaceResult, state.docEx.Session.PaceCamResult, state.docEx.Session.PaceErr = pace.NewPace(reader.nfc, &state.docEx.Document, state.password).DoPACE()
+>  386  	if state.docEx.Session.PaceErr == nil {
+   387  		return nil
+   388  	}
+   389  	// Default: fail closed so PACE-fail does not silently fall through to BAC.
+   390  	// Opt in via AllowBacFallbackOnPaceError for interoperability cases.
+   391  	if reader.allowBacFallbackOnPaceError {
+   392  		return nil
+   393  	}
+   394  	return fmt.Errorf("[performPace] PACE failed: %w", state.docEx.Session.PaceErr)
+   395  }
+   396  
+=== M1-0533-b861835 gmrtd b861835 reader/reader.go:386 (gmrtd-b861835/reader/reader.go, commit b861835)
+   374  		}
+   375  	}
+   376  
+   377  	return nil
+   378  }
+   379  
+   380  func performPace(reader *Reader, state *ReaderState) error {
+   381  	if reader.skipPace {
+   382  		return nil
+   383  	}
+   384  	reader.reportPhase(STATUS_PHASE_ACCESS_CONTROL_PACE)
+   385  	state.docEx.Session.PaceResult, state.docEx.Session.PaceCamResult, state.docEx.Session.PaceErr = pace.NewPace(reader.nfc, &state.docEx.Document, state.password).DoPACE()
+>  386  	if state.docEx.Session.PaceErr == nil {
+   387  		return nil
+   388  	}
+   389  	// Default: fail closed so PACE-fail does not silently fall through to BAC.
+   390  	// Opt in via AllowBacFallbackOnPaceError for interoperability cases.
+   391  	if reader.allowBacFallbackOnPaceError {
+   392  		return nil
+   393  	}
+   394  	return fmt.Errorf("[performPace] PACE failed: %w", state.docEx.Session.PaceErr)
+   395  }
+   396  
+=== allow-fallback option, gmrtd 8fea245
+gmrtd-8fea245/document/sod.go:97:// As a defensive fallback, this function performs a TLV decode → re-encode
+gmrtd-8fea245/document/sod.go:104://   - Any failure during the fallback is returned as an error.
+gmrtd-8fea245/activeauth/active_auth.go:361:				slog.Debug("ValidateActiveAuthSignature", "format", "trying DER/ASN.1 fallback")
+gmrtd-8fea245/iso7816/nfc_session.go:28:// stepped fallback Le values tried (in order) when the first block read fails
+gmrtd-8fea245/iso7816/nfc_session.go:30:var readFileMaxReadFallbacks = []int{256, 192, 128}
+gmrtd-8fea245/iso7816/nfc_session.go:352:				// only the first block gets the fallback treatment - this is where we
+gmrtd-8fea245/iso7816/nfc_session.go:356:				tmpData, effectiveMax, readErr = nfc.readWithFallback(fileBuf.Len(), remaining, maxReadAmount)
+gmrtd-8fea245/iso7816/nfc_session.go:398:// readWithFallback reads data from offset, falling back to progressively smaller
+gmrtd-8fea245/iso7816/nfc_session.go:399:// Le values (from readFileMaxReadFallbacks) if the read fails. Some passports reject
+gmrtd-8fea245/iso7816/nfc_session.go:402:func (nfc *NfcSession) readWithFallback(offset, remaining, maxReadAmount int) ([]byte, int, error) {
+gmrtd-8fea245/iso7816/nfc_session.go:408:	slog.Warn("[ReadFile] read failed, attempting maxReadAmount fallback",
+gmrtd-8fea245/iso7816/nfc_session.go:411:	for _, fallback := range readFileMaxReadFallbacks {
+gmrtd-8fea245/iso7816/nfc_session.go:412:		if fallback >= maxReadAmount {
+gmrtd-8fea245/iso7816/nfc_session.go:416:			"from", maxReadAmount, "to", fallback)
+gmrtd-8fea245/iso7816/nfc_session.go:417:		data, err = nfc.ReadBinaryFromOffset(offset, min(fallback, remaining))
+gmrtd-8fea245/iso7816/nfc_session.go:419:			slog.Warn("[ReadFile] fallback succeeded", "effectiveMaxReadAmount", fallback)
+gmrtd-8fea245/iso7816/nfc_session.go:420:			return data, fallback, nil
+gmrtd-8fea245/cms/cms.go:1350:// it may optionally attempt a fallback by trying a set of alternative curves.
+gmrtd-8fea245/cms/cms.go:1353:// getAlternativeCurvesFn). Callers can disable fallback entirely, restrict the
+gmrtd-8fea245/cms/cms.go:1368:// Curve fallback may allow successful decoding under a curve different from the
+gmrtd-8fea245/cms/cms.go:1370:// or malicious inputs. Callers SHOULD carefully configure or disable fallback
+gmrtd-8fea245/cms/cms.go:1373:func (subPubKeyInfo *SubjectPublicKeyInfo) EcCurveAndPubKeyWithConfig(config *CMSConfig, allowCurveFallback bool) (curve *elliptic.Curve, pubKey *cryptoutils.EcPoint, err error) {
+gmrtd-8fea245/cms/cms.go:1386:		if !allowCurveFallback {
+gmrtd-8fea245/cms/cms.go:1421:func (subPubKeyInfo *SubjectPublicKeyInfo) EcCurveAndPubKey(allowCurveFallback bool) (curve *elliptic.Curve, pubKey *cryptoutils.EcPoint, err error) {
+gmrtd-8fea245/cms/cms.go:1422:	return subPubKeyInfo.EcCurveAndPubKeyWithConfig(NewDefaultCMSConfig(), allowCurveFallback)
+gmrtd-8fea245/cms/verify_signature.go:186:	slog.Warn("VerifySignature attempting curve fallback due to out-of-range signature values")
+gmrtd-8fea245/cms/verify_signature.go:220:	slog.Warn("VerifySignature curve fallback failed - no alternative curves worked")
+=== allow-fallback option, gmrtd 64bd6ab
+gmrtd-64bd6ab/cmd/gmrtd-reader/main.go:52:func cmdParams(args []string) (pass *password.Password, debug bool, apduMaxRead uint, skipPace bool, skipImages bool, allowBacFallbackOnPaceError bool, sampleDoc bool, err error) {
+gmrtd-64bd6ab/cmd/gmrtd-reader/main.go:63:	allowBacFallbackOnPaceErrorFlag := fs.Bool("allowBacFallbackOnPaceError", false, "Allow BAC after a PACE error (default: fail closed)")
+gmrtd-64bd6ab/cmd/gmrtd-reader/main.go:72:		return nil, *debugFlag, *maxRead, *skipPaceFlag, *skipImagesFlag, *allowBacFallbackOnPaceErrorFlag, true, nil
+gmrtd-64bd6ab/cmd/gmrtd-reader/main.go:91:	return pass, *debugFlag, *maxRead, *skipPaceFlag, *skipImagesFlag, *allowBacFallbackOnPaceErrorFlag, false, nil
+gmrtd-64bd6ab/cmd/gmrtd-reader/main.go:168:	readDocumentFromCard func(pass *password.Password, maxRead uint, skipPace bool, skipImages bool, allowBacFallbackOnPaceError bool, card smartCard, cscaCertPool cms.CertPool) (*document.DocumentEx, *iso7816.ApduLog, error)
+gmrtd-64bd6ab/cmd/gmrtd-reader/main.go:211:	var allowBacFallbackOnPaceError bool = false
+gmrtd-64bd6ab/cmd/gmrtd-reader/main.go:217:	pass, debug, maxRead, skipPace, skipImages, allowBacFallbackOnPaceError, sampleDoc, err = cmdParams(args)
+gmrtd-64bd6ab/cmd/gmrtd-reader/main.go:257:		documentEx, apduLog, err = deps.readDocumentFromCard(pass, maxRead, skipPace, skipImages, allowBacFallbackOnPaceError, card, cscaCertPool)
+gmrtd-64bd6ab/cmd/gmrtd-reader/main.go:286:	allowBacFallbackOnPaceError bool,
+gmrtd-64bd6ab/cmd/gmrtd-reader/main.go:317:	if allowBacFallbackOnPaceError {
+gmrtd-64bd6ab/cmd/gmrtd-reader/main.go:318:		r.AllowBacFallbackOnPaceError()
+gmrtd-64bd6ab/document/sod.go:97:// As a defensive fallback, this function performs a TLV decode → re-encode
+gmrtd-64bd6ab/document/sod.go:104://   - Any failure during the fallback is returned as an error.
+gmrtd-64bd6ab/activeauth/active_auth.go:361:				slog.Debug("ValidateActiveAuthSignature", "format", "trying DER/ASN.1 fallback")
+gmrtd-64bd6ab/pace/pace.go:497:	var fallbackPoint *cryptoutils.EcPoint
+gmrtd-64bd6ab/pace/pace.go:523:		if fallbackPoint == nil {
+gmrtd-64bd6ab/pace/pace.go:524:			fallbackPoint = point
+gmrtd-64bd6ab/pace/pace.go:528:	if fallbackPoint != nil {
+gmrtd-64bd6ab/pace/pace.go:529:		return fallbackPoint, nil
+gmrtd-64bd6ab/iso7816/nfc_session.go:28:// stepped fallback Le values tried (in order) when the first block read fails
+gmrtd-64bd6ab/iso7816/nfc_session.go:30:var readFileMaxReadFallbacks = []int{256, 192, 128}
+gmrtd-64bd6ab/iso7816/nfc_session.go:354:				// only the first block gets the fallback treatment - this is where we
+gmrtd-64bd6ab/iso7816/nfc_session.go:358:				tmpData, effectiveMax, readErr = nfc.readWithFallback(fileBuf.Len(), remaining, maxReadAmount)
+gmrtd-64bd6ab/iso7816/nfc_session.go:400:// readWithFallback reads data from offset, falling back to progressively smaller
+gmrtd-64bd6ab/iso7816/nfc_session.go:401:// Le values (from readFileMaxReadFallbacks) if the read fails. Some passports reject
+gmrtd-64bd6ab/iso7816/nfc_session.go:404:func (nfc *NfcSession) readWithFallback(offset, remaining, maxReadAmount int) ([]byte, int, error) {
+gmrtd-64bd6ab/iso7816/nfc_session.go:410:	slog.Warn("[ReadFile] read failed, attempting maxReadAmount fallback",
+gmrtd-64bd6ab/iso7816/nfc_session.go:413:	for _, fallback := range readFileMaxReadFallbacks {
+gmrtd-64bd6ab/iso7816/nfc_session.go:414:		if fallback >= maxReadAmount {
+gmrtd-64bd6ab/iso7816/nfc_session.go:418:			"from", maxReadAmount, "to", fallback)
+gmrtd-64bd6ab/iso7816/nfc_session.go:419:		data, err = nfc.ReadBinaryFromOffset(offset, min(fallback, remaining))
+gmrtd-64bd6ab/iso7816/nfc_session.go:421:			slog.Warn("[ReadFile] fallback succeeded", "effectiveMaxReadAmount", fallback)
+gmrtd-64bd6ab/iso7816/nfc_session.go:422:			return data, fallback, nil
+gmrtd-64bd6ab/mobile/mobile.go:143:// AllowBacFallbackOnPaceError/WithAAChallenge) and serialises ReadDocument, so
+gmrtd-64bd6ab/mobile/mobile.go:157:	allowBacFallbackOnPaceError bool
+gmrtd-64bd6ab/mobile/mobile.go:198:// AllowBacFallbackOnPaceError configures the reader to continue to BAC when
+gmrtd-64bd6ab/mobile/mobile.go:200:func (r *Reader) AllowBacFallbackOnPaceError() {
+gmrtd-64bd6ab/mobile/mobile.go:203:	r.allowBacFallbackOnPaceError = true
+gmrtd-64bd6ab/mobile/mobile.go:277:	if r.allowBacFallbackOnPaceError {
+gmrtd-64bd6ab/mobile/mobile.go:278:		gmrtdReader.AllowBacFallbackOnPaceError()
+gmrtd-64bd6ab/cms/cms.go:1124:		// Fallback: the SignerIdentifier did not select exactly one embedded
+gmrtd-64bd6ab/cms/cms.go:1134:			slog.Warn("[selectCertificate] SignerIdentifier did not match; using the sole embedded certificate (JMRTD-style fallback)",
+gmrtd-64bd6ab/cms/cms.go:1476:// it may optionally attempt a fallback by trying a set of alternative curves.
+gmrtd-64bd6ab/cms/cms.go:1479:// getAlternativeCurvesFn). Callers can disable fallback entirely, restrict the
+gmrtd-64bd6ab/cms/cms.go:1494:// Curve fallback may allow successful decoding under a curve different from the
+gmrtd-64bd6ab/cms/cms.go:1496:// or malicious inputs. Callers SHOULD carefully configure or disable fallback
+gmrtd-64bd6ab/cms/cms.go:1499:func (subPubKeyInfo *SubjectPublicKeyInfo) EcCurveAndPubKeyWithConfig(config *CMSConfig, allowCurveFallback bool) (curve *elliptic.Curve, pubKey *cryptoutils.EcPoint, err error) {
+gmrtd-64bd6ab/cms/cms.go:1512:		if !allowCurveFallback {
+gmrtd-64bd6ab/cms/cms.go:1547:func (subPubKeyInfo *SubjectPublicKeyInfo) EcCurveAndPubKey(allowCurveFallback bool) (curve *elliptic.Curve, pubKey *cryptoutils.EcPoint, err error) {
+gmrtd-64bd6ab/cms/cms.go:1548:	return subPubKeyInfo.EcCurveAndPubKeyWithConfig(NewDefaultCMSConfig(), allowCurveFallback)
+gmrtd-64bd6ab/cms/verify_signature.go:186:	slog.Warn("VerifySignature attempting curve fallback due to out-of-range signature values")
+gmrtd-64bd6ab/cms/verify_signature.go:220:	slog.Warn("VerifySignature curve fallback failed - no alternative curves worked")
+gmrtd-64bd6ab/reader/reader.go:76:// AllowBacFallbackOnPaceError/WithAAChallenge) and serialises ReadDocument, so
+gmrtd-64bd6ab/reader/reader.go:89:	allowBacFallbackOnPaceError bool // permit BAC after a recorded PACE error
+gmrtd-64bd6ab/reader/reader.go:113:// AllowBacFallbackOnPaceError configures the reader to continue to BAC when
+gmrtd-64bd6ab/reader/reader.go:116:func (reader *Reader) AllowBacFallbackOnPaceError() {
+gmrtd-64bd6ab/reader/reader.go:119:	reader.allowBacFallbackOnPaceError = true
+gmrtd-64bd6ab/reader/reader.go:390:	// Opt in via AllowBacFallbackOnPaceError for interoperability cases.
+gmrtd-64bd6ab/reader/reader.go:391:	if reader.allowBacFallbackOnPaceError {
+=== allow-fallback option, gmrtd b861835
+gmrtd-b861835/cmd/gmrtd-reader/main.go:52:func cmdParams(args []string) (pass *password.Password, debug bool, apduMaxRead uint, skipPace bool, skipImages bool, allowBacFallbackOnPaceError bool, sampleDoc bool, err error) {
+gmrtd-b861835/cmd/gmrtd-reader/main.go:63:	allowBacFallbackOnPaceErrorFlag := fs.Bool("allowBacFallbackOnPaceError", false, "Allow BAC after a PACE error (default: fail closed)")
+gmrtd-b861835/cmd/gmrtd-reader/main.go:72:		return nil, *debugFlag, *maxRead, *skipPaceFlag, *skipImagesFlag, *allowBacFallbackOnPaceErrorFlag, true, nil
+gmrtd-b861835/cmd/gmrtd-reader/main.go:91:	return pass, *debugFlag, *maxRead, *skipPaceFlag, *skipImagesFlag, *allowBacFallbackOnPaceErrorFlag, false, nil
+gmrtd-b861835/cmd/gmrtd-reader/main.go:168:	readDocumentFromCard func(pass *password.Password, maxRead uint, skipPace bool, skipImages bool, allowBacFallbackOnPaceError bool, card smartCard, cscaCertPool cms.CertPool) (*document.DocumentEx, *iso7816.ApduLog, error)
+gmrtd-b861835/cmd/gmrtd-reader/main.go:211:	var allowBacFallbackOnPaceError bool = false
+gmrtd-b861835/cmd/gmrtd-reader/main.go:217:	pass, debug, maxRead, skipPace, skipImages, allowBacFallbackOnPaceError, sampleDoc, err = cmdParams(args)
+gmrtd-b861835/cmd/gmrtd-reader/main.go:257:		documentEx, apduLog, err = deps.readDocumentFromCard(pass, maxRead, skipPace, skipImages, allowBacFallbackOnPaceError, card, cscaCertPool)
+gmrtd-b861835/cmd/gmrtd-reader/main.go:286:	allowBacFallbackOnPaceError bool,
+gmrtd-b861835/cmd/gmrtd-reader/main.go:317:	if allowBacFallbackOnPaceError {
+gmrtd-b861835/cmd/gmrtd-reader/main.go:318:		r.AllowBacFallbackOnPaceError()
+gmrtd-b861835/document/document_summary.go:231:// nil if dateOfExpiry isn't a YYYYMMDD date (see resolveExpiryDate's sentinel fallback).
+gmrtd-b861835/document/sod.go:97:// As a defensive fallback, this function performs a TLV decode → re-encode
+gmrtd-b861835/document/sod.go:104://   - Any failure during the fallback is returned as an error.
+gmrtd-b861835/pace/pace.go:497:	var fallbackPoint *cryptoutils.EcPoint
+gmrtd-b861835/pace/pace.go:523:		if fallbackPoint == nil {
+gmrtd-b861835/pace/pace.go:524:			fallbackPoint = point
+gmrtd-b861835/pace/pace.go:528:	if fallbackPoint != nil {
+gmrtd-b861835/pace/pace.go:529:		return fallbackPoint, nil
+gmrtd-b861835/iso7816/nfc_session.go:28:// stepped fallback Le values tried (in order) when the first block read fails
+gmrtd-b861835/iso7816/nfc_session.go:30:var readFileMaxReadFallbacks = []int{256, 192, 128}
+gmrtd-b861835/iso7816/nfc_session.go:397:// (only the first block gets the fallback treatment - this is where we
+gmrtd-b861835/iso7816/nfc_session.go:409:	data, effectiveMax, err = nfc.readWithFallback(offset, remaining, maxReadAmount)
+gmrtd-b861835/iso7816/nfc_session.go:416:// readWithFallback reads data from offset, falling back to progressively smaller
+gmrtd-b861835/iso7816/nfc_session.go:417:// Le values (from readFileMaxReadFallbacks) if the read fails. Some passports reject
+gmrtd-b861835/iso7816/nfc_session.go:420:func (nfc *NfcSession) readWithFallback(offset, remaining, maxReadAmount int) ([]byte, int, error) {
+gmrtd-b861835/iso7816/nfc_session.go:426:	slog.Warn("[ReadFile] read failed, attempting maxReadAmount fallback",
+gmrtd-b861835/iso7816/nfc_session.go:429:	for _, fallback := range readFileMaxReadFallbacks {
+gmrtd-b861835/iso7816/nfc_session.go:430:		if fallback >= maxReadAmount {
+gmrtd-b861835/iso7816/nfc_session.go:434:			"from", maxReadAmount, "to", fallback)
+gmrtd-b861835/iso7816/nfc_session.go:435:		data, err = nfc.ReadBinaryFromOffset(offset, min(fallback, remaining))
+gmrtd-b861835/iso7816/nfc_session.go:437:			slog.Warn("[ReadFile] fallback succeeded", "effectiveMaxReadAmount", fallback)
+gmrtd-b861835/iso7816/nfc_session.go:438:			return data, fallback, nil
+gmrtd-b861835/mobile/mobile.go:143:// AllowBacFallbackOnPaceError/WithAAChallenge) and serialises ReadDocument, so
+gmrtd-b861835/mobile/mobile.go:157:	allowBacFallbackOnPaceError bool
+gmrtd-b861835/mobile/mobile.go:198:// AllowBacFallbackOnPaceError configures the reader to continue to BAC when
+gmrtd-b861835/mobile/mobile.go:200:func (r *Reader) AllowBacFallbackOnPaceError() {
+gmrtd-b861835/mobile/mobile.go:203:	r.allowBacFallbackOnPaceError = true
+gmrtd-b861835/mobile/mobile.go:277:	if r.allowBacFallbackOnPaceError {
+gmrtd-b861835/mobile/mobile.go:278:		gmrtdReader.AllowBacFallbackOnPaceError()
+gmrtd-b861835/cms/cms.go:1120:		// Fallback: the SignerIdentifier did not select exactly one embedded
+gmrtd-b861835/cms/cms.go:1130:			slog.Warn("[selectCertificate] SignerIdentifier did not match; using the sole embedded certificate (JMRTD-style fallback)",
+gmrtd-b861835/cms/cms.go:1472:// it may optionally attempt a fallback by trying a set of alternative curves.
+gmrtd-b861835/cms/cms.go:1475:// getAlternativeCurvesFn). Callers can disable fallback entirely, restrict the
+gmrtd-b861835/cms/cms.go:1490:// Curve fallback may allow successful decoding under a curve different from the
+gmrtd-b861835/cms/cms.go:1492:// or malicious inputs. Callers SHOULD carefully configure or disable fallback
+gmrtd-b861835/cms/cms.go:1495:func (subPubKeyInfo *SubjectPublicKeyInfo) EcCurveAndPubKeyWithConfig(config *CMSConfig, allowCurveFallback bool) (curve *elliptic.Curve, pubKey *cryptoutils.EcPoint, err error) {
+gmrtd-b861835/cms/cms.go:1508:		if !allowCurveFallback {
+gmrtd-b861835/cms/cms.go:1543:func (subPubKeyInfo *SubjectPublicKeyInfo) EcCurveAndPubKey(allowCurveFallback bool) (curve *elliptic.Curve, pubKey *cryptoutils.EcPoint, err error) {
+gmrtd-b861835/cms/cms.go:1544:	return subPubKeyInfo.EcCurveAndPubKeyWithConfig(NewDefaultCMSConfig(), allowCurveFallback)
+gmrtd-b861835/cms/verify_signature.go:185:	slog.Warn("VerifySignature attempting curve fallback due to out-of-range signature values")
+gmrtd-b861835/cms/verify_signature.go:217:	slog.Warn("VerifySignature curve fallback failed - no alternative curves worked")
+gmrtd-b861835/reader/reader.go:76:// AllowBacFallbackOnPaceError/WithAAChallenge) and serialises ReadDocument, so
+gmrtd-b861835/reader/reader.go:89:	allowBacFallbackOnPaceError bool // permit BAC after a recorded PACE error
+gmrtd-b861835/reader/reader.go:113:// AllowBacFallbackOnPaceError configures the reader to continue to BAC when
+gmrtd-b861835/reader/reader.go:116:func (reader *Reader) AllowBacFallbackOnPaceError() {
+gmrtd-b861835/reader/reader.go:119:	reader.allowBacFallbackOnPaceError = true
+gmrtd-b861835/reader/reader.go:390:	// Opt in via AllowBacFallbackOnPaceError for interoperability cases.
+gmrtd-b861835/reader/reader.go:391:	if reader.allowBacFallbackOnPaceError {
+=== harness gmrtd driver: how the variants set the option
+cmd/gmrtd-read/main.go:15:	"github.com/kazuru-chidumbwe/hushprobe/guard"
+cmd/gmrtd-read/main.go:36:	AllowBacFallback bool `json:"allow_bac_fallback"`
+cmd/gmrtd-read/main.go:37:	Guard            bool `json:"guard"`
+cmd/gmrtd-read/main.go:46:	allowFallback := flag.Bool("allow-bac-fallback", false, "call AllowBacFallbackOnPaceError (gmrtd v1.1.3+)")
+cmd/gmrtd-read/main.go:47:	useGuard := flag.Bool("guard", false, "apply guard.Require after ReadDocument")
+cmd/gmrtd-read/main.go:64:	mechanism := guard.Mechanism(strings.ToUpper(p.Mechanism))
+cmd/gmrtd-read/main.go:66:	case guard.PACE, guard.CA, guard.AA:
+cmd/gmrtd-read/main.go:81:	opts := gmrtdrun.Options{AllowBacFallback: *allowFallback, Guard: *useGuard, RequireAuthentic: *requireAuthentic}
+cmd/gmrtd-read/main.go:93:	if opts.AllowBacFallback {
+cmd/gmrtd-read/main.go:94:		optNames = append(optNames, "allow-bac-fallback")
+cmd/gmrtd-read/main.go:96:	if opts.Guard {
+cmd/gmrtd-read/main.go:97:		optNames = append(optNames, "guard")
+cmd/gmrtd-read/main.go:136:		CallerOptions: callerOptions{AllowBacFallback: opts.AllowBacFallback, Guard: opts.Guard, RequireAuthentic: opts.RequireAuthentic, TrustedChain: *trustedChain},
+cmd/gmrtd-read/main.go:147:func faultPoint(p *profile.Profile, m guard.Mechanism) string {
+cmd/gmrtd-read/main.go:149:	case guard.PACE:
+cmd/gmrtd-read/main.go:157:	case guard.CA:
+cmd/gmrtd-read/main.go:159:	case guard.AA:
+internal/gmrtdcompat/compat_8fea245.go:16:// ErrNoOptIn is returned when a run asks for the BAC-fallback opt-in, which does not
+internal/gmrtdcompat/compat_8fea245.go:17:// exist at this pin (fallback after a PACE error is unconditional here).
+internal/gmrtdcompat/compat_8fea245.go:18:var ErrNoOptIn = errors.New("gmrtd 8fea245 has no BAC-fallback opt-in")
+internal/gmrtdcompat/compat_8fea245.go:25:func NewReader(nfc *iso7816.NfcSession, allowBacFallback bool) (*reader.Reader, error) {
+internal/gmrtdcompat/compat_8fea245.go:26:	if allowBacFallback {
+internal/gmrtdcompat/auth_unsupported.go:17:func NewReaderAuth(nfc *iso7816.NfcSession, allowBacFallback bool, csca []byte, requireAuthentic bool) (*reader.Reader, error) {
+internal/gmrtdcompat/auth_unsupported.go:21:	return NewReader(nfc, allowBacFallback)
+internal/gmrtdcompat/compat_sweep_typed.go:16:// ErrNoOptIn is returned when a run asks for the BAC-fallback opt-in, which this release lacks.
+internal/gmrtdcompat/compat_sweep_typed.go:17:var ErrNoOptIn = errors.New("this gmrtd release has no BAC-fallback opt-in")
+internal/gmrtdcompat/compat_sweep_typed.go:24:func NewReader(nfc *iso7816.NfcSession, allowBacFallback bool) (*reader.Reader, error) {
+internal/gmrtdcompat/compat_sweep_typed.go:25:	if allowBacFallback {
+internal/gmrtdcompat/compat_64bd6ab.go:18:// NewReader returns a gmrtd reader with an empty CSCA pool. allowBacFallback calls
+internal/gmrtdcompat/compat_64bd6ab.go:19:// AllowBacFallbackOnPaceError, the caller opt-in added in v1.1.3.
+internal/gmrtdcompat/compat_64bd6ab.go:20:func NewReader(nfc *iso7816.NfcSession, allowBacFallback bool) (*reader.Reader, error) {
+internal/gmrtdcompat/compat_64bd6ab.go:22:	if allowBacFallback {
+internal/gmrtdcompat/compat_64bd6ab.go:23:		r.AllowBacFallbackOnPaceError()
+internal/gmrtdcompat/compat_sweep_authentic.go:18:// NewReader returns a gmrtd reader with an empty CSCA pool; allowBacFallback uses the opt-in.
+internal/gmrtdcompat/compat_sweep_authentic.go:19:func NewReader(nfc *iso7816.NfcSession, allowBacFallback bool) (*reader.Reader, error) {
+internal/gmrtdcompat/compat_sweep_authentic.go:20:	return NewReaderAuth(nfc, allowBacFallback, nil, false)
+internal/gmrtdcompat/compat_sweep_authentic.go:25:func NewReaderAuth(nfc *iso7816.NfcSession, allowBacFallback bool, csca []byte, requireAuthentic bool) (*reader.Reader, error) {
+internal/gmrtdcompat/compat_sweep_authentic.go:33:	if allowBacFallback {
+internal/gmrtdcompat/compat_sweep_authentic.go:34:		r.AllowBacFallbackOnPaceError()
+internal/gmrtdcompat/compat_sweep_string.go:16:// ErrNoOptIn is returned when a run asks for the BAC-fallback opt-in, which this release lacks.

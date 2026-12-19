@@ -1,0 +1,121 @@
+single runs 1257, scored 1174, surfaced 549
+
+| arm | mechanism | surfaced | names_step | own_call | later_step | transport | panic | sw_whole_read | UNCLASSIFIED |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| gmrtd 0.45.0 default | PACE | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| gmrtd 0.45.0 + guard | AA | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gmrtd 0.45.0 + guard | CA | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gmrtd 0.45.0 + guard | PACE | 44 | 42 | 0 | 2 | 0 | 0 | 0 | 0 |
+| gmrtd 1.1.3 default | PACE | 44 | 44 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gmrtd 1.1.3 opt-in fallback | PACE | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| gmrtd 1.1.3 + guard | AA | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gmrtd 1.1.3 + guard | CA | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gmrtd 1.1.3 + guard | PACE | 44 | 44 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gmrtd 1.3.2 default | PACE | 44 | 44 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gmrtd 1.3.2 opt-in fallback | PACE | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| gmrtd 1.3.2 + guard | AA | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gmrtd 1.3.2 + guard | CA | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
+| gmrtd 1.3.2 + guard | PACE | 44 | 44 | 0 | 0 | 0 | 0 | 0 | 0 |
+| JMRTD 0.8.9 propagate | CA | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
+| JMRTD 0.8.9 propagate | PACE | 44 | 44 | 0 | 0 | 0 | 0 | 0 | 0 |
+| JMRTD 0.8.9 catch-and-continue | CA | 6 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
+| JMRTD 0.8.9 catch-and-continue | PACE | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
+| emrtd-dotnet | PACE | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
+| dmrtd | AA | 25 | 0 | 25 | 0 | 0 | 0 | 0 | 0 |
+| dmrtd | PACE | 44 | 42 | 2 | 0 | 0 | 0 | 0 | 0 |
+| NFCPassportReader | AA | 8 | 0 | 0 | 0 | 0 | 0 | 8 | 0 |
+| NFCPassportReader | PACE | 2 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| passauf (held out) | PACE | 6 | 0 | 0 | 0 | 0 | 6 | 0 | 0 |
+| all | | 549 | 486 | 27 | 16 | 6 | 6 | 8 | 0 |
+
+Not names_step or own_call, by arm and test case:
+  later_step    gmrtd 0.45.0 default | PACE-general-authenticate-transport-abort | [ReadDocument] runSteps error: [runSteps] error: [selectMrtdApplication] Select MRTD AID error: [SelectAid] Do
+  later_step    gmrtd 0.45.0 default | PACE-mse-set-at-transport-abort | [ReadDocument] runSteps error: [runSteps] error: [selectMrtdApplication] Select MRTD AID error: [SelectAid] Do
+  later_step    gmrtd 0.45.0 + guard | PACE-general-authenticate-transport-abort | [ReadDocument] runSteps error: [runSteps] error: [selectMrtdApplication] Select MRTD AID error: [SelectAid] Do
+  later_step    gmrtd 0.45.0 + guard | PACE-mse-set-at-transport-abort | [ReadDocument] runSteps error: [runSteps] error: [selectMrtdApplication] Select MRTD AID error: [SelectAid] Do
+  later_step    gmrtd 1.1.3 opt-in fallback | PACE-general-authenticate-transport-abort | [ReadDocument] runSteps error: [runSteps] error: [selectMrtdApplication] Select MRTD AID error: [SelectAid] Do
+  later_step    gmrtd 1.1.3 opt-in fallback | PACE-mse-set-at-transport-abort | [ReadDocument] runSteps error: [runSteps] error: [selectMrtdApplication] Select MRTD AID error: [SelectAid] Do
+  later_step    gmrtd 1.3.2 opt-in fallback | PACE-general-authenticate-transport-abort | [ReadDocument] runSteps error: [runSteps] error: [selectMrtdApplication] Select MRTD AID error: [SelectAid] Do
+  later_step    gmrtd 1.3.2 opt-in fallback | PACE-mse-set-at-transport-abort | [ReadDocument] runSteps error: [runSteps] error: [selectMrtdApplication] Select MRTD AID error: [SelectAid] Do
+  later_step    JMRTD 0.8.9 catch-and-continue | CA-mse-set-at-6700 | EF.COM: Exception during transmission of wrapped APDU, C=00A4020C02011E (SW = 0x6988: SM DATA OBJECTS INCORREC
+  later_step    JMRTD 0.8.9 catch-and-continue | CA-mse-set-at-6f00 | EF.COM: Exception during transmission of wrapped APDU, C=00A4020C02011E (SW = 0x6988: SM DATA OBJECTS INCORREC
+  later_step    JMRTD 0.8.9 catch-and-continue | CA-mse-set-at-6fff | EF.COM: Exception during transmission of wrapped APDU, C=00A4020C02011E (SW = 0x6988: SM DATA OBJECTS INCORREC
+  later_step    JMRTD 0.8.9 catch-and-continue | PACE-general-authenticate-transport-abort | select applet: chip transport failed: Broken pipe
+  later_step    JMRTD 0.8.9 catch-and-continue | PACE-mse-set-at-transport-abort | select applet: chip transport failed: Broken pipe
+  later_step    JMRTD 0.8.9 catch-and-continue | VSC-ca-mse-set-at-6700 | EF.COM: Exception during transmission of wrapped APDU, C=00A4020C02011E (SW = 0x6988: SM DATA OBJECTS INCORREC
+  later_step    JMRTD 0.8.9 catch-and-continue | VSC-ca-mse-set-at-6f00 | EF.COM: Exception during transmission of wrapped APDU, C=00A4020C02011E (SW = 0x6988: SM DATA OBJECTS INCORREC
+  later_step    JMRTD 0.8.9 catch-and-continue | VSC-ca-mse-set-at-6fff | EF.COM: Exception during transmission of wrapped APDU, C=00A4020C02011E (SW = 0x6988: SM DATA OBJECTS INCORREC
+  transport     emrtd-dotnet | PACE-general-authenticate-timeout | IOException: Unable to read data from the transport connection: Connection timed out.
+  transport     emrtd-dotnet | PACE-general-authenticate-transport-abort | EndOfStreamException: Unable to read beyond the end of the stream.
+  transport     emrtd-dotnet | PACE-mse-set-at-timeout | IOException: Unable to read data from the transport connection: Connection timed out.
+  transport     emrtd-dotnet | PACE-mse-set-at-transport-abort | EndOfStreamException: Unable to read beyond the end of the stream.
+  sw_whole_read NFCPassportReader | AA-internal-authenticate-6982 | ResponseError("Security status not satisfied", 105, 130)
+  sw_whole_read NFCPassportReader | AA-internal-authenticate-6a80 | ResponseError("Incorrect parameters in the data field", 106, 128)
+  sw_whole_read NFCPassportReader | AA-internal-authenticate-6a88 | ResponseError("Referenced data not found", 106, 136)
+  sw_whole_read NFCPassportReader | AA-internal-authenticate-6fff | ResponseError("Unknown error - sw1: 0x6F, sw2 - 0xFF ", 111, 255)
+  transport     NFCPassportReader | PACE-general-authenticate-transport-abort | io("recv")
+  transport     NFCPassportReader | PACE-mse-set-at-transport-abort | io("recv")
+  sw_whole_read NFCPassportReader | VSC-aa-internal-authenticate-6982 | ResponseError("Security status not satisfied", 105, 130)
+  sw_whole_read NFCPassportReader | VSC-aa-internal-authenticate-6a80 | ResponseError("Incorrect parameters in the data field", 106, 128)
+  sw_whole_read NFCPassportReader | VSC-aa-internal-authenticate-6a88 | ResponseError("Referenced data not found", 106, 136)
+  sw_whole_read NFCPassportReader | VSC-aa-internal-authenticate-6fff | ResponseError("Unknown error - sw1: 0x6F, sw2 - 0xFF ", 111, 255)
+  panic         passauf (held out) | PACE-general-authenticate-no-response | panic: The card stopped responding mid-exchange, most likely because it moved out of the reader's field.
+  panic         passauf (held out) | PACE-general-authenticate-timeout | panic: The card stopped responding mid-exchange, most likely because it moved out of the reader's field.
+  panic         passauf (held out) | PACE-general-authenticate-transport-abort | panic: The card stopped responding mid-exchange, most likely because it moved out of the reader's field.
+  panic         passauf (held out) | PACE-mse-set-at-no-response | panic: The card stopped responding mid-exchange, most likely because it moved out of the reader's field.
+  panic         passauf (held out) | PACE-mse-set-at-timeout | panic: The card stopped responding mid-exchange, most likely because it moved out of the reader's field.
+  panic         passauf (held out) | PACE-mse-set-at-transport-abort | panic: The card stopped responding mid-exchange, most likely because it moved out of the reader's field.
+
+Pairwise agreement: 91 arm pairs; 52 change when unattributed surfaced runs are a fourth outcome
+  gmrtd 0.45.0 default vs gmrtd 1.1.3 default: shared 95, same 53 -> 51, kappa 0.05 -> 0.02
+  gmrtd 0.45.0 default vs gmrtd 1.1.3 + guard: shared 96, same 2 -> 0, kappa 0.00 -> 0.00
+  gmrtd 0.45.0 default vs gmrtd 1.3.2 default: shared 94, same 52 -> 50, kappa 0.05 -> 0.02
+  gmrtd 0.45.0 default vs gmrtd 1.3.2 + guard: shared 96, same 2 -> 0, kappa 0.00 -> 0.00
+  gmrtd 0.45.0 default vs JMRTD 0.8.9 propagate: shared 96, same 2 -> 0, kappa 0.01 -> 0.00
+  gmrtd 0.45.0 default vs dmrtd: shared 69, same 2 -> 0, kappa 0.00 -> 0.00
+  gmrtd 0.45.0 + guard vs gmrtd 1.1.3 default: shared 95, same 44 -> 42, kappa 0.00 -> -0.02
+  gmrtd 0.45.0 + guard vs gmrtd 1.1.3 + guard: shared 96, same 96 -> 94, kappa nan -> 0.00
+  gmrtd 0.45.0 + guard vs gmrtd 1.3.2 default: shared 94, same 44 -> 42, kappa 0.00 -> -0.02
+  gmrtd 0.45.0 + guard vs gmrtd 1.3.2 + guard: shared 96, same 96 -> 94, kappa nan -> 0.00
+  gmrtd 0.45.0 + guard vs JMRTD 0.8.9 propagate: shared 96, same 70 -> 68, kappa 0.00 -> -0.02
+  gmrtd 0.45.0 + guard vs JMRTD 0.8.9 catch-and-continue: shared 96, same 8 -> 2, kappa 0.00 -> 0.02
+  gmrtd 0.45.0 + guard vs emrtd-dotnet: shared 42, same 4 -> 2, kappa 0.00 -> 0.04
+  gmrtd 0.45.0 + guard vs dmrtd: shared 69, same 69 -> 67, kappa nan -> 0.00
+  gmrtd 0.45.0 + guard vs NFCPassportReader: shared 64, same 10 -> 2, kappa 0.00 -> 0.03
+  gmrtd 0.45.0 + guard vs passauf (held out): shared 42, same 6 -> 2, kappa 0.00 -> 0.04
+  gmrtd 1.1.3 default vs gmrtd 1.1.3 opt-in fallback: shared 95, same 53 -> 51, kappa 0.05 -> 0.02
+  gmrtd 1.1.3 default vs gmrtd 1.3.2 opt-in fallback: shared 95, same 53 -> 51, kappa 0.05 -> 0.02
+  gmrtd 1.1.3 default vs JMRTD 0.8.9 catch-and-continue: shared 95, same 2 -> 0, kappa -0.02 -> 0.00
+  gmrtd 1.1.3 default vs emrtd-dotnet: shared 42, same 4 -> 0, kappa 0.00 -> 0.00
+  gmrtd 1.1.3 default vs NFCPassportReader: shared 63, same 23 -> 21, kappa -0.20 -> -0.09
+  gmrtd 1.1.3 default vs passauf (held out): shared 42, same 6 -> 0, kappa 0.00 -> 0.00
+  gmrtd 1.1.3 opt-in fallback vs gmrtd 1.1.3 + guard: shared 96, same 2 -> 0, kappa 0.00 -> 0.00
+  gmrtd 1.1.3 opt-in fallback vs gmrtd 1.3.2 default: shared 94, same 52 -> 50, kappa 0.05 -> 0.02
+  gmrtd 1.1.3 opt-in fallback vs gmrtd 1.3.2 + guard: shared 96, same 2 -> 0, kappa 0.00 -> 0.00
+  gmrtd 1.1.3 opt-in fallback vs JMRTD 0.8.9 propagate: shared 96, same 2 -> 0, kappa 0.01 -> 0.00
+  gmrtd 1.1.3 opt-in fallback vs dmrtd: shared 69, same 2 -> 0, kappa 0.00 -> 0.00
+  gmrtd 1.1.3 + guard vs gmrtd 1.3.2 opt-in fallback: shared 96, same 2 -> 0, kappa 0.00 -> 0.00
+  gmrtd 1.1.3 + guard vs JMRTD 0.8.9 catch-and-continue: shared 96, same 8 -> 0, kappa 0.00 -> 0.00
+  gmrtd 1.1.3 + guard vs emrtd-dotnet: shared 42, same 4 -> 0, kappa 0.00 -> 0.00
+  gmrtd 1.1.3 + guard vs NFCPassportReader: shared 64, same 10 -> 0, kappa 0.00 -> 0.00
+  gmrtd 1.1.3 + guard vs passauf (held out): shared 42, same 6 -> 0, kappa 0.00 -> 0.00
+  gmrtd 1.3.2 default vs gmrtd 1.3.2 opt-in fallback: shared 94, same 52 -> 50, kappa 0.05 -> 0.02
+  gmrtd 1.3.2 default vs JMRTD 0.8.9 catch-and-continue: shared 94, same 2 -> 0, kappa -0.02 -> 0.00
+  gmrtd 1.3.2 default vs emrtd-dotnet: shared 42, same 4 -> 0, kappa 0.00 -> 0.00
+  gmrtd 1.3.2 default vs NFCPassportReader: shared 63, same 23 -> 21, kappa -0.20 -> -0.09
+  gmrtd 1.3.2 default vs passauf (held out): shared 42, same 6 -> 0, kappa 0.00 -> 0.00
+  gmrtd 1.3.2 opt-in fallback vs gmrtd 1.3.2 + guard: shared 96, same 2 -> 0, kappa 0.00 -> 0.00
+  gmrtd 1.3.2 opt-in fallback vs JMRTD 0.8.9 propagate: shared 96, same 2 -> 0, kappa 0.01 -> 0.00
+  gmrtd 1.3.2 opt-in fallback vs dmrtd: shared 69, same 2 -> 0, kappa 0.00 -> 0.00
+  gmrtd 1.3.2 + guard vs JMRTD 0.8.9 catch-and-continue: shared 96, same 8 -> 0, kappa 0.00 -> 0.00
+  gmrtd 1.3.2 + guard vs emrtd-dotnet: shared 42, same 4 -> 0, kappa 0.00 -> 0.00
+  gmrtd 1.3.2 + guard vs NFCPassportReader: shared 64, same 10 -> 0, kappa 0.00 -> 0.00
+  gmrtd 1.3.2 + guard vs passauf (held out): shared 42, same 6 -> 0, kappa 0.00 -> 0.00
+  JMRTD 0.8.9 propagate vs JMRTD 0.8.9 catch-and-continue: shared 96, same 34 -> 26, kappa 0.07 -> 0.03
+  JMRTD 0.8.9 propagate vs emrtd-dotnet: shared 42, same 4 -> 0, kappa 0.00 -> 0.00
+  JMRTD 0.8.9 propagate vs NFCPassportReader: shared 64, same 2 -> 0, kappa -0.07 -> 0.00
+  JMRTD 0.8.9 propagate vs passauf (held out): shared 42, same 6 -> 0, kappa 0.00 -> 0.00
+  JMRTD 0.8.9 catch-and-continue vs dmrtd: shared 69, same 2 -> 0, kappa 0.00 -> 0.00
+  emrtd-dotnet vs dmrtd: shared 42, same 4 -> 0, kappa 0.00 -> 0.00
+  dmrtd vs NFCPassportReader: shared 59, same 10 -> 0, kappa 0.00 -> 0.00
+  dmrtd vs passauf (held out): shared 42, same 6 -> 0, kappa 0.00 -> 0.00

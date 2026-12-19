@@ -1,0 +1,22 @@
+From c3d23ea9c01c23419db717f6c7d8284abb3adeab Mon Sep 17 00:00:00 2001
+From: Seke Kazuru <kazuruuni@gmail.com>
+Date: Sat, 19 Dec 2026 12:53:37 +0200
+Subject: [PATCH 5/5] N10b: note what the session stand-in does not model
+
+---
+ n10b/PREDICTIONS.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/n10b/PREDICTIONS.md b/n10b/PREDICTIONS.md
+index 8f1f17c..bc35743 100644
+--- a/n10b/PREDICTIONS.md
++++ b/n10b/PREDICTIONS.md
+@@ -95,3 +95,5 @@ result at all on the c526b42 and 4541285 rows. Two harness faults, fixed without
+   `readerSession != nil || hushprobeHarnessSession`. The driver sets it under `HUSHPROBE_NFCPR_SESSION_GUARD`.
+   c30b19b and 35a2e4f predate 0921281 and are unchanged. When the 120 s guard fires, the driver now closes the
+   socket, so a stuck read no longer blocks the runs after it.
++- The stand-in does not model a session the system invalidates (tag lost, session time limit), which on a
++  device reports an unexpected error; that concerns only transport cells, which N10b leaves out.
+-- 
+2.51.0.windows.1
+

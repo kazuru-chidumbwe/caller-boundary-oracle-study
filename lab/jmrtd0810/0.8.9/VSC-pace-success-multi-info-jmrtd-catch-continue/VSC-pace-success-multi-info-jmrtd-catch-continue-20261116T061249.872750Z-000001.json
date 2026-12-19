@@ -1,0 +1,115 @@
+{
+  "run_id": "VSC-pace-success-multi-info-jmrtd-catch-continue-20261116T061249.872750Z-000001",
+  "test_case": "VSC-pace-success-multi-info",
+  "library": "jmrtd",
+  "mechanism": "PACE",
+  "condition": "pace_success",
+  "tier": "independent",
+  "variant": "catch-continue",
+  "figure_id": null,
+  "provenance": {
+    "harness_commit": "6db4bbe65d8baab61298f1faa040bcbeb4a953e0",
+    "harness_dirty": false,
+    "jmrtd_version": "0.8.9",
+    "profile_path": "profiles/independent/VSC-pace-success-multi-info.json",
+    "profile_sha256": "efbbfee4c0e3b9efde383e13fd53ff98575d5b97df8f600aa5c82d0eea455adf",
+    "suite_id": "release-0.8.10",
+    "suite_seed": 1,
+    "suite_n": 1,
+    "run_index": 1,
+    "driver": "java/JmrtdRead",
+    "variant": "catch-continue",
+    "caller_options": "integrator\u003dcatch-continue",
+    "captured_at_utc": "2026-11-16T06:12:49.892832303Z"
+  },
+  "outcome": "not_applicable",
+  "observability_score": null,
+  "observability_meaning": "not applicable: injected failure did not fire",
+  "integrator": "catch-continue",
+  "fault_point": "",
+  "observation": {
+    "fired": false,
+    "failed": false,
+    "succeeded": true,
+    "returned_error": false,
+    "status_signal": false
+  },
+  "step_exception": "",
+  "step_err": "",
+  "read_err": "",
+  "bac_success": false,
+  "trace": [
+    {
+      "label": "INS A4",
+      "capdu": "00A4020C02011C",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "00B0000008",
+      "rapdu": "3181B3300D0608049000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "00B00008AE",
+      "rapdu": "007F00070202020201023012060A04007F000702020302020201020201413012060A04007F000702020302020201020201453012060A04007F0007020204020202010202010D301C060904007F000702020302300C060704007F0007010202010D020141301C060904007F000702020302300C060704007F0007010202010D020145302A060804007F0007020206161E687474703A2F2F6273692E62756E642E64652F6369662F6E70612E786D6C9000",
+      "success": true
+    },
+    {
+      "label": "INS 22",
+      "capdu": "0022C1A412800A04007F0007020204020283010184010D",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "label": "INS 86",
+      "capdu": "10860000027C0000",
+      "rapdu": "7C128010A9355CD1B8E4C53B057DF92B6B899D609000",
+      "success": true
+    },
+    {
+      "label": "INS 86",
+      "capdu": "10860000457C438141043E6833CC8AAE55AD9E4D1583C9F0EAD3BC8FAE05E72F6EBB12D3DB7657A5FE5C149A2EDC6CEDD7F5D5AF46E7976ECEB3CD5D676F47CBAEB6DA536905BA7690D300",
+      "rapdu": "7C438241041F72A184B3647831B72B169AF9A445A82DC651D890E8CC3BCAFD7DD1064F025B29F66D430519DCEEB7B9F32AB35BEC899A96E4B31B9B6FC5E8711EB89B73771E9000",
+      "success": true
+    },
+    {
+      "label": "INS 86",
+      "capdu": "10860000457C43834104213B22DFBF0371DF4923DA2EC2A37C576EEEC33BEBC6D23BE450DE04D6BC8C5D0CA923230B9A867521CAA18042CC7814209A6B76544028F6FDA41D22B7A4B5AF00",
+      "rapdu": "7C43844104944FD69FB2A2360342C9047E0A058D02AC259FB98A064B8E064BBD4426FABBD918C2E6162C51EE57461EA0DE2EDAE421443974169FC9B06CCA842799208233029000",
+      "success": true
+    },
+    {
+      "label": "INS 86",
+      "capdu": "008600000C7C0A85088ABFFDD680DB9DBE00",
+      "rapdu": "7C0A8608B86F9B06E81D541F9000",
+      "success": true
+    },
+    {
+      "label": "INS A4",
+      "capdu": "0CA4040C1D8711011A557E4F398CFFF5003513B274BDB87C8E0823918976860DE80500",
+      "rapdu": "990290008E0844223E86C4C82E1B9000",
+      "success": true
+    },
+    {
+      "label": "INS A4",
+      "capdu": "0CA4020C1D871101C26EC86A844A8D6EB001829660B4A7B98E087B40FD6661467BA700",
+      "rapdu": "990290008E0843DF0F70E74A17499000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "0CB000000D9701088E082DF5984FA44A738700",
+      "rapdu": "8711016A8CA31F76962D708D874F3D6474E50D990290008E081B93CEB1032F80249000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "0CB000080D97010D8E0825A689A4A3C4965500",
+      "rapdu": "8711014180F0A683F39A4004B4C8F20379F7E7990290008E08218E5BE9834906479000",
+      "success": true
+    }
+  ]
+}

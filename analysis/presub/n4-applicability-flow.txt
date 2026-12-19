@@ -1,0 +1,23 @@
+| arm | runs | control | faults | scored | further_cmd | ended_before | no_peer_rec | OTHER |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| gmrtd 0.45.0 default | 100 | 4 | 96 | 96 | 0 | 0 | 0 | 0 |
+| gmrtd 0.45.0 + guard | 100 | 4 | 96 | 96 | 0 | 0 | 0 | 0 |
+| gmrtd 1.1.3 default | 100 | 4 | 96 | 95 | 0 | 1 | 0 | 0 |
+| gmrtd 1.1.3 opt-in fallback | 100 | 4 | 96 | 96 | 0 | 0 | 0 | 0 |
+| gmrtd 1.1.3 + guard | 100 | 4 | 96 | 96 | 0 | 0 | 0 | 0 |
+| gmrtd 1.3.2 default | 100 | 4 | 96 | 94 | 0 | 2 | 0 | 0 |
+| gmrtd 1.3.2 opt-in fallback | 100 | 4 | 96 | 96 | 0 | 0 | 0 | 0 |
+| gmrtd 1.3.2 + guard | 100 | 4 | 96 | 96 | 0 | 0 | 0 | 0 |
+| JMRTD 0.8.9 propagate | 100 | 4 | 96 | 96 | 0 | 0 | 0 | 0 |
+| JMRTD 0.8.9 catch-and-continue | 100 | 4 | 96 | 96 | 0 | 0 | 0 | 0 |
+| emrtd-dotnet | 48 | 4 | 44 | 42 | 2 | 0 | 0 | 0 |
+| dmrtd | 74 | 4 | 70 | 69 | 0 | 1 | 0 | 0 |
+| NFCPassportReader | 87 | 4 | 83 | 64 | 19 | 0 | 0 | 0 |
+| passauf (held out) | 48 | 4 | 44 | 42 | 2 | 0 | 0 | 0 |
+| all | 1257 | 56 | 1201 | 1174 | 23 | 4 | 0 | 0 |
+
+Fault cells run on both chips: 356; both applicable 351, same outcome 351, harness only 4, both not applicable 1
+  differ: dmrtd | AA | AA/internal_authenticate | 6300 | surfaced | not_applicable | scored | ended_before
+  differ: gmrtd 1.1.3 default | AA | AA/internal_authenticate | 6E00 | status_only | not_applicable | scored | ended_before
+  differ: gmrtd 1.3.2 default | AA | AA/internal_authenticate | 6C00 | status_only | not_applicable | scored | ended_before
+  differ: gmrtd 1.3.2 default | CA | CA/mse_set_at | 6B00 | status_only | not_applicable | scored | ended_before

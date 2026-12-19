@@ -1,0 +1,69 @@
+go vet ./...
+go test ./...
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/classifier	0.003s
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/chip-serve	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/gmrtd-read	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/guard	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdcompat	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdrun	0.029s
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/output	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/profile	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/provenance	0.035s
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/runid	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/simulator	[no test files]
+go vet -modfile=gomod/gmrtd-8fea245.mod -tags gmrtd_8fea245 ./...
+go test -modfile=gomod/gmrtd-8fea245.mod -tags gmrtd_8fea245 ./...
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/classifier	0.004s
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/chip-serve	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/gmrtd-read	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/guard	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdcompat	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdrun	0.035s
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/output	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/profile	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/provenance	0.011s
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/runid	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/simulator	[no test files]
+go vet -modfile=gomod/gmrtd-b861835.mod -tags gmrtd_b861835 ./...
+go test -modfile=gomod/gmrtd-b861835.mod -tags gmrtd_b861835 ./...
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/classifier	0.002s
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/chip-serve	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/gmrtd-read	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/guard	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdcompat	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdrun	0.031s
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/output	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/profile	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/provenance	0.011s
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/runid	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/simulator	[no test files]
+cd classifier && ../.venv/bin/python3 -m unittest test_schemas test_observability_vectors -v
+test_minimal_manifest_valid (test_schemas.TestSchemas.test_minimal_manifest_valid) ... ok
+test_run_rejects_bad_score (test_schemas.TestSchemas.test_run_rejects_bad_score) ... ok
+test_run_rejects_unknown_outcome (test_schemas.TestSchemas.test_run_rejects_unknown_outcome) ... ok
+test_run_requires_observation (test_schemas.TestSchemas.test_run_requires_observation) ... ok
+test_scored_run_valid (test_schemas.TestSchemas.test_scored_run_valid) ... ok
+test_unscored_run_valid (test_schemas.TestSchemas.test_unscored_run_valid) ... ok
+test_entries_reference_profiles_and_outcomes (test_schemas.TestSuites.test_entries_reference_profiles_and_outcomes) ... ok
+test_not_fired_is_not_surfaced (test_observability_vectors.TestObservabilityVectors.test_not_fired_is_not_surfaced) ... ok
+test_shared_vectors (test_observability_vectors.TestObservabilityVectors.test_shared_vectors) ... ok
+test_total (test_observability_vectors.TestObservabilityVectors.test_total) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.406s
+
+OK
+cd drivers/jmrtd && mvn -q test
+. ../_vendor/dotnet.env && dotnet build drivers/dotnet -c Release -o drivers/dotnet/bin/out -nologo -v q \
+  && dotnet drivers/dotnet/bin/out/EmrtdDotnetRead.dll -check-vectors testdata/observability-vectors.json
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:12.20
+vectors OK
+. ../_vendor/dart.env && cd drivers/dart && dart pub get > /dev/null && mkdir -p build \
+  && dart compile exe bin/dmrtd_read.dart -o build/dmrtd_read > /dev/null \
+  && cd ../.. && drivers/dart/build/dmrtd_read -check-vectors testdata/observability-vectors.json
+vectors OK

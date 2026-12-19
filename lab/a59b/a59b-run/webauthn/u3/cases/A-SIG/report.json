@@ -1,0 +1,8 @@
+{
+  "case": "A-SIG",
+  "ceremony": "authentication",
+  "fault": "A-SIG",
+  "injected": true,
+  "response_sha256": "463856e4ec7e6f4b76bd52e1e08a4bf90f267b4d8307082dcb201e330f931405",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

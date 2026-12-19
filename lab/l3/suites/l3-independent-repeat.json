@@ -1,0 +1,20 @@
+{
+ "suite_id": "l3-independent-repeat",
+ "description": "PACE positive control on the independent chip, 100 runs per library.",
+ "seed": 1,
+ "n": 1,
+ "entries": [
+  {
+   "scenario_id": "VSC-pace-success-emrtd-dotnet-default",
+   "test_case": "VSC-pace-success",
+   "library": "emrtd-dotnet",
+   "variant": "default",
+   "arm": "emrtd-dotnet",
+   "cell": "VSC-PACE-REPEAT",
+   "driver": "dotnet",
+   "profile": "profiles/independent/VSC-pace-success.json",
+   "expect_outcome": "not_applicable",
+   "n": 100
+  }
+ ]
+}

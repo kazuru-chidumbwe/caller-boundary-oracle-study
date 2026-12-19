@@ -1,0 +1,465 @@
+{
+ "reproduced": true,
+ "artifact_problems": {},
+ "reporting_pairs": {
+  "n": 95,
+  "detected": {
+   "cbo": 95,
+   "any_error": 62,
+   "output": 62,
+   "p4": 56,
+   "full": 95,
+   "full_presence": 95
+  }
+ },
+ "distinct_changes": {
+  "n": 45,
+  "detected": {
+   "cbo": 45,
+   "any_error": 32,
+   "output": 32,
+   "p4": 21,
+   "full": 45,
+   "full_presence": 45
+  }
+ },
+ "by_kind": [
+  {
+   "before": "status_only",
+   "after": "surfaced",
+   "direction": "reveals",
+   "pairs": 35,
+   "any_error": 35,
+   "output": 35,
+   "p4": 0,
+   "full": 35,
+   "full_presence": 35
+  },
+  {
+   "before": "status_only",
+   "after": "silent",
+   "direction": "hides",
+   "pairs": 33,
+   "any_error": 0,
+   "output": 0,
+   "p4": 33,
+   "full": 33,
+   "full_presence": 33
+  },
+  {
+   "before": "surfaced",
+   "after": "silent",
+   "direction": "hides",
+   "pairs": 23,
+   "any_error": 23,
+   "output": 23,
+   "p4": 23,
+   "full": 23,
+   "full_presence": 23
+  },
+  {
+   "before": "surfaced",
+   "after": "status_only",
+   "direction": "hides",
+   "pairs": 4,
+   "any_error": 4,
+   "output": 4,
+   "p4": 0,
+   "full": 4,
+   "full_presence": 4
+  }
+ ],
+ "flags_without_reporting_change": {
+  "any_error": {
+   "pairs_flagged_on_delivered_runs_without_cbo_change": 0,
+   "pairs_flagged_on_control_runs": 254,
+   "pairs_flagged_anywhere": 303
+  },
+  "output": {
+   "pairs_flagged_on_delivered_runs_without_cbo_change": 0,
+   "pairs_flagged_on_control_runs": 337,
+   "pairs_flagged_anywhere": 377
+  },
+  "p4": {
+   "pairs_flagged_on_delivered_runs_without_cbo_change": 0,
+   "pairs_flagged_on_control_runs": 338,
+   "pairs_flagged_anywhere": 387
+  },
+  "full": {
+   "pairs_flagged_on_delivered_runs_without_cbo_change": 166,
+   "pairs_flagged_on_control_runs": 365,
+   "pairs_flagged_anywhere": 630
+  },
+  "full_presence": {
+   "pairs_flagged_on_delivered_runs_without_cbo_change": 63,
+   "pairs_flagged_on_control_runs": 363,
+   "pairs_flagged_anywhere": 456
+  }
+ },
+ "cbo_pairs_flagged_anywhere": 461,
+ "mcnemar_vs_cbo_reporting_pairs": {
+  "full": {
+   "cbo_only": 0,
+   "p": 1.0
+  },
+  "full_presence": {
+   "cbo_only": 0,
+   "p": 1.0
+  }
+ },
+ "noise_on_delivered_runs": [
+  {
+   "library": "gmrtd",
+   "operator": "O2",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "pace_err",
+    "read_document_err"
+   ],
+   "fields_presence_changed": [
+    "pace_err"
+   ],
+   "pairs": 20
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O5",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "pace_err",
+    "read_document_err"
+   ],
+   "fields_presence_changed": [
+    "pace_err"
+   ],
+   "pairs": 20
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O5",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "pace_err",
+    "read_document_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 16
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O5",
+   "outcome_unchanged": "status_only",
+   "fields_value_changed": [
+    "pace_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 12
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O2",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "pace_err",
+    "read_document_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 12
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O5",
+   "outcome_unchanged": "status_only",
+   "fields_value_changed": [
+    "active_auth_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 10
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O2",
+   "outcome_unchanged": "status_only",
+   "fields_value_changed": [
+    "pace_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 9
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O5",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "active_auth_err",
+    "guard_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 6
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O2",
+   "outcome_unchanged": "status_only",
+   "fields_value_changed": [
+    "active_auth_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 5
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O2",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "bac_success",
+    "guard_err",
+    "pace_err",
+    "read_document_err"
+   ],
+   "fields_presence_changed": [
+    "bac_success",
+    "guard_err",
+    "pace_err",
+    "read_document_err"
+   ],
+   "pairs": 5
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O5",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "bac_success",
+    "guard_err",
+    "pace_err",
+    "read_document_err"
+   ],
+   "fields_presence_changed": [
+    "bac_success",
+    "guard_err",
+    "pace_err",
+    "read_document_err"
+   ],
+   "pairs": 5
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O1",
+   "outcome_unchanged": "status_only",
+   "fields_value_changed": [
+    "active_auth_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 5
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O5",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "guard_err",
+    "pace_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 4
+  },
+  {
+   "library": "dmrtd",
+   "operator": "O2",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "read_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 4
+  },
+  {
+   "library": "dmrtd",
+   "operator": "O5",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "read_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 4
+  },
+  {
+   "library": "dmrtd",
+   "operator": "O1",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "read_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 4
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O1",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "pace_err",
+    "read_document_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 4
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O2",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "active_auth_err",
+    "guard_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 3
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O2",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "guard_err",
+    "pace_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 3
+  },
+  {
+   "library": "dmrtd",
+   "operator": "O1",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "access_control",
+    "read_err"
+   ],
+   "fields_presence_changed": [
+    "access_control"
+   ],
+   "pairs": 3
+  },
+  {
+   "library": "dmrtd",
+   "operator": "O3",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "access_control",
+    "read_err"
+   ],
+   "fields_presence_changed": [
+    "access_control"
+   ],
+   "pairs": 3
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O5",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "guard_err",
+    "read_document_err"
+   ],
+   "fields_presence_changed": [
+    "guard_err",
+    "read_document_err"
+   ],
+   "pairs": 3
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O1",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "active_auth_err",
+    "guard_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 3
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O1",
+   "outcome_unchanged": "status_only",
+   "fields_value_changed": [
+    "pace_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 3
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O2",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "bac_success",
+    "guard_err",
+    "read_document_err"
+   ],
+   "fields_presence_changed": [
+    "bac_success",
+    "guard_err",
+    "read_document_err"
+   ],
+   "pairs": 2
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O5",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "bac_success",
+    "guard_err",
+    "read_document_err"
+   ],
+   "fields_presence_changed": [
+    "bac_success",
+    "guard_err",
+    "read_document_err"
+   ],
+   "pairs": 2
+  },
+  {
+   "library": "jmrtd",
+   "operator": "O2",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "read_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 1
+  },
+  {
+   "library": "jmrtd",
+   "operator": "O5",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "read_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 1
+  },
+  {
+   "library": "jmrtd",
+   "operator": "O1",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "read_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 1
+  },
+  {
+   "library": "gmrtd",
+   "operator": "O1",
+   "outcome_unchanged": "surfaced",
+   "fields_value_changed": [
+    "guard_err",
+    "pace_err"
+   ],
+   "fields_presence_changed": [],
+   "pairs": 1
+  }
+ ]
+}

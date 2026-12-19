@@ -1,0 +1,79 @@
+{
+  "run_id": "VSC-pace-ga2-6f00-jmrtd-propagate-20261116T061159.623327Z-000001",
+  "test_case": "VSC-pace-ga2-6f00",
+  "library": "jmrtd",
+  "mechanism": "PACE",
+  "condition": "pace_fail_independent",
+  "tier": "independent",
+  "variant": "propagate",
+  "figure_id": null,
+  "provenance": {
+    "harness_commit": "6db4bbe65d8baab61298f1faa040bcbeb4a953e0",
+    "harness_dirty": false,
+    "jmrtd_version": "0.8.9",
+    "profile_path": "profiles/independent/VSC-pace-ga2-6f00.json",
+    "profile_sha256": "fa9c68995d61b1777004139fce2311e270020aa78b6bb592a39b5fc89495c7eb",
+    "suite_id": "release-0.8.10",
+    "suite_seed": 1,
+    "suite_n": 1,
+    "run_index": 1,
+    "driver": "java/JmrtdRead",
+    "variant": "propagate",
+    "caller_options": "integrator\u003dpropagate",
+    "captured_at_utc": "2026-11-16T06:11:59.665660722Z"
+  },
+  "outcome": "surfaced",
+  "observability_score": 2,
+  "observability_meaning": "surfaced: error returned or thrown to the caller",
+  "integrator": "propagate",
+  "fault_point": "PACE/general_authenticate_step2",
+  "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": false
+  },
+  "step_exception": "org.jmrtd.CardServiceProtocolException",
+  "step_err": "PICC side exception in mapping nonce step (SW \u003d 0x6F00: UNKNOWN) (step: 2)",
+  "read_err": "PACE: PICC side exception in mapping nonce step (SW \u003d 0x6F00: UNKNOWN) (step: 2)",
+  "bac_success": false,
+  "trace": [
+    {
+      "label": "INS A4",
+      "capdu": "00A4020C02011C",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "00B0000008",
+      "rapdu": "31143012060A04009000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "00B000080E",
+      "rapdu": "7F0007020204020202010202010D9000",
+      "success": true
+    },
+    {
+      "label": "INS 22",
+      "capdu": "0022C1A412800A04007F0007020204020283010184010D",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "label": "INS 86",
+      "capdu": "10860000027C0000",
+      "rapdu": "7C128010B962A34914D28B2BA21D536AF06DDAB79000",
+      "success": true
+    },
+    {
+      "label": "INS 86",
+      "capdu": "10860000457C438141043EFB8FEE05629417B7A6BDB998522982419D6C5DE061446A6AAFA0D472A4D0B68DAC1B2F452CEDB0960E20F1B58492DFD07D59321C3FD236908D82187CE02D9B00",
+      "rapdu": "6F00",
+      "success": false
+    }
+  ]
+}

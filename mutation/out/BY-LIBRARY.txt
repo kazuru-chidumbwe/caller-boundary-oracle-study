@@ -1,0 +1,67 @@
+== dmrtd: pairs 78
+      56 (not reached)
+      17 no change
+       2 delivery + control
+       2 delivery
+       1 control
+== emrtd-dotnet: pairs 11
+       7 no change
+       2 (not reached)
+       1 control
+       1 delivery + control
+== gmrtd: pairs 1958
+    1154 (not reached)
+     311 no change
+     255 delivery + control
+      95 failure-reporting
+      88 delivery
+      55 control
+== jmrtd: pairs 182
+     146 (not reached)
+      18 no change
+      16 delivery
+       2 delivery + control
+
+## dmrtd, reached pairs, by step and class
+       3 AA no change
+       1 PACE control
+       2 PACE delivery
+       2 PACE delivery + control
+      14 PACE no change
+## dmrtd: delivery-kind runs whose cbo outcome changed (step, reference -> mutant)
+      10 VSC surfaced -> not_applicable
+       6 PACE surfaced -> not_applicable
+## dmrtd: delivered runs (failure delivered before and after), reference cbo outcome
+     224 surfaced
+## dmrtd: delivered runs where only a baseline changed (step, reference, baselines)
+
+## emrtd-dotnet, reached pairs, by step and class
+       1 PACE control
+       1 PACE delivery + control
+       7 PACE no change
+## emrtd-dotnet: delivery-kind runs whose cbo outcome changed (step, reference -> mutant)
+       6 VSC status_only -> not_applicable
+## emrtd-dotnet: delivered runs (failure delivered before and after), reference cbo outcome
+      84 status_only
+      18 surfaced
+## emrtd-dotnet: delivered runs where only a baseline changed (step, reference, baselines)
+
+## jmrtd, reached pairs, by step and class
+       2 AA delivery
+       6 AA no change
+      10 CA delivery
+       4 PACE delivery
+       2 PACE delivery + control
+      12 PACE no change
+## jmrtd: delivery-kind runs whose cbo outcome changed (step, reference -> mutant)
+      30 CA surfaced -> not_applicable
+      10 CA silent -> not_applicable
+       8 AA silent -> not_applicable
+       6 VSC silent -> not_applicable
+       6 VSC surfaced -> not_applicable
+       6 PACE silent -> not_applicable
+       6 PACE surfaced -> not_applicable
+## jmrtd: delivered runs (failure delivered before and after), reference cbo outcome
+     120 silent
+      96 surfaced
+## jmrtd: delivered runs where only a baseline changed (step, reference, baselines)

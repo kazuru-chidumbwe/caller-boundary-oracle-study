@@ -1,0 +1,13 @@
+{
+  "rpId": "rp.cbo.test",
+  "rpName": "CBO test RP",
+  "origin": "https://rp.cbo.test",
+  "challenge": "D4KsnfcYL4zQ-_bagLfcwx7Ne9obn_pjkgd6XYoEZJA",
+  "userId": "Y2JvLXVzZXItMDAwMQ",
+  "userName": "cbo-user",
+  "requireUserVerification": true,
+  "pubKeyCredParams": [
+    -7
+  ],
+  "attestation": "none"
+}

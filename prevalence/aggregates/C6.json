@@ -1,0 +1,105 @@
+{
+ "channel": "C6",
+ "date": "2026-12-13",
+ "queries": [
+  "MBEDTLS_SSL_VERIFY_OPTIONAL language:C",
+  "MBEDTLS_SSL_VERIFY_OPTIONAL language:C++"
+ ],
+ "search_log": [
+  {
+   "query": "MBEDTLS_SSL_VERIFY_OPTIONAL language:C size:0..999",
+   "total": 5,
+   "mode": "stratum-enumerated",
+   "got": 5
+  },
+  {
+   "query": "MBEDTLS_SSL_VERIFY_OPTIONAL language:C size:1000..2999",
+   "total": 8,
+   "mode": "stratum-enumerated",
+   "got": 8
+  },
+  {
+   "query": "MBEDTLS_SSL_VERIFY_OPTIONAL language:C size:3000..5999",
+   "total": 926,
+   "mode": "stratum-enumerated",
+   "got": 1000
+  },
+  {
+   "query": "MBEDTLS_SSL_VERIFY_OPTIONAL language:C size:6000..9999",
+   "total": 1612,
+   "mode": "stratum-random-page",
+   "page": 6,
+   "got": 100
+  },
+  {
+   "query": "MBEDTLS_SSL_VERIFY_OPTIONAL language:C size:10000..19999",
+   "total": 2228,
+   "mode": "stratum-random-page",
+   "page": 5,
+   "got": 100
+  },
+  {
+   "query": "MBEDTLS_SSL_VERIFY_OPTIONAL language:C size:20000..39999",
+   "total": 3268,
+   "mode": "stratum-random-page",
+   "page": 9,
+   "got": 100
+  },
+  {
+   "query": "MBEDTLS_SSL_VERIFY_OPTIONAL language:C size:40000..79999",
+   "total": 2116,
+   "mode": "stratum-random-page",
+   "page": 7,
+   "got": 100
+  },
+  {
+   "query": "MBEDTLS_SSL_VERIFY_OPTIONAL language:C size:80000..159999",
+   "total": 5248,
+   "mode": "stratum-random-page",
+   "page": 10,
+   "got": 100
+  },
+  {
+   "query": "MBEDTLS_SSL_VERIFY_OPTIONAL language:C size:160000..384000",
+   "total": 4504,
+   "mode": "stratum-random-page",
+   "page": 9,
+   "got": 100
+  },
+  {
+   "query": "MBEDTLS_SSL_VERIFY_OPTIONAL language:C++",
+   "total": 483,
+   "mode": "enumerated",
+   "got": 482
+  }
+ ],
+ "hits": 2095,
+ "unique_files": 2095,
+ "excluded": {
+  "self": 1,
+  "test": 44,
+  "vendor": 75,
+  "own": 545,
+  "nofilter": 937,
+  "fetchfail": 2,
+  "neg": 0,
+  "copy": 1
+ },
+ "population_repos": 426,
+ "sampled_repos": 200,
+ "sampled": true,
+ "r_file": 122,
+ "r_file_pct": 61.0,
+ "r_file_wilson95": [
+  0.5409,
+  0.6749
+ ],
+ "r_repo": 137,
+ "r_repo_pct": 68.5,
+ "r_repo_wilson95": [
+  0.6177,
+  0.7454
+ ],
+ "non_example_repos": 186,
+ "r_repo_non_example": 125
+}

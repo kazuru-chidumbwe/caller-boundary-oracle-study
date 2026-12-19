@@ -1,0 +1,613 @@
+{
+  "artifact_version": 1,
+  "provenance_version": 1,
+  "run_schema_version": 1,
+  "suite": "ios-n10b-c30b19b",
+  "commit": "c3d23ea9c01c23419db717f6c7d8284abb3adeab",
+  "harness_dirty": false,
+  "suite_seed": 1,
+  "generated_at": "2026-12-19T11:04:22Z",
+  "methodology_note": "Each profile is run suite_n times (default 1). A cell's finding threshold (95% of its scored runs in one outcome) applies only to cells with at least two scored runs; single-run cells are reported with the threshold marked not applicable.",
+  "pipeline": {},
+  "per_run": [
+    {
+      "run_id": "CTRL-bac-only-nfcpassportreader-default-20261219T110215Z-000027",
+      "path": "CTRL-bac-only-nfcpassportreader-default-20261219T110215Z-000027.json",
+      "sha256": "f06ff20ce9a395d98544a8afb03d0b4e2b25df5241ed9e057703ca55290a868e",
+      "figure_id": "CELL-CTRL-bac-only-nfcpassportreader-default",
+      "scenario_id": "CTRL-bac-only-nfcpassportreader-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-pace-proprietary-params-nfcpassportreader-default-20261219T110215Z-000028",
+      "path": "CTRL-pace-proprietary-params-nfcpassportreader-default-20261219T110215Z-000028.json",
+      "sha256": "67a66680fd2cfbb6d5c17ad7e8292ad3568921e80ab28e5704b62a2f30a7d039",
+      "figure_id": "CELL-CTRL-pace-proprietary-params-nfcpassportreader-default",
+      "scenario_id": "CTRL-pace-proprietary-params-nfcpassportreader-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "PACE-general-authenticate-6300-nfcpassportreader-default-20261219T110215Z-000014",
+      "path": "PACE-general-authenticate-6300-nfcpassportreader-default-20261219T110215Z-000014.json",
+      "sha256": "8d41ae0d014f5da79b9ab1d8ec18582786ff7f29cdecf6349da949fef3afd6ce",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-general-authenticate-6300-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-6700-nfcpassportreader-default-20261219T110215Z-000015",
+      "path": "PACE-general-authenticate-6700-nfcpassportreader-default-20261219T110215Z-000015.json",
+      "sha256": "088409dba46fbbef4808835b58454d4f1c159997971ebc9d337bc5baec4b8f71",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-general-authenticate-6700-nfcpassportreader-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "PACE-general-authenticate-6800-nfcpassportreader-default-20261219T110215Z-000016",
+      "path": "PACE-general-authenticate-6800-nfcpassportreader-default-20261219T110215Z-000016.json",
+      "sha256": "44f345c151ef6594ea8b26cff9aaf52c67b8227d51b0136101a35170b54426c4",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-general-authenticate-6800-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-6900-nfcpassportreader-default-20261219T110215Z-000017",
+      "path": "PACE-general-authenticate-6900-nfcpassportreader-default-20261219T110215Z-000017.json",
+      "sha256": "58c2576e6a74882801161e2ab75c0a5873ea67d6729e753d77fe3ca87a94257b",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-general-authenticate-6900-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-6982-nfcpassportreader-default-20261219T110215Z-000018",
+      "path": "PACE-general-authenticate-6982-nfcpassportreader-default-20261219T110215Z-000018.json",
+      "sha256": "390b6d0d5dff55ed71b4617e5aad54d63f8f94fdca97cc882394e2abaf3144f1",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-general-authenticate-6982-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-6a00-nfcpassportreader-default-20261219T110215Z-000019",
+      "path": "PACE-general-authenticate-6a00-nfcpassportreader-default-20261219T110215Z-000019.json",
+      "sha256": "c4ce8455aef7dc9f4b7e7ae25c9e08533a21e663fa1cab68359dd29a7cf23d63",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-general-authenticate-6a00-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-6a80-nfcpassportreader-default-20261219T110215Z-000020",
+      "path": "PACE-general-authenticate-6a80-nfcpassportreader-default-20261219T110215Z-000020.json",
+      "sha256": "4b70df99b29947d2ce1bff5fd421bbbf2aa6d5a8fb8badfc369d48eeb64e41b3",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-general-authenticate-6a80-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-6a88-nfcpassportreader-default-20261219T110215Z-000021",
+      "path": "PACE-general-authenticate-6a88-nfcpassportreader-default-20261219T110215Z-000021.json",
+      "sha256": "52d5cb42f1160d619d395e1333e0fd95955050be5c416015a8706a0ff12ec150",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-general-authenticate-6a88-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-6b00-nfcpassportreader-default-20261219T110215Z-000022",
+      "path": "PACE-general-authenticate-6b00-nfcpassportreader-default-20261219T110215Z-000022.json",
+      "sha256": "7999e60a9c426af68c12d853b8a45fa1d9bb48afb61d52dc4602a63b2dd6191f",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-general-authenticate-6b00-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-6c00-nfcpassportreader-default-20261219T110215Z-000023",
+      "path": "PACE-general-authenticate-6c00-nfcpassportreader-default-20261219T110215Z-000023.json",
+      "sha256": "3014335eb77367ab0b0ec1a49f9a05b18b387cedb114bfc474496f66d79abbe8",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-general-authenticate-6c00-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-6e00-nfcpassportreader-default-20261219T110215Z-000024",
+      "path": "PACE-general-authenticate-6e00-nfcpassportreader-default-20261219T110215Z-000024.json",
+      "sha256": "6cc74e73f0d442fbe533f3dbc91d671701eacca3ed860ca438827488bd1948d2",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-general-authenticate-6e00-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-6f00-nfcpassportreader-default-20261219T110215Z-000025",
+      "path": "PACE-general-authenticate-6f00-nfcpassportreader-default-20261219T110215Z-000025.json",
+      "sha256": "77ba1d892dea603c18f02f6d0a181f86a7fb55975e5429522ab2963505e686f4",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-general-authenticate-6f00-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-6fff-nfcpassportreader-default-20261219T110215Z-000026",
+      "path": "PACE-general-authenticate-6fff-nfcpassportreader-default-20261219T110215Z-000026.json",
+      "sha256": "0554afe29bd9a7ce508ae780cbb776a06852abb388b407fc0c80ce8827db6f66",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-general-authenticate-6fff-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6300-nfcpassportreader-default-20261219T110215Z-000001",
+      "path": "PACE-mse-set-at-6300-nfcpassportreader-default-20261219T110215Z-000001.json",
+      "sha256": "7814c13015353195630e5c38dfc3ad0caf18ca0b649d6d1058813048b7680a1c",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-mse-set-at-6300-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6700-nfcpassportreader-default-20261219T110215Z-000002",
+      "path": "PACE-mse-set-at-6700-nfcpassportreader-default-20261219T110215Z-000002.json",
+      "sha256": "01704df2cf6bc14c6dd04dc6239d2ace862f3983e2f01c1434485ebd6947c813",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-mse-set-at-6700-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6800-nfcpassportreader-default-20261219T110215Z-000003",
+      "path": "PACE-mse-set-at-6800-nfcpassportreader-default-20261219T110215Z-000003.json",
+      "sha256": "cfdabb813cfa53cc87a37c0637a0bb266ac0c8e369b5ad4934f2db367561597f",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-mse-set-at-6800-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6900-nfcpassportreader-default-20261219T110215Z-000004",
+      "path": "PACE-mse-set-at-6900-nfcpassportreader-default-20261219T110215Z-000004.json",
+      "sha256": "8be401f78e60e340f592c655ecc6871fe6fcf9d5580c58731cb082131b1e6000",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-mse-set-at-6900-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6982-nfcpassportreader-default-20261219T110215Z-000005",
+      "path": "PACE-mse-set-at-6982-nfcpassportreader-default-20261219T110215Z-000005.json",
+      "sha256": "e2ac32247fb3787e6384ef643e5959c911735f0f8c8154493331527bed70a47d",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-mse-set-at-6982-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a00-nfcpassportreader-default-20261219T110215Z-000006",
+      "path": "PACE-mse-set-at-6a00-nfcpassportreader-default-20261219T110215Z-000006.json",
+      "sha256": "a8bf48a9dce6cb42a2e4bfb18e797a7bbb8495ef79577a59e76a9badb4fb616f",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-mse-set-at-6a00-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a80-nfcpassportreader-default-20261219T110215Z-000007",
+      "path": "PACE-mse-set-at-6a80-nfcpassportreader-default-20261219T110215Z-000007.json",
+      "sha256": "0098596eb23788b05d03139dba6972a7ea3022ba6179ebb556a469f135017ae6",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-mse-set-at-6a80-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a88-nfcpassportreader-default-20261219T110215Z-000008",
+      "path": "PACE-mse-set-at-6a88-nfcpassportreader-default-20261219T110215Z-000008.json",
+      "sha256": "079134f8568108d0af919647fb7074c036ecc1cf52c66ad430a6e886caba09e6",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-mse-set-at-6a88-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6b00-nfcpassportreader-default-20261219T110215Z-000009",
+      "path": "PACE-mse-set-at-6b00-nfcpassportreader-default-20261219T110215Z-000009.json",
+      "sha256": "5400cfd540c06911b72ea7600033f078310d229a2bb176265b90cffccd6bf828",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-mse-set-at-6b00-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6c00-nfcpassportreader-default-20261219T110215Z-000010",
+      "path": "PACE-mse-set-at-6c00-nfcpassportreader-default-20261219T110215Z-000010.json",
+      "sha256": "65b3a33cd188e4b50f2d06121ad49a8cb0778e5f21b2bd3e1d463e6bc577938d",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-mse-set-at-6c00-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6e00-nfcpassportreader-default-20261219T110215Z-000011",
+      "path": "PACE-mse-set-at-6e00-nfcpassportreader-default-20261219T110215Z-000011.json",
+      "sha256": "1b8d5894d870a0de43ed3b506bbf8f9e7972b55c36e4b8270d712c010926598b",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-mse-set-at-6e00-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6f00-nfcpassportreader-default-20261219T110215Z-000012",
+      "path": "PACE-mse-set-at-6f00-nfcpassportreader-default-20261219T110215Z-000012.json",
+      "sha256": "5c8dfd97367f22ea0a8a1651123fabb3d91b35203e8c5874d95907c90c2f4218",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-mse-set-at-6f00-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-nfcpassportreader-default-20261219T110215Z-000013",
+      "path": "PACE-mse-set-at-6fff-nfcpassportreader-default-20261219T110215Z-000013.json",
+      "sha256": "4cace6642842349b9381a3f7bc5046095c7bb7f28ebb0f19788486e6e4c9ee46",
+      "figure_id": "CELL-PACE-nfcpassportreader-default",
+      "scenario_id": "PACE-mse-set-at-6fff-nfcpassportreader-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    }
+  ],
+  "entries": {
+    "CELL-CTRL-bac-only-nfcpassportreader-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-bac-only-nfcpassportreader-default",
+        "cell": "CTRL-bac-only",
+        "test_cases": [
+          "CTRL-bac-only"
+        ],
+        "library": "nfcpassportreader",
+        "mechanism": "PACE",
+        "condition": "pace_not_advertised",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-bac-only.json",
+            "sha256": "f0bffe835801e7763ccb00a623485ba71e643b6f0957cb86a8c299b07df417e1"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "ios/NFCPassportReaderOracleTests",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "CTRL-bac-only-nfcpassportreader-default-20261219T110215Z-000027"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-bac-only-nfcpassportreader-default-20261219T110215Z-000027.json"
+      ],
+      "bundle_sha256": "0ead19f21b41184a2a176c7533ebd33bda1043aac1a247c03711f5cc82978f77"
+    },
+    "CELL-CTRL-pace-proprietary-params-nfcpassportreader-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-pace-proprietary-params-nfcpassportreader-default",
+        "cell": "CTRL-pace-proprietary-params",
+        "test_cases": [
+          "CTRL-pace-proprietary-params"
+        ],
+        "library": "nfcpassportreader",
+        "mechanism": "PACE",
+        "condition": "pace_unsupported_locally",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-pace-proprietary-params.json",
+            "sha256": "7d3977d79fdeb22a7e79728f5a18f0ddd626510ea77d2bfb10cc925971216678"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "ios/NFCPassportReaderOracleTests",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00010|",
+            "count": 1,
+            "example_run": "CTRL-pace-proprietary-params-nfcpassportreader-default-20261219T110215Z-000028"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-pace-proprietary-params-nfcpassportreader-default-20261219T110215Z-000028.json"
+      ],
+      "bundle_sha256": "a397cafec22fbb0232beeeaa862445ec2d9335102a4a710e4df189045e6a1018"
+    },
+    "CELL-PACE-nfcpassportreader-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-PACE-nfcpassportreader-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-general-authenticate-6300",
+          "PACE-general-authenticate-6700",
+          "PACE-general-authenticate-6800",
+          "PACE-general-authenticate-6900",
+          "PACE-general-authenticate-6982",
+          "PACE-general-authenticate-6a00",
+          "PACE-general-authenticate-6a80",
+          "PACE-general-authenticate-6a88",
+          "PACE-general-authenticate-6b00",
+          "PACE-general-authenticate-6c00",
+          "PACE-general-authenticate-6e00",
+          "PACE-general-authenticate-6f00",
+          "PACE-general-authenticate-6fff",
+          "PACE-mse-set-at-6300",
+          "PACE-mse-set-at-6700",
+          "PACE-mse-set-at-6800",
+          "PACE-mse-set-at-6900",
+          "PACE-mse-set-at-6982",
+          "PACE-mse-set-at-6a00",
+          "PACE-mse-set-at-6a80",
+          "PACE-mse-set-at-6a88",
+          "PACE-mse-set-at-6b00",
+          "PACE-mse-set-at-6c00",
+          "PACE-mse-set-at-6e00",
+          "PACE-mse-set-at-6f00",
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "nfcpassportreader",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6300.json",
+            "sha256": "bbb131ca76e10584e3fe4648704048d881bd28393a3aa29d8a5b9ef96fa14aa6"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6700.json",
+            "sha256": "97f878c5c8e76e497f4ce1f52a5fa5ae843def22d2f9a2a6e76924e797be0fc8"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6800.json",
+            "sha256": "9f17cbe7e53721b2e3598ca0d56d8d6d23466293387fd0cf88f954bf3e8d26d0"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6900.json",
+            "sha256": "395c5acb6182f022fb6f9b53238499263698b4b076031ce8c66a535122401e72"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6982.json",
+            "sha256": "0c663ad32b0cf55ed9e9add6f783bd546d9a094f0c4d4545d22caed48c9c759a"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6a00.json",
+            "sha256": "658488ddb1b0e3114a771b3c3211798c5b6d10519559f59dda27ab7ddde76949"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6a80.json",
+            "sha256": "c020169ee5aa6b0544c70d0c8f52a9ce8d69c3240796250de75db45407151e91"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6a88.json",
+            "sha256": "963c9a7c8c0314e5fc6f26f492926ba6a8821b49510b2fad9d19508c974b6718"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6b00.json",
+            "sha256": "6d107d7da4f4557f11e6061723740a5ea8b37af121464459faed2dd6ce54c9a5"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6c00.json",
+            "sha256": "b84d1f45641a7deabf084ee69a4c2e0a940feab70aef93cc4696f1f6e8819279"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6e00.json",
+            "sha256": "9389c4721e57583c3768a098659bda07b862126159d666c32ea1e759cc8a32c4"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6f00.json",
+            "sha256": "6f899321fc654d9c343e05058b157955db30f29d164010a389a4908d60e8b9cb"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6fff.json",
+            "sha256": "9acfb232606d99268c201048ab933ee3538e288ddec3f9164b75de9b1aa717d8"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6300.json",
+            "sha256": "b259f24aaaf61031cac7405dd495f42f5d644fb02f900582b49957a0387a1638"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6700.json",
+            "sha256": "e0f136f14998061a017995e4b0a08ea6c3f698cf3bb07fb5fdf27b1329ee9242"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6800.json",
+            "sha256": "b2406ab8262c4d4887ddba44c585ff6265cc328c297a5135982bce54b0986546"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6900.json",
+            "sha256": "3dd3350f61ea8039a6e31c80fbe3df0b64fd3b36621d28cc28e7f1e9cb48295a"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6982.json",
+            "sha256": "d9bcff884628a78a59ab7abfc9548146a6c53618c8ee93f95e2136a3eb2e28f4"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a00.json",
+            "sha256": "0d5891143be59de98849582f9531e693492e57852c088939dd62683fe4d551f3"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a80.json",
+            "sha256": "2cf932196f90cec74948a72a7167c0a2af155923c904c08433d08c1242a79ea0"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a88.json",
+            "sha256": "a6b23960e8a880e1c23a46633ff105bba571c2f5a1edee11bdb303e199e824bc"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6b00.json",
+            "sha256": "ff260fad6a0ad899f420207213da31f1780298d821f87a86f97de3ca7238c3ed"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6c00.json",
+            "sha256": "f8de65990894334a595231a3edc87766ccc05bdcbdc3b7c9b2876ad9ace563c2"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6e00.json",
+            "sha256": "192ffb9b28aba54da9ba1e8c04b85c03e0daef9c1d516ab5a1e60706e0cbb79c"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6f00.json",
+            "sha256": "52704da88e9640b8aadfe59b211d05be7206f4779218ebbd45ce85d843b53651"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "ios/NFCPassportReaderOracleTests",
+        "middleware": null,
+        "suite_n": 26
+      },
+      "observation": {
+        "n": 26,
+        "n_scored": 25,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 25,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|10010|PACE/mse_set_at",
+            "count": 13,
+            "example_run": "PACE-mse-set-at-6300-nfcpassportreader-default-20261219T110215Z-000001"
+          },
+          {
+            "signature": "surfaced|10010|PACE/general_authenticate",
+            "count": 12,
+            "example_run": "PACE-general-authenticate-6300-nfcpassportreader-default-20261219T110215Z-000014"
+          },
+          {
+            "signature": "not_applicable|00010|PACE/general_authenticate",
+            "count": 1,
+            "example_run": "PACE-general-authenticate-6700-nfcpassportreader-default-20261219T110215Z-000015"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "PACE-general-authenticate-6300-nfcpassportreader-default-20261219T110215Z-000014.json",
+        "PACE-general-authenticate-6700-nfcpassportreader-default-20261219T110215Z-000015.json",
+        "PACE-general-authenticate-6800-nfcpassportreader-default-20261219T110215Z-000016.json",
+        "PACE-general-authenticate-6900-nfcpassportreader-default-20261219T110215Z-000017.json",
+        "PACE-general-authenticate-6982-nfcpassportreader-default-20261219T110215Z-000018.json",
+        "PACE-general-authenticate-6a00-nfcpassportreader-default-20261219T110215Z-000019.json",
+        "PACE-general-authenticate-6a80-nfcpassportreader-default-20261219T110215Z-000020.json",
+        "PACE-general-authenticate-6a88-nfcpassportreader-default-20261219T110215Z-000021.json",
+        "PACE-general-authenticate-6b00-nfcpassportreader-default-20261219T110215Z-000022.json",
+        "PACE-general-authenticate-6c00-nfcpassportreader-default-20261219T110215Z-000023.json",
+        "PACE-general-authenticate-6e00-nfcpassportreader-default-20261219T110215Z-000024.json",
+        "PACE-general-authenticate-6f00-nfcpassportreader-default-20261219T110215Z-000025.json",
+        "PACE-general-authenticate-6fff-nfcpassportreader-default-20261219T110215Z-000026.json",
+        "PACE-mse-set-at-6300-nfcpassportreader-default-20261219T110215Z-000001.json",
+        "PACE-mse-set-at-6700-nfcpassportreader-default-20261219T110215Z-000002.json",
+        "PACE-mse-set-at-6800-nfcpassportreader-default-20261219T110215Z-000003.json",
+        "PACE-mse-set-at-6900-nfcpassportreader-default-20261219T110215Z-000004.json",
+        "PACE-mse-set-at-6982-nfcpassportreader-default-20261219T110215Z-000005.json",
+        "PACE-mse-set-at-6a00-nfcpassportreader-default-20261219T110215Z-000006.json",
+        "PACE-mse-set-at-6a80-nfcpassportreader-default-20261219T110215Z-000007.json",
+        "PACE-mse-set-at-6a88-nfcpassportreader-default-20261219T110215Z-000008.json",
+        "PACE-mse-set-at-6b00-nfcpassportreader-default-20261219T110215Z-000009.json",
+        "PACE-mse-set-at-6c00-nfcpassportreader-default-20261219T110215Z-000010.json",
+        "PACE-mse-set-at-6e00-nfcpassportreader-default-20261219T110215Z-000011.json",
+        "PACE-mse-set-at-6f00-nfcpassportreader-default-20261219T110215Z-000012.json",
+        "PACE-mse-set-at-6fff-nfcpassportreader-default-20261219T110215Z-000013.json"
+      ],
+      "bundle_sha256": "78e33fe2140d131a98f468d5db0b04e8a011cbd97a74eac2b1303f2256811ffe"
+    }
+  },
+  "environment": {
+    "python": "3.15.3",
+    "go": "go version go1.26.12 darwin/arm64",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS"
+  }
+}

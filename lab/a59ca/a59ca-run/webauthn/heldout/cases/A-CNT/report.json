@@ -1,0 +1,8 @@
+{
+  "case": "A-CNT",
+  "ceremony": "authentication",
+  "fault": "A-CNT",
+  "injected": true,
+  "response_sha256": "ae8fa40dbc084692c60f5705d3901d68f2d7eff5be9ca1860a287e5058134c91",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

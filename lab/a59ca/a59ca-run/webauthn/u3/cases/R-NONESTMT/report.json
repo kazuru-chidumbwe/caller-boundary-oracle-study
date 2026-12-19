@@ -1,0 +1,8 @@
+{
+  "case": "R-NONESTMT",
+  "ceremony": "registration",
+  "fault": "R-NONESTMT",
+  "injected": true,
+  "response_sha256": "d68377cf55bcf051e4f93c6c306b4a6efb5abf16258d7885a0a0be218729558c",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

@@ -1,0 +1,8 @@
+{
+  "case": "A-XORIG",
+  "ceremony": "authentication",
+  "fault": "A-XORIG",
+  "injected": true,
+  "response_sha256": "010065bf1fecf0b54ba4d6fcd504cecc7d20390c2195307a4d66cd1c836d384b",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

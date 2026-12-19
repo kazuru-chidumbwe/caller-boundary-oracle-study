@@ -1,0 +1,8 @@
+{
+  "case": "A-UP",
+  "ceremony": "authentication",
+  "fault": "A-UP",
+  "injected": true,
+  "response_sha256": "a3fd57ec14fd18ad5bb5cf3e13d51a3d24a7a0eef48f645c159374ff95a7fd34",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

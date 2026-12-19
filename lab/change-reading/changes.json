@@ -1,0 +1,3107 @@
+{
+ "pairs_scored": 2229,
+ "reporting_pairs": 95,
+ "distinct_changes": 45,
+ "changes": [
+  {
+   "site": "M1-0027",
+   "operator": "O2",
+   "role": "gmrtd-allow-fallback",
+   "library": "gmrtd",
+   "seen_by": [
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0027-64bd6ab-O2",
+     "file": "chipauth/chip_auth.go",
+     "line": 90,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0027-b861835-O2",
+     "file": "chipauth/chip_auth.go",
+     "line": 90,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "CA"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "CA-mse-set-at-6300-gmrtd-64bd6ab-allow-fallback",
+    "before": "status_only",
+    "after": "silent",
+    "seen_by": [
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "/12/14 23:55:06 INFO Reading DG DG=14\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": true,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "\n2026/12/14 23:55:52 INFO Reading DG DG=14\n2026/12/14 23:55:52 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:52 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-allow-fallback gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0027",
+   "operator": "O2",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0027-64bd6ab-O2",
+     "file": "chipauth/chip_auth.go",
+     "line": 90,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0027-8fea245-O2",
+     "file": "chipauth/chip_auth.go",
+     "line": 90,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0027-b861835-O2",
+     "file": "chipauth/chip_auth.go",
+     "line": 90,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "CA"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "CA-mse-set-at-6300-gmrtd-64bd6ab-default",
+    "before": "status_only",
+    "after": "silent",
+    "seen_by": [
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "=2\n2026/12/14 23:55:06 INFO Reading DG DG=14\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-default gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": true,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "DG DG=2\n2026/12/14 23:55:52 INFO Reading DG DG=14\n2026/12/14 23:55:52 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:52 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-default gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 3
+  },
+  {
+   "site": "M1-0027",
+   "operator": "O2",
+   "role": "gmrtd-guard",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output",
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0027-64bd6ab-O2",
+     "file": "chipauth/chip_auth.go",
+     "line": 90,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0027-8fea245-O2",
+     "file": "chipauth/chip_auth.go",
+     "line": 90,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0027-b861835-O2",
+     "file": "chipauth/chip_auth.go",
+     "line": 90,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "CA"
+    }
+   ],
+   "transitions": [
+    [
+     "surfaced",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "CA-mse-set-at-6300-gmrtd-64bd6ab-guard",
+    "before": "surfaced",
+    "after": "silent",
+    "seen_by": [
+     "any_error",
+     "output",
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "DG DG=2\n2026/12/14 23:55:06 INFO Reading DG DG=14\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-guard gmrtd 64bd6ab: surfaced\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": true,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "g DG DG=2\n2026/12/14 23:55:52 INFO Reading DG DG=14\n2026/12/14 23:55:52 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:52 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-guard gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 3
+  },
+  {
+   "site": "M1-0027",
+   "operator": "O5",
+   "role": "gmrtd-allow-fallback",
+   "library": "gmrtd",
+   "seen_by": [
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0027-64bd6ab-O5",
+     "file": "chipauth/chip_auth.go",
+     "line": 90,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0027-b861835-O5",
+     "file": "chipauth/chip_auth.go",
+     "line": 90,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "CA-mse-set-at-6300-gmrtd-64bd6ab-allow-fallback",
+    "before": "status_only",
+    "after": "silent",
+    "seen_by": [
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "/12/14 23:55:06 INFO Reading DG DG=14\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": true,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "\n2026/12/14 23:55:54 INFO Reading DG DG=14\n2026/12/14 23:55:54 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:54 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-allow-fallback gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0027",
+   "operator": "O5",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0027-64bd6ab-O5",
+     "file": "chipauth/chip_auth.go",
+     "line": 90,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0027-8fea245-O5",
+     "file": "chipauth/chip_auth.go",
+     "line": 90,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0027-b861835-O5",
+     "file": "chipauth/chip_auth.go",
+     "line": 90,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "CA-mse-set-at-6300-gmrtd-64bd6ab-default",
+    "before": "status_only",
+    "after": "silent",
+    "seen_by": [
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "=2\n2026/12/14 23:55:06 INFO Reading DG DG=14\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-default gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": true,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "DG DG=2\n2026/12/14 23:55:54 INFO Reading DG DG=14\n2026/12/14 23:55:54 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:54 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-default gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 3
+  },
+  {
+   "site": "M1-0027",
+   "operator": "O5",
+   "role": "gmrtd-guard",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output",
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0027-64bd6ab-O5",
+     "file": "chipauth/chip_auth.go",
+     "line": 90,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0027-8fea245-O5",
+     "file": "chipauth/chip_auth.go",
+     "line": 90,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0027-b861835-O5",
+     "file": "chipauth/chip_auth.go",
+     "line": 90,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    }
+   ],
+   "transitions": [
+    [
+     "surfaced",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "CA-mse-set-at-6300-gmrtd-64bd6ab-guard",
+    "before": "surfaced",
+    "after": "silent",
+    "seen_by": [
+     "any_error",
+     "output",
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "DG DG=2\n2026/12/14 23:55:06 INFO Reading DG DG=14\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-guard gmrtd 64bd6ab: surfaced\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": true,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "g DG DG=2\n2026/12/14 23:55:54 INFO Reading DG DG=14\n2026/12/14 23:55:54 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:54 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-guard gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 3
+  },
+  {
+   "site": "M1-0030",
+   "operator": "O2",
+   "role": "gmrtd-allow-fallback",
+   "library": "gmrtd",
+   "seen_by": [
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0030-64bd6ab-O2",
+     "file": "chipauth/chip_auth.go",
+     "line": 168,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0030-b861835-O2",
+     "file": "chipauth/chip_auth.go",
+     "line": 168,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "CA"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "CA-mse-set-at-6300-gmrtd-64bd6ab-allow-fallback",
+    "before": "status_only",
+    "after": "silent",
+    "seen_by": [
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "/12/14 23:55:06 INFO Reading DG DG=14\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": true,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "\n2026/12/14 23:56:02 INFO Reading DG DG=14\n2026/12/14 23:56:02 INFO Chip Authentication (AA/CA)\n2026/12/14 23:56:02 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-allow-fallback gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0030",
+   "operator": "O2",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0030-64bd6ab-O2",
+     "file": "chipauth/chip_auth.go",
+     "line": 168,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0030-8fea245-O2",
+     "file": "chipauth/chip_auth.go",
+     "line": 168,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0030-b861835-O2",
+     "file": "chipauth/chip_auth.go",
+     "line": 168,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "CA"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "CA-mse-set-at-6300-gmrtd-64bd6ab-default",
+    "before": "status_only",
+    "after": "silent",
+    "seen_by": [
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "=2\n2026/12/14 23:55:06 INFO Reading DG DG=14\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-default gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": true,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "DG DG=2\n2026/12/14 23:56:02 INFO Reading DG DG=14\n2026/12/14 23:56:02 INFO Chip Authentication (AA/CA)\n2026/12/14 23:56:02 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-default gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 3
+  },
+  {
+   "site": "M1-0030",
+   "operator": "O2",
+   "role": "gmrtd-guard",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output",
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0030-64bd6ab-O2",
+     "file": "chipauth/chip_auth.go",
+     "line": 168,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0030-8fea245-O2",
+     "file": "chipauth/chip_auth.go",
+     "line": 168,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0030-b861835-O2",
+     "file": "chipauth/chip_auth.go",
+     "line": 168,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "CA"
+    }
+   ],
+   "transitions": [
+    [
+     "surfaced",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "CA-mse-set-at-6300-gmrtd-64bd6ab-guard",
+    "before": "surfaced",
+    "after": "silent",
+    "seen_by": [
+     "any_error",
+     "output",
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "DG DG=2\n2026/12/14 23:55:06 INFO Reading DG DG=14\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-guard gmrtd 64bd6ab: surfaced\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": true,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "g DG DG=2\n2026/12/14 23:56:02 INFO Reading DG DG=14\n2026/12/14 23:56:02 INFO Chip Authentication (AA/CA)\n2026/12/14 23:56:02 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-guard gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 3
+  },
+  {
+   "site": "M1-0030",
+   "operator": "O5",
+   "role": "gmrtd-allow-fallback",
+   "library": "gmrtd",
+   "seen_by": [
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0030-64bd6ab-O5",
+     "file": "chipauth/chip_auth.go",
+     "line": 168,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0030-b861835-O5",
+     "file": "chipauth/chip_auth.go",
+     "line": 168,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "CA-mse-set-at-6300-gmrtd-64bd6ab-allow-fallback",
+    "before": "status_only",
+    "after": "silent",
+    "seen_by": [
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "/12/14 23:55:06 INFO Reading DG DG=14\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": true,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "\n2026/12/14 23:56:03 INFO Reading DG DG=14\n2026/12/14 23:56:03 INFO Chip Authentication (AA/CA)\n2026/12/14 23:56:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-allow-fallback gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0030",
+   "operator": "O5",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0030-64bd6ab-O5",
+     "file": "chipauth/chip_auth.go",
+     "line": 168,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0030-8fea245-O5",
+     "file": "chipauth/chip_auth.go",
+     "line": 168,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0030-b861835-O5",
+     "file": "chipauth/chip_auth.go",
+     "line": 168,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "CA-mse-set-at-6300-gmrtd-64bd6ab-default",
+    "before": "status_only",
+    "after": "silent",
+    "seen_by": [
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "=2\n2026/12/14 23:55:06 INFO Reading DG DG=14\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-default gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": true,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "DG DG=2\n2026/12/14 23:56:03 INFO Reading DG DG=14\n2026/12/14 23:56:03 INFO Chip Authentication (AA/CA)\n2026/12/14 23:56:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-default gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 3
+  },
+  {
+   "site": "M1-0030",
+   "operator": "O5",
+   "role": "gmrtd-guard",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output",
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0030-64bd6ab-O5",
+     "file": "chipauth/chip_auth.go",
+     "line": 168,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0030-8fea245-O5",
+     "file": "chipauth/chip_auth.go",
+     "line": 168,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0030-b861835-O5",
+     "file": "chipauth/chip_auth.go",
+     "line": 168,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    }
+   ],
+   "transitions": [
+    [
+     "surfaced",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "CA-mse-set-at-6300-gmrtd-64bd6ab-guard",
+    "before": "surfaced",
+    "after": "silent",
+    "seen_by": [
+     "any_error",
+     "output",
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "DG DG=2\n2026/12/14 23:55:06 INFO Reading DG DG=14\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-guard gmrtd 64bd6ab: surfaced\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": true,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "g DG DG=2\n2026/12/14 23:56:03 INFO Reading DG DG=14\n2026/12/14 23:56:03 INFO Chip Authentication (AA/CA)\n2026/12/14 23:56:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-guard gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 3
+  },
+  {
+   "site": "M1-0051",
+   "operator": "O2",
+   "role": "gmrtd-allow-fallback",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0051-64bd6ab-O2",
+     "file": "iso7816/nfc_session.go",
+     "line": 155,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "PACE"
+    },
+    {
+     "mutant_id": "M1-0051-b861835-O2",
+     "file": "iso7816/nfc_session.go",
+     "line": 155,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "PACE-general-authenticate-timeout-gmrtd-64bd6ab-allow-fallback",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "7 INFO Reading DG DG=2\n2026/12/14 23:55:07 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-timeout 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/14 23:57:15 INFO Selecting MF\n2026/12/14 23:57:15 INFO Read EF.CardAccess\nPACE-general-authenticate-timeout 64bd6ab-allow-fallback gmrtd 64bd6ab: surfaced\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0051",
+   "operator": "O2",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0051-8fea245-O2",
+     "file": "iso7816/nfc_session.go",
+     "line": 155,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "PACE-general-authenticate-timeout-gmrtd-8fea245-default",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "00:12:05 INFO Reading DG DG=2\n2026/12/15 00:12:05 INFO Chip Authentication (AA/CA)\n2026/12/15 00:12:05 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-timeout 8fea245-default gmrtd 8fea245: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/15 00:13:45 INFO Selecting MF\n2026/12/15 00:13:45 INFO Read EF.CardAccess\nPACE-general-authenticate-timeout 8fea245-default gmrtd 8fea245: surfaced\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 1
+  },
+  {
+   "site": "M1-0051",
+   "operator": "O5",
+   "role": "gmrtd-allow-fallback",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0051-64bd6ab-O5",
+     "file": "iso7816/nfc_session.go",
+     "line": 155,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "PACE"
+    },
+    {
+     "mutant_id": "M1-0051-b861835-O5",
+     "file": "iso7816/nfc_session.go",
+     "line": 155,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "PACE-general-authenticate-timeout-gmrtd-64bd6ab-allow-fallback",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "7 INFO Reading DG DG=2\n2026/12/14 23:55:07 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-timeout 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/14 23:57:21 INFO Selecting MF\n2026/12/14 23:57:21 INFO Read EF.CardAccess\nPACE-general-authenticate-timeout 64bd6ab-allow-fallback gmrtd 64bd6ab: surfaced\n"
+    }
+   },
+   "control_changed_by": [
+    "output",
+    "p4"
+   ],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0051",
+   "operator": "O5",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0051-8fea245-O5",
+     "file": "iso7816/nfc_session.go",
+     "line": 155,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "PACE-general-authenticate-timeout-gmrtd-8fea245-default",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "00:12:05 INFO Reading DG DG=2\n2026/12/15 00:12:05 INFO Chip Authentication (AA/CA)\n2026/12/15 00:12:05 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-timeout 8fea245-default gmrtd 8fea245: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/15 00:13:50 INFO Selecting MF\n2026/12/15 00:13:50 INFO Read EF.CardAccess\nPACE-general-authenticate-timeout 8fea245-default gmrtd 8fea245: surfaced\n"
+    }
+   },
+   "control_changed_by": [
+    "output",
+    "p4"
+   ],
+   "pairs": 1
+  },
+  {
+   "site": "M1-0104",
+   "operator": "O2",
+   "role": "gmrtd-allow-fallback",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0104-64bd6ab-O2",
+     "file": "pace/pace.go",
+     "line": 667,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "PACE"
+    },
+    {
+     "mutant_id": "M1-0104-b861835-O2",
+     "file": "pace/pace.go",
+     "line": 667,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "VSC-pace-ga2-6a80-gmrtd-64bd6ab-allow-fallback",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "26/12/14 23:55:07 INFO Reading DG DG=1\n2026/12/14 23:55:07 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6a80 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/15 00:04:02 INFO Selecting MF\n2026/12/15 00:04:02 INFO Read EF.CardAccess\nVSC-pace-ga2-6a80 64bd6ab-allow-fallback gmrtd 64bd6ab: surfaced\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0104",
+   "operator": "O2",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0104-8fea245-O2",
+     "file": "pace/pace.go",
+     "line": 644,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "VSC-pace-ga2-6a80-gmrtd-8fea245-default",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": ".COM\n2026/12/15 00:12:05 INFO Reading DG DG=1\n2026/12/15 00:12:05 INFO Chip Authentication (AA/CA)\n2026/12/15 00:12:05 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6a80 8fea245-default gmrtd 8fea245: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/15 00:18:52 INFO Selecting MF\n2026/12/15 00:18:52 INFO Read EF.CardAccess\nVSC-pace-ga2-6a80 8fea245-default gmrtd 8fea245: surfaced\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 1
+  },
+  {
+   "site": "M1-0104",
+   "operator": "O5",
+   "role": "gmrtd-allow-fallback",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0104-64bd6ab-O5",
+     "file": "pace/pace.go",
+     "line": 667,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "PACE"
+    },
+    {
+     "mutant_id": "M1-0104-b861835-O5",
+     "file": "pace/pace.go",
+     "line": 667,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "VSC-pace-ga2-6a80-gmrtd-64bd6ab-allow-fallback",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "26/12/14 23:55:07 INFO Reading DG DG=1\n2026/12/14 23:55:07 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6a80 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/15 00:04:10 INFO Selecting MF\n2026/12/15 00:04:10 INFO Read EF.CardAccess\nVSC-pace-ga2-6a80 64bd6ab-allow-fallback gmrtd 64bd6ab: surfaced\n"
+    }
+   },
+   "control_changed_by": [
+    "output",
+    "p4"
+   ],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0104",
+   "operator": "O5",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0104-8fea245-O5",
+     "file": "pace/pace.go",
+     "line": 644,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "VSC-pace-ga2-6a80-gmrtd-8fea245-default",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": ".COM\n2026/12/15 00:12:05 INFO Reading DG DG=1\n2026/12/15 00:12:05 INFO Chip Authentication (AA/CA)\n2026/12/15 00:12:05 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6a80 8fea245-default gmrtd 8fea245: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/15 00:18:58 INFO Selecting MF\n2026/12/15 00:18:58 INFO Read EF.CardAccess\nVSC-pace-ga2-6a80 8fea245-default gmrtd 8fea245: surfaced\n"
+    }
+   },
+   "control_changed_by": [
+    "output",
+    "p4"
+   ],
+   "pairs": 1
+  },
+  {
+   "site": "M1-0105",
+   "operator": "O2",
+   "role": "gmrtd-allow-fallback",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0105-64bd6ab-O2",
+     "file": "pace/pace.go",
+     "line": 677,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "PACE"
+    },
+    {
+     "mutant_id": "M1-0105-b861835-O2",
+     "file": "pace/pace.go",
+     "line": 677,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "VSC-pace-ga3-6a80-gmrtd-64bd6ab-allow-fallback",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "26/12/14 23:55:08 INFO Reading DG DG=1\n2026/12/14 23:55:08 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:08 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga3-6a80 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/15 00:04:22 INFO Selecting MF\n2026/12/15 00:04:22 INFO Read EF.CardAccess\nVSC-pace-ga3-6a80 64bd6ab-allow-fallback gmrtd 64bd6ab: surfaced\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0105",
+   "operator": "O2",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0105-8fea245-O2",
+     "file": "pace/pace.go",
+     "line": 654,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "VSC-pace-ga3-6a80-gmrtd-8fea245-default",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": ".COM\n2026/12/15 00:12:06 INFO Reading DG DG=1\n2026/12/15 00:12:06 INFO Chip Authentication (AA/CA)\n2026/12/15 00:12:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga3-6a80 8fea245-default gmrtd 8fea245: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/15 00:19:06 INFO Selecting MF\n2026/12/15 00:19:06 INFO Read EF.CardAccess\nVSC-pace-ga3-6a80 8fea245-default gmrtd 8fea245: surfaced\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 1
+  },
+  {
+   "site": "M1-0105",
+   "operator": "O5",
+   "role": "gmrtd-allow-fallback",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0105-64bd6ab-O5",
+     "file": "pace/pace.go",
+     "line": 677,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "PACE"
+    },
+    {
+     "mutant_id": "M1-0105-b861835-O5",
+     "file": "pace/pace.go",
+     "line": 677,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "VSC-pace-ga3-6a80-gmrtd-64bd6ab-allow-fallback",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "26/12/14 23:55:08 INFO Reading DG DG=1\n2026/12/14 23:55:08 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:08 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga3-6a80 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/15 00:04:29 INFO Selecting MF\n2026/12/15 00:04:29 INFO Read EF.CardAccess\nVSC-pace-ga3-6a80 64bd6ab-allow-fallback gmrtd 64bd6ab: surfaced\n"
+    }
+   },
+   "control_changed_by": [
+    "output",
+    "p4"
+   ],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0105",
+   "operator": "O5",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0105-8fea245-O5",
+     "file": "pace/pace.go",
+     "line": 654,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "VSC-pace-ga3-6a80-gmrtd-8fea245-default",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": ".COM\n2026/12/15 00:12:06 INFO Reading DG DG=1\n2026/12/15 00:12:06 INFO Chip Authentication (AA/CA)\n2026/12/15 00:12:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga3-6a80 8fea245-default gmrtd 8fea245: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/15 00:19:11 INFO Selecting MF\n2026/12/15 00:19:11 INFO Read EF.CardAccess\nVSC-pace-ga3-6a80 8fea245-default gmrtd 8fea245: surfaced\n"
+    }
+   },
+   "control_changed_by": [
+    "output",
+    "p4"
+   ],
+   "pairs": 1
+  },
+  {
+   "site": "M1-0106",
+   "operator": "O2",
+   "role": "gmrtd-allow-fallback",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0106-64bd6ab-O2",
+     "file": "pace/pace.go",
+     "line": 683,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "PACE"
+    },
+    {
+     "mutant_id": "M1-0106-b861835-O2",
+     "file": "pace/pace.go",
+     "line": 683,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "VSC-pace-ga4-6300-gmrtd-64bd6ab-allow-fallback",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "26/12/14 23:55:08 INFO Reading DG DG=1\n2026/12/14 23:55:08 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:08 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6300 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/15 00:04:39 INFO Selecting MF\n2026/12/15 00:04:39 INFO Read EF.CardAccess\nVSC-pace-ga4-6300 64bd6ab-allow-fallback gmrtd 64bd6ab: surfaced\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0106",
+   "operator": "O2",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0106-8fea245-O2",
+     "file": "pace/pace.go",
+     "line": 660,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "VSC-pace-ga4-6300-gmrtd-8fea245-default",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": ".COM\n2026/12/15 00:12:06 INFO Reading DG DG=1\n2026/12/15 00:12:06 INFO Chip Authentication (AA/CA)\n2026/12/15 00:12:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6300 8fea245-default gmrtd 8fea245: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/15 00:19:18 INFO Selecting MF\n2026/12/15 00:19:18 INFO Read EF.CardAccess\nVSC-pace-ga4-6300 8fea245-default gmrtd 8fea245: surfaced\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 1
+  },
+  {
+   "site": "M1-0106",
+   "operator": "O5",
+   "role": "gmrtd-allow-fallback",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0106-64bd6ab-O5",
+     "file": "pace/pace.go",
+     "line": 683,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "PACE"
+    },
+    {
+     "mutant_id": "M1-0106-b861835-O5",
+     "file": "pace/pace.go",
+     "line": 683,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "VSC-pace-ga4-6300-gmrtd-64bd6ab-allow-fallback",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "26/12/14 23:55:08 INFO Reading DG DG=1\n2026/12/14 23:55:08 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:08 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6300 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/15 00:04:48 INFO Selecting MF\n2026/12/15 00:04:48 INFO Read EF.CardAccess\nVSC-pace-ga4-6300 64bd6ab-allow-fallback gmrtd 64bd6ab: surfaced\n"
+    }
+   },
+   "control_changed_by": [
+    "p4"
+   ],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0106",
+   "operator": "O5",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0106-8fea245-O5",
+     "file": "pace/pace.go",
+     "line": 660,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "VSC-pace-ga4-6300-gmrtd-8fea245-default",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": ".COM\n2026/12/15 00:12:06 INFO Reading DG DG=1\n2026/12/15 00:12:06 INFO Chip Authentication (AA/CA)\n2026/12/15 00:12:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga4-6300 8fea245-default gmrtd 8fea245: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/15 00:19:25 INFO Selecting MF\n2026/12/15 00:19:25 INFO Read EF.CardAccess\nVSC-pace-ga4-6300 8fea245-default gmrtd 8fea245: surfaced\n"
+    }
+   },
+   "control_changed_by": [
+    "p4"
+   ],
+   "pairs": 1
+  },
+  {
+   "site": "M1-0113",
+   "operator": "O2",
+   "role": "gmrtd-allow-fallback",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0113-64bd6ab-O2",
+     "file": "pace/pace.go",
+     "line": 769,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "PACE"
+    },
+    {
+     "mutant_id": "M1-0113-b861835-O2",
+     "file": "pace/pace.go",
+     "line": 769,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "VSC-pace-ga2-6a80-gmrtd-64bd6ab-allow-fallback",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "26/12/14 23:55:07 INFO Reading DG DG=1\n2026/12/14 23:55:07 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6a80 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/15 00:06:12 INFO Selecting MF\n2026/12/15 00:06:12 INFO Read EF.CardAccess\nVSC-pace-ga2-6a80 64bd6ab-allow-fallback gmrtd 64bd6ab: surfaced\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0113",
+   "operator": "O2",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0113-8fea245-O2",
+     "file": "pace/pace.go",
+     "line": 746,
+     "original": "err != nil",
+     "replacement": "false && (err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "VSC-pace-ga2-6a80-gmrtd-8fea245-default",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": ".COM\n2026/12/15 00:12:05 INFO Reading DG DG=1\n2026/12/15 00:12:05 INFO Chip Authentication (AA/CA)\n2026/12/15 00:12:05 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6a80 8fea245-default gmrtd 8fea245: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/15 00:20:29 INFO Selecting MF\n2026/12/15 00:20:29 INFO Read EF.CardAccess\nVSC-pace-ga2-6a80 8fea245-default gmrtd 8fea245: surfaced\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 1
+  },
+  {
+   "site": "M1-0113",
+   "operator": "O5",
+   "role": "gmrtd-allow-fallback",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0113-64bd6ab-O5",
+     "file": "pace/pace.go",
+     "line": 769,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "PACE"
+    },
+    {
+     "mutant_id": "M1-0113-b861835-O5",
+     "file": "pace/pace.go",
+     "line": 769,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "VSC-pace-ga2-6a80-gmrtd-64bd6ab-allow-fallback",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "26/12/14 23:55:07 INFO Reading DG DG=1\n2026/12/14 23:55:07 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6a80 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/15 00:06:24 INFO Selecting MF\n2026/12/15 00:06:24 INFO Read EF.CardAccess\nVSC-pace-ga2-6a80 64bd6ab-allow-fallback gmrtd 64bd6ab: surfaced\n"
+    }
+   },
+   "control_changed_by": [
+    "p4"
+   ],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0113",
+   "operator": "O5",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0113-8fea245-O5",
+     "file": "pace/pace.go",
+     "line": 746,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "VSC-pace-ga2-6a80-gmrtd-8fea245-default",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": ".COM\n2026/12/15 00:12:05 INFO Reading DG DG=1\n2026/12/15 00:12:05 INFO Chip Authentication (AA/CA)\n2026/12/15 00:12:05 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nVSC-pace-ga2-6a80 8fea245-default gmrtd 8fea245: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "2026/12/15 00:20:38 INFO Selecting MF\n2026/12/15 00:20:38 INFO Read EF.CardAccess\nVSC-pace-ga2-6a80 8fea245-default gmrtd 8fea245: surfaced\n"
+    }
+   },
+   "control_changed_by": [
+    "p4"
+   ],
+   "pairs": 1
+  },
+  {
+   "site": "M1-0487",
+   "operator": "O5",
+   "role": "gmrtd-allow-fallback",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0487-64bd6ab-O5",
+     "file": "reader/reader.go",
+     "line": 205,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0487-b861835-O5",
+     "file": "reader/reader.go",
+     "line": 205,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "CA-mse-set-at-6300-gmrtd-64bd6ab-allow-fallback",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "/12/14 23:55:06 INFO Reading DG DG=14\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "6/12/15 00:07:43 INFO Reading DG DG=1\n2026/12/15 00:07:43 INFO Reading DG DG=2\n2026/12/15 00:07:43 INFO Reading DG DG=14\n2026/12/15 00:07:43 INFO Chip Authentication (AA/CA)\nCA-mse-set-at-6300 64bd6ab-allow-fallback gmrtd 64bd6ab: surfaced\n"
+    }
+   },
+   "control_changed_by": [
+    "any_error",
+    "output",
+    "p4"
+   ],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0487",
+   "operator": "O5",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0487-64bd6ab-O5",
+     "file": "reader/reader.go",
+     "line": 205,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0487-8fea245-O5",
+     "file": "reader/reader.go",
+     "line": 177,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0487-b861835-O5",
+     "file": "reader/reader.go",
+     "line": 205,
+     "original": "err != nil",
+     "replacement": "!(err != nil)",
+     "step": "CA"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "surfaced"
+    ]
+   ],
+   "example": {
+    "scenario": "CA-mse-set-at-6300-gmrtd-64bd6ab-default",
+    "before": "status_only",
+    "after": "surfaced",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "=2\n2026/12/14 23:55:06 INFO Reading DG DG=14\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-default gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "COM\n2026/12/15 00:07:43 INFO Reading DG DG=1\n2026/12/15 00:07:43 INFO Reading DG DG=2\n2026/12/15 00:07:43 INFO Reading DG DG=14\n2026/12/15 00:07:43 INFO Chip Authentication (AA/CA)\nCA-mse-set-at-6300 64bd6ab-default gmrtd 64bd6ab: surfaced\n"
+    }
+   },
+   "control_changed_by": [
+    "any_error",
+    "output",
+    "p4"
+   ],
+   "pairs": 3
+  },
+  {
+   "site": "M1-0529",
+   "operator": "O4",
+   "role": "gmrtd-allow-fallback",
+   "library": "gmrtd",
+   "seen_by": [
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0529-64bd6ab-O4",
+     "file": "reader/reader.go",
+     "line": 385,
+     "original": "state.docEx.Session.PaceErr",
+     "replacement": "_",
+     "step": "PACE"
+    },
+    {
+     "mutant_id": "M1-0529-b861835-O4",
+     "file": "reader/reader.go",
+     "line": 385,
+     "original": "state.docEx.Session.PaceErr",
+     "replacement": "_",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "PACE-general-authenticate-6a80-gmrtd-64bd6ab-allow-fallback",
+    "before": "status_only",
+    "after": "silent",
+    "seen_by": [
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "5:07 INFO Reading DG DG=2\n2026/12/14 23:55:07 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-6a80 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": " 00:08:07 INFO Reading DG DG=2\n2026/12/15 00:08:07 INFO Chip Authentication (AA/CA)\n2026/12/15 00:08:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-6a80 64bd6ab-allow-fallback gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [
+    "p4"
+   ],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0529",
+   "operator": "O4",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output",
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0529-64bd6ab-O4",
+     "file": "reader/reader.go",
+     "line": 385,
+     "original": "state.docEx.Session.PaceErr",
+     "replacement": "_",
+     "step": "PACE"
+    },
+    {
+     "mutant_id": "M1-0529-8fea245-O4",
+     "file": "reader/reader.go",
+     "line": 349,
+     "original": "state.docEx.Session.PaceErr",
+     "replacement": "_",
+     "step": "PACE"
+    },
+    {
+     "mutant_id": "M1-0529-b861835-O4",
+     "file": "reader/reader.go",
+     "line": 385,
+     "original": "state.docEx.Session.PaceErr",
+     "replacement": "_",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "silent"
+    ],
+    [
+     "surfaced",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "PACE-general-authenticate-6a80-gmrtd-64bd6ab-default",
+    "before": "surfaced",
+    "after": "silent",
+    "seen_by": [
+     "any_error",
+     "output",
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "2026/12/14 23:55:07 INFO Selecting MF\n2026/12/14 23:55:07 INFO Read EF.CardAccess\nPACE-general-authenticate-6a80 64bd6ab-default gmrtd 64bd6ab: surfaced\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "6/12/15 00:08:07 INFO Reading DG DG=2\n2026/12/15 00:08:07 INFO Chip Authentication (AA/CA)\n2026/12/15 00:08:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-6a80 64bd6ab-default gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [
+    "any_error",
+    "output",
+    "p4"
+   ],
+   "pairs": 3
+  },
+  {
+   "site": "M1-0529",
+   "operator": "O4",
+   "role": "gmrtd-guard",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output",
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0529-64bd6ab-O4",
+     "file": "reader/reader.go",
+     "line": 385,
+     "original": "state.docEx.Session.PaceErr",
+     "replacement": "_",
+     "step": "PACE"
+    },
+    {
+     "mutant_id": "M1-0529-8fea245-O4",
+     "file": "reader/reader.go",
+     "line": 349,
+     "original": "state.docEx.Session.PaceErr",
+     "replacement": "_",
+     "step": "PACE"
+    },
+    {
+     "mutant_id": "M1-0529-b861835-O4",
+     "file": "reader/reader.go",
+     "line": 385,
+     "original": "state.docEx.Session.PaceErr",
+     "replacement": "_",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "surfaced",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "PACE-general-authenticate-6a80-gmrtd-64bd6ab-guard",
+    "before": "surfaced",
+    "after": "silent",
+    "seen_by": [
+     "any_error",
+     "output",
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "2026/12/14 23:55:07 INFO Selecting MF\n2026/12/14 23:55:07 INFO Read EF.CardAccess\nPACE-general-authenticate-6a80 64bd6ab-guard gmrtd 64bd6ab: surfaced\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "026/12/15 00:08:07 INFO Reading DG DG=2\n2026/12/15 00:08:07 INFO Chip Authentication (AA/CA)\n2026/12/15 00:08:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-6a80 64bd6ab-guard gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [
+    "any_error",
+    "output",
+    "p4"
+   ],
+   "pairs": 3
+  },
+  {
+   "site": "M1-0531",
+   "operator": "O4",
+   "role": "gmrtd-allow-fallback",
+   "library": "gmrtd",
+   "seen_by": [
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0531-64bd6ab-O4",
+     "file": "reader/reader.go",
+     "line": 424,
+     "original": "state.docEx.Session.ActiveAuthErr",
+     "replacement": "_",
+     "step": "AA"
+    },
+    {
+     "mutant_id": "M1-0531-b861835-O4",
+     "file": "reader/reader.go",
+     "line": 424,
+     "original": "state.docEx.Session.ActiveAuthErr",
+     "replacement": "_",
+     "step": "AA"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "AA-internal-authenticate-6300-gmrtd-64bd6ab-allow-fallback",
+    "before": "status_only",
+    "after": "silent",
+    "seen_by": [
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "5:06 INFO Reading DG DG=15\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nAA-internal-authenticate-6300 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": " 00:08:19 INFO Reading DG DG=15\n2026/12/15 00:08:19 INFO Chip Authentication (AA/CA)\n2026/12/15 00:08:19 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nAA-internal-authenticate-6300 64bd6ab-allow-fallback gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0531",
+   "operator": "O4",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0531-64bd6ab-O4",
+     "file": "reader/reader.go",
+     "line": 424,
+     "original": "state.docEx.Session.ActiveAuthErr",
+     "replacement": "_",
+     "step": "AA"
+    },
+    {
+     "mutant_id": "M1-0531-8fea245-O4",
+     "file": "reader/reader.go",
+     "line": 379,
+     "original": "state.docEx.Session.ActiveAuthErr",
+     "replacement": "_",
+     "step": "AA"
+    },
+    {
+     "mutant_id": "M1-0531-b861835-O4",
+     "file": "reader/reader.go",
+     "line": 424,
+     "original": "state.docEx.Session.ActiveAuthErr",
+     "replacement": "_",
+     "step": "AA"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "AA-internal-authenticate-6300-gmrtd-64bd6ab-default",
+    "before": "status_only",
+    "after": "silent",
+    "seen_by": [
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "14 23:55:06 INFO Reading DG DG=15\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nAA-internal-authenticate-6300 64bd6ab-default gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "6/12/15 00:08:19 INFO Reading DG DG=15\n2026/12/15 00:08:19 INFO Chip Authentication (AA/CA)\n2026/12/15 00:08:19 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nAA-internal-authenticate-6300 64bd6ab-default gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 3
+  },
+  {
+   "site": "M1-0531",
+   "operator": "O4",
+   "role": "gmrtd-guard",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output",
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0531-64bd6ab-O4",
+     "file": "reader/reader.go",
+     "line": 424,
+     "original": "state.docEx.Session.ActiveAuthErr",
+     "replacement": "_",
+     "step": "AA"
+    },
+    {
+     "mutant_id": "M1-0531-8fea245-O4",
+     "file": "reader/reader.go",
+     "line": 379,
+     "original": "state.docEx.Session.ActiveAuthErr",
+     "replacement": "_",
+     "step": "AA"
+    },
+    {
+     "mutant_id": "M1-0531-b861835-O4",
+     "file": "reader/reader.go",
+     "line": 424,
+     "original": "state.docEx.Session.ActiveAuthErr",
+     "replacement": "_",
+     "step": "AA"
+    }
+   ],
+   "transitions": [
+    [
+     "surfaced",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "AA-internal-authenticate-6300-gmrtd-64bd6ab-guard",
+    "before": "surfaced",
+    "after": "silent",
+    "seen_by": [
+     "any_error",
+     "output",
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "6/12/14 23:55:06 INFO Reading DG DG=15\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nAA-internal-authenticate-6300 64bd6ab-guard gmrtd 64bd6ab: surfaced\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "026/12/15 00:08:19 INFO Reading DG DG=15\n2026/12/15 00:08:19 INFO Chip Authentication (AA/CA)\n2026/12/15 00:08:19 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nAA-internal-authenticate-6300 64bd6ab-guard gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 3
+  },
+  {
+   "site": "M1-0532",
+   "operator": "O4",
+   "role": "gmrtd-allow-fallback",
+   "library": "gmrtd",
+   "seen_by": [
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0532-64bd6ab-O4",
+     "file": "reader/reader.go",
+     "line": 433,
+     "original": "state.docEx.Session.ChipAuthErr",
+     "replacement": "_",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0532-b861835-O4",
+     "file": "reader/reader.go",
+     "line": 433,
+     "original": "state.docEx.Session.ChipAuthErr",
+     "replacement": "_",
+     "step": "CA"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "CA-mse-set-at-6300-gmrtd-64bd6ab-allow-fallback",
+    "before": "status_only",
+    "after": "silent",
+    "seen_by": [
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "/12/14 23:55:06 INFO Reading DG DG=14\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "\n2026/12/15 00:08:20 INFO Reading DG DG=14\n2026/12/15 00:08:20 INFO Chip Authentication (AA/CA)\n2026/12/15 00:08:20 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-allow-fallback gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0532",
+   "operator": "O4",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0532-64bd6ab-O4",
+     "file": "reader/reader.go",
+     "line": 433,
+     "original": "state.docEx.Session.ChipAuthErr",
+     "replacement": "_",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0532-8fea245-O4",
+     "file": "reader/reader.go",
+     "line": 386,
+     "original": "state.docEx.Session.ChipAuthErr",
+     "replacement": "_",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0532-b861835-O4",
+     "file": "reader/reader.go",
+     "line": 433,
+     "original": "state.docEx.Session.ChipAuthErr",
+     "replacement": "_",
+     "step": "CA"
+    }
+   ],
+   "transitions": [
+    [
+     "status_only",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "CA-mse-set-at-6300-gmrtd-64bd6ab-default",
+    "before": "status_only",
+    "after": "silent",
+    "seen_by": [
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "=2\n2026/12/14 23:55:06 INFO Reading DG DG=14\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-default gmrtd 64bd6ab: status_only\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "DG DG=2\n2026/12/15 00:08:20 INFO Reading DG DG=14\n2026/12/15 00:08:20 INFO Chip Authentication (AA/CA)\n2026/12/15 00:08:20 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-default gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 3
+  },
+  {
+   "site": "M1-0532",
+   "operator": "O4",
+   "role": "gmrtd-guard",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output",
+    "p4"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0532-64bd6ab-O4",
+     "file": "reader/reader.go",
+     "line": 433,
+     "original": "state.docEx.Session.ChipAuthErr",
+     "replacement": "_",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0532-8fea245-O4",
+     "file": "reader/reader.go",
+     "line": 386,
+     "original": "state.docEx.Session.ChipAuthErr",
+     "replacement": "_",
+     "step": "CA"
+    },
+    {
+     "mutant_id": "M1-0532-b861835-O4",
+     "file": "reader/reader.go",
+     "line": 433,
+     "original": "state.docEx.Session.ChipAuthErr",
+     "replacement": "_",
+     "step": "CA"
+    }
+   ],
+   "transitions": [
+    [
+     "surfaced",
+     "silent"
+    ]
+   ],
+   "example": {
+    "scenario": "CA-mse-set-at-6300-gmrtd-64bd6ab-guard",
+    "before": "surfaced",
+    "after": "silent",
+    "seen_by": [
+     "any_error",
+     "output",
+     "p4"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "DG DG=2\n2026/12/14 23:55:06 INFO Reading DG DG=14\n2026/12/14 23:55:06 INFO Chip Authentication (AA/CA)\n2026/12/14 23:55:06 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-guard gmrtd 64bd6ab: surfaced\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": false
+     },
+     "access_control": null,
+     "tail": "g DG DG=2\n2026/12/15 00:08:20 INFO Reading DG DG=14\n2026/12/15 00:08:20 INFO Chip Authentication (AA/CA)\n2026/12/15 00:08:20 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nCA-mse-set-at-6300 64bd6ab-guard gmrtd 64bd6ab: silent\n"
+    }
+   },
+   "control_changed_by": [],
+   "pairs": 3
+  },
+  {
+   "site": "M1-0533",
+   "operator": "O2",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0533-64bd6ab-O2",
+     "file": "reader/reader.go",
+     "line": 386,
+     "original": "state.docEx.Session.PaceErr == nil",
+     "replacement": "true || (state.docEx.Session.PaceErr == nil)",
+     "step": "PACE"
+    },
+    {
+     "mutant_id": "M1-0533-b861835-O2",
+     "file": "reader/reader.go",
+     "line": 386,
+     "original": "state.docEx.Session.PaceErr == nil",
+     "replacement": "true || (state.docEx.Session.PaceErr == nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "surfaced",
+     "status_only"
+    ]
+   ],
+   "example": {
+    "scenario": "PACE-general-authenticate-6a80-gmrtd-64bd6ab-default",
+    "before": "surfaced",
+    "after": "status_only",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "2026/12/14 23:55:07 INFO Selecting MF\n2026/12/14 23:55:07 INFO Read EF.CardAccess\nPACE-general-authenticate-6a80 64bd6ab-default gmrtd 64bd6ab: surfaced\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "15 00:08:22 INFO Reading DG DG=2\n2026/12/15 00:08:22 INFO Chip Authentication (AA/CA)\n2026/12/15 00:08:22 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-6a80 64bd6ab-default gmrtd 64bd6ab: status_only\n"
+    }
+   },
+   "control_changed_by": [
+    "any_error",
+    "output"
+   ],
+   "pairs": 2
+  },
+  {
+   "site": "M1-0533",
+   "operator": "O5",
+   "role": "gmrtd-default",
+   "library": "gmrtd",
+   "seen_by": [
+    "any_error",
+    "output"
+   ],
+   "mutants": [
+    {
+     "mutant_id": "M1-0533-64bd6ab-O5",
+     "file": "reader/reader.go",
+     "line": 386,
+     "original": "state.docEx.Session.PaceErr == nil",
+     "replacement": "!(state.docEx.Session.PaceErr == nil)",
+     "step": "PACE"
+    },
+    {
+     "mutant_id": "M1-0533-b861835-O5",
+     "file": "reader/reader.go",
+     "line": 386,
+     "original": "state.docEx.Session.PaceErr == nil",
+     "replacement": "!(state.docEx.Session.PaceErr == nil)",
+     "step": "PACE"
+    }
+   ],
+   "transitions": [
+    [
+     "surfaced",
+     "status_only"
+    ]
+   ],
+   "example": {
+    "scenario": "PACE-general-authenticate-6a80-gmrtd-64bd6ab-default",
+    "before": "surfaced",
+    "after": "status_only",
+    "seen_by": [
+     "any_error",
+     "output"
+    ],
+    "before_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "2026/12/14 23:55:07 INFO Selecting MF\n2026/12/14 23:55:07 INFO Read EF.CardAccess\nPACE-general-authenticate-6a80 64bd6ab-default gmrtd 64bd6ab: surfaced\n"
+    },
+    "after_raw": {
+     "observation": {
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "status_signal": true
+     },
+     "access_control": null,
+     "tail": "15 00:08:33 INFO Reading DG DG=2\n2026/12/15 00:08:33 INFO Chip Authentication (AA/CA)\n2026/12/15 00:08:33 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a\nPACE-general-authenticate-6a80 64bd6ab-default gmrtd 64bd6ab: status_only\n"
+    }
+   },
+   "control_changed_by": [
+    "any_error",
+    "output",
+    "p4"
+   ],
+   "pairs": 2
+  }
+ ]
+}

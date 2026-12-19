@@ -1,0 +1,7 @@
+All (arm, case) pairs run: 403
+Held-out pairs: 263
+Held-out pairs as expected: 263
+Held-out fault pairs fired: 245 of 245
+Held-out positive controls accepted: 18 of 18
+Outcomes of the held-out fault pairs: 214 surfaced, 5 status-only, 26 silent
+lab/l1/results.jsonl: 186 of 186 pairs as predicted (6 arms)

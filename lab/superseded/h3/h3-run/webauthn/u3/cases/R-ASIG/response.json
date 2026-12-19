@@ -1,0 +1,17 @@
+{
+  "id": "G0Cu7wjF6lpbJyFFJT9nqQ",
+  "rawId": "G0Cu7wjF6lpbJyFFJT9nqQ",
+  "type": "public-key",
+  "response": {
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiei11OEI2RFctc2NWS1h5Zmw2YzctSXFhSkdJRXpTbkJzc2ZOa1lhWWR6SSIsIm9yaWdpbiI6Imh0dHBzOi8vcnAuY2JvLnRlc3QiLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+    "authenticatorData": "v7_zdfoKzasY3kpcOmqzkCmXmcQSuzVfxbFieOxm_NVFAAAAAAAAAAAAAAAAAAAAAAAAAAAAEBtAru8IxepaWychRSU_Z6mlAQIDJiABIVgg6ArJZQ0eFX_tQhJMJPjnjnO2COB7HtiIGBnWUJKMlTsiWCDb3Wmc2aP8XeCrBwoqlYNeDIoJBpP-Q9W-Nh0wTciC6w",
+    "transports": [
+      "usb"
+    ],
+    "publicKeyAlgorithm": -7,
+    "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE6ArJZQ0eFX_tQhJMJPjnjnO2COB7HtiIGBnWUJKMlTvb3Wmc2aP8XeCrBwoqlYNeDIoJBpP-Q9W-Nh0wTciC6w",
+    "attestationObject": "o2NmbXRmcGFja2VkZ2F0dFN0bXSiY2FsZyZjc2lnWEYwRAIgLQ3FYTPSLTQgeeuf30FIQLfbO9gfbq2qJ5FJgrwqKp4CIGvVKlvabqMatQhuuGAaQwqpQTKhMdLlSAcMxMFFv0v_aGF1dGhEYXRhWJS_v_N1-grNqxjeSlw6arOQKZeZxBK7NV_FsWJ47Gb81UUAAAAAAAAAAAAAAAAAAAAAAAAAAAAQG0Cu7wjF6lpbJyFFJT9nqaUBAgMmIAEhWCDoCsllDR4Vf-1CEkwk-OeOc7YI4Hse2IgYGdZQkoyVOyJYINvdaZzZo_xd4KsHCiqVg14MigkGk_5D1b42HTBNyILr"
+  },
+  "clientExtensionResults": {},
+  "authenticatorAttachment": "cross-platform"
+}

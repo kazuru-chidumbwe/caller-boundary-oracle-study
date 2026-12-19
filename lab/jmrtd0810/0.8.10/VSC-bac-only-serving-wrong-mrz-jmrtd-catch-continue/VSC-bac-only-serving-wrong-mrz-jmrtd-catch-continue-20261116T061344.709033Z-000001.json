@@ -1,0 +1,73 @@
+{
+  "run_id": "VSC-bac-only-serving-wrong-mrz-jmrtd-catch-continue-20261116T061344.709033Z-000001",
+  "test_case": "VSC-bac-only-serving-wrong-mrz",
+  "library": "jmrtd",
+  "mechanism": "PACE",
+  "condition": "bac_only_wrong_key",
+  "tier": "independent",
+  "variant": "catch-continue",
+  "figure_id": null,
+  "provenance": {
+    "harness_commit": "6db4bbe65d8baab61298f1faa040bcbeb4a953e0",
+    "harness_dirty": false,
+    "jmrtd_version": "0.8.10",
+    "profile_path": "profiles/u7b/VSC-bac-only-serving-wrong-mrz.json",
+    "profile_sha256": "f0c6f79d29af049853a3fbbab1359295cd39608ca40bafd15c429ab15d3aa9a2",
+    "suite_id": "release-0.8.10",
+    "suite_seed": 1,
+    "suite_n": 1,
+    "run_index": 1,
+    "driver": "java/JmrtdRead",
+    "variant": "catch-continue",
+    "caller_options": "integrator\u003dcatch-continue",
+    "captured_at_utc": "2026-11-16T06:13:44.753227797Z"
+  },
+  "outcome": "surfaced",
+  "observability_score": 2,
+  "observability_meaning": "surfaced: error returned or thrown to the caller",
+  "integrator": "catch-continue",
+  "fault_point": "",
+  "observation": {
+    "fired": true,
+    "failed": false,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": false
+  },
+  "step_exception": "",
+  "step_err": "",
+  "read_err": "BAC: BAC failed in MUTUAL AUTH (SW \u003d 0x6988: SM DATA OBJECTS INCORRECT) (step: 2)",
+  "bac_success": false,
+  "trace": [
+    {
+      "label": "INS A4",
+      "capdu": "00A4020C02011C",
+      "rapdu": "6A82",
+      "success": false
+    },
+    {
+      "label": "INS A4",
+      "capdu": "00A4040C07A0000002471001",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "label": "INS 84",
+      "capdu": "0084000008",
+      "rapdu": "A6A309213997B6659000",
+      "success": true
+    },
+    {
+      "label": "INS 82",
+      "capdu": "0082000028E24A30CF74912F586C57C5B93808D84DB15D4A72E71C226C3D893D41941F625DB0ED2B332D249DFA28",
+      "rapdu": "6988",
+      "success": false
+    },
+    {
+      "label": "INS 82",
+      "capdu": "0082000028E24A30CF74912F586C57C5B93808D84DB15D4A72E71C226C3D893D41941F625DB0ED2B332D249DFA",
+      "rapdu": "6988",
+      "success": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+[2026-12-14T19:13:50Z] env: go1.26.12, dart /home/test/cbo/_vendor/dart-sdk/bin/dart
+[2026-12-14T19:13:50Z] 1 tree /home/test/cbo/mut101d at 40c96b7, dirty=0; study materials as 40c96b7 but reduced_suite.py; reduced suite 214 -> 279 (+65, five test cases)
+[2026-12-14T19:36:03Z] 2 pilot: 6 of 6 REF reproduce
+[2026-12-14T19:36:03Z] 3 mutation run: start; mutants 1026 main, 215 SM
+[2026-12-15T01:41:17Z] 3 main exit 0 (2026-12-15T03:41:17 finished)
+[2026-12-15T02:17:43Z] 3 SM exit 0 (2026-12-15T04:17:43 finished)
+[2026-12-15T02:24:14Z] 3 probe exit 0
+[2026-12-15T02:24:17Z] 3 score main exit 0
+[2026-12-15T02:24:17Z] 3 per_arm main exit 0
+[2026-12-15T02:24:17Z] 3 PER-ARM has the reachability section
+[2026-12-15T02:24:18Z] 3 breakdown exit 0
+[2026-12-15T02:24:18Z] 3 noop exit 0
+[2026-12-15T02:24:18Z] 3 score SM exit 0
+[2026-12-15T02:24:18Z] post: mutation tree dirty=0, run tree dirty=0
+[2026-12-15T02:24:18Z] MUT101D CHAIN ALL DONE

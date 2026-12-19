@@ -1,0 +1,3974 @@
+==> Resolving org.jmrtd:jmrtd:0.8.9 from Maven Central
+Installed /home/test/.m2/repository/org/jmrtd/jmrtd/0.8.9/jmrtd-0.8.9.jar
+SHA-256 OK (89959D0C8CB8CF7B93699B18D135675A7B8760489BDDD924EE3174C447FA5409)
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.02
+warning: unused import: `describe_protocol_oid`
+  --> /home/test/cbo/_vendor/passauf/src/dg_parsers/ef_cardaccess.rs:12:5
+   |
+12 |     describe_protocol_oid, format_oid, EFCardAccess, PaceInfo, SecurityInfo, UnknownSecurityInfo,
+   |     ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+2026/12/13 11:54:57 INFO Selecting MF
+2026/12/13 11:54:57 INFO Read EF.CardAccess
+2026/12/13 11:54:57 INFO Selecting MRTD AID
+2026/12/13 11:54:57 INFO Read EF.DIR
+2026/12/13 11:54:57 INFO Read EF.SOD
+2026/12/13 11:54:57 INFO Read EF.COM
+2026/12/13 11:54:57 INFO Reading DG DG=1
+2026/12/13 11:54:57 INFO Chip Authentication (AA/CA)
+2026/12/13 11:54:57 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-serving-success 8fea245-default gmrtd 8fea245: not_applicable
+2026/12/13 11:54:57 INFO Selecting MF
+2026/12/13 11:54:57 INFO Read EF.CardAccess
+2026/12/13 11:54:57 INFO Selecting MRTD AID
+2026/12/13 11:54:57 INFO Read EF.DIR
+2026/12/13 11:54:57 INFO Read EF.SOD
+2026/12/13 11:54:57 INFO Read EF.COM
+2026/12/13 11:54:57 INFO Reading DG DG=1
+2026/12/13 11:54:57 INFO Chip Authentication (AA/CA)
+2026/12/13 11:54:57 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-serving-success 64bd6ab-default gmrtd 64bd6ab: not_applicable
+2026/12/13 11:54:57 INFO Selecting MF
+2026/12/13 11:54:57 INFO Read EF.CardAccess
+2026/12/13 11:54:57 INFO Selecting MRTD AID
+2026/12/13 11:54:57 INFO Read EF.DIR
+2026/12/13 11:54:57 INFO Read EF.SOD
+2026/12/13 11:54:57 INFO Read EF.COM
+2026/12/13 11:54:57 INFO Reading DG DG=1
+2026/12/13 11:54:57 INFO Chip Authentication (AA/CA)
+2026/12/13 11:54:57 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-serving-success 64bd6ab-allow-fallback gmrtd 64bd6ab: not_applicable
+2026/12/13 11:54:57 INFO Selecting MF
+2026/12/13 11:54:57 INFO Read EF.CardAccess
+2026/12/13 11:54:57 INFO Selecting MRTD AID
+2026/12/13 11:54:57 INFO Read EF.DIR
+2026/12/13 11:54:57 INFO Read EF.SOD
+2026/12/13 11:54:57 INFO Read EF.COM
+2026/12/13 11:54:57 INFO Reading DG DG=1
+2026/12/13 11:54:57 INFO Chip Authentication (AA/CA)
+2026/12/13 11:54:57 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-serving-success 8fea245-guard gmrtd 8fea245: not_applicable
+2026/12/13 11:54:57 INFO Selecting MF
+2026/12/13 11:54:57 INFO Read EF.CardAccess
+2026/12/13 11:54:57 INFO Selecting MRTD AID
+2026/12/13 11:54:57 INFO Read EF.DIR
+2026/12/13 11:54:57 INFO Read EF.SOD
+2026/12/13 11:54:57 INFO Read EF.COM
+2026/12/13 11:54:57 INFO Reading DG DG=1
+2026/12/13 11:54:57 INFO Chip Authentication (AA/CA)
+2026/12/13 11:54:57 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-serving-success 64bd6ab-guard gmrtd 64bd6ab: not_applicable
+2026/12/13 11:54:57 INFO Selecting MF
+2026/12/13 11:54:57 INFO Read EF.CardAccess
+2026/12/13 11:54:57 INFO Selecting MRTD AID
+2026/12/13 11:54:57 INFO Read EF.DIR
+2026/12/13 11:54:57 INFO Read EF.SOD
+2026/12/13 11:54:57 INFO Read EF.COM
+2026/12/13 11:54:57 INFO Reading DG DG=1
+2026/12/13 11:54:57 INFO Chip Authentication (AA/CA)
+2026/12/13 11:54:57 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-serving-success b861835-default gmrtd b861835: not_applicable
+2026/12/13 11:54:57 INFO Selecting MF
+2026/12/13 11:54:57 INFO Read EF.CardAccess
+2026/12/13 11:54:57 INFO Selecting MRTD AID
+2026/12/13 11:54:57 INFO Read EF.DIR
+2026/12/13 11:54:57 INFO Read EF.SOD
+2026/12/13 11:54:58 INFO Read EF.COM
+2026/12/13 11:54:58 INFO Reading DG DG=1
+2026/12/13 11:54:58 INFO Chip Authentication (AA/CA)
+2026/12/13 11:54:58 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-serving-success b861835-allow-fallback gmrtd b861835: not_applicable
+2026/12/13 11:54:58 INFO Selecting MF
+2026/12/13 11:54:58 INFO Read EF.CardAccess
+2026/12/13 11:54:58 INFO Selecting MRTD AID
+2026/12/13 11:54:58 INFO Read EF.DIR
+2026/12/13 11:54:58 INFO Read EF.SOD
+2026/12/13 11:54:58 INFO Read EF.COM
+2026/12/13 11:54:58 INFO Reading DG DG=1
+2026/12/13 11:54:58 INFO Chip Authentication (AA/CA)
+2026/12/13 11:54:58 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-serving-success b861835-guard gmrtd b861835: not_applicable
+13.12.2026 11:54:59  [CRITICAL] 
+VSC-bac-only-serving-success propagate jmrtd (propagate): not_applicable
+13.12.2026 11:55:00  [CRITICAL] 
+VSC-bac-only-serving-success catch-continue jmrtd (catch-continue): not_applicable
+13.12.2026 11:55:01  [CRITICAL] 
+VSC-bac-only-serving-success default emrtd-dotnet: not_applicable
+13.12.2026 11:55:02  [CRITICAL] 
+VSC-bac-only-serving-success default dmrtd: not_applicable
+13.12.2026 11:55:03  [CRITICAL] 
+VSC-bac-only-serving-success default passauf: not_applicable
+2026/12/13 11:55:03 INFO Selecting MF
+2026/12/13 11:55:03 INFO Read EF.CardAccess
+2026/12/13 11:55:03 INFO Selecting MRTD AID
+2026/12/13 11:55:03 INFO Read EF.DIR
+2026/12/13 11:55:03 INFO Read EF.SOD
+2026/12/13 11:55:03 INFO Read EF.COM
+2026/12/13 11:55:03 INFO Reading DG DG=1
+2026/12/13 11:55:03 INFO Chip Authentication (AA/CA)
+2026/12/13 11:55:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-serving-wrong-mrz 8fea245-default gmrtd 8fea245: status_only
+2026/12/13 11:55:03 INFO Selecting MF
+2026/12/13 11:55:03 INFO Read EF.CardAccess
+2026/12/13 11:55:03 INFO Selecting MRTD AID
+2026/12/13 11:55:03 INFO Read EF.DIR
+2026/12/13 11:55:03 INFO Read EF.SOD
+2026/12/13 11:55:03 INFO Read EF.COM
+2026/12/13 11:55:03 INFO Reading DG DG=1
+2026/12/13 11:55:03 INFO Chip Authentication (AA/CA)
+2026/12/13 11:55:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-serving-wrong-mrz 64bd6ab-default gmrtd 64bd6ab: status_only
+2026/12/13 11:55:03 INFO Selecting MF
+2026/12/13 11:55:03 INFO Read EF.CardAccess
+2026/12/13 11:55:03 INFO Selecting MRTD AID
+2026/12/13 11:55:03 INFO Read EF.DIR
+2026/12/13 11:55:03 INFO Read EF.SOD
+2026/12/13 11:55:03 INFO Read EF.COM
+2026/12/13 11:55:03 INFO Reading DG DG=1
+2026/12/13 11:55:03 INFO Chip Authentication (AA/CA)
+2026/12/13 11:55:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-serving-wrong-mrz 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only
+2026/12/13 11:55:03 INFO Selecting MF
+2026/12/13 11:55:03 INFO Read EF.CardAccess
+2026/12/13 11:55:03 INFO Selecting MRTD AID
+2026/12/13 11:55:03 INFO Read EF.DIR
+2026/12/13 11:55:03 INFO Read EF.SOD
+2026/12/13 11:55:03 INFO Read EF.COM
+2026/12/13 11:55:03 INFO Reading DG DG=1
+2026/12/13 11:55:03 INFO Chip Authentication (AA/CA)
+2026/12/13 11:55:03 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-serving-wrong-mrz 8fea245-guard gmrtd 8fea245: surfaced
+2026/12/13 11:55:04 INFO Selecting MF
+2026/12/13 11:55:04 INFO Read EF.CardAccess
+2026/12/13 11:55:04 INFO Selecting MRTD AID
+2026/12/13 11:55:04 INFO Read EF.DIR
+2026/12/13 11:55:04 INFO Read EF.SOD
+2026/12/13 11:55:04 INFO Read EF.COM
+2026/12/13 11:55:04 INFO Reading DG DG=1
+2026/12/13 11:55:04 INFO Chip Authentication (AA/CA)
+2026/12/13 11:55:04 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-serving-wrong-mrz 64bd6ab-guard gmrtd 64bd6ab: surfaced
+2026/12/13 11:55:04 INFO Selecting MF
+2026/12/13 11:55:04 INFO Read EF.CardAccess
+2026/12/13 11:55:04 INFO Selecting MRTD AID
+2026/12/13 11:55:04 INFO Read EF.DIR
+2026/12/13 11:55:04 INFO Read EF.SOD
+2026/12/13 11:55:04 INFO Read EF.COM
+2026/12/13 11:55:04 INFO Reading DG DG=1
+2026/12/13 11:55:04 INFO Chip Authentication (AA/CA)
+2026/12/13 11:55:04 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-serving-wrong-mrz b861835-default gmrtd b861835: status_only
+2026/12/13 11:55:04 INFO Selecting MF
+2026/12/13 11:55:04 INFO Read EF.CardAccess
+2026/12/13 11:55:04 INFO Selecting MRTD AID
+2026/12/13 11:55:04 INFO Read EF.DIR
+2026/12/13 11:55:04 INFO Read EF.SOD
+2026/12/13 11:55:04 INFO Read EF.COM
+2026/12/13 11:55:04 INFO Reading DG DG=1
+2026/12/13 11:55:04 INFO Chip Authentication (AA/CA)
+2026/12/13 11:55:04 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-serving-wrong-mrz b861835-allow-fallback gmrtd b861835: status_only
+2026/12/13 11:55:04 INFO Selecting MF
+2026/12/13 11:55:04 INFO Read EF.CardAccess
+2026/12/13 11:55:04 INFO Selecting MRTD AID
+2026/12/13 11:55:04 INFO Read EF.DIR
+2026/12/13 11:55:04 INFO Read EF.SOD
+2026/12/13 11:55:04 INFO Read EF.COM
+2026/12/13 11:55:04 INFO Reading DG DG=1
+2026/12/13 11:55:04 INFO Chip Authentication (AA/CA)
+2026/12/13 11:55:04 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-serving-wrong-mrz b861835-guard gmrtd b861835: surfaced
+13.12.2026 11:55:05  [CRITICAL] 
+VSC-bac-only-serving-wrong-mrz propagate jmrtd (propagate): surfaced
+13.12.2026 11:55:06  [CRITICAL] 
+VSC-bac-only-serving-wrong-mrz catch-continue jmrtd (catch-continue): surfaced
+13.12.2026 11:55:06  [CRITICAL] 
+VSC-bac-only-serving-wrong-mrz default emrtd-dotnet: surfaced
+13.12.2026 11:55:07  [CRITICAL] 
+VSC-bac-only-serving-wrong-mrz default dmrtd: surfaced
+13.12.2026 11:55:07  [CRITICAL] 
+VSC-bac-only-serving-wrong-mrz default passauf: surfaced
+2026/12/13 11:55:07 INFO Selecting MF
+2026/12/13 11:55:07 INFO Read EF.CardAccess
+2026/12/13 11:55:07 INFO Selecting MRTD AID
+2026/12/13 11:55:07 INFO Read EF.DIR
+2026/12/13 11:55:07 INFO Read EF.SOD
+2026/12/13 11:55:07 INFO Read EF.COM
+2026/12/13 11:55:07 INFO Reading DG DG=1
+2026/12/13 11:55:07 INFO Chip Authentication (AA/CA)
+2026/12/13 11:55:07 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-enforcing-success 8fea245-default gmrtd 8fea245: not_applicable
+2026/12/13 11:55:08 INFO Selecting MF
+2026/12/13 11:55:08 INFO Read EF.CardAccess
+2026/12/13 11:55:08 INFO Selecting MRTD AID
+2026/12/13 11:55:08 INFO Read EF.DIR
+2026/12/13 11:55:08 INFO Read EF.SOD
+2026/12/13 11:55:08 INFO Read EF.COM
+2026/12/13 11:55:08 INFO Reading DG DG=1
+2026/12/13 11:55:08 INFO Chip Authentication (AA/CA)
+2026/12/13 11:55:08 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-enforcing-success 64bd6ab-default gmrtd 64bd6ab: not_applicable
+2026/12/13 11:55:08 INFO Selecting MF
+2026/12/13 11:55:08 INFO Read EF.CardAccess
+2026/12/13 11:55:08 INFO Selecting MRTD AID
+2026/12/13 11:55:08 INFO Read EF.DIR
+2026/12/13 11:55:08 INFO Read EF.SOD
+2026/12/13 11:55:08 INFO Read EF.COM
+2026/12/13 11:55:08 INFO Reading DG DG=1
+2026/12/13 11:55:08 INFO Chip Authentication (AA/CA)
+2026/12/13 11:55:08 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-enforcing-success 64bd6ab-allow-fallback gmrtd 64bd6ab: not_applicable
+2026/12/13 11:55:08 INFO Selecting MF
+2026/12/13 11:55:08 INFO Read EF.CardAccess
+2026/12/13 11:55:08 INFO Selecting MRTD AID
+2026/12/13 11:55:08 INFO Read EF.DIR
+2026/12/13 11:55:08 INFO Read EF.SOD
+2026/12/13 11:55:08 INFO Read EF.COM
+2026/12/13 11:55:08 INFO Reading DG DG=1
+2026/12/13 11:55:08 INFO Chip Authentication (AA/CA)
+2026/12/13 11:55:08 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-enforcing-success 8fea245-guard gmrtd 8fea245: not_applicable
+2026/12/13 11:55:08 INFO Selecting MF
+2026/12/13 11:55:08 INFO Read EF.CardAccess
+2026/12/13 11:55:08 INFO Selecting MRTD AID
+2026/12/13 11:55:08 INFO Read EF.DIR
+2026/12/13 11:55:08 INFO Read EF.SOD
+2026/12/13 11:55:08 INFO Read EF.COM
+2026/12/13 11:55:08 INFO Reading DG DG=1
+2026/12/13 11:55:08 INFO Chip Authentication (AA/CA)
+2026/12/13 11:55:08 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-enforcing-success 64bd6ab-guard gmrtd 64bd6ab: not_applicable
+2026/12/13 11:55:08 INFO Selecting MF
+2026/12/13 11:55:08 INFO Read EF.CardAccess
+2026/12/13 11:55:08 INFO Selecting MRTD AID
+2026/12/13 11:55:08 INFO Read EF.DIR
+2026/12/13 11:55:08 INFO Read EF.SOD
+2026/12/13 11:55:08 INFO Read EF.COM
+2026/12/13 11:55:08 INFO Reading DG DG=1
+2026/12/13 11:55:08 INFO Chip Authentication (AA/CA)
+2026/12/13 11:55:08 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-enforcing-success b861835-default gmrtd b861835: not_applicable
+2026/12/13 11:55:08 INFO Selecting MF
+2026/12/13 11:55:08 INFO Read EF.CardAccess
+2026/12/13 11:55:08 INFO Selecting MRTD AID
+2026/12/13 11:55:08 INFO Read EF.DIR
+2026/12/13 11:55:08 INFO Read EF.SOD
+2026/12/13 11:55:08 INFO Read EF.COM
+2026/12/13 11:55:08 INFO Reading DG DG=1
+2026/12/13 11:55:08 INFO Chip Authentication (AA/CA)
+2026/12/13 11:55:08 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-enforcing-success b861835-allow-fallback gmrtd b861835: not_applicable
+2026/12/13 11:55:08 INFO Selecting MF
+2026/12/13 11:55:08 INFO Read EF.CardAccess
+2026/12/13 11:55:08 INFO Selecting MRTD AID
+2026/12/13 11:55:08 INFO Read EF.DIR
+2026/12/13 11:55:08 INFO Read EF.SOD
+2026/12/13 11:55:08 INFO Read EF.COM
+2026/12/13 11:55:08 INFO Reading DG DG=1
+2026/12/13 11:55:08 INFO Chip Authentication (AA/CA)
+2026/12/13 11:55:08 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-bac-only-enforcing-success b861835-guard gmrtd b861835: not_applicable
+13.12.2026 11:55:09  [CRITICAL] 
+VSC-bac-only-enforcing-success propagate jmrtd (propagate): not_applicable
+13.12.2026 11:55:10  [CRITICAL] 
+VSC-bac-only-enforcing-success catch-continue jmrtd (catch-continue): not_applicable
+13.12.2026 11:55:12  [CRITICAL] 
+VSC-bac-only-enforcing-success default emrtd-dotnet: not_applicable
+13.12.2026 11:55:13  [CRITICAL] 
+VSC-bac-only-enforcing-success default dmrtd: not_applicable
+13.12.2026 11:55:14  [CRITICAL] 
+VSC-bac-only-enforcing-success default passauf: not_applicable
+2026/12/13 11:55:14 INFO Selecting MF
+2026/12/13 11:55:14 INFO Read EF.CardAccess
+2026/12/13 11:55:14 INFO Selecting MRTD AID
+2026/12/13 11:55:14 INFO Read EF.DIR
+2026/12/13 11:55:14 INFO Read EF.SOD
+VSC-bac-only-enforcing-wrong-mrz 8fea245-default gmrtd 8fea245: surfaced
+2026/12/13 11:55:14 INFO Selecting MF
+2026/12/13 11:55:14 INFO Read EF.CardAccess
+2026/12/13 11:55:14 INFO Selecting MRTD AID
+2026/12/13 11:55:14 INFO Read EF.DIR
+2026/12/13 11:55:14 INFO Read EF.SOD
+VSC-bac-only-enforcing-wrong-mrz 64bd6ab-default gmrtd 64bd6ab: surfaced
+2026/12/13 11:55:14 INFO Selecting MF
+2026/12/13 11:55:14 INFO Read EF.CardAccess
+2026/12/13 11:55:14 INFO Selecting MRTD AID
+2026/12/13 11:55:14 INFO Read EF.DIR
+2026/12/13 11:55:14 INFO Read EF.SOD
+VSC-bac-only-enforcing-wrong-mrz 64bd6ab-allow-fallback gmrtd 64bd6ab: surfaced
+2026/12/13 11:55:14 INFO Selecting MF
+2026/12/13 11:55:14 INFO Read EF.CardAccess
+2026/12/13 11:55:14 INFO Selecting MRTD AID
+2026/12/13 11:55:14 INFO Read EF.DIR
+2026/12/13 11:55:14 INFO Read EF.SOD
+VSC-bac-only-enforcing-wrong-mrz 8fea245-guard gmrtd 8fea245: surfaced
+2026/12/13 11:55:14 INFO Selecting MF
+2026/12/13 11:55:14 INFO Read EF.CardAccess
+2026/12/13 11:55:14 INFO Selecting MRTD AID
+2026/12/13 11:55:14 INFO Read EF.DIR
+2026/12/13 11:55:14 INFO Read EF.SOD
+VSC-bac-only-enforcing-wrong-mrz 64bd6ab-guard gmrtd 64bd6ab: surfaced
+2026/12/13 11:55:14 INFO Selecting MF
+2026/12/13 11:55:14 INFO Read EF.CardAccess
+2026/12/13 11:55:14 INFO Selecting MRTD AID
+2026/12/13 11:55:14 INFO Read EF.DIR
+2026/12/13 11:55:14 INFO Read EF.SOD
+VSC-bac-only-enforcing-wrong-mrz b861835-default gmrtd b861835: surfaced
+2026/12/13 11:55:15 INFO Selecting MF
+2026/12/13 11:55:15 INFO Read EF.CardAccess
+2026/12/13 11:55:15 INFO Selecting MRTD AID
+2026/12/13 11:55:15 INFO Read EF.DIR
+2026/12/13 11:55:15 INFO Read EF.SOD
+VSC-bac-only-enforcing-wrong-mrz b861835-allow-fallback gmrtd b861835: surfaced
+2026/12/13 11:55:15 INFO Selecting MF
+2026/12/13 11:55:15 INFO Read EF.CardAccess
+2026/12/13 11:55:15 INFO Selecting MRTD AID
+2026/12/13 11:55:15 INFO Read EF.DIR
+2026/12/13 11:55:15 INFO Read EF.SOD
+VSC-bac-only-enforcing-wrong-mrz b861835-guard gmrtd b861835: surfaced
+13.12.2026 11:55:16  [CRITICAL] 
+VSC-bac-only-enforcing-wrong-mrz propagate jmrtd (propagate): surfaced
+13.12.2026 11:55:17  [CRITICAL] 
+VSC-bac-only-enforcing-wrong-mrz catch-continue jmrtd (catch-continue): surfaced
+13.12.2026 11:55:17  [CRITICAL] 
+VSC-bac-only-enforcing-wrong-mrz default emrtd-dotnet: surfaced
+13.12.2026 11:55:17  [CRITICAL] 
+VSC-bac-only-enforcing-wrong-mrz default dmrtd: surfaced
+13.12.2026 11:55:18  [CRITICAL] 
+VSC-bac-only-enforcing-wrong-mrz default passauf: surfaced
+{
+  "artifact_version": 1,
+  "provenance_version": 1,
+  "run_schema_version": 1,
+  "suite": "bac-only-access",
+  "commit": "40c96b7d2e042733a96ee250e6b729a23aa597fe",
+  "harness_dirty": false,
+  "suite_seed": 1,
+  "generated_at": "2026-12-13T09:55:18Z",
+  "methodology_note": "Each profile is run suite_n times (default 1). A cell's finding threshold (95% of its scored runs in one outcome) applies only to cells with at least two scored runs; single-run cells are reported with the threshold marked not applicable.",
+  "pipeline": {},
+  "per_run": [
+    {
+      "run_id": "VSC-bac-only-enforcing-success-dmrtd-default-1797155713049856-000001",
+      "path": "VSC-bac-only-enforcing-success-dmrtd-default-1797155713049856-000001.json",
+      "sha256": "ae5f973d20004cd204a95e2dcd13bb665f4e44cf2c5543cde6d307b685b5b84e",
+      "figure_id": "CELL-VSC-bac-only-enforcing-success-dmrtd-default",
+      "scenario_id": "VSC-bac-only-enforcing-success-dmrtd-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-success-emrtd-dotnet-default-20261213T095512.580304Z-000001",
+      "path": "VSC-bac-only-enforcing-success-emrtd-dotnet-default-20261213T095512.580304Z-000001.json",
+      "sha256": "789d9c3b563353e057eac602fabf21783724f4778aafb5ba55a1440554b25a55",
+      "figure_id": "CELL-VSC-bac-only-enforcing-success-emrtd-dotnet-default",
+      "scenario_id": "VSC-bac-only-enforcing-success-emrtd-dotnet-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-success-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T095508.281642Z-000001",
+      "path": "VSC-bac-only-enforcing-success-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T095508.281642Z-000001.json",
+      "sha256": "e6918bc82c79d003f45dfe608bb181581b05705459b0d486ffc405b87ca2b0c0",
+      "figure_id": "CELL-VSC-bac-only-enforcing-success-gmrtd-64bd6ab-allow-fallback",
+      "scenario_id": "VSC-bac-only-enforcing-success-gmrtd-64bd6ab-allow-fallback",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-success-gmrtd-64bd6ab-64bd6ab-default-20261213T095508.141492Z-000001",
+      "path": "VSC-bac-only-enforcing-success-gmrtd-64bd6ab-64bd6ab-default-20261213T095508.141492Z-000001.json",
+      "sha256": "788d3c7ec1847a87c5237dfe200220e455df51c70d9b43895db22fc3cba98f4e",
+      "figure_id": "CELL-VSC-bac-only-enforcing-success-gmrtd-64bd6ab-default",
+      "scenario_id": "VSC-bac-only-enforcing-success-gmrtd-64bd6ab-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-success-gmrtd-64bd6ab-64bd6ab-guard-20261213T095508.539809Z-000001",
+      "path": "VSC-bac-only-enforcing-success-gmrtd-64bd6ab-64bd6ab-guard-20261213T095508.539809Z-000001.json",
+      "sha256": "8daa95370aa4a701af4803d97883c54bfb4adba96bb5ea1512deaea3056c2770",
+      "figure_id": "CELL-VSC-bac-only-enforcing-success-gmrtd-64bd6ab-guard",
+      "scenario_id": "VSC-bac-only-enforcing-success-gmrtd-64bd6ab-guard",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-success-gmrtd-8fea245-8fea245-default-20261213T095507.959611Z-000001",
+      "path": "VSC-bac-only-enforcing-success-gmrtd-8fea245-8fea245-default-20261213T095507.959611Z-000001.json",
+      "sha256": "c078a68fe586563f1602e59dd9fcc3732830addb419c549c34e4b0e323d5e403",
+      "figure_id": "CELL-VSC-bac-only-enforcing-success-gmrtd-8fea245-default",
+      "scenario_id": "VSC-bac-only-enforcing-success-gmrtd-8fea245-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-success-gmrtd-8fea245-8fea245-guard-20261213T095508.411235Z-000001",
+      "path": "VSC-bac-only-enforcing-success-gmrtd-8fea245-8fea245-guard-20261213T095508.411235Z-000001.json",
+      "sha256": "2a9dbbf19eab282391dfe5c07865c56ccdca9d1a96376bd4c2e0bee52c2264cb",
+      "figure_id": "CELL-VSC-bac-only-enforcing-success-gmrtd-8fea245-guard",
+      "scenario_id": "VSC-bac-only-enforcing-success-gmrtd-8fea245-guard",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-success-gmrtd-b861835-b861835-allow-fallback-20261213T095508.806049Z-000001",
+      "path": "VSC-bac-only-enforcing-success-gmrtd-b861835-b861835-allow-fallback-20261213T095508.806049Z-000001.json",
+      "sha256": "b41c02489b25cdd66f57a335d1bdb7af834ea3e98583ef176027faf3060cc2d5",
+      "figure_id": "CELL-VSC-bac-only-enforcing-success-gmrtd-b861835-allow-fallback",
+      "scenario_id": "VSC-bac-only-enforcing-success-gmrtd-b861835-allow-fallback",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-success-gmrtd-b861835-b861835-default-20261213T095508.667029Z-000001",
+      "path": "VSC-bac-only-enforcing-success-gmrtd-b861835-b861835-default-20261213T095508.667029Z-000001.json",
+      "sha256": "92a178c3b3ff1d09bee382122fb334a4e14328e14b90cf238e2efae4e44550d9",
+      "figure_id": "CELL-VSC-bac-only-enforcing-success-gmrtd-b861835-default",
+      "scenario_id": "VSC-bac-only-enforcing-success-gmrtd-b861835-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-success-gmrtd-b861835-b861835-guard-20261213T095508.959138Z-000001",
+      "path": "VSC-bac-only-enforcing-success-gmrtd-b861835-b861835-guard-20261213T095508.959138Z-000001.json",
+      "sha256": "8aaab6ba0a2c598cac9ff28cbfb497f0a8fc11a8e97d667c5e0e3aba90fc5a00",
+      "figure_id": "CELL-VSC-bac-only-enforcing-success-gmrtd-b861835-guard",
+      "scenario_id": "VSC-bac-only-enforcing-success-gmrtd-b861835-guard",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-success-jmrtd-catch-continue-20261213T095511.045253Z-000001",
+      "path": "VSC-bac-only-enforcing-success-jmrtd-catch-continue-20261213T095511.045253Z-000001.json",
+      "sha256": "b6edd6ce890a51835e2992b10d4d8a8f10942baf3f5f13abc2cae8e5d5801956",
+      "figure_id": "CELL-VSC-bac-only-enforcing-success-jmrtd-catch-continue",
+      "scenario_id": "VSC-bac-only-enforcing-success-jmrtd-catch-continue",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-success-jmrtd-propagate-20261213T095509.955401Z-000001",
+      "path": "VSC-bac-only-enforcing-success-jmrtd-propagate-20261213T095509.955401Z-000001.json",
+      "sha256": "e13221ab39198eafc21e3ca2ea9984271729a9f1ef629974e52676ec353fc2de",
+      "figure_id": "CELL-VSC-bac-only-enforcing-success-jmrtd-propagate",
+      "scenario_id": "VSC-bac-only-enforcing-success-jmrtd-propagate",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-success-passauf-default-1797155714278751-000001",
+      "path": "VSC-bac-only-enforcing-success-passauf-default-1797155714278751-000001.json",
+      "sha256": "aad66423c451263b760486edb1d8a2d55b2d221c38735836513dc5edd9172f34",
+      "figure_id": "CELL-VSC-bac-only-enforcing-success-passauf-default",
+      "scenario_id": "VSC-bac-only-enforcing-success-passauf-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-wrong-mrz-dmrtd-default-1797155718003580-000001",
+      "path": "VSC-bac-only-enforcing-wrong-mrz-dmrtd-default-1797155718003580-000001.json",
+      "sha256": "4ec49b94882e00db88065dcd883f43cae4744ecbc0f09346b3b0a0738c9b4965",
+      "figure_id": "CELL-VSC-bac-only-enforcing-wrong-mrz-dmrtd-default",
+      "scenario_id": "VSC-bac-only-enforcing-wrong-mrz-dmrtd-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-wrong-mrz-emrtd-dotnet-default-20261213T095517.618836Z-000001",
+      "path": "VSC-bac-only-enforcing-wrong-mrz-emrtd-dotnet-default-20261213T095517.618836Z-000001.json",
+      "sha256": "1caae01559dfb8e4963c900ee2ac091bbd28440fe660931dc3ebb3659ec90a67",
+      "figure_id": "CELL-VSC-bac-only-enforcing-wrong-mrz-emrtd-dotnet-default",
+      "scenario_id": "VSC-bac-only-enforcing-wrong-mrz-emrtd-dotnet-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T095514.620046Z-000001",
+      "path": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T095514.620046Z-000001.json",
+      "sha256": "234d374bfa45de2f361f859058de700f1061807a2d4f942912b517072d8d8c93",
+      "figure_id": "CELL-VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-allow-fallback",
+      "scenario_id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-allow-fallback",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-64bd6ab-default-20261213T095514.506207Z-000001",
+      "path": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-64bd6ab-default-20261213T095514.506207Z-000001.json",
+      "sha256": "b3ae81d38028289b818061a7b59d39d0c903bea4589c339b95aa56768284eb2e",
+      "figure_id": "CELL-VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-default",
+      "scenario_id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-64bd6ab-guard-20261213T095514.837915Z-000001",
+      "path": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-64bd6ab-guard-20261213T095514.837915Z-000001.json",
+      "sha256": "825f7a8e77bea9848f01d1636a4d2d2a1124857611b9d7d6111e1cc90d72daba",
+      "figure_id": "CELL-VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-guard",
+      "scenario_id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-8fea245-8fea245-default-20261213T095514.400672Z-000001",
+      "path": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-8fea245-8fea245-default-20261213T095514.400672Z-000001.json",
+      "sha256": "e77e9f6bddb9532a7ee7040279e727d78f20cce210b165fb1e517cc71b2a34be",
+      "figure_id": "CELL-VSC-bac-only-enforcing-wrong-mrz-gmrtd-8fea245-default",
+      "scenario_id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-8fea245-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-8fea245-8fea245-guard-20261213T095514.727744Z-000001",
+      "path": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-8fea245-8fea245-guard-20261213T095514.727744Z-000001.json",
+      "sha256": "fd1e0dc17d667b0a8d880a1de27b9bdd84a428a868b6b3c5f5a21f131e79271b",
+      "figure_id": "CELL-VSC-bac-only-enforcing-wrong-mrz-gmrtd-8fea245-guard",
+      "scenario_id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-8fea245-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-b861835-allow-fallback-20261213T095515.053967Z-000001",
+      "path": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-b861835-allow-fallback-20261213T095515.053967Z-000001.json",
+      "sha256": "b080efa042b8de4bd2ce6c29c3c59f21108f96019e31f7784eda8893770bb8b2",
+      "figure_id": "CELL-VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-allow-fallback",
+      "scenario_id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-allow-fallback",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-b861835-default-20261213T095514.946145Z-000001",
+      "path": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-b861835-default-20261213T095514.946145Z-000001.json",
+      "sha256": "41db37c5b5fb636013026c789e359ee964f0f2ae8621602b0b85bcea6d456240",
+      "figure_id": "CELL-VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-default",
+      "scenario_id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-b861835-guard-20261213T095515.163627Z-000001",
+      "path": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-b861835-guard-20261213T095515.163627Z-000001.json",
+      "sha256": "f26a3fd923e918e2e6a81f6e8a8f59aa6606b26d0ecce8bb8360d7ec86d50a69",
+      "figure_id": "CELL-VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-guard",
+      "scenario_id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-wrong-mrz-jmrtd-catch-continue-20261213T095517.054805Z-000001",
+      "path": "VSC-bac-only-enforcing-wrong-mrz-jmrtd-catch-continue-20261213T095517.054805Z-000001.json",
+      "sha256": "eeb7d6b7341d6e56b5bbe0a5a349f1fa2792726cf08b1802cb1185c1b49c1b2a",
+      "figure_id": "CELL-VSC-bac-only-enforcing-wrong-mrz-jmrtd-catch-continue",
+      "scenario_id": "VSC-bac-only-enforcing-wrong-mrz-jmrtd-catch-continue",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-wrong-mrz-jmrtd-propagate-20261213T095516.107239Z-000001",
+      "path": "VSC-bac-only-enforcing-wrong-mrz-jmrtd-propagate-20261213T095516.107239Z-000001.json",
+      "sha256": "a31e7eb051f3ffffb8ab265d89608d7d6956f74f3b37ce0c1908948d595e4994",
+      "figure_id": "CELL-VSC-bac-only-enforcing-wrong-mrz-jmrtd-propagate",
+      "scenario_id": "VSC-bac-only-enforcing-wrong-mrz-jmrtd-propagate",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-enforcing-wrong-mrz-passauf-default-1797155718575215-000001",
+      "path": "VSC-bac-only-enforcing-wrong-mrz-passauf-default-1797155718575215-000001.json",
+      "sha256": "35dd9d81a01d10134a4917c3e1bfc9ebef91ab35b49f55a67e1b16206dcc4e47",
+      "figure_id": "CELL-VSC-bac-only-enforcing-wrong-mrz-passauf-default",
+      "scenario_id": "VSC-bac-only-enforcing-wrong-mrz-passauf-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-serving-success-dmrtd-default-1797155702237927-000001",
+      "path": "VSC-bac-only-serving-success-dmrtd-default-1797155702237927-000001.json",
+      "sha256": "5a20158dd346b453d408bc4053207f918f8154134f409e17d5d690a0af16439e",
+      "figure_id": "CELL-VSC-bac-only-serving-success-dmrtd-default",
+      "scenario_id": "VSC-bac-only-serving-success-dmrtd-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-serving-success-emrtd-dotnet-default-20261213T095501.770868Z-000001",
+      "path": "VSC-bac-only-serving-success-emrtd-dotnet-default-20261213T095501.770868Z-000001.json",
+      "sha256": "dc1e14cea3f749be14800129bb8f3ca115e5360f0b9bb9d8c3af95ce872cfed1",
+      "figure_id": "CELL-VSC-bac-only-serving-success-emrtd-dotnet-default",
+      "scenario_id": "VSC-bac-only-serving-success-emrtd-dotnet-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-serving-success-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T095457.491594Z-000001",
+      "path": "VSC-bac-only-serving-success-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T095457.491594Z-000001.json",
+      "sha256": "0914061d12410205f0735f9c1438a38007e0dab05896b851908d0fdcd62f7e58",
+      "figure_id": "CELL-VSC-bac-only-serving-success-gmrtd-64bd6ab-allow-fallback",
+      "scenario_id": "VSC-bac-only-serving-success-gmrtd-64bd6ab-allow-fallback",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-serving-success-gmrtd-64bd6ab-64bd6ab-default-20261213T095457.348287Z-000001",
+      "path": "VSC-bac-only-serving-success-gmrtd-64bd6ab-64bd6ab-default-20261213T095457.348287Z-000001.json",
+      "sha256": "c13858168420f24f70c8ac529e3fa5e73415adf442d1acc416a136682573baea",
+      "figure_id": "CELL-VSC-bac-only-serving-success-gmrtd-64bd6ab-default",
+      "scenario_id": "VSC-bac-only-serving-success-gmrtd-64bd6ab-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-serving-success-gmrtd-64bd6ab-64bd6ab-guard-20261213T095457.760022Z-000001",
+      "path": "VSC-bac-only-serving-success-gmrtd-64bd6ab-64bd6ab-guard-20261213T095457.760022Z-000001.json",
+      "sha256": "a138d37ec4dc8944a93fee27d02ba75a51f34fd6e4c26359294f3f941924865f",
+      "figure_id": "CELL-VSC-bac-only-serving-success-gmrtd-64bd6ab-guard",
+      "scenario_id": "VSC-bac-only-serving-success-gmrtd-64bd6ab-guard",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-serving-success-gmrtd-8fea245-8fea245-default-20261213T095457.216774Z-000001",
+      "path": "VSC-bac-only-serving-success-gmrtd-8fea245-8fea245-default-20261213T095457.216774Z-000001.json",
+      "sha256": "31eef7732ebff02be4f5a492e9bfbbe9c2e058a6b8ec9ede86b4168830f8918f",
+      "figure_id": "CELL-VSC-bac-only-serving-success-gmrtd-8fea245-default",
+      "scenario_id": "VSC-bac-only-serving-success-gmrtd-8fea245-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-serving-success-gmrtd-8fea245-8fea245-guard-20261213T095457.624662Z-000001",
+      "path": "VSC-bac-only-serving-success-gmrtd-8fea245-8fea245-guard-20261213T095457.624662Z-000001.json",
+      "sha256": "dc9554b0dbd697be03d9de333725fb42b06bf69cbdc52c0fdeeea09e608d8b9d",
+      "figure_id": "CELL-VSC-bac-only-serving-success-gmrtd-8fea245-guard",
+      "scenario_id": "VSC-bac-only-serving-success-gmrtd-8fea245-guard",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-serving-success-gmrtd-b861835-b861835-allow-fallback-20261213T095458.020747Z-000001",
+      "path": "VSC-bac-only-serving-success-gmrtd-b861835-b861835-allow-fallback-20261213T095458.020747Z-000001.json",
+      "sha256": "144fa45fc15e00e87956eaba0e47f7293bea37c077d1970b2e7414529e7292a6",
+      "figure_id": "CELL-VSC-bac-only-serving-success-gmrtd-b861835-allow-fallback",
+      "scenario_id": "VSC-bac-only-serving-success-gmrtd-b861835-allow-fallback",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-serving-success-gmrtd-b861835-b861835-default-20261213T095457.892421Z-000001",
+      "path": "VSC-bac-only-serving-success-gmrtd-b861835-b861835-default-20261213T095457.892421Z-000001.json",
+      "sha256": "1c760b9c5a3b961ae686b44395206cfc56c55f63013fba85e0a195747bc0cc36",
+      "figure_id": "CELL-VSC-bac-only-serving-success-gmrtd-b861835-default",
+      "scenario_id": "VSC-bac-only-serving-success-gmrtd-b861835-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-serving-success-gmrtd-b861835-b861835-guard-20261213T095458.152088Z-000001",
+      "path": "VSC-bac-only-serving-success-gmrtd-b861835-b861835-guard-20261213T095458.152088Z-000001.json",
+      "sha256": "476db8db23931245ee20372d9bba3ebebc73937520cce669202c3e652daaed0e",
+      "figure_id": "CELL-VSC-bac-only-serving-success-gmrtd-b861835-guard",
+      "scenario_id": "VSC-bac-only-serving-success-gmrtd-b861835-guard",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-serving-success-jmrtd-catch-continue-20261213T095500.261662Z-000001",
+      "path": "VSC-bac-only-serving-success-jmrtd-catch-continue-20261213T095500.261662Z-000001.json",
+      "sha256": "e3c6db37cea3ab16083e6c4641984d4420e367aca2f207c427a64f329c32b714",
+      "figure_id": "CELL-VSC-bac-only-serving-success-jmrtd-catch-continue",
+      "scenario_id": "VSC-bac-only-serving-success-jmrtd-catch-continue",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-serving-success-jmrtd-propagate-20261213T095459.174196Z-000001",
+      "path": "VSC-bac-only-serving-success-jmrtd-propagate-20261213T095459.174196Z-000001.json",
+      "sha256": "0f45aabf16e77e34cf635198b7357547ae737ce1ccf25d7c7b75315ac814c698",
+      "figure_id": "CELL-VSC-bac-only-serving-success-jmrtd-propagate",
+      "scenario_id": "VSC-bac-only-serving-success-jmrtd-propagate",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-serving-success-passauf-default-1797155703466778-000001",
+      "path": "VSC-bac-only-serving-success-passauf-default-1797155703466778-000001.json",
+      "sha256": "85b0ad9a55310f7ca7e7473338c80fa6259e8215f1883468e0e5cba4ae1d64ff",
+      "figure_id": "CELL-VSC-bac-only-serving-success-passauf-default",
+      "scenario_id": "VSC-bac-only-serving-success-passauf-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-bac-only-serving-wrong-mrz-dmrtd-default-1797155707237508-000001",
+      "path": "VSC-bac-only-serving-wrong-mrz-dmrtd-default-1797155707237508-000001.json",
+      "sha256": "47d696a21375e2a0fc985c2a2da71d7cc036885ccdbba1299c4a5cfa2f2e346e",
+      "figure_id": "CELL-VSC-bac-only-serving-wrong-mrz-dmrtd-default",
+      "scenario_id": "VSC-bac-only-serving-wrong-mrz-dmrtd-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-serving-wrong-mrz-emrtd-dotnet-default-20261213T095506.832370Z-000001",
+      "path": "VSC-bac-only-serving-wrong-mrz-emrtd-dotnet-default-20261213T095506.832370Z-000001.json",
+      "sha256": "7c659fcc911ad10e6d8e49f1fdb64c0bd79579af6f4e8b2a4ee7d696293efa7b",
+      "figure_id": "CELL-VSC-bac-only-serving-wrong-mrz-emrtd-dotnet-default",
+      "scenario_id": "VSC-bac-only-serving-wrong-mrz-emrtd-dotnet-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T095503.827277Z-000001",
+      "path": "VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T095503.827277Z-000001.json",
+      "sha256": "05ff13d0cd2ba02dcf2744979bd07d37cdf69f7942e26a5a271ef6eb0b8e8726",
+      "figure_id": "CELL-VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-allow-fallback",
+      "scenario_id": "VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-64bd6ab-default-20261213T095503.710249Z-000001",
+      "path": "VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-64bd6ab-default-20261213T095503.710249Z-000001.json",
+      "sha256": "511d1f6a11180d0826ceb18b49c70770ae5bb416acc8c7b9baf5cadaabbb6d7f",
+      "figure_id": "CELL-VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-default",
+      "scenario_id": "VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-64bd6ab-guard-20261213T095504.079934Z-000001",
+      "path": "VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-64bd6ab-guard-20261213T095504.079934Z-000001.json",
+      "sha256": "b5154a39c948a8e2f4bf6b2175324d44570337b75f507d980f03f4b4ea4688b6",
+      "figure_id": "CELL-VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-guard",
+      "scenario_id": "VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-serving-wrong-mrz-gmrtd-8fea245-8fea245-default-20261213T095503.593370Z-000001",
+      "path": "VSC-bac-only-serving-wrong-mrz-gmrtd-8fea245-8fea245-default-20261213T095503.593370Z-000001.json",
+      "sha256": "7a5bb0ae68f4ffb22277d914ad12218474320f2dffc01f85e9c3a9ee049f7f67",
+      "figure_id": "CELL-VSC-bac-only-serving-wrong-mrz-gmrtd-8fea245-default",
+      "scenario_id": "VSC-bac-only-serving-wrong-mrz-gmrtd-8fea245-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-bac-only-serving-wrong-mrz-gmrtd-8fea245-8fea245-guard-20261213T095503.942820Z-000001",
+      "path": "VSC-bac-only-serving-wrong-mrz-gmrtd-8fea245-8fea245-guard-20261213T095503.942820Z-000001.json",
+      "sha256": "ad4574f201121ca3f08bb58b28fc88ae81831837fa367782a92db0cebe6ceaaf",
+      "figure_id": "CELL-VSC-bac-only-serving-wrong-mrz-gmrtd-8fea245-guard",
+      "scenario_id": "VSC-bac-only-serving-wrong-mrz-gmrtd-8fea245-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-b861835-allow-fallback-20261213T095504.311476Z-000001",
+      "path": "VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-b861835-allow-fallback-20261213T095504.311476Z-000001.json",
+      "sha256": "a631dc933e953970081f7b893f72621383be710d700c6657185bf62cdea94802",
+      "figure_id": "CELL-VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-allow-fallback",
+      "scenario_id": "VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-b861835-default-20261213T095504.195004Z-000001",
+      "path": "VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-b861835-default-20261213T095504.195004Z-000001.json",
+      "sha256": "4ffbb68638e71a6a3aa52f3b2da21242c1d2e0c6ad726f64a2d2816d91b3f79a",
+      "figure_id": "CELL-VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-default",
+      "scenario_id": "VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-b861835-guard-20261213T095504.431820Z-000001",
+      "path": "VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-b861835-guard-20261213T095504.431820Z-000001.json",
+      "sha256": "afe1123d67a8a8c8b0396411cbc180a5680db1c4f4077412374846b0edcc65b6",
+      "figure_id": "CELL-VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-guard",
+      "scenario_id": "VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-serving-wrong-mrz-jmrtd-catch-continue-20261213T095506.284136Z-000001",
+      "path": "VSC-bac-only-serving-wrong-mrz-jmrtd-catch-continue-20261213T095506.284136Z-000001.json",
+      "sha256": "18963dad6240f8394fe416b5664f303df209fa7641fc64182cf0201c3025585e",
+      "figure_id": "CELL-VSC-bac-only-serving-wrong-mrz-jmrtd-catch-continue",
+      "scenario_id": "VSC-bac-only-serving-wrong-mrz-jmrtd-catch-continue",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-serving-wrong-mrz-jmrtd-propagate-20261213T095505.315994Z-000001",
+      "path": "VSC-bac-only-serving-wrong-mrz-jmrtd-propagate-20261213T095505.315994Z-000001.json",
+      "sha256": "f008d28191c4500707d13d854c6808dea63f8c3cea540133c2450699ce389e63",
+      "figure_id": "CELL-VSC-bac-only-serving-wrong-mrz-jmrtd-propagate",
+      "scenario_id": "VSC-bac-only-serving-wrong-mrz-jmrtd-propagate",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-bac-only-serving-wrong-mrz-passauf-default-1797155707815301-000001",
+      "path": "VSC-bac-only-serving-wrong-mrz-passauf-default-1797155707815301-000001.json",
+      "sha256": "14a31ee4f8bf4636911ca80e4341b76196de50c33e920c83e6b24c3a8dcdf602",
+      "figure_id": "CELL-VSC-bac-only-serving-wrong-mrz-passauf-default",
+      "scenario_id": "VSC-bac-only-serving-wrong-mrz-passauf-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    }
+  ],
+  "entries": {
+    "CELL-VSC-bac-only-enforcing-success-dmrtd-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-success-dmrtd-default",
+        "cell": "VSC-bac-only-enforcing-success",
+        "test_cases": [
+          "VSC-bac-only-enforcing-success"
+        ],
+        "library": "dmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-success.json",
+            "sha256": "a5863d4d70072c560262998200488329867c2dfbc54c3af291602fea3530134a"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dart/dmrtd_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-success-dmrtd-default-1797155713049856-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-success-dmrtd-default-1797155713049856-000001.json"
+      ],
+      "bundle_sha256": "ad45a6ae81650d7806656a8478e929300cec5603684d3e22bd2b55e6f1ad3b8c"
+    },
+    "CELL-VSC-bac-only-enforcing-success-emrtd-dotnet-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-success-emrtd-dotnet-default",
+        "cell": "VSC-bac-only-enforcing-success",
+        "test_cases": [
+          "VSC-bac-only-enforcing-success"
+        ],
+        "library": "emrtd-dotnet",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-success.json",
+            "sha256": "a5863d4d70072c560262998200488329867c2dfbc54c3af291602fea3530134a"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dotnet/EmrtdDotnetRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00001|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-success-emrtd-dotnet-default-20261213T095512.580304Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-success-emrtd-dotnet-default-20261213T095512.580304Z-000001.json"
+      ],
+      "bundle_sha256": "6178f6611493a9f92e7aab5052f555d4e77baf0126ccb9f275959c67c8229b28"
+    },
+    "CELL-VSC-bac-only-enforcing-success-gmrtd-64bd6ab-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-success-gmrtd-64bd6ab-allow-fallback",
+        "cell": "VSC-bac-only-enforcing-success",
+        "test_cases": [
+          "VSC-bac-only-enforcing-success"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "64bd6ab-allow-fallback",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-success.json",
+            "sha256": "a5863d4d70072c560262998200488329867c2dfbc54c3af291602fea3530134a"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-success-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T095508.281642Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-success-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T095508.281642Z-000001.json"
+      ],
+      "bundle_sha256": "8aaee794fca891952841650375b403ea9d5a8ac1cf6a7de91c6b3f7cae66c153"
+    },
+    "CELL-VSC-bac-only-enforcing-success-gmrtd-64bd6ab-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-success-gmrtd-64bd6ab-default",
+        "cell": "VSC-bac-only-enforcing-success",
+        "test_cases": [
+          "VSC-bac-only-enforcing-success"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "64bd6ab-default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-success.json",
+            "sha256": "a5863d4d70072c560262998200488329867c2dfbc54c3af291602fea3530134a"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-success-gmrtd-64bd6ab-64bd6ab-default-20261213T095508.141492Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-success-gmrtd-64bd6ab-64bd6ab-default-20261213T095508.141492Z-000001.json"
+      ],
+      "bundle_sha256": "cf46a52530c6698fb7baa7756bf2f65c177b608c5ffb1363969e7a059c8fc4d9"
+    },
+    "CELL-VSC-bac-only-enforcing-success-gmrtd-64bd6ab-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-success-gmrtd-64bd6ab-guard",
+        "cell": "VSC-bac-only-enforcing-success",
+        "test_cases": [
+          "VSC-bac-only-enforcing-success"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "64bd6ab-guard",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-success.json",
+            "sha256": "a5863d4d70072c560262998200488329867c2dfbc54c3af291602fea3530134a"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-success-gmrtd-64bd6ab-64bd6ab-guard-20261213T095508.539809Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-success-gmrtd-64bd6ab-64bd6ab-guard-20261213T095508.539809Z-000001.json"
+      ],
+      "bundle_sha256": "7e3d941cf11a69c83646eb82a91749f35f839e996b9b535943f937e135b91380"
+    },
+    "CELL-VSC-bac-only-enforcing-success-gmrtd-8fea245-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-success-gmrtd-8fea245-default",
+        "cell": "VSC-bac-only-enforcing-success",
+        "test_cases": [
+          "VSC-bac-only-enforcing-success"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "8fea245-default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-success.json",
+            "sha256": "a5863d4d70072c560262998200488329867c2dfbc54c3af291602fea3530134a"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-success-gmrtd-8fea245-8fea245-default-20261213T095507.959611Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-success-gmrtd-8fea245-8fea245-default-20261213T095507.959611Z-000001.json"
+      ],
+      "bundle_sha256": "2d3141f7bda56f988b689519721d16dabb1d3cc40a53d626e2d310cc4e268908"
+    },
+    "CELL-VSC-bac-only-enforcing-success-gmrtd-8fea245-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-success-gmrtd-8fea245-guard",
+        "cell": "VSC-bac-only-enforcing-success",
+        "test_cases": [
+          "VSC-bac-only-enforcing-success"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "8fea245-guard",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-success.json",
+            "sha256": "a5863d4d70072c560262998200488329867c2dfbc54c3af291602fea3530134a"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-success-gmrtd-8fea245-8fea245-guard-20261213T095508.411235Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-success-gmrtd-8fea245-8fea245-guard-20261213T095508.411235Z-000001.json"
+      ],
+      "bundle_sha256": "4ef792909d907aebcfd7db98aeef1a2e233e422407f7a4a6a2b2d6d297ca022a"
+    },
+    "CELL-VSC-bac-only-enforcing-success-gmrtd-b861835-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-success-gmrtd-b861835-allow-fallback",
+        "cell": "VSC-bac-only-enforcing-success",
+        "test_cases": [
+          "VSC-bac-only-enforcing-success"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "b861835-allow-fallback",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-success.json",
+            "sha256": "a5863d4d70072c560262998200488329867c2dfbc54c3af291602fea3530134a"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-success-gmrtd-b861835-b861835-allow-fallback-20261213T095508.806049Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-success-gmrtd-b861835-b861835-allow-fallback-20261213T095508.806049Z-000001.json"
+      ],
+      "bundle_sha256": "34eb4ac5adf385e6be621847fc50a5606a8c2c3cf647af30a61a51a4bbe07852"
+    },
+    "CELL-VSC-bac-only-enforcing-success-gmrtd-b861835-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-success-gmrtd-b861835-default",
+        "cell": "VSC-bac-only-enforcing-success",
+        "test_cases": [
+          "VSC-bac-only-enforcing-success"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "b861835-default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-success.json",
+            "sha256": "a5863d4d70072c560262998200488329867c2dfbc54c3af291602fea3530134a"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-success-gmrtd-b861835-b861835-default-20261213T095508.667029Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-success-gmrtd-b861835-b861835-default-20261213T095508.667029Z-000001.json"
+      ],
+      "bundle_sha256": "93d445f08d87def62b6b350f76afa6394ec9cd34baadbd3fca6b60ad313b1608"
+    },
+    "CELL-VSC-bac-only-enforcing-success-gmrtd-b861835-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-success-gmrtd-b861835-guard",
+        "cell": "VSC-bac-only-enforcing-success",
+        "test_cases": [
+          "VSC-bac-only-enforcing-success"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "b861835-guard",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-success.json",
+            "sha256": "a5863d4d70072c560262998200488329867c2dfbc54c3af291602fea3530134a"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-success-gmrtd-b861835-b861835-guard-20261213T095508.959138Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-success-gmrtd-b861835-b861835-guard-20261213T095508.959138Z-000001.json"
+      ],
+      "bundle_sha256": "f9d94b304e9fa09b3c7ec50f535998dc1daf0715844e42126101e92c2997efcc"
+    },
+    "CELL-VSC-bac-only-enforcing-success-jmrtd-catch-continue": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-success-jmrtd-catch-continue",
+        "cell": "VSC-bac-only-enforcing-success",
+        "test_cases": [
+          "VSC-bac-only-enforcing-success"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "catch-continue",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-success.json",
+            "sha256": "a5863d4d70072c560262998200488329867c2dfbc54c3af291602fea3530134a"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-success-jmrtd-catch-continue-20261213T095511.045253Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-success-jmrtd-catch-continue-20261213T095511.045253Z-000001.json"
+      ],
+      "bundle_sha256": "f674f9c9b50d6610bd092f36ce2d57853b7c156acedac20ba58099d6af2c2ae6"
+    },
+    "CELL-VSC-bac-only-enforcing-success-jmrtd-propagate": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-success-jmrtd-propagate",
+        "cell": "VSC-bac-only-enforcing-success",
+        "test_cases": [
+          "VSC-bac-only-enforcing-success"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "propagate",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-success.json",
+            "sha256": "a5863d4d70072c560262998200488329867c2dfbc54c3af291602fea3530134a"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-success-jmrtd-propagate-20261213T095509.955401Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-success-jmrtd-propagate-20261213T095509.955401Z-000001.json"
+      ],
+      "bundle_sha256": "67dcd06c7def6fd66567d3fc9497482158bf0287f48f297bdd8f03f6e4cfe6be"
+    },
+    "CELL-VSC-bac-only-enforcing-success-passauf-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-success-passauf-default",
+        "cell": "VSC-bac-only-enforcing-success",
+        "test_cases": [
+          "VSC-bac-only-enforcing-success"
+        ],
+        "library": "passauf",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-success.json",
+            "sha256": "a5863d4d70072c560262998200488329867c2dfbc54c3af291602fea3530134a"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "rust/passauf_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00001|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-success-passauf-default-1797155714278751-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-success-passauf-default-1797155714278751-000001.json"
+      ],
+      "bundle_sha256": "e5011f414dfa7454b3840cf00ad3b61d45f15b336a445c3e6eebce7f5d4a1bb0"
+    },
+    "CELL-VSC-bac-only-enforcing-wrong-mrz-dmrtd-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-wrong-mrz-dmrtd-default",
+        "cell": "VSC-bac-only-enforcing-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-enforcing-wrong-mrz"
+        ],
+        "library": "dmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-wrong-mrz.json",
+            "sha256": "b4d282750c4e7e2169c95ec91a30e44ad32d67a3dbe1bca3a392c85a5cd0b034"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dart/dmrtd_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|10010|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-wrong-mrz-dmrtd-default-1797155718003580-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-wrong-mrz-dmrtd-default-1797155718003580-000001.json"
+      ],
+      "bundle_sha256": "d1bf8896e52f4c56217cf37381eee270cfe74b3f3f179b5e4d5973161835648f"
+    },
+    "CELL-VSC-bac-only-enforcing-wrong-mrz-emrtd-dotnet-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-wrong-mrz-emrtd-dotnet-default",
+        "cell": "VSC-bac-only-enforcing-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-enforcing-wrong-mrz"
+        ],
+        "library": "emrtd-dotnet",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-wrong-mrz.json",
+            "sha256": "b4d282750c4e7e2169c95ec91a30e44ad32d67a3dbe1bca3a392c85a5cd0b034"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dotnet/EmrtdDotnetRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|10010|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-wrong-mrz-emrtd-dotnet-default-20261213T095517.618836Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-wrong-mrz-emrtd-dotnet-default-20261213T095517.618836Z-000001.json"
+      ],
+      "bundle_sha256": "99aec8f317ddf352d2df1449e2a5b55dccd74c404bf5af7e027d77a459fda14a"
+    },
+    "CELL-VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-allow-fallback",
+        "cell": "VSC-bac-only-enforcing-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-enforcing-wrong-mrz"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "64bd6ab-allow-fallback",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-wrong-mrz.json",
+            "sha256": "b4d282750c4e7e2169c95ec91a30e44ad32d67a3dbe1bca3a392c85a5cd0b034"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T095514.620046Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T095514.620046Z-000001.json"
+      ],
+      "bundle_sha256": "3b98e392f083b129b287033abcbf99b7491297b2521bfd9b7cf8b59e0d3582f4"
+    },
+    "CELL-VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-default",
+        "cell": "VSC-bac-only-enforcing-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-enforcing-wrong-mrz"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "64bd6ab-default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-wrong-mrz.json",
+            "sha256": "b4d282750c4e7e2169c95ec91a30e44ad32d67a3dbe1bca3a392c85a5cd0b034"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-64bd6ab-default-20261213T095514.506207Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-64bd6ab-default-20261213T095514.506207Z-000001.json"
+      ],
+      "bundle_sha256": "cb80d69b226f55b6eea1c204ea3fb39f8af3989e111fa9508a5603a1cce62e38"
+    },
+    "CELL-VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-guard",
+        "cell": "VSC-bac-only-enforcing-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-enforcing-wrong-mrz"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "64bd6ab-guard",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-wrong-mrz.json",
+            "sha256": "b4d282750c4e7e2169c95ec91a30e44ad32d67a3dbe1bca3a392c85a5cd0b034"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-64bd6ab-guard-20261213T095514.837915Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-wrong-mrz-gmrtd-64bd6ab-64bd6ab-guard-20261213T095514.837915Z-000001.json"
+      ],
+      "bundle_sha256": "0313b5b683077213b0dab84ff8851076e5c515afd895d13b748ef54dfa227cf9"
+    },
+    "CELL-VSC-bac-only-enforcing-wrong-mrz-gmrtd-8fea245-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-8fea245-default",
+        "cell": "VSC-bac-only-enforcing-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-enforcing-wrong-mrz"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "8fea245-default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-wrong-mrz.json",
+            "sha256": "b4d282750c4e7e2169c95ec91a30e44ad32d67a3dbe1bca3a392c85a5cd0b034"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-8fea245-8fea245-default-20261213T095514.400672Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-wrong-mrz-gmrtd-8fea245-8fea245-default-20261213T095514.400672Z-000001.json"
+      ],
+      "bundle_sha256": "ceb1feba63c37595a8443c8465f7185d8791534ecadbcb386aefd8d703c371ab"
+    },
+    "CELL-VSC-bac-only-enforcing-wrong-mrz-gmrtd-8fea245-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-8fea245-guard",
+        "cell": "VSC-bac-only-enforcing-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-enforcing-wrong-mrz"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "8fea245-guard",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-wrong-mrz.json",
+            "sha256": "b4d282750c4e7e2169c95ec91a30e44ad32d67a3dbe1bca3a392c85a5cd0b034"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-8fea245-8fea245-guard-20261213T095514.727744Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-wrong-mrz-gmrtd-8fea245-8fea245-guard-20261213T095514.727744Z-000001.json"
+      ],
+      "bundle_sha256": "06ee96e28eab117bfea7694e78e48583a2d5d0fe548cf11c364c2adb2c6945d4"
+    },
+    "CELL-VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-allow-fallback",
+        "cell": "VSC-bac-only-enforcing-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-enforcing-wrong-mrz"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "b861835-allow-fallback",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-wrong-mrz.json",
+            "sha256": "b4d282750c4e7e2169c95ec91a30e44ad32d67a3dbe1bca3a392c85a5cd0b034"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-b861835-allow-fallback-20261213T095515.053967Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-b861835-allow-fallback-20261213T095515.053967Z-000001.json"
+      ],
+      "bundle_sha256": "f2c28911934f7a5c4c9aa885f04f13026aff268305f3c07102a8ed1f74cb66aa"
+    },
+    "CELL-VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-default",
+        "cell": "VSC-bac-only-enforcing-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-enforcing-wrong-mrz"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "b861835-default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-wrong-mrz.json",
+            "sha256": "b4d282750c4e7e2169c95ec91a30e44ad32d67a3dbe1bca3a392c85a5cd0b034"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-b861835-default-20261213T095514.946145Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-b861835-default-20261213T095514.946145Z-000001.json"
+      ],
+      "bundle_sha256": "eff66fa173a755f547c01ebe4ddb832d8093d1f437a19cf424ac51adad49fbc4"
+    },
+    "CELL-VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-guard",
+        "cell": "VSC-bac-only-enforcing-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-enforcing-wrong-mrz"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "b861835-guard",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-wrong-mrz.json",
+            "sha256": "b4d282750c4e7e2169c95ec91a30e44ad32d67a3dbe1bca3a392c85a5cd0b034"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-b861835-guard-20261213T095515.163627Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-b861835-guard-20261213T095515.163627Z-000001.json"
+      ],
+      "bundle_sha256": "96378e4066c371d774a5532c9e0ac5133546d34b3cbcfee1da0c8cbf97067fb5"
+    },
+    "CELL-VSC-bac-only-enforcing-wrong-mrz-jmrtd-catch-continue": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-wrong-mrz-jmrtd-catch-continue",
+        "cell": "VSC-bac-only-enforcing-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-enforcing-wrong-mrz"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "catch-continue",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-wrong-mrz.json",
+            "sha256": "b4d282750c4e7e2169c95ec91a30e44ad32d67a3dbe1bca3a392c85a5cd0b034"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|10010|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-wrong-mrz-jmrtd-catch-continue-20261213T095517.054805Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-wrong-mrz-jmrtd-catch-continue-20261213T095517.054805Z-000001.json"
+      ],
+      "bundle_sha256": "da949ae2d18bb79b183d968d5db7367769a89f32b708550827aef35464a5ee7e"
+    },
+    "CELL-VSC-bac-only-enforcing-wrong-mrz-jmrtd-propagate": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-wrong-mrz-jmrtd-propagate",
+        "cell": "VSC-bac-only-enforcing-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-enforcing-wrong-mrz"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "propagate",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-wrong-mrz.json",
+            "sha256": "b4d282750c4e7e2169c95ec91a30e44ad32d67a3dbe1bca3a392c85a5cd0b034"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|10010|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-wrong-mrz-jmrtd-propagate-20261213T095516.107239Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-wrong-mrz-jmrtd-propagate-20261213T095516.107239Z-000001.json"
+      ],
+      "bundle_sha256": "9d8c02e92b5f2b55045a1c9790137f8855775eb60b92acc547220dfccaf4c396"
+    },
+    "CELL-VSC-bac-only-enforcing-wrong-mrz-passauf-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-enforcing-wrong-mrz-passauf-default",
+        "cell": "VSC-bac-only-enforcing-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-enforcing-wrong-mrz"
+        ],
+        "library": "passauf",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-enforcing-wrong-mrz.json",
+            "sha256": "b4d282750c4e7e2169c95ec91a30e44ad32d67a3dbe1bca3a392c85a5cd0b034"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "rust/passauf_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|10010|",
+            "count": 1,
+            "example_run": "VSC-bac-only-enforcing-wrong-mrz-passauf-default-1797155718575215-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-enforcing-wrong-mrz-passauf-default-1797155718575215-000001.json"
+      ],
+      "bundle_sha256": "b6d9ad153f9c1e4a68a6a7bca856bca84665e4718740de3898a4ff40dd38a8d8"
+    },
+    "CELL-VSC-bac-only-serving-success-dmrtd-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-success-dmrtd-default",
+        "cell": "VSC-bac-only-serving-success",
+        "test_cases": [
+          "VSC-bac-only-serving-success"
+        ],
+        "library": "dmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-success.json",
+            "sha256": "6f4ee558ad68d98edec929dd34c6b9e7e7e4fa8b86ed11fe7b91de354bd3016e"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dart/dmrtd_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-success-dmrtd-default-1797155702237927-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-success-dmrtd-default-1797155702237927-000001.json"
+      ],
+      "bundle_sha256": "e5c7ad4dd9e690ed3f5c4c47fbf10f0818fc0a8af110297ed727bb6ff1fa3967"
+    },
+    "CELL-VSC-bac-only-serving-success-emrtd-dotnet-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-success-emrtd-dotnet-default",
+        "cell": "VSC-bac-only-serving-success",
+        "test_cases": [
+          "VSC-bac-only-serving-success"
+        ],
+        "library": "emrtd-dotnet",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-success.json",
+            "sha256": "6f4ee558ad68d98edec929dd34c6b9e7e7e4fa8b86ed11fe7b91de354bd3016e"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dotnet/EmrtdDotnetRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00001|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-success-emrtd-dotnet-default-20261213T095501.770868Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-success-emrtd-dotnet-default-20261213T095501.770868Z-000001.json"
+      ],
+      "bundle_sha256": "bd2c7ce2f433fdf1d9ac252c7a7eeedea56e6a5adbb63f78e9393e7ed13e2a87"
+    },
+    "CELL-VSC-bac-only-serving-success-gmrtd-64bd6ab-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-success-gmrtd-64bd6ab-allow-fallback",
+        "cell": "VSC-bac-only-serving-success",
+        "test_cases": [
+          "VSC-bac-only-serving-success"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "64bd6ab-allow-fallback",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-success.json",
+            "sha256": "6f4ee558ad68d98edec929dd34c6b9e7e7e4fa8b86ed11fe7b91de354bd3016e"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-success-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T095457.491594Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-success-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T095457.491594Z-000001.json"
+      ],
+      "bundle_sha256": "e16a7505a5bd8350d8aaf04b07e3cbe5a33873d059719dc32954325f1d6a6a12"
+    },
+    "CELL-VSC-bac-only-serving-success-gmrtd-64bd6ab-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-success-gmrtd-64bd6ab-default",
+        "cell": "VSC-bac-only-serving-success",
+        "test_cases": [
+          "VSC-bac-only-serving-success"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "64bd6ab-default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-success.json",
+            "sha256": "6f4ee558ad68d98edec929dd34c6b9e7e7e4fa8b86ed11fe7b91de354bd3016e"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-success-gmrtd-64bd6ab-64bd6ab-default-20261213T095457.348287Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-success-gmrtd-64bd6ab-64bd6ab-default-20261213T095457.348287Z-000001.json"
+      ],
+      "bundle_sha256": "3ee6cd12f1e57a68c1e4914fb03bea43d1465e3ec8b1197a30209eaf1b23a8fa"
+    },
+    "CELL-VSC-bac-only-serving-success-gmrtd-64bd6ab-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-success-gmrtd-64bd6ab-guard",
+        "cell": "VSC-bac-only-serving-success",
+        "test_cases": [
+          "VSC-bac-only-serving-success"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "64bd6ab-guard",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-success.json",
+            "sha256": "6f4ee558ad68d98edec929dd34c6b9e7e7e4fa8b86ed11fe7b91de354bd3016e"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-success-gmrtd-64bd6ab-64bd6ab-guard-20261213T095457.760022Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-success-gmrtd-64bd6ab-64bd6ab-guard-20261213T095457.760022Z-000001.json"
+      ],
+      "bundle_sha256": "f3c7db02443d5fb0cf531489ab0c303baf83d23ecf50c577eb794a7d43ad381b"
+    },
+    "CELL-VSC-bac-only-serving-success-gmrtd-8fea245-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-success-gmrtd-8fea245-default",
+        "cell": "VSC-bac-only-serving-success",
+        "test_cases": [
+          "VSC-bac-only-serving-success"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "8fea245-default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-success.json",
+            "sha256": "6f4ee558ad68d98edec929dd34c6b9e7e7e4fa8b86ed11fe7b91de354bd3016e"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-success-gmrtd-8fea245-8fea245-default-20261213T095457.216774Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-success-gmrtd-8fea245-8fea245-default-20261213T095457.216774Z-000001.json"
+      ],
+      "bundle_sha256": "99880e64527e14d29c919ce3eb3fe71a86ce78a18a6cd362fa8b92594d7215d6"
+    },
+    "CELL-VSC-bac-only-serving-success-gmrtd-8fea245-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-success-gmrtd-8fea245-guard",
+        "cell": "VSC-bac-only-serving-success",
+        "test_cases": [
+          "VSC-bac-only-serving-success"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "8fea245-guard",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-success.json",
+            "sha256": "6f4ee558ad68d98edec929dd34c6b9e7e7e4fa8b86ed11fe7b91de354bd3016e"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-success-gmrtd-8fea245-8fea245-guard-20261213T095457.624662Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-success-gmrtd-8fea245-8fea245-guard-20261213T095457.624662Z-000001.json"
+      ],
+      "bundle_sha256": "17931c6ba702ae1ce8f8373ce44b1806c9f9366c0fed518af529ec120b8559bc"
+    },
+    "CELL-VSC-bac-only-serving-success-gmrtd-b861835-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-success-gmrtd-b861835-allow-fallback",
+        "cell": "VSC-bac-only-serving-success",
+        "test_cases": [
+          "VSC-bac-only-serving-success"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "b861835-allow-fallback",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-success.json",
+            "sha256": "6f4ee558ad68d98edec929dd34c6b9e7e7e4fa8b86ed11fe7b91de354bd3016e"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-success-gmrtd-b861835-b861835-allow-fallback-20261213T095458.020747Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-success-gmrtd-b861835-b861835-allow-fallback-20261213T095458.020747Z-000001.json"
+      ],
+      "bundle_sha256": "f33316a51d2e0f872a7f51e0f23637ac84897cd2bf24fa32648cee44b291a97c"
+    },
+    "CELL-VSC-bac-only-serving-success-gmrtd-b861835-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-success-gmrtd-b861835-default",
+        "cell": "VSC-bac-only-serving-success",
+        "test_cases": [
+          "VSC-bac-only-serving-success"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "b861835-default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-success.json",
+            "sha256": "6f4ee558ad68d98edec929dd34c6b9e7e7e4fa8b86ed11fe7b91de354bd3016e"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-success-gmrtd-b861835-b861835-default-20261213T095457.892421Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-success-gmrtd-b861835-b861835-default-20261213T095457.892421Z-000001.json"
+      ],
+      "bundle_sha256": "b4e421f96f764f435507305270dabaec8c86c8b2b34ac767b4b36c31cd4b9398"
+    },
+    "CELL-VSC-bac-only-serving-success-gmrtd-b861835-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-success-gmrtd-b861835-guard",
+        "cell": "VSC-bac-only-serving-success",
+        "test_cases": [
+          "VSC-bac-only-serving-success"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "b861835-guard",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-success.json",
+            "sha256": "6f4ee558ad68d98edec929dd34c6b9e7e7e4fa8b86ed11fe7b91de354bd3016e"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-success-gmrtd-b861835-b861835-guard-20261213T095458.152088Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-success-gmrtd-b861835-b861835-guard-20261213T095458.152088Z-000001.json"
+      ],
+      "bundle_sha256": "3e098f09a37eb7511939d710ae7321d559535b7ec308c472646aea775c630afb"
+    },
+    "CELL-VSC-bac-only-serving-success-jmrtd-catch-continue": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-success-jmrtd-catch-continue",
+        "cell": "VSC-bac-only-serving-success",
+        "test_cases": [
+          "VSC-bac-only-serving-success"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "catch-continue",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-success.json",
+            "sha256": "6f4ee558ad68d98edec929dd34c6b9e7e7e4fa8b86ed11fe7b91de354bd3016e"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-success-jmrtd-catch-continue-20261213T095500.261662Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-success-jmrtd-catch-continue-20261213T095500.261662Z-000001.json"
+      ],
+      "bundle_sha256": "39cc1f6f2f7b58a0b2e08cd7eb8b2ca286e8c1c5bca91281a40e020e10838bec"
+    },
+    "CELL-VSC-bac-only-serving-success-jmrtd-propagate": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-success-jmrtd-propagate",
+        "cell": "VSC-bac-only-serving-success",
+        "test_cases": [
+          "VSC-bac-only-serving-success"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "propagate",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-success.json",
+            "sha256": "6f4ee558ad68d98edec929dd34c6b9e7e7e4fa8b86ed11fe7b91de354bd3016e"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00000|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-success-jmrtd-propagate-20261213T095459.174196Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-success-jmrtd-propagate-20261213T095459.174196Z-000001.json"
+      ],
+      "bundle_sha256": "6382add8bb82b49e20574a36b63756f3dd692b16e4ea6711587605f3c2fd7400"
+    },
+    "CELL-VSC-bac-only-serving-success-passauf-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-success-passauf-default",
+        "cell": "VSC-bac-only-serving-success",
+        "test_cases": [
+          "VSC-bac-only-serving-success"
+        ],
+        "library": "passauf",
+        "mechanism": "PACE",
+        "condition": "bac_only_success",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-success.json",
+            "sha256": "6f4ee558ad68d98edec929dd34c6b9e7e7e4fa8b86ed11fe7b91de354bd3016e"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "rust/passauf_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00001|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-success-passauf-default-1797155703466778-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-success-passauf-default-1797155703466778-000001.json"
+      ],
+      "bundle_sha256": "ec94f6d1ed595f54e54d5b36672f4a856ac72b3451edc1fea1ea8f3cc824c22e"
+    },
+    "CELL-VSC-bac-only-serving-wrong-mrz-dmrtd-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-wrong-mrz-dmrtd-default",
+        "cell": "VSC-bac-only-serving-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-serving-wrong-mrz"
+        ],
+        "library": "dmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-wrong-mrz.json",
+            "sha256": "008100eae19de924d3415c31592984a52682713dda0d48380b66347381ab1ccb"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dart/dmrtd_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|10010|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-wrong-mrz-dmrtd-default-1797155707237508-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-wrong-mrz-dmrtd-default-1797155707237508-000001.json"
+      ],
+      "bundle_sha256": "244cd55dcf9b3c32a247d825ea66c42365fcfea0f07bfa0ff251bf31cfba3f63"
+    },
+    "CELL-VSC-bac-only-serving-wrong-mrz-emrtd-dotnet-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-wrong-mrz-emrtd-dotnet-default",
+        "cell": "VSC-bac-only-serving-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-serving-wrong-mrz"
+        ],
+        "library": "emrtd-dotnet",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-wrong-mrz.json",
+            "sha256": "008100eae19de924d3415c31592984a52682713dda0d48380b66347381ab1ccb"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dotnet/EmrtdDotnetRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|10010|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-wrong-mrz-emrtd-dotnet-default-20261213T095506.832370Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-wrong-mrz-emrtd-dotnet-default-20261213T095506.832370Z-000001.json"
+      ],
+      "bundle_sha256": "6187c3ed3f1eb70081347441ca0cea1ee5da28519abc62c066b2c5fc581fd221"
+    },
+    "CELL-VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-allow-fallback",
+        "cell": "VSC-bac-only-serving-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-serving-wrong-mrz"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "64bd6ab-allow-fallback",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-wrong-mrz.json",
+            "sha256": "008100eae19de924d3415c31592984a52682713dda0d48380b66347381ab1ccb"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T095503.827277Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T095503.827277Z-000001.json"
+      ],
+      "bundle_sha256": "f342d1313b05423fc4efbfee1a69d317b015ef917590f106242e3bdada6e70ec"
+    },
+    "CELL-VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-default",
+        "cell": "VSC-bac-only-serving-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-serving-wrong-mrz"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "64bd6ab-default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-wrong-mrz.json",
+            "sha256": "008100eae19de924d3415c31592984a52682713dda0d48380b66347381ab1ccb"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-64bd6ab-default-20261213T095503.710249Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-64bd6ab-default-20261213T095503.710249Z-000001.json"
+      ],
+      "bundle_sha256": "6ee66c4d12bade4ea588bb9fbf4097b6d2d22b6fcd737b0569400f717ffb9b02"
+    },
+    "CELL-VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-guard",
+        "cell": "VSC-bac-only-serving-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-serving-wrong-mrz"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "64bd6ab-guard",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-wrong-mrz.json",
+            "sha256": "008100eae19de924d3415c31592984a52682713dda0d48380b66347381ab1ccb"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-64bd6ab-guard-20261213T095504.079934Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-wrong-mrz-gmrtd-64bd6ab-64bd6ab-guard-20261213T095504.079934Z-000001.json"
+      ],
+      "bundle_sha256": "d216e297d7baa8d9e900811ccbe5e72c0b428dfccd9dc038bba8ceeb788ca395"
+    },
+    "CELL-VSC-bac-only-serving-wrong-mrz-gmrtd-8fea245-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-wrong-mrz-gmrtd-8fea245-default",
+        "cell": "VSC-bac-only-serving-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-serving-wrong-mrz"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "8fea245-default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-wrong-mrz.json",
+            "sha256": "008100eae19de924d3415c31592984a52682713dda0d48380b66347381ab1ccb"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-wrong-mrz-gmrtd-8fea245-8fea245-default-20261213T095503.593370Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-wrong-mrz-gmrtd-8fea245-8fea245-default-20261213T095503.593370Z-000001.json"
+      ],
+      "bundle_sha256": "fca764c8976195e1ea783fc099559257fce4e560b2446ee1145c05312a865bbf"
+    },
+    "CELL-VSC-bac-only-serving-wrong-mrz-gmrtd-8fea245-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-wrong-mrz-gmrtd-8fea245-guard",
+        "cell": "VSC-bac-only-serving-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-serving-wrong-mrz"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "8fea245-guard",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-wrong-mrz.json",
+            "sha256": "008100eae19de924d3415c31592984a52682713dda0d48380b66347381ab1ccb"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-wrong-mrz-gmrtd-8fea245-8fea245-guard-20261213T095503.942820Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-wrong-mrz-gmrtd-8fea245-8fea245-guard-20261213T095503.942820Z-000001.json"
+      ],
+      "bundle_sha256": "f1164c86426f3aaa508f9cc8ef52e290a9ef04d5f0f0e70706d17733e024f841"
+    },
+    "CELL-VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-allow-fallback",
+        "cell": "VSC-bac-only-serving-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-serving-wrong-mrz"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "b861835-allow-fallback",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-wrong-mrz.json",
+            "sha256": "008100eae19de924d3415c31592984a52682713dda0d48380b66347381ab1ccb"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-b861835-allow-fallback-20261213T095504.311476Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-b861835-allow-fallback-20261213T095504.311476Z-000001.json"
+      ],
+      "bundle_sha256": "0253600608b587aab78f5cece1d490584152dae9351b23dae2e87ff6443756e9"
+    },
+    "CELL-VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-default",
+        "cell": "VSC-bac-only-serving-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-serving-wrong-mrz"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "b861835-default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-wrong-mrz.json",
+            "sha256": "008100eae19de924d3415c31592984a52682713dda0d48380b66347381ab1ccb"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-b861835-default-20261213T095504.195004Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-b861835-default-20261213T095504.195004Z-000001.json"
+      ],
+      "bundle_sha256": "cc8b7c89416b4d193ed351d30a6599c649f012c8d2d1a9cfa4f4a4c440f298b6"
+    },
+    "CELL-VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-guard",
+        "cell": "VSC-bac-only-serving-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-serving-wrong-mrz"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "b861835-guard",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-wrong-mrz.json",
+            "sha256": "008100eae19de924d3415c31592984a52682713dda0d48380b66347381ab1ccb"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-b861835-guard-20261213T095504.431820Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-b861835-guard-20261213T095504.431820Z-000001.json"
+      ],
+      "bundle_sha256": "217c5a80b52a7d21f0fb8b2b9502ccc661977af200c1b120fedbb8873321779a"
+    },
+    "CELL-VSC-bac-only-serving-wrong-mrz-jmrtd-catch-continue": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-wrong-mrz-jmrtd-catch-continue",
+        "cell": "VSC-bac-only-serving-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-serving-wrong-mrz"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "catch-continue",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-wrong-mrz.json",
+            "sha256": "008100eae19de924d3415c31592984a52682713dda0d48380b66347381ab1ccb"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|10010|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-wrong-mrz-jmrtd-catch-continue-20261213T095506.284136Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-wrong-mrz-jmrtd-catch-continue-20261213T095506.284136Z-000001.json"
+      ],
+      "bundle_sha256": "8abb14dda721daac07b79955fb52b6a5b3c6657f122279d1bb211d7981346da7"
+    },
+    "CELL-VSC-bac-only-serving-wrong-mrz-jmrtd-propagate": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-wrong-mrz-jmrtd-propagate",
+        "cell": "VSC-bac-only-serving-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-serving-wrong-mrz"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "propagate",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-wrong-mrz.json",
+            "sha256": "008100eae19de924d3415c31592984a52682713dda0d48380b66347381ab1ccb"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|10010|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-wrong-mrz-jmrtd-propagate-20261213T095505.315994Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-wrong-mrz-jmrtd-propagate-20261213T095505.315994Z-000001.json"
+      ],
+      "bundle_sha256": "f4577829c75dc11303e0db157d24dbc125e6d286c4c1b2b69fa6b0e3b978fbc6"
+    },
+    "CELL-VSC-bac-only-serving-wrong-mrz-passauf-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-bac-only-serving-wrong-mrz-passauf-default",
+        "cell": "VSC-bac-only-serving-wrong-mrz",
+        "test_cases": [
+          "VSC-bac-only-serving-wrong-mrz"
+        ],
+        "library": "passauf",
+        "mechanism": "PACE",
+        "condition": "bac_only_wrong_key",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/bac-only-access/VSC-bac-only-serving-wrong-mrz.json",
+            "sha256": "008100eae19de924d3415c31592984a52682713dda0d48380b66347381ab1ccb"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "rust/passauf_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|10010|",
+            "count": 1,
+            "example_run": "VSC-bac-only-serving-wrong-mrz-passauf-default-1797155707815301-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-bac-only-serving-wrong-mrz-passauf-default-1797155707815301-000001.json"
+      ],
+      "bundle_sha256": "1e068fd404a1e2689a0f171061f1162afbf83d662622381638fb4b00cdb18553"
+    },
+    "TABLE-01": {
+      "type": "table",
+      "path": "summary.md",
+      "sha256": "07c31b2806332d711e750a00ef3f30aa7c12b210b763837fcd876d044e81d2d7",
+      "suite": "bac-only-access",
+      "commit": "40c96b7d2e042733a96ee250e6b729a23aa597fe"
+    },
+    "SUMMARY-01": {
+      "type": "summary",
+      "path": "summary.json",
+      "sha256": "fae64e54be15e1df49e4637d1f0ee4e02487e04eea53931e27a8cdd5e49d3fa9",
+      "suite": "bac-only-access",
+      "commit": "40c96b7d2e042733a96ee250e6b729a23aa597fe"
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "go": "go version go1.26.12 linux/amd64",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18"
+  }
+}
+Canonical manifest: /home/test/cbo/v101c-run/logs/suite-bac-only-access-20261213T095439Z/artifact-manifest.json
+Derived: /home/test/cbo/v101c-run/logs/suite-bac-only-access-20261213T095439Z/summary.json, /home/test/cbo/v101c-run/logs/suite-bac-only-access-20261213T095439Z/summary.md
+
+SUITE OK — 52 runs under /home/test/cbo/v101c-run/logs/suite-bac-only-access-20261213T095439Z/
+VERIFY OK — /home/test/cbo/v101c-run/logs/suite-bac-only-access-20261213T095439Z/artifact-manifest.json
+SUITE OK (/home/test/cbo/v101c-run/logs/suite-bac-only-access-20261213T095439Z)

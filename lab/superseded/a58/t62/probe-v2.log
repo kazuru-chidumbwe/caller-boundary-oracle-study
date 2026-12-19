@@ -1,0 +1,17 @@
+31 cases written to /home/test/cbo/t62/probe-v2/cases
+17:00:46 go-webauthn: 519 sites, 513 probed, 59 reached
+17:01:19 java-webauthn-server: 185 sites, 185 probed, 10 reached
+17:02:28 webauthn4j: 551 sites, 550 probed, 15 reached
+probe build failed for fido2-net-lib and no marker is to blame:
+/home/test/cbo/t62/probe-v2/bin/fido2-net-lib/driver-src/Fido2Driver.csproj : warning NU1902: Package 'System.Formats.Cbor' 9.0.0 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-vmv3-wvjp-wqpj
+/home/test/cbo/t62/probe-v2/work/fido2-net-lib/Src/Fido2/Fido2.csproj : error NU1902: Warning As Error: Package 'System.Formats.Cbor' 9.0.0 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-vmv3-wvjp-wqpj [/home/test/cbo/t62/probe-v2/bin/fido2-net-lib/driver-src/Fido2Driver.csproj]
+
+Build FAILED.
+
+/home/test/cbo/t62/probe-v2/bin/fido2-net-lib/driver-src/Fido2Driver.csproj : warning NU1902: Package 'System.Formats.Cbor' 9.0.0 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-vmv3-wvjp-wqpj
+/home/test/cbo/t62/probe-v2/work/fido2-net-lib/Src/Fido2/Fido2.csproj : error NU1902: Warning As Error: Package 'System.Formats.Cbor' 9.0.0 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-vmv3-wvjp-wqpj [/home/test/cbo/t62/probe-v2/bin/fido2-net-lib/driver-src/Fido2Driver.csproj]
+    1 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:02.96
+

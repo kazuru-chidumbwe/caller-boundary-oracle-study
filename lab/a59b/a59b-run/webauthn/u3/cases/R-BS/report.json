@@ -1,0 +1,8 @@
+{
+  "case": "R-BS",
+  "ceremony": "registration",
+  "fault": "R-BS",
+  "injected": true,
+  "response_sha256": "113afa71de46130d2fd49261c897d5446e42a0ac5983c3c50cf25f5175c77e36",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

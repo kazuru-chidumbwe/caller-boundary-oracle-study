@@ -1,0 +1,372 @@
+From 09afd002d8bd100c7a8f13f1cf5bdb8213301fdd Mon Sep 17 00:00:00 2001
+From: Seke Kazuru <kazuruuni@gmail.com>
+Date: Sat, 19 Dec 2026 12:25:10 +0200
+Subject: [PATCH 2/5] N10b: build the replay commits and run them on iOS
+
+Per-commit visibility patches, a legacy path for the callback API, flags for
+options the old releases lack, six matrix rows, and chip reports in the upload.
+---
+ .github/workflows/ios.yml                     | 33 ++++++++++++++++---
+ .../RunPlanTests.swift                        | 32 ++++++++++++++++++
+ ...ssportreader-test-visibility-35a2e4f.patch | 29 ++++++++++++++++
+ ...ssportreader-test-visibility-4541285.patch | 33 +++++++++++++++++++
+ ...ssportreader-test-visibility-9e02fab.patch | 25 ++++++++++++++
+ ...ssportreader-test-visibility-c30b19b.patch | 29 ++++++++++++++++
+ ...ssportreader-test-visibility-c526b42.patch | 33 +++++++++++++++++++
+ ...ssportreader-test-visibility-ff771ca.patch | 25 ++++++++++++++
+ scripts/bootstrap-ios.sh                      |  8 +++++
+ 9 files changed, 242 insertions(+), 5 deletions(-)
+ create mode 100644 drivers/ios/nfcpassportreader-test-visibility-35a2e4f.patch
+ create mode 100644 drivers/ios/nfcpassportreader-test-visibility-4541285.patch
+ create mode 100644 drivers/ios/nfcpassportreader-test-visibility-9e02fab.patch
+ create mode 100644 drivers/ios/nfcpassportreader-test-visibility-c30b19b.patch
+ create mode 100644 drivers/ios/nfcpassportreader-test-visibility-c526b42.patch
+ create mode 100644 drivers/ios/nfcpassportreader-test-visibility-ff771ca.patch
+
+diff --git a/.github/workflows/ios.yml b/.github/workflows/ios.yml
+index 8702708..1d939c2 100644
+--- a/.github/workflows/ios.yml
++++ b/.github/workflows/ios.yml
+@@ -11,6 +11,7 @@ on:
+       - "tools/ios_*.py"
+       - "tools/vsmartcard/**"
+       - "suites/ios.json"
++      - "n10b/**"
+       - "profiles/**"
+       - "scripts/bootstrap-vsmartcard.sh"
+       - "scripts/bootstrap-ios.sh"
+@@ -29,11 +30,31 @@ jobs:
+       fail-fast: false
+       matrix:
+         include:
+-          # NFCPassportReader 2.3.3, every harness and independent-chip profile (suites/ios.json).
+-          - nfcpr: "2.3.3"
+-            manifest: suites/ios.json
+-            suite: ios
+-            swift_flags: ""
++          # N10b replay (n10b/PREDICTIONS.md): three historical commits, each with its parent.
++          - nfcpr: "c30b19b"
++            manifest: n10b/suites/ios-n10b-c30b19b.json
++            suite: ios-n10b-c30b19b
++            swift_flags: "-DHUSHPROBE_NFCPR_LEGACY -DHUSHPROBE_NFCPR_NO_AA_CHALLENGE -DHUSHPROBE_NFCPR_NO_SKIP"
++          - nfcpr: "35a2e4f"
++            manifest: n10b/suites/ios-n10b-35a2e4f.json
++            suite: ios-n10b-35a2e4f
++            swift_flags: "-DHUSHPROBE_NFCPR_LEGACY -DHUSHPROBE_NFCPR_NO_AA_CHALLENGE -DHUSHPROBE_NFCPR_NO_SKIP"
++          - nfcpr: "c526b42"
++            manifest: n10b/suites/ios-n10b-c526b42.json
++            suite: ios-n10b-c526b42
++            swift_flags: "-DHUSHPROBE_NFCPR_LEGACY -DHUSHPROBE_NFCPR_NO_AA_CHALLENGE"
++          - nfcpr: "4541285"
++            manifest: n10b/suites/ios-n10b-4541285.json
++            suite: ios-n10b-4541285
++            swift_flags: "-DHUSHPROBE_NFCPR_LEGACY -DHUSHPROBE_NFCPR_NO_AA_CHALLENGE"
++          - nfcpr: "ff771ca"
++            manifest: n10b/suites/ios-n10b-ff771ca.json
++            suite: ios-n10b-ff771ca
++            swift_flags: "-DHUSHPROBE_NFCPR_NO_AA_CHALLENGE"
++          - nfcpr: "9e02fab"
++            manifest: n10b/suites/ios-n10b-9e02fab.json
++            suite: ios-n10b-9e02fab
++            swift_flags: "-DHUSHPROBE_NFCPR_NO_AA_CHALLENGE"
+     env:
+       NFCPR_VERSION: ${{ matrix.nfcpr }}
+     steps:
+@@ -108,4 +129,6 @@ jobs:
+             ${{ runner.temp }}/ios-runs/
+             ${{ runner.temp }}/test.log
+             ${{ runner.temp }}/plan.json
++            ${{ runner.temp }}/chip/
++            ${{ runner.temp }}/broker.log
+           retention-days: 30
+diff --git a/drivers/ios/Tests/NFCPassportReaderOracleTests/RunPlanTests.swift b/drivers/ios/Tests/NFCPassportReaderOracleTests/RunPlanTests.swift
+index e90db14..17b4331 100644
+--- a/drivers/ios/Tests/NFCPassportReaderOracleTests/RunPlanTests.swift
++++ b/drivers/ios/Tests/NFCPassportReaderOracleTests/RunPlanTests.swift
+@@ -32,10 +32,17 @@ final class RunPlanTests: XCTestCase {
+                 reader.passport = NFCPassportModel()
+                 reader.dataGroupsToRead = [.COM, .SOD]
+                 reader.readAllDatagroups = true
++                // Historical commits (N10b replay): 2021 releases have no skipPACE or skipCA (PACE and
++                // Chip Authentication are always attempted), and no commit before 2.3.x has aaChallenge
++                // (Active Authentication uses a random challenge).
++                #if !HUSHPROBE_NFCPR_NO_SKIP
+                 reader.skipPACE = false
+                 reader.skipCA = false
++                #endif
+                 reader.skipSecureElements = true
++                #if !HUSHPROBE_NFCPR_NO_AA_CHALLENGE
+                 reader.aaChallenge = [1, 2, 3, 4, 5, 6, 7, 8]
++                #endif
+                 #if HUSHPROBE_NFCPR_OPTIN
+                 if entry.optin == true {
+                     reader.allowChipAuthenticationFailure = false
+@@ -44,11 +51,36 @@ final class RunPlanTests: XCTestCase {
+                 #endif
+                 result["optin"] = entry.optin ?? false
+                 var readErr = ""
++                #if HUSHPROBE_NFCPR_LEGACY
++                // Callback API (releases before the async rewrite bab735a): the read routine is
++                // startReading(), which reports through scanCompletedHandler once, with the passport or with
++                // the error the application receives. readerSession stays nil, so no NFC session is touched.
++                let legacy: String? = await withCheckedContinuation { (cont: CheckedContinuation<String?, Never>) in
++                    let lock = NSLock()
++                    var resumed = false
++                    func finish(_ value: String?) {
++                        lock.lock(); defer { lock.unlock() }
++                        if resumed { return }
++                        resumed = true
++                        cont.resume(returning: value)
++                    }
++                    reader.scanCompletedHandler = { _, error in finish(error.map { "\($0)" } ?? "") }
++                    reader.tagReader = TagReader(tag: tag)
++                    DispatchQueue.global().async { reader.startReading() }
++                    DispatchQueue.global().asyncAfter(deadline: .now() + 120) { finish(nil) }
++                }
++                guard let legacyErr = legacy else {
++                    throw NSError(domain: "hushprobe", code: 1,
++                                  userInfo: [NSLocalizedDescriptionKey: "legacy read did not complete within 120 s"])
++                }
++                readErr = legacyErr
++                #else
+                 do {
+                     _ = try await reader.startReading(tagReader: TagReader(tag: tag))
+                 } catch {
+                     readErr = "\(error)"
+                 }
++                #endif
+                 let p = reader.passport
+                 result["read_err"] = readErr
+                 result["pace_status"] = "\(p.PACEStatus)"
+diff --git a/drivers/ios/nfcpassportreader-test-visibility-35a2e4f.patch b/drivers/ios/nfcpassportreader-test-visibility-35a2e4f.patch
+new file mode 100644
+index 0000000..d92430b
+--- /dev/null
++++ b/drivers/ios/nfcpassportreader-test-visibility-35a2e4f.patch
+@@ -0,0 +1,29 @@
++--- a/Sources/NFCPassportReader/PassportReader.swift
+++++ b/Sources/NFCPassportReader/PassportReader.swift
++@@ -16,3 +16,3 @@
++ public class PassportReader : NSObject {
++-    private var passport : NFCPassportModel = NFCPassportModel()
+++    var passport : NFCPassportModel = NFCPassportModel()
++     private var readerSession: NFCTagReaderSession?
++@@ -21,7 +21,7 @@
++     
++-    private var dataGroupsToRead : [DataGroupId] = []
++-    private var readAllDatagroups = false
++-    private var skipSecureElements = true
++-
++-    private var tagReader : TagReader?
+++    var dataGroupsToRead : [DataGroupId] = []
+++    var readAllDatagroups = false
+++    var skipSecureElements = true
+++
+++    var tagReader : TagReader?
++     private var bacHandler : BACHandler?
++@@ -29,6 +29,6 @@
++     private var paceHandler : PACEHandler?
++-    private var mrzKey : String = ""
+++    var mrzKey : String = ""
++     private var dataAmountToReadOverride : Int? = nil
++     
++-    private var scanCompletedHandler: ((NFCPassportModel?, NFCPassportReaderError?)->())!
+++    var scanCompletedHandler: ((NFCPassportModel?, NFCPassportReaderError?)->())!
++     private var nfcViewDisplayMessageHandler: ((NFCViewDisplayMessage) -> String?)?
+diff --git a/drivers/ios/nfcpassportreader-test-visibility-4541285.patch b/drivers/ios/nfcpassportreader-test-visibility-4541285.patch
+new file mode 100644
+index 0000000..a72d450
+--- /dev/null
++++ b/drivers/ios/nfcpassportreader-test-visibility-4541285.patch
+@@ -0,0 +1,33 @@
++--- a/Sources/NFCPassportReader/PassportReader.swift
+++++ b/Sources/NFCPassportReader/PassportReader.swift
++@@ -16,3 +16,3 @@
++ public class PassportReader : NSObject {
++-    private var passport : NFCPassportModel = NFCPassportModel()
+++    var passport : NFCPassportModel = NFCPassportModel()
++     private var readerSession: NFCTagReaderSession?
++@@ -21,9 +21,9 @@
++     
++-    private var dataGroupsToRead : [DataGroupId] = []
++-    private var readAllDatagroups = false
++-    private var skipSecureElements = true
++-    private var skipCA = false
++-    private var skipPACE = false
++-
++-    private var tagReader : TagReader?
+++    var dataGroupsToRead : [DataGroupId] = []
+++    var readAllDatagroups = false
+++    var skipSecureElements = true
+++    var skipCA = false
+++    var skipPACE = false
+++
+++    var tagReader : TagReader?
++     private var bacHandler : BACHandler?
++@@ -31,6 +31,6 @@
++     private var paceHandler : PACEHandler?
++-    private var mrzKey : String = ""
+++    var mrzKey : String = ""
++     private var dataAmountToReadOverride : Int? = nil
++     
++-    private var scanCompletedHandler: ((NFCPassportModel?, NFCPassportReaderError?)->())!
+++    var scanCompletedHandler: ((NFCPassportModel?, NFCPassportReaderError?)->())!
++     private var nfcViewDisplayMessageHandler: ((NFCViewDisplayMessage) -> String?)?
+diff --git a/drivers/ios/nfcpassportreader-test-visibility-9e02fab.patch b/drivers/ios/nfcpassportreader-test-visibility-9e02fab.patch
+new file mode 100644
+index 0000000..33f9c7a
+--- /dev/null
++++ b/drivers/ios/nfcpassportreader-test-visibility-9e02fab.patch
+@@ -0,0 +1,25 @@
++--- a/Sources/NFCPassportReader/PassportReader.swift
+++++ b/Sources/NFCPassportReader/PassportReader.swift
++@@ -19,3 +19,3 @@
++ 
++-    private var passport : NFCPassportModel = NFCPassportModel()
+++    var passport : NFCPassportModel = NFCPassportModel()
++     
++@@ -24,7 +24,7 @@
++     
++-    private var dataGroupsToRead : [DataGroupId] = []
++-    private var readAllDatagroups = false
++-    private var skipSecureElements = true
++-    private var skipCA = false
++-    private var skipPACE = false
+++    var dataGroupsToRead : [DataGroupId] = []
+++    var readAllDatagroups = false
+++    var skipSecureElements = true
+++    var skipCA = false
+++    var skipPACE = false
++ 
++@@ -33,3 +33,3 @@
++     private var paceHandler : PACEHandler?
++-    private var mrzKey : String = ""
+++    var mrzKey : String = ""
++     private var dataAmountToReadOverride : Int? = nil
+diff --git a/drivers/ios/nfcpassportreader-test-visibility-c30b19b.patch b/drivers/ios/nfcpassportreader-test-visibility-c30b19b.patch
+new file mode 100644
+index 0000000..d92430b
+--- /dev/null
++++ b/drivers/ios/nfcpassportreader-test-visibility-c30b19b.patch
+@@ -0,0 +1,29 @@
++--- a/Sources/NFCPassportReader/PassportReader.swift
+++++ b/Sources/NFCPassportReader/PassportReader.swift
++@@ -16,3 +16,3 @@
++ public class PassportReader : NSObject {
++-    private var passport : NFCPassportModel = NFCPassportModel()
+++    var passport : NFCPassportModel = NFCPassportModel()
++     private var readerSession: NFCTagReaderSession?
++@@ -21,7 +21,7 @@
++     
++-    private var dataGroupsToRead : [DataGroupId] = []
++-    private var readAllDatagroups = false
++-    private var skipSecureElements = true
++-
++-    private var tagReader : TagReader?
+++    var dataGroupsToRead : [DataGroupId] = []
+++    var readAllDatagroups = false
+++    var skipSecureElements = true
+++
+++    var tagReader : TagReader?
++     private var bacHandler : BACHandler?
++@@ -29,6 +29,6 @@
++     private var paceHandler : PACEHandler?
++-    private var mrzKey : String = ""
+++    var mrzKey : String = ""
++     private var dataAmountToReadOverride : Int? = nil
++     
++-    private var scanCompletedHandler: ((NFCPassportModel?, NFCPassportReaderError?)->())!
+++    var scanCompletedHandler: ((NFCPassportModel?, NFCPassportReaderError?)->())!
++     private var nfcViewDisplayMessageHandler: ((NFCViewDisplayMessage) -> String?)?
+diff --git a/drivers/ios/nfcpassportreader-test-visibility-c526b42.patch b/drivers/ios/nfcpassportreader-test-visibility-c526b42.patch
+new file mode 100644
+index 0000000..a72d450
+--- /dev/null
++++ b/drivers/ios/nfcpassportreader-test-visibility-c526b42.patch
+@@ -0,0 +1,33 @@
++--- a/Sources/NFCPassportReader/PassportReader.swift
+++++ b/Sources/NFCPassportReader/PassportReader.swift
++@@ -16,3 +16,3 @@
++ public class PassportReader : NSObject {
++-    private var passport : NFCPassportModel = NFCPassportModel()
+++    var passport : NFCPassportModel = NFCPassportModel()
++     private var readerSession: NFCTagReaderSession?
++@@ -21,9 +21,9 @@
++     
++-    private var dataGroupsToRead : [DataGroupId] = []
++-    private var readAllDatagroups = false
++-    private var skipSecureElements = true
++-    private var skipCA = false
++-    private var skipPACE = false
++-
++-    private var tagReader : TagReader?
+++    var dataGroupsToRead : [DataGroupId] = []
+++    var readAllDatagroups = false
+++    var skipSecureElements = true
+++    var skipCA = false
+++    var skipPACE = false
+++
+++    var tagReader : TagReader?
++     private var bacHandler : BACHandler?
++@@ -31,6 +31,6 @@
++     private var paceHandler : PACEHandler?
++-    private var mrzKey : String = ""
+++    var mrzKey : String = ""
++     private var dataAmountToReadOverride : Int? = nil
++     
++-    private var scanCompletedHandler: ((NFCPassportModel?, NFCPassportReaderError?)->())!
+++    var scanCompletedHandler: ((NFCPassportModel?, NFCPassportReaderError?)->())!
++     private var nfcViewDisplayMessageHandler: ((NFCViewDisplayMessage) -> String?)?
+diff --git a/drivers/ios/nfcpassportreader-test-visibility-ff771ca.patch b/drivers/ios/nfcpassportreader-test-visibility-ff771ca.patch
+new file mode 100644
+index 0000000..33f9c7a
+--- /dev/null
++++ b/drivers/ios/nfcpassportreader-test-visibility-ff771ca.patch
+@@ -0,0 +1,25 @@
++--- a/Sources/NFCPassportReader/PassportReader.swift
+++++ b/Sources/NFCPassportReader/PassportReader.swift
++@@ -19,3 +19,3 @@
++ 
++-    private var passport : NFCPassportModel = NFCPassportModel()
+++    var passport : NFCPassportModel = NFCPassportModel()
++     
++@@ -24,7 +24,7 @@
++     
++-    private var dataGroupsToRead : [DataGroupId] = []
++-    private var readAllDatagroups = false
++-    private var skipSecureElements = true
++-    private var skipCA = false
++-    private var skipPACE = false
+++    var dataGroupsToRead : [DataGroupId] = []
+++    var readAllDatagroups = false
+++    var skipSecureElements = true
+++    var skipCA = false
+++    var skipPACE = false
++ 
++@@ -33,3 +33,3 @@
++     private var paceHandler : PACEHandler?
++-    private var mrzKey : String = ""
+++    var mrzKey : String = ""
++     private var dataAmountToReadOverride : Int? = nil
+diff --git a/scripts/bootstrap-ios.sh b/scripts/bootstrap-ios.sh
+index 97c9b18..8333acb 100644
+--- a/scripts/bootstrap-ios.sh
++++ b/scripts/bootstrap-ios.sh
+@@ -17,6 +17,14 @@ case "${NFCPR_VERSION:-2.3.3}" in
+   3.0.1) COMMIT=e52a401e3651c2e898adcc31e3e059e224813bcc; PATCH=nfcpassportreader-test-visibility-3.0.1.patch ;;
+   # 3.0.1 plus the proposed opt-ins (allowChipAuthenticationFailure, allowActiveAuthenticationFailure).
+   3.0.1-optin) COMMIT=e52a401e3651c2e898adcc31e3e059e224813bcc; PATCH=nfcpassportreader-test-visibility-3.0.1.patch; EXTRA=nfcpr-optin-4b0d6f6.patch ;;
++  # N10b replay of three historical failure-reporting changes, each with its parent; same visibility idea,
++  # one patch per commit (drivers/ios/nfcpassportreader-test-visibility-<commit>.patch).
++  c30b19b) COMMIT=c30b19bad01d638ae9deb1c40677309192b89a54; PATCH=nfcpassportreader-test-visibility-c30b19b.patch ;;
++  35a2e4f) COMMIT=35a2e4f4e64c04f478c46ca1163ee40af512403c; PATCH=nfcpassportreader-test-visibility-35a2e4f.patch ;;
++  c526b42) COMMIT=c526b42faf6f3aa056f91707617490898c53a3d2; PATCH=nfcpassportreader-test-visibility-c526b42.patch ;;
++  4541285) COMMIT=4541285f0842782c6351bd1d403447cd4ed88a84; PATCH=nfcpassportreader-test-visibility-4541285.patch ;;
++  ff771ca) COMMIT=ff771ca4588e55bb2d6703d142435116c5a807b6; PATCH=nfcpassportreader-test-visibility-ff771ca.patch ;;
++  9e02fab) COMMIT=9e02fab89e48e8cfc5585cdeeb36b7aa3bcabadf; PATCH=nfcpassportreader-test-visibility-9e02fab.patch ;;
+   *) echo "unknown NFCPR_VERSION ${NFCPR_VERSION}" >&2; exit 1 ;;
+ esac
+ 
+-- 
+2.51.0.windows.1
+

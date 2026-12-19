@@ -1,0 +1,2664 @@
+diff --git a/drivers/jmrtd/src/main/java/org/callerboundary/jmrtd/HarnessProfile.java b/drivers/jmrtd/src/main/java/org/callerboundary/jmrtd/HarnessProfile.java
+index 3c5925a..9dd61ee 100644
+--- a/drivers/jmrtd/src/main/java/org/callerboundary/jmrtd/HarnessProfile.java
++++ b/drivers/jmrtd/src/main/java/org/callerboundary/jmrtd/HarnessProfile.java
+@@ -26,6 +26,9 @@ public final class HarnessProfile {
+     public CaInjection caInjection;
+     @SerializedName("aa_injection")
+     public AaInjection aaInjection;
++    /** Serve the trusted-chain harness chip (it holds the DG14 and DG15 private keys); cmd/chip-serve -trusted-chain. */
++    @SerializedName("trusted_chain")
++    public boolean trustedChain;
+ 
+     public static final class Mrz {
+         @SerializedName("document_number")
+diff --git a/drivers/jmrtd/src/main/java/org/callerboundary/jmrtd/JmrtdRead.java b/drivers/jmrtd/src/main/java/org/callerboundary/jmrtd/JmrtdRead.java
+index d6b9e17..00cc874 100644
+--- a/drivers/jmrtd/src/main/java/org/callerboundary/jmrtd/JmrtdRead.java
++++ b/drivers/jmrtd/src/main/java/org/callerboundary/jmrtd/JmrtdRead.java
+@@ -2,19 +2,26 @@ package org.callerboundary.jmrtd;
+ 
+ import net.sf.scuba.smartcards.CardService;
+ import net.sf.scuba.util.Hex;
++import org.bouncycastle.jce.provider.BouncyCastleProvider;
+ import org.jmrtd.BACKey;
+ import org.jmrtd.PassportService;
++import org.jmrtd.Util;
+ import org.jmrtd.lds.CardAccessFile;
+ import org.jmrtd.lds.ChipAuthenticationInfo;
+ import org.jmrtd.lds.ChipAuthenticationPublicKeyInfo;
+ import org.jmrtd.lds.PACEInfo;
+ import org.jmrtd.lds.SecurityInfo;
+ import org.jmrtd.lds.icao.DG14File;
++import org.jmrtd.lds.icao.DG15File;
++import org.jmrtd.protocol.AAResult;
+ 
++import javax.crypto.Cipher;
+ import java.io.ByteArrayInputStream;
+ import java.io.InputStream;
+ import java.nio.file.Path;
+ import java.security.KeyPairGenerator;
++import java.security.PublicKey;
++import java.security.Signature;
+ import java.security.interfaces.RSAPublicKey;
+ import java.security.spec.AlgorithmParameterSpec;
+ import java.util.ArrayList;
+@@ -32,13 +39,22 @@ import java.util.Map;
+  *   <li>{@code catch-continue}: the read routine catches the step exception, logs it and
+  *       continues (BAC after a failed PACE, reading on after a failed CA or AA). This is the
+  *       pattern found in public JMRTD integrations.</li>
++ *   <li>{@code propagate-verify} (Active Authentication only): as {@code propagate}, and the read
++ *       routine then verifies the returned AA response against the DG15 public key read from the
++ *       chip, as JMRTD's own reference {@code Passport.verifyAA} does (RSA, ISO/IEC 9796-2 scheme 1
++ *       with SHA-1, message recovered with {@code Util.recoverMessage}). {@code doAA} itself never
++ *       verifies the signature in 0.8.9 or 0.8.10; a response that does not verify is thrown as
++ *       a step failure.</li>
+  * </ul>
+  *
+- * Neither pattern returns a status object, so a caught failure is silent at the boundary
++ * None of the patterns returns a status object, so a caught failure is silent at the boundary
+  * of the read routine.
+  */
+ public final class JmrtdRead {
+-    enum Integrator { PROPAGATE, CATCH_CONTINUE }
++    enum Integrator { PROPAGATE, CATCH_CONTINUE, PROPAGATE_VERIFY }
++
++    /** The fixed AA challenge of every run (deterministic, as in the propagate and catch-continue arms). */
++    static final byte[] AA_CHALLENGE = {1, 2, 3, 4, 5, 6, 7, 8};
+ 
+     /** Thrown by the read routine when the integrator pattern lets a step failure through. */
+     static final class ReadFailure extends Exception {
+@@ -54,6 +70,10 @@ public final class JmrtdRead {
+         boolean bacSuccess;
+         String err = "";
+         String exceptionClass = "";
++        /** propagate-verify only: length of the response doAA returned (null when doAA threw or was not reached). */
++        Integer aaResponseLength;
++        /** propagate-verify only: whether the response verified against the DG15 key (null when not checked). */
++        Boolean aaSignatureVerified;
+ 
+         void fail(Exception e) {
+             failed = true;
+@@ -67,11 +87,15 @@ public final class JmrtdRead {
+         Integrator integrator = switch (a.integrator) {
+             case "propagate" -> Integrator.PROPAGATE;
+             case "catch-continue" -> Integrator.CATCH_CONTINUE;
+-            default -> throw new IllegalArgumentException("-integrator must be propagate or catch-continue");
++            case "propagate-verify" -> Integrator.PROPAGATE_VERIFY;
++            default -> throw new IllegalArgumentException("-integrator must be propagate, catch-continue or propagate-verify");
+         };
+         Path root = Path.of(".").toAbsolutePath().normalize();
+         HarnessProfile profile = HarnessProfile.load(a.profilePath);
+         String mechanism = profile.mechanism == null ? "" : profile.mechanism.toUpperCase();
++        if (integrator == Integrator.PROPAGATE_VERIFY && !mechanism.equals("AA")) {
++            throw new IllegalArgumentException("-integrator propagate-verify applies to Active Authentication profiles only");
++        }
+         BACKey bacKey = new BACKey(profile.mrz.documentNumber, profile.mrz.dateOfBirth, profile.mrz.dateOfExpiry);
+ 
+         Step step = new Step();
+@@ -84,7 +108,7 @@ public final class JmrtdRead {
+                 // Both chips speak the vpcd socket protocol and write a delivered-fault report.
+                 VpcdCardService card = vsc
+                         ? VpcdCardService.independent(root, a.profilePath.toString())
+-                        : VpcdCardService.harness(a.chipServe, a.profilePath.toString());
++                        : VpcdCardService.harness(a.chipServe, a.profilePath.toString(), profile.trustedChain);
+                 try {
+                     PassportService service = openService(card);
+                     byte[] cardAccess = readCardAccess(service);
+@@ -110,7 +134,11 @@ public final class JmrtdRead {
+                 fired, step.failed, step.succeeded, !readErr.isEmpty(), false);
+         Observability.Outcome outcome = Observability.classify(observation);
+ 
+-        String integratorName = integrator == Integrator.PROPAGATE ? "propagate" : "catch-continue";
++        String integratorName = switch (integrator) {
++            case PROPAGATE -> "propagate";
++            case CATCH_CONTINUE -> "catch-continue";
++            case PROPAGATE_VERIFY -> "propagate-verify";
++        };
+         Map<String, Object> result = new LinkedHashMap<>();
+         result.put("run_id", RunIds.next(profile.id + "-jmrtd-" + a.variant));
+         result.put("test_case", profile.id);
+@@ -138,6 +166,11 @@ public final class JmrtdRead {
+         result.put("step_err", step.err);
+         result.put("read_err", readErr);
+         result.put("bac_success", step.bacSuccess);
++        if (integrator == Integrator.PROPAGATE_VERIFY) {
++            result.put("trusted_chain", profile.trustedChain);
++            result.put("aa_response_length", step.aaResponseLength);
++            result.put("aa_signature_verified", step.aaSignatureVerified);
++        }
+         result.put("trace", trace);
+         Provenance.writeResult(a.logDir, (String) result.get("run_id"), result);
+         System.out.printf("%s %s jmrtd (%s): %s%n", profile.id, a.variant, integratorName, outcome.value);
+@@ -269,6 +302,10 @@ public final class JmrtdRead {
+     static void readWithAa(PassportService service, byte[] cardAccessBytes, BACKey bacKey, Integrator integrator, Step step)
+             throws Exception {
+         accessControl(service, cardAccessBytes, bacKey, step);
++        if (integrator == Integrator.PROPAGATE_VERIFY) {
++            readWithAaVerified(service, step);
++            return;
++        }
+         KeyPairGenerator kpg = KeyPairGenerator.getInstance("RSA");
+         kpg.initialize(2048);
+         RSAPublicKey pub = (RSAPublicKey) kpg.generateKeyPair().getPublic();
+@@ -283,6 +320,65 @@ public final class JmrtdRead {
+         }
+     }
+ 
++    private static final BouncyCastleProvider BC = new BouncyCastleProvider();
++
++    /**
++     * The propagate-verify read routine after access control: read the AA public key from DG15, call
++     * doAA with it, and verify the response as JMRTD's reference Passport.verifyAA does. A doAA
++     * exception or a response that does not verify is a failed step and leaves the routine.
++     */
++    static void readWithAaVerified(PassportService service, Step step) throws Exception {
++        PublicKey aaKey;
++        try (InputStream in = service.getInputStream(PassportService.EF_DG15, PassportService.DEFAULT_MAX_BLOCKSIZE)) {
++            aaKey = new DG15File(in).getPublicKey();
++        } catch (Exception e) {
++            throw new ReadFailure("DG15", e);   // not the target step: the profile serves DG15
++        }
++        if (!(aaKey instanceof RSAPublicKey)) {
++            throw new IllegalStateException("DG15 key is " + aaKey.getAlgorithm() + "; the verifier covers RSA only");
++        }
++        AAResult aa;
++        try {
++            aa = service.doAA(aaKey, "SHA-1", "SHA1WithRSA/ISO9796-2", AA_CHALLENGE.clone());
++        } catch (Exception e) {
++            step.fail(e);
++            throw new ReadFailure("AA", e);
++        }
++        byte[] response = aa == null ? null : aa.getResponse();
++        step.aaResponseLength = response == null ? 0 : response.length;
++        step.aaSignatureVerified = verifyAaResponse((RSAPublicKey) aaKey, AA_CHALLENGE, response);
++        if (!step.aaSignatureVerified) {
++            Exception e = new SecurityException("Active Authentication response does not verify against the DG15 key ("
++                    + step.aaResponseLength + " bytes)");
++            step.fail(e);
++            throw new ReadFailure("AA", e);
++        }
++        step.succeeded = true;
++    }
++
++    /**
++     * RSA Active Authentication check of JMRTD's reference Passport.verifyAA: recover the message with
++     * the public key (ISO/IEC 9796-2 scheme 1, SHA-1), then verify SHA1withRSA/ISO9796-2 over M1 and
++     * the challenge. Any exception, an empty response included, means the response does not verify.
++     */
++    static boolean verifyAaResponse(RSAPublicKey key, byte[] challenge, byte[] response) {
++        if (response == null || response.length == 0) {
++            return false;
++        }
++        try {
++            Cipher cipher = Cipher.getInstance("RSA/NONE/NoPadding", BC);
++            cipher.init(Cipher.DECRYPT_MODE, key);
++            Signature signature = Signature.getInstance("SHA1withRSA/ISO9796-2", BC);
++            signature.initVerify(key);
++            byte[] m1 = Util.recoverMessage(20, cipher.doFinal(response));
++            signature.update(m1);
++            signature.update(challenge);
++            return signature.verify(response);
++        } catch (Exception e) {
++            return false;
++        }
++    }
++
+     static String describe(Exception e) {
+         return e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+     }
+diff --git a/drivers/jmrtd/src/test/java/org/callerboundary/jmrtd/AaVerifyTest.java b/drivers/jmrtd/src/test/java/org/callerboundary/jmrtd/AaVerifyTest.java
+new file mode 100644
+index 0000000..2618cf1
+--- /dev/null
++++ b/drivers/jmrtd/src/test/java/org/callerboundary/jmrtd/AaVerifyTest.java
+@@ -0,0 +1,87 @@
++package org.callerboundary.jmrtd;
++
++import org.junit.jupiter.api.Test;
++
++import java.math.BigInteger;
++import java.security.KeyPair;
++import java.security.KeyPairGenerator;
++import java.security.MessageDigest;
++import java.security.interfaces.RSAPrivateKey;
++import java.security.interfaces.RSAPublicKey;
++
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++/**
++ * The propagate-verify check against signatures built exactly as the trusted harness chip builds them
++ * (simulator/trusted_chip.go aaSign: ISO/IEC 9796-2 scheme 1, partial recovery, SHA-1, trailer BC).
++ */
++class AaVerifyTest {
++    private static final byte[] CHALLENGE = {1, 2, 3, 4, 5, 6, 7, 8};
++
++    static byte[] chipSign(RSAPrivateKey key, byte[] challenge) throws Exception {
++        int k = key.getModulus().bitLength() / 8;
++        byte[] m1 = new byte[k - 1 - 20 - 1];
++        for (int i = 0; i < m1.length; i++) {
++            m1[i] = (byte) (0x5A ^ i);
++        }
++        MessageDigest sha1 = MessageDigest.getInstance("SHA-1");
++        sha1.update(m1);
++        sha1.update(challenge);
++        byte[] h = sha1.digest();
++        byte[] f = new byte[k];
++        f[0] = 0x6A;
++        System.arraycopy(m1, 0, f, 1, m1.length);
++        System.arraycopy(h, 0, f, 1 + m1.length, h.length);
++        f[k - 1] = (byte) 0xBC;
++        BigInteger s = new BigInteger(1, f).modPow(key.getPrivateExponent(), key.getModulus());
++        byte[] raw = s.toByteArray();
++        byte[] out = new byte[k];
++        int n = Math.min(raw.length, k);
++        System.arraycopy(raw, raw.length - n, out, k - n, n);
++        return out;
++    }
++
++    static KeyPair rsa1024() throws Exception {
++        KeyPairGenerator g = KeyPairGenerator.getInstance("RSA");
++        g.initialize(1024);
++        return g.generateKeyPair();
++    }
++
++    @Test
++    void genuineSignatureVerifies() throws Exception {
++        KeyPair kp = rsa1024();
++        byte[] sig = chipSign((RSAPrivateKey) kp.getPrivate(), CHALLENGE);
++        assertTrue(JmrtdRead.verifyAaResponse((RSAPublicKey) kp.getPublic(), CHALLENGE, sig));
++    }
++
++    @Test
++    void alteredSignatureDoesNotVerify() throws Exception {
++        KeyPair kp = rsa1024();
++        byte[] sig = chipSign((RSAPrivateKey) kp.getPrivate(), CHALLENGE);
++        sig[sig.length / 2] ^= (byte) 0xFF;   // as the chip's aa_bad_signature mode does
++        assertFalse(JmrtdRead.verifyAaResponse((RSAPublicKey) kp.getPublic(), CHALLENGE, sig));
++    }
++
++    @Test
++    void otherChallengeDoesNotVerify() throws Exception {
++        KeyPair kp = rsa1024();
++        byte[] sig = chipSign((RSAPrivateKey) kp.getPrivate(), new byte[] {8, 7, 6, 5, 4, 3, 2, 1});
++        assertFalse(JmrtdRead.verifyAaResponse((RSAPublicKey) kp.getPublic(), CHALLENGE, sig));
++    }
++
++    @Test
++    void emptyOrMissingResponseDoesNotVerify() throws Exception {
++        KeyPair kp = rsa1024();
++        assertFalse(JmrtdRead.verifyAaResponse((RSAPublicKey) kp.getPublic(), CHALLENGE, new byte[0]));
++        assertFalse(JmrtdRead.verifyAaResponse((RSAPublicKey) kp.getPublic(), CHALLENGE, null));
++    }
++
++    @Test
++    void signatureFromAnotherKeyDoesNotVerify() throws Exception {
++        KeyPair chip = rsa1024();
++        KeyPair clone = rsa1024();
++        byte[] sig = chipSign((RSAPrivateKey) clone.getPrivate(), CHALLENGE);
++        assertFalse(JmrtdRead.verifyAaResponse((RSAPublicKey) chip.getPublic(), CHALLENGE, sig));
++    }
++}
+diff --git a/scripts/aa_verify_check.py b/scripts/aa_verify_check.py
+new file mode 100644
+index 0000000..2c8cf1f
+--- /dev/null
++++ b/scripts/aa_verify_check.py
+@@ -0,0 +1,176 @@
++#!/usr/bin/env python3
++"""Run suites/aa-verify.json on JMRTD 0.8.9 and 0.8.10 and check every run against its stated expectation.
++
++Usage (Testbed A, from the harness root, vsmartcard.env sourced):
++  python3 scripts/aa_verify_check.py --commit <full sha> [--only SUBSTRING] [--label pilot]
++
++Preflight (the run refuses to start otherwise): HEAD is --commit, no tracked file is modified, the suite file
++is the one generated by suites/generate_aa_verify.py at this commit, the vsmartcard environment is set when an
++independent-chip entry is selected. Every binary is rebuilt from the tree: cmd/chip-serve, the driver against
++0.8.9 and a copy of the driver against 0.8.10 (both with their unit tests, AaVerifyTest included).
++Writes analysis/data/aa-verify-<label>-<ts>/: per-run artifacts, SUMMARY.json, RESULT.md. Exit 0 only if every
++run matches its expectation.
++"""
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import os
++import platform
++import re
++import shutil
++import subprocess
++import sys
++import time
++import zipfile
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++SUITE = ROOT / "suites/aa-verify.json"
++CHIP = ROOT / "bin/chip-serve"
++PINNED = "0.8.9"
++CLASS = "org.callerboundary.jmrtd.JmrtdRead"
++
++
++def sh(cmd: list[str], **kw) -> str:
++    r = subprocess.run(cmd, cwd=kw.pop("cwd", ROOT), capture_output=True, text=True, **kw)
++    if r.returncode != 0:
++        sys.exit(f"build step failed (exit {r.returncode}): {' '.join(cmd)}\n{(r.stdout + r.stderr)[-3000:]}")
++    return r.stdout
++
++
++def sha256(p: Path) -> str:
++    return hashlib.sha256(p.read_bytes()).hexdigest()
++
++
++def embedded_version(jar: Path) -> str:
++    with zipfile.ZipFile(jar) as z:
++        props = z.read("META-INF/maven/org.jmrtd/jmrtd/pom.properties").decode()
++    return re.search(r"^version=(.+)$", props, re.M).group(1).strip()
++
++
++def preflight(commit: str, entries: list[dict]) -> None:
++    head = sh(["git", "rev-parse", "HEAD"]).strip()
++    if head != commit:
++        sys.exit(f"preflight: HEAD is {head}, not {commit}")
++    dirty = sh(["git", "status", "--porcelain", "--untracked-files=no"]).strip()
++    if dirty:
++        sys.exit(f"preflight: tracked files modified:\n{dirty}")
++    before = SUITE.read_bytes()
++    subprocess.run([sys.executable, "suites/generate_aa_verify.py"], cwd=ROOT, check=True, capture_output=True)
++    if SUITE.read_bytes() != before:
++        SUITE.write_bytes(before)
++        sys.exit("preflight: suites/aa-verify.json differs from its generator at this commit")
++    if any("vsmartcard" in json.loads((ROOT / e["profile"]).read_text()).get("peer", "") for e in entries):
++        if "openpace" not in os.environ.get("PYTHONPATH", "").lower():
++            sys.exit("preflight: independent-chip entries selected but vsmartcard.env is not sourced")
++
++
++def build() -> dict[str, Path]:
++    sh(["go", "build", "-o", str(CHIP), "./cmd/chip-serve"])
++    sh(["bash", "scripts/install-jmrtd-local.sh"])
++    shutil.rmtree(ROOT / "drivers/jmrtd/target", ignore_errors=True)
++    sh(["mvn", "-q", "-B", "package"], cwd=ROOT / "drivers/jmrtd")          # unit tests run here
++    jars = {PINNED: ROOT / "drivers/jmrtd/target/jmrtd-driver-0.1.0.jar"}
++    rel = "0.8.10"
++    # Same depth as drivers/jmrtd, so the driver's tests find ../../testdata; untracked, rebuilt every run.
++    copy = ROOT / f"drivers/jmrtd-{rel}"
++    shutil.rmtree(copy, ignore_errors=True)
++    shutil.copytree(ROOT / "drivers/jmrtd", copy, ignore=shutil.ignore_patterns("target"))
++    pom = copy / "pom.xml"
++    text = pom.read_text(encoding="utf-8")
++    old = f"<artifactId>jmrtd</artifactId>\n      <version>{PINNED}</version>"
++    assert text.count(old) == 1, f"pom anchor appears {text.count(old)}x, not 1"
++    pom.write_text(text.replace(old, f"<artifactId>jmrtd</artifactId>\n      <version>{rel}</version>"), encoding="utf-8")
++    sh(["mvn", "-q", "-B", "package"], cwd=copy)                              # unit tests on 0.8.10 too
++    jars[rel] = copy / "target/jmrtd-driver-0.1.0.jar"
++    for r, j in jars.items():
++        assert embedded_version(j) == r, (r, embedded_version(j))
++    return jars
++
++
++def run_one(entry: dict, jar: Path, logdir: Path) -> dict:
++    logdir.mkdir(parents=True, exist_ok=True)
++    cmd = ["java", "-cp", str(jar), CLASS, "-profile", str(ROOT / entry["profile"]), "-variant", entry["variant"],
++           "-suite-id", "aa-verify", "-suite-seed", "1", "-suite-n", "1", "-run-index", "1",
++           "-integrator", entry["integrator"], "-chip-serve", str(CHIP), "-log-dir", str(logdir)]
++    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=300)
++    (logdir / "driver.stderr.txt").write_text(r.stderr)
++    arts = [p for p in logdir.glob("*.json")]
++    if len(arts) != 1:
++        return {"_error": f"{len(arts)} artifacts, exit {r.returncode}: {r.stderr[-400:]}"}
++    return json.loads(arts[0].read_text())
++
++
++def compare(expect: dict, art: dict) -> list[str]:
++    if "_error" in art:
++        return [art["_error"]]
++    obs = art.get("observation", {})
++    got = {"outcome": art.get("outcome"), **obs,
++           "aa_signature_verified": art.get("aa_signature_verified"),
++           "aa_response_length": art.get("aa_response_length")}
++    return [f"{k}: expected {v!r}, got {got.get(k)!r}" for k, v in expect.items() if got.get(k) != v]
++
++
++def main() -> None:
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--commit", required=True)
++    ap.add_argument("--only", default="")
++    ap.add_argument("--label", default="run")
++    x = ap.parse_args()
++    suite = json.loads(SUITE.read_text())
++    entries = [e for e in suite["entries"] if x.only in e["scenario_id"]]
++    preflight(x.commit, entries)
++    ts = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
++    out = ROOT / f"analysis/data/aa-verify-{x.label}-{ts}"
++    out.mkdir(parents=True)
++    t0 = time.time()
++    jars = build()
++    prov = {"harness_commit": x.commit, "label": x.label, "only": x.only, "ts": ts,
++            "host": platform.node(), "kernel": platform.release(),
++            "java": subprocess.run(["java", "-version"], capture_output=True, text=True).stderr.splitlines()[0],
++            "go": sh(["go", "version"]).strip(), "chip_serve_sha256": sha256(CHIP),
++            "suite_sha256": sha256(SUITE),
++            "releases": {r: {"driver_jar_sha256": sha256(j), "jmrtd_version": embedded_version(j),
++                             "jmrtd_jar_sha256": sha256(Path.home() / f".m2/repository/org/jmrtd/jmrtd/{r}/jmrtd-{r}.jar")}
++                         for r, j in jars.items()}}
++    (out / "PROVENANCE.json").write_text(json.dumps(prov, indent=1) + "\n")
++    print(json.dumps(prov), flush=True)
++    rows, n = [], 0
++    for e in entries:
++        for r in suite["releases"]:
++            n += 1
++            art = run_one(e, jars[r], out / r / e["scenario_id"])
++            diffs = compare(e["expect"][r], art)
++            rows.append({"scenario": e["scenario_id"], "cell": e["cell"], "kind": e["kind"], "arm": e["integrator"],
++                         "release": r, "outcome": art.get("outcome"), "observation": art.get("observation"),
++                         "aa_response_length": art.get("aa_response_length"),
++                         "aa_signature_verified": art.get("aa_signature_verified"),
++                         "step_exception": art.get("step_exception"), "step_err": art.get("step_err"),
++                         "read_err": art.get("read_err"), "as_expected": not diffs, "diffs": diffs})
++            print(f"[{n}/{len(entries) * len(suite['releases'])}] {r} {e['scenario_id']}: {art.get('outcome')}"
++                  f"{'' if not diffs else '  MISMATCH ' + '; '.join(diffs)}", flush=True)
++    bad = [r for r in rows if not r["as_expected"]]
++    summary = {"provenance": prov, "n_runs": len(rows), "as_expected": len(rows) - len(bad),
++               "mismatches": bad, "seconds": round(time.time() - t0, 1), "rows": rows}
++    (out / "SUMMARY.json").write_text(json.dumps(summary, indent=1) + "\n")
++    cells: dict = {}
++    for r in rows:
++        k = (r["cell"], r["arm"], r["release"])
++        cells.setdefault(k, {})
++        cells[k][r["outcome"]] = cells[k].get(r["outcome"], 0) + 1
++    lines = [f"# aa-verify {x.label} at {x.commit[:7]} ({ts})", "",
++             f"**{len(rows) - len(bad)} of {len(rows)} runs as expected.**", "",
++             "| cell | arm | release | outcomes |", "| --- | --- | --- | --- |"]
++    lines += [f"| {c} | {a} | {r} | {', '.join(f'{o} {v}' for o, v in sorted(d.items()))} |"
++              for (c, a, r), d in sorted(cells.items())]
++    if bad:
++        lines += ["", "## Mismatches", ""] + [f"- {b['release']} {b['scenario']}: {'; '.join(b['diffs'])}" for b in bad]
++    (out / "RESULT.md").write_text("\n".join(lines) + "\n")
++    print(f"{len(rows) - len(bad)} of {len(rows)} as expected\nOUT: {out}", flush=True)
++    sys.exit(0 if not bad else 1)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/suites/aa-verify.json b/suites/aa-verify.json
+new file mode 100644
+index 0000000..313f467
+--- /dev/null
++++ b/suites/aa-verify.json
+@@ -0,0 +1,2080 @@
++{
++ "suite_id": "aa-verify",
++ "description": "JMRTD Active Authentication: propagate, catch-continue and propagate-verify (caller verifies the response against DG15) on 0.8.9 and 0.8.10; 13 refused status words on both chips, a trusted chip that signs and one that answers 9000 with a bad signature.",
++ "seed": 1,
++ "n": 1,
++ "releases": [
++  "0.8.9",
++  "0.8.10"
++ ],
++ "entries": [
++  {
++   "scenario_id": "AA-internal-authenticate-6300-jmrtd-propagate",
++   "test_case": "AA-internal-authenticate-6300",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/aa/AA-internal-authenticate-6300.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6300-jmrtd-catch-continue",
++   "test_case": "AA-internal-authenticate-6300",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/aa/AA-internal-authenticate-6300.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6300-jmrtd-propagate-verify",
++   "test_case": "AA-internal-authenticate-6300",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/aa/AA-internal-authenticate-6300.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6700-jmrtd-propagate",
++   "test_case": "AA-internal-authenticate-6700",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/aa/AA-internal-authenticate-6700.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6700-jmrtd-catch-continue",
++   "test_case": "AA-internal-authenticate-6700",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/aa/AA-internal-authenticate-6700.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6700-jmrtd-propagate-verify",
++   "test_case": "AA-internal-authenticate-6700",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/aa/AA-internal-authenticate-6700.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6800-jmrtd-propagate",
++   "test_case": "AA-internal-authenticate-6800",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/aa/AA-internal-authenticate-6800.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6800-jmrtd-catch-continue",
++   "test_case": "AA-internal-authenticate-6800",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/aa/AA-internal-authenticate-6800.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6800-jmrtd-propagate-verify",
++   "test_case": "AA-internal-authenticate-6800",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/aa/AA-internal-authenticate-6800.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6900-jmrtd-propagate",
++   "test_case": "AA-internal-authenticate-6900",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/aa/AA-internal-authenticate-6900.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6900-jmrtd-catch-continue",
++   "test_case": "AA-internal-authenticate-6900",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/aa/AA-internal-authenticate-6900.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6900-jmrtd-propagate-verify",
++   "test_case": "AA-internal-authenticate-6900",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/aa/AA-internal-authenticate-6900.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6982-jmrtd-propagate",
++   "test_case": "AA-internal-authenticate-6982",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/aa/AA-internal-authenticate-6982.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6982-jmrtd-catch-continue",
++   "test_case": "AA-internal-authenticate-6982",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/aa/AA-internal-authenticate-6982.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6982-jmrtd-propagate-verify",
++   "test_case": "AA-internal-authenticate-6982",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/aa/AA-internal-authenticate-6982.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6a00-jmrtd-propagate",
++   "test_case": "AA-internal-authenticate-6a00",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/aa/AA-internal-authenticate-6a00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6a00-jmrtd-catch-continue",
++   "test_case": "AA-internal-authenticate-6a00",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/aa/AA-internal-authenticate-6a00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6a00-jmrtd-propagate-verify",
++   "test_case": "AA-internal-authenticate-6a00",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/aa/AA-internal-authenticate-6a00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6a80-jmrtd-propagate",
++   "test_case": "AA-internal-authenticate-6a80",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/aa/AA-internal-authenticate-6a80.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6a80-jmrtd-catch-continue",
++   "test_case": "AA-internal-authenticate-6a80",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/aa/AA-internal-authenticate-6a80.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6a80-jmrtd-propagate-verify",
++   "test_case": "AA-internal-authenticate-6a80",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/aa/AA-internal-authenticate-6a80.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6a88-jmrtd-propagate",
++   "test_case": "AA-internal-authenticate-6a88",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/aa/AA-internal-authenticate-6a88.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6a88-jmrtd-catch-continue",
++   "test_case": "AA-internal-authenticate-6a88",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/aa/AA-internal-authenticate-6a88.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6a88-jmrtd-propagate-verify",
++   "test_case": "AA-internal-authenticate-6a88",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/aa/AA-internal-authenticate-6a88.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6b00-jmrtd-propagate",
++   "test_case": "AA-internal-authenticate-6b00",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/aa/AA-internal-authenticate-6b00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6b00-jmrtd-catch-continue",
++   "test_case": "AA-internal-authenticate-6b00",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/aa/AA-internal-authenticate-6b00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6b00-jmrtd-propagate-verify",
++   "test_case": "AA-internal-authenticate-6b00",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/aa/AA-internal-authenticate-6b00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6c00-jmrtd-propagate",
++   "test_case": "AA-internal-authenticate-6c00",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/aa/AA-internal-authenticate-6c00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6c00-jmrtd-catch-continue",
++   "test_case": "AA-internal-authenticate-6c00",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/aa/AA-internal-authenticate-6c00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6c00-jmrtd-propagate-verify",
++   "test_case": "AA-internal-authenticate-6c00",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/aa/AA-internal-authenticate-6c00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6e00-jmrtd-propagate",
++   "test_case": "AA-internal-authenticate-6e00",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/aa/AA-internal-authenticate-6e00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6e00-jmrtd-catch-continue",
++   "test_case": "AA-internal-authenticate-6e00",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/aa/AA-internal-authenticate-6e00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6e00-jmrtd-propagate-verify",
++   "test_case": "AA-internal-authenticate-6e00",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/aa/AA-internal-authenticate-6e00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6f00-jmrtd-propagate",
++   "test_case": "AA-internal-authenticate-6f00",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/aa/AA-internal-authenticate-6f00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6f00-jmrtd-catch-continue",
++   "test_case": "AA-internal-authenticate-6f00",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/aa/AA-internal-authenticate-6f00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6f00-jmrtd-propagate-verify",
++   "test_case": "AA-internal-authenticate-6f00",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/aa/AA-internal-authenticate-6f00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6fff-jmrtd-propagate",
++   "test_case": "AA-internal-authenticate-6fff",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/aa/AA-internal-authenticate-6fff.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6fff-jmrtd-catch-continue",
++   "test_case": "AA-internal-authenticate-6fff",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/aa/AA-internal-authenticate-6fff.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "AA-internal-authenticate-6fff-jmrtd-propagate-verify",
++   "test_case": "AA-internal-authenticate-6fff",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/aa/AA-internal-authenticate-6fff.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6300-jmrtd-propagate",
++   "test_case": "VSC-aa-internal-authenticate-6300",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6300.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6300-jmrtd-catch-continue",
++   "test_case": "VSC-aa-internal-authenticate-6300",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6300.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6300-jmrtd-propagate-verify",
++   "test_case": "VSC-aa-internal-authenticate-6300",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6300.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6700-jmrtd-propagate",
++   "test_case": "VSC-aa-internal-authenticate-6700",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6700.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6700-jmrtd-catch-continue",
++   "test_case": "VSC-aa-internal-authenticate-6700",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6700.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6700-jmrtd-propagate-verify",
++   "test_case": "VSC-aa-internal-authenticate-6700",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6700.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6800-jmrtd-propagate",
++   "test_case": "VSC-aa-internal-authenticate-6800",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6800.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6800-jmrtd-catch-continue",
++   "test_case": "VSC-aa-internal-authenticate-6800",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6800.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6800-jmrtd-propagate-verify",
++   "test_case": "VSC-aa-internal-authenticate-6800",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6800.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6900-jmrtd-propagate",
++   "test_case": "VSC-aa-internal-authenticate-6900",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6900.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6900-jmrtd-catch-continue",
++   "test_case": "VSC-aa-internal-authenticate-6900",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6900.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6900-jmrtd-propagate-verify",
++   "test_case": "VSC-aa-internal-authenticate-6900",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6900.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6982-jmrtd-propagate",
++   "test_case": "VSC-aa-internal-authenticate-6982",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6982.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6982-jmrtd-catch-continue",
++   "test_case": "VSC-aa-internal-authenticate-6982",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6982.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6982-jmrtd-propagate-verify",
++   "test_case": "VSC-aa-internal-authenticate-6982",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6982.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6a00-jmrtd-propagate",
++   "test_case": "VSC-aa-internal-authenticate-6a00",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6a00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6a00-jmrtd-catch-continue",
++   "test_case": "VSC-aa-internal-authenticate-6a00",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6a00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6a00-jmrtd-propagate-verify",
++   "test_case": "VSC-aa-internal-authenticate-6a00",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6a00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6a80-jmrtd-propagate",
++   "test_case": "VSC-aa-internal-authenticate-6a80",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6a80.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6a80-jmrtd-catch-continue",
++   "test_case": "VSC-aa-internal-authenticate-6a80",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6a80.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6a80-jmrtd-propagate-verify",
++   "test_case": "VSC-aa-internal-authenticate-6a80",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6a80.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6a88-jmrtd-propagate",
++   "test_case": "VSC-aa-internal-authenticate-6a88",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6a88.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6a88-jmrtd-catch-continue",
++   "test_case": "VSC-aa-internal-authenticate-6a88",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6a88.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6a88-jmrtd-propagate-verify",
++   "test_case": "VSC-aa-internal-authenticate-6a88",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6a88.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6b00-jmrtd-propagate",
++   "test_case": "VSC-aa-internal-authenticate-6b00",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6b00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6b00-jmrtd-catch-continue",
++   "test_case": "VSC-aa-internal-authenticate-6b00",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6b00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6b00-jmrtd-propagate-verify",
++   "test_case": "VSC-aa-internal-authenticate-6b00",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6b00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6c00-jmrtd-propagate",
++   "test_case": "VSC-aa-internal-authenticate-6c00",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6c00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6c00-jmrtd-catch-continue",
++   "test_case": "VSC-aa-internal-authenticate-6c00",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6c00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6c00-jmrtd-propagate-verify",
++   "test_case": "VSC-aa-internal-authenticate-6c00",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6c00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6e00-jmrtd-propagate",
++   "test_case": "VSC-aa-internal-authenticate-6e00",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6e00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6e00-jmrtd-catch-continue",
++   "test_case": "VSC-aa-internal-authenticate-6e00",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6e00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6e00-jmrtd-propagate-verify",
++   "test_case": "VSC-aa-internal-authenticate-6e00",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6e00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6f00-jmrtd-propagate",
++   "test_case": "VSC-aa-internal-authenticate-6f00",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6f00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6f00-jmrtd-catch-continue",
++   "test_case": "VSC-aa-internal-authenticate-6f00",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6f00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6f00-jmrtd-propagate-verify",
++   "test_case": "VSC-aa-internal-authenticate-6f00",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6f00.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6fff-jmrtd-propagate",
++   "test_case": "VSC-aa-internal-authenticate-6fff",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6fff.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "returned_error": true
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6fff-jmrtd-catch-continue",
++   "test_case": "VSC-aa-internal-authenticate-6fff",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6fff.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "VSC-aa-internal-authenticate-6fff-jmrtd-propagate-verify",
++   "test_case": "VSC-aa-internal-authenticate-6fff",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "VSC-AA",
++   "kind": "refused",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/independent/VSC-aa-internal-authenticate-6fff.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": false
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "returned_error": true,
++     "aa_signature_verified": null
++    }
++   }
++  },
++  {
++   "scenario_id": "OPT-AA-ok-jmrtd-propagate",
++   "test_case": "OPT-AA-ok",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "AA-trusted-ok",
++   "kind": "ok",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/nfcpr-optin/OPT-AA-ok.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "not_applicable",
++     "fired": false,
++     "failed": false,
++     "succeeded": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "not_applicable",
++     "fired": false,
++     "failed": false,
++     "succeeded": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "OPT-AA-ok-jmrtd-catch-continue",
++   "test_case": "OPT-AA-ok",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "AA-trusted-ok",
++   "kind": "ok",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/nfcpr-optin/OPT-AA-ok.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "not_applicable",
++     "fired": false,
++     "failed": false,
++     "succeeded": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "not_applicable",
++     "fired": false,
++     "failed": false,
++     "succeeded": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "OPT-AA-ok-jmrtd-propagate-verify",
++   "test_case": "OPT-AA-ok",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "AA-trusted-ok",
++   "kind": "ok",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/nfcpr-optin/OPT-AA-ok.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "not_applicable",
++     "fired": false,
++     "failed": false,
++     "succeeded": true,
++     "returned_error": false,
++     "aa_signature_verified": true,
++     "aa_response_length": 128
++    },
++    "0.8.10": {
++     "outcome": "not_applicable",
++     "fired": false,
++     "failed": false,
++     "succeeded": true,
++     "returned_error": false,
++     "aa_signature_verified": true,
++     "aa_response_length": 128
++    }
++   }
++  },
++  {
++   "scenario_id": "OPT-AA-bad-signature-jmrtd-propagate",
++   "test_case": "OPT-AA-bad-signature",
++   "library": "jmrtd",
++   "variant": "propagate",
++   "cell": "AA-trusted-bad-signature",
++   "kind": "bad-signature",
++   "driver": "java",
++   "integrator": "propagate",
++   "profile": "profiles/nfcpr-optin/OPT-AA-bad-signature.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "failed": false,
++     "succeeded": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "failed": false,
++     "succeeded": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "OPT-AA-bad-signature-jmrtd-catch-continue",
++   "test_case": "OPT-AA-bad-signature",
++   "library": "jmrtd",
++   "variant": "catch-continue",
++   "cell": "AA-trusted-bad-signature",
++   "kind": "bad-signature",
++   "driver": "java",
++   "integrator": "catch-continue",
++   "profile": "profiles/nfcpr-optin/OPT-AA-bad-signature.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "silent",
++     "fired": true,
++     "failed": false,
++     "succeeded": true,
++     "returned_error": false
++    },
++    "0.8.10": {
++     "outcome": "silent",
++     "fired": true,
++     "failed": false,
++     "succeeded": true,
++     "returned_error": false
++    }
++   }
++  },
++  {
++   "scenario_id": "OPT-AA-bad-signature-jmrtd-propagate-verify",
++   "test_case": "OPT-AA-bad-signature",
++   "library": "jmrtd",
++   "variant": "propagate-verify",
++   "cell": "AA-trusted-bad-signature",
++   "kind": "bad-signature",
++   "driver": "java",
++   "integrator": "propagate-verify",
++   "profile": "profiles/nfcpr-optin/OPT-AA-bad-signature.json",
++   "expect": {
++    "0.8.9": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "succeeded": false,
++     "returned_error": true,
++     "aa_signature_verified": false,
++     "aa_response_length": 128
++    },
++    "0.8.10": {
++     "outcome": "surfaced",
++     "fired": true,
++     "failed": true,
++     "succeeded": false,
++     "returned_error": true,
++     "aa_signature_verified": false,
++     "aa_response_length": 128
++    }
++   }
++  }
++ ]
++}
+diff --git a/suites/generate_aa_verify.py b/suites/generate_aa_verify.py
+new file mode 100644
+index 0000000..d0f6e0c
+--- /dev/null
++++ b/suites/generate_aa_verify.py
+@@ -0,0 +1,88 @@
++#!/usr/bin/env python3
++"""Write suites/aa-verify.json: JMRTD Active Authentication under three integrator patterns, two releases.
++
++Arms: propagate and catch-continue (as in ca-aa and independent), and propagate-verify, which verifies the
++returned response against the DG15 key as JMRTD's reference Passport.verifyAA does (drivers/jmrtd JmrtdRead).
++Profiles: the 13 refused INTERNAL AUTHENTICATE status words on the harness chip (profiles/aa) and on the
++independent chip (profiles/independent/VSC-aa-*), the trusted harness chip that signs (OPT-AA-ok) and the
++trusted harness chip that answers 9000 with a signature that does not verify (OPT-AA-bad-signature).
++
++Every expectation below was written from source before any run of this suite (scripts/aa_verify_check.py
++compares each run with it, per release):
++- JMRTD doAA (AAProtocol, 0.8.9 and 0.8.10 alike) sends INTERNAL AUTHENTICATE and returns the response in an
++  AAResult without verifying it; the caller is meant to verify (AAResult carries the key for that).
++- 0.8.9 returns the data of an error answer as the response (bug #90): no exception for any of the 13 words on
++  either chip (published runs: silent in both arms). The response is then not a signature, so it fails the
++  verification: propagate-verify is surfaced.
++- 0.8.10 throws for the 13 words on both chips (lab/jmrtd0810: propagate surfaced 26 of 26, catch-continue
++  silent): propagate-verify is surfaced through the doAA exception, so the response is never checked.
++- OPT-AA-ok: no fault, so not_applicable in every arm; the step succeeds and the genuine 128-byte signature
++  of the trusted chip (simulator/trusted_chip.go aaSign) verifies.
++- OPT-AA-bad-signature: the chip answers 9000 with a 128-byte response altered in one byte (delivered fault).
++  doAA returns it normally in both releases, so propagate and catch-continue record success: silent. The
++  verification rejects it: surfaced.
++"""
++from __future__ import annotations
++
++import json
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++SWS = ["6300", "6700", "6800", "6900", "6982", "6a00", "6a80", "6a88", "6b00", "6c00", "6e00", "6f00", "6fff"]
++ARMS = ["propagate", "catch-continue", "propagate-verify"]
++RELEASES = ["0.8.9", "0.8.10"]
++
++
++def expect(kind: str, arm: str, release: str) -> dict:
++    """Outcome plus the observations and verifier fields that must hold (None: field not checked)."""
++    if kind == "refused":
++        if arm == "catch-continue":
++            return {"outcome": "silent", "fired": True, "returned_error": False}
++        if arm == "propagate":
++            return {"outcome": "silent" if release == "0.8.9" else "surfaced", "fired": True,
++                    "returned_error": release != "0.8.9"}
++        if release == "0.8.9":   # doAA returns the error data; it does not verify
++            return {"outcome": "surfaced", "fired": True, "failed": True, "returned_error": True,
++                    "aa_signature_verified": False}
++        return {"outcome": "surfaced", "fired": True, "failed": True, "returned_error": True,
++                "aa_signature_verified": None}   # doAA throws before any check
++    if kind == "ok":
++        e = {"outcome": "not_applicable", "fired": False, "failed": False, "succeeded": True,
++             "returned_error": False}
++        if arm == "propagate-verify":
++            e.update({"aa_signature_verified": True, "aa_response_length": 128})
++        return e
++    if kind == "bad-signature":
++        if arm == "propagate-verify":
++            return {"outcome": "surfaced", "fired": True, "failed": True, "succeeded": False,
++                    "returned_error": True, "aa_signature_verified": False, "aa_response_length": 128}
++        return {"outcome": "silent", "fired": True, "failed": False, "succeeded": True, "returned_error": False}
++    raise ValueError(kind)
++
++
++def main() -> None:
++    profiles = [(f"profiles/aa/AA-internal-authenticate-{sw}.json", "AA", "refused") for sw in SWS]
++    profiles += [(f"profiles/independent/VSC-aa-internal-authenticate-{sw}.json", "VSC-AA", "refused") for sw in SWS]
++    profiles += [("profiles/nfcpr-optin/OPT-AA-ok.json", "AA-trusted-ok", "ok"),
++                 ("profiles/nfcpr-optin/OPT-AA-bad-signature.json", "AA-trusted-bad-signature", "bad-signature")]
++    entries = []
++    for path, cell, kind in profiles:
++        pid = json.loads((ROOT / path).read_text())["id"]
++        for arm in ARMS:
++            entries.append({
++                "scenario_id": f"{pid}-jmrtd-{arm}", "test_case": pid, "library": "jmrtd", "variant": arm,
++                "cell": cell, "kind": kind, "driver": "java", "integrator": arm, "profile": path,
++                "expect": {r: expect(kind, arm, r) for r in RELEASES},
++            })
++    suite = {"suite_id": "aa-verify",
++             "description": "JMRTD Active Authentication: propagate, catch-continue and propagate-verify (caller "
++                            "verifies the response against DG15) on 0.8.9 and 0.8.10; 13 refused status words on "
++                            "both chips, a trusted chip that signs and one that answers 9000 with a bad signature.",
++             "seed": 1, "n": 1, "releases": RELEASES, "entries": entries}
++    out = ROOT / "suites/aa-verify.json"
++    out.write_text(json.dumps(suite, indent=1) + "\n", encoding="utf-8", newline="\n")
++    print(f"{out}: {len(entries)} entries")
++
++
++if __name__ == "__main__":
++    main()

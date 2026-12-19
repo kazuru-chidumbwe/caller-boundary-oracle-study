@@ -1,0 +1,163 @@
+{
+ "channel": "C3",
+ "date": "2026-12-12",
+ "queries": [
+  "\"go-webauthn/webauthn\" ValidateLogin language:Go",
+  "\"go-webauthn/webauthn\" FinishLogin language:Go",
+  "\"go-webauthn/webauthn\" ValidateDiscoverableLogin language:Go",
+  "\"go-webauthn/webauthn\" FinishDiscoverableLogin language:Go"
+ ],
+ "search_log": [
+  {
+   "query": "\"go-webauthn/webauthn\" ValidateLogin language:Go size:0..999",
+   "total": 0,
+   "mode": "stratum",
+   "page": null,
+   "got": 0
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" ValidateLogin language:Go size:1000..2999",
+   "total": 19,
+   "mode": "stratum-enumerated",
+   "got": 19
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" ValidateLogin language:Go size:3000..5999",
+   "total": 143,
+   "mode": "stratum-enumerated",
+   "got": 143
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" ValidateLogin language:Go size:6000..9999",
+   "total": 298,
+   "mode": "stratum-enumerated",
+   "got": 300
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" ValidateLogin language:Go size:10000..19999",
+   "total": 360,
+   "mode": "stratum-enumerated",
+   "got": 354
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" ValidateLogin language:Go size:20000..39999",
+   "total": 183,
+   "mode": "stratum-enumerated",
+   "got": 198
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" ValidateLogin language:Go size:40000..79999",
+   "total": 28,
+   "mode": "stratum-enumerated",
+   "got": 28
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" ValidateLogin language:Go size:80000..159999",
+   "total": 6,
+   "mode": "stratum-enumerated",
+   "got": 6
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" ValidateLogin language:Go size:160000..384000",
+   "total": 0,
+   "mode": "stratum",
+   "page": null,
+   "got": 0
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" FinishLogin language:Go size:0..999",
+   "total": 5,
+   "mode": "stratum-enumerated",
+   "got": 5
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" FinishLogin language:Go size:1000..2999",
+   "total": 57,
+   "mode": "stratum-enumerated",
+   "got": 57
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" FinishLogin language:Go size:3000..5999",
+   "total": 229,
+   "mode": "stratum-enumerated",
+   "got": 242
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" FinishLogin language:Go size:6000..9999",
+   "total": 383,
+   "mode": "stratum-enumerated",
+   "got": 400
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" FinishLogin language:Go size:10000..19999",
+   "total": 545,
+   "mode": "stratum-enumerated",
+   "got": 587
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" FinishLogin language:Go size:20000..39999",
+   "total": 205,
+   "mode": "stratum-enumerated",
+   "got": 208
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" FinishLogin language:Go size:40000..79999",
+   "total": 42,
+   "mode": "stratum-enumerated",
+   "got": 42
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" FinishLogin language:Go size:80000..159999",
+   "total": 10,
+   "mode": "stratum-enumerated",
+   "got": 10
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" FinishLogin language:Go size:160000..384000",
+   "total": 4,
+   "mode": "stratum-enumerated",
+   "got": 4
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" ValidateDiscoverableLogin language:Go",
+   "total": 288,
+   "mode": "enumerated",
+   "got": 300
+  },
+  {
+   "query": "\"go-webauthn/webauthn\" FinishDiscoverableLogin language:Go",
+   "total": 290,
+   "mode": "enumerated",
+   "got": 300
+  }
+ ],
+ "hits": 3203,
+ "unique_files": 2504,
+ "excluded": {
+  "self": 2,
+  "test": 296,
+  "vendor": 2,
+  "own": 34,
+  "nofilter": 300,
+  "fetchfail": 0,
+  "neg": 0,
+  "copy": 40
+ },
+ "population_repos": 1599,
+ "sampled_repos": 200,
+ "sampled": true,
+ "r_file": 65,
+ "r_file_pct": 32.5,
+ "r_file_wilson95": [
+  0.2639,
+  0.3927
+ ],
+ "r_repo": 79,
+ "r_repo_pct": 39.5,
+ "r_repo_wilson95": [
+  0.3298,
+  0.4641
+ ],
+ "non_example_repos": 199,
+ "r_repo_non_example": 79
+}

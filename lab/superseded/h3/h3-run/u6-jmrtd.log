@@ -1,0 +1,1606 @@
+==> [1/4] gmrtd pins
+gmrtd pins OK: 8fea245 64bd6ab b861835
+==> [2/4] tests
+go vet ./...
+go test ./...
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/classifier	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/chip-serve	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/gmrtd-read	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/guard	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdcompat	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdrun	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/output	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/profile	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/provenance	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/runid	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/simulator	[no test files]
+go vet -modfile=gomod/gmrtd-8fea245.mod -tags gmrtd_8fea245 ./...
+go test -modfile=gomod/gmrtd-8fea245.mod -tags gmrtd_8fea245 ./...
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/classifier	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/chip-serve	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/gmrtd-read	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/guard	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdcompat	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdrun	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/output	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/profile	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/provenance	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/runid	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/simulator	[no test files]
+go vet -modfile=gomod/gmrtd-b861835.mod -tags gmrtd_b861835 ./...
+go test -modfile=gomod/gmrtd-b861835.mod -tags gmrtd_b861835 ./...
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/classifier	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/chip-serve	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/gmrtd-read	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/guard	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdcompat	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdrun	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/output	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/profile	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/provenance	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/runid	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/simulator	[no test files]
+cd classifier && ../.venv/bin/python3 -m unittest test_schemas test_observability_vectors -v
+test_minimal_manifest_valid (test_schemas.TestSchemas.test_minimal_manifest_valid) ... ok
+test_run_rejects_bad_score (test_schemas.TestSchemas.test_run_rejects_bad_score) ... ok
+test_run_rejects_unknown_outcome (test_schemas.TestSchemas.test_run_rejects_unknown_outcome) ... ok
+test_run_requires_observation (test_schemas.TestSchemas.test_run_requires_observation) ... ok
+test_scored_run_valid (test_schemas.TestSchemas.test_scored_run_valid) ... ok
+test_unscored_run_valid (test_schemas.TestSchemas.test_unscored_run_valid) ... ok
+test_entries_reference_profiles_and_outcomes (test_schemas.TestSuites.test_entries_reference_profiles_and_outcomes) ... ok
+test_not_fired_is_not_surfaced (test_observability_vectors.TestObservabilityVectors.test_not_fired_is_not_surfaced) ... ok
+test_shared_vectors (test_observability_vectors.TestObservabilityVectors.test_shared_vectors) ... ok
+test_total (test_observability_vectors.TestObservabilityVectors.test_total) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.151s
+
+OK
+cd drivers/jmrtd && mvn -q test
+. ../_vendor/dotnet.env && dotnet build drivers/dotnet -c Release -o drivers/dotnet/bin/out -nologo -v q \
+  && dotnet drivers/dotnet/bin/out/EmrtdDotnetRead.dll -check-vectors testdata/observability-vectors.json
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.94
+vectors OK
+. ../_vendor/dart.env && cd drivers/dart && dart pub get > /dev/null && mkdir -p build \
+  && dart compile exe bin/dmrtd_read.dart -o build/dmrtd_read > /dev/null \
+  && cd ../.. && drivers/dart/build/dmrtd_read -check-vectors testdata/observability-vectors.json
+vectors OK
+==> [3/4] smoke
+==> Resolving org.jmrtd:jmrtd:0.8.9 from Maven Central
+Installed /home/test/.m2/repository/org/jmrtd/jmrtd/0.8.9/jmrtd-0.8.9.jar
+SHA-256 OK (89959D0C8CB8CF7B93699B18D135675A7B8760489BDDD924EE3174C447FA5409)
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.99
+warning: unused import: `describe_protocol_oid`
+  --> /home/test/cbo/_vendor/passauf/src/dg_parsers/ef_cardaccess.rs:12:5
+   |
+12 |     describe_protocol_oid, format_oid, EFCardAccess, PaceInfo, SecurityInfo, UnknownSecurityInfo,
+   |     ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+2026/11/17 17:47:00 INFO Selecting MF
+2026/11/17 17:47:00 INFO Read EF.CardAccess
+2026/11/17 17:47:00 INFO Selecting MRTD AID
+2026/11/17 17:47:00 INFO Read EF.DIR
+2026/11/17 17:47:00 INFO Read EF.SOD
+2026/11/17 17:47:00 INFO Read EF.COM
+2026/11/17 17:47:00 INFO Reading DG DG=1
+2026/11/17 17:47:00 INFO Reading DG DG=2
+2026/11/17 17:47:00 INFO Chip Authentication (AA/CA)
+2026/11/17 17:47:00 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-mse-set-at-6fff 8fea245-default gmrtd 8fea245: status_only
+2026/11/17 17:47:00 INFO Selecting MF
+2026/11/17 17:47:00 INFO Read EF.CardAccess
+PACE-mse-set-at-6fff 64bd6ab-default gmrtd 64bd6ab: surfaced
+2026/11/17 17:47:00 INFO Selecting MF
+2026/11/17 17:47:00 INFO Read EF.CardAccess
+2026/11/17 17:47:00 INFO Selecting MRTD AID
+2026/11/17 17:47:00 INFO Read EF.DIR
+2026/11/17 17:47:00 INFO Read EF.SOD
+2026/11/17 17:47:00 INFO Read EF.COM
+2026/11/17 17:47:00 INFO Reading DG DG=1
+2026/11/17 17:47:00 INFO Reading DG DG=2
+2026/11/17 17:47:00 INFO Chip Authentication (AA/CA)
+2026/11/17 17:47:00 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-mse-set-at-6fff 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only
+2026/11/17 17:47:00 INFO Selecting MF
+2026/11/17 17:47:00 INFO Read EF.CardAccess
+2026/11/17 17:47:00 INFO Selecting MRTD AID
+2026/11/17 17:47:00 INFO Read EF.DIR
+2026/11/17 17:47:00 INFO Read EF.SOD
+2026/11/17 17:47:00 INFO Read EF.COM
+2026/11/17 17:47:00 INFO Reading DG DG=1
+2026/11/17 17:47:00 INFO Reading DG DG=2
+2026/11/17 17:47:00 INFO Chip Authentication (AA/CA)
+2026/11/17 17:47:00 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-mse-set-at-6fff 8fea245-guard gmrtd 8fea245: surfaced
+2026/11/17 17:47:01 INFO Selecting MF
+2026/11/17 17:47:01 INFO Read EF.CardAccess
+PACE-mse-set-at-6fff 64bd6ab-guard gmrtd 64bd6ab: surfaced
+2026/11/17 17:47:01 INFO Selecting MF
+2026/11/17 17:47:01 INFO Read EF.CardAccess
+PACE-mse-set-at-6fff b861835-default gmrtd b861835: surfaced
+2026/11/17 17:47:01 INFO Selecting MF
+2026/11/17 17:47:01 INFO Read EF.CardAccess
+2026/11/17 17:47:01 INFO Selecting MRTD AID
+2026/11/17 17:47:01 INFO Read EF.DIR
+2026/11/17 17:47:01 INFO Read EF.SOD
+2026/11/17 17:47:01 INFO Read EF.COM
+2026/11/17 17:47:01 INFO Reading DG DG=1
+2026/11/17 17:47:01 INFO Reading DG DG=2
+2026/11/17 17:47:01 INFO Chip Authentication (AA/CA)
+2026/11/17 17:47:01 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-mse-set-at-6fff b861835-allow-fallback gmrtd b861835: status_only
+2026/11/17 17:47:01 INFO Selecting MF
+2026/11/17 17:47:01 INFO Read EF.CardAccess
+PACE-mse-set-at-6fff b861835-guard gmrtd b861835: surfaced
+PACE-mse-set-at-6fff propagate jmrtd (propagate): surfaced
+PACE-mse-set-at-6fff catch-continue jmrtd (catch-continue): silent
+PACE-mse-set-at-6fff default emrtd-dotnet: status_only
+PACE-mse-set-at-6fff default dmrtd: surfaced
+PACE-mse-set-at-6fff default passauf: status_only
+{
+  "artifact_version": 1,
+  "provenance_version": 1,
+  "run_schema_version": 1,
+  "suite": "smoke",
+  "commit": "80c02f9cd949870987ec1276b38c5e4b579d1224",
+  "harness_dirty": false,
+  "suite_seed": 1,
+  "generated_at": "2026-11-17T15:47:06Z",
+  "methodology_note": "In-process simulators are deterministic (no RNG, no concurrency). Each profile is therefore run at N=1; multi-profile cells (e.g. the 50-profile AC-01 sweep) establish consistency across profiles, not repeated identical trials. The \u226595% finding threshold applies only to multi-profile cells (n \u2265 2); single-profile cells are reported with the threshold marked not applicable.",
+  "pipeline": {},
+  "per_run": [
+    {
+      "run_id": "PACE-mse-set-at-6fff-dmrtd-default-1794930424675789-000001",
+      "path": "PACE-mse-set-at-6fff-dmrtd-default-1794930424675789-000001.json",
+      "sha256": "ffd7573d3676f849e9d1f1ee8bb0161be3a76e645d496fb462dfcab6aa158124",
+      "figure_id": "CELL-PACE-dmrtd-default",
+      "scenario_id": "PACE-mse-set-at-6fff-dmrtd-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-emrtd-dotnet-default-20261117T154704.459059Z-000001",
+      "path": "PACE-mse-set-at-6fff-emrtd-dotnet-default-20261117T154704.459059Z-000001.json",
+      "sha256": "21fd52d786018aaff205e52fc707f3a9e173dc43f46557f9843fa916dc2aa29b",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-6fff-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261117T154700.982134Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261117T154700.982134Z-000001.json",
+      "sha256": "18e80c55aa45cdc3b88ebfabced932df924f0c67cb834724a33170948c27d90b",
+      "figure_id": "CELL-PACE-gmrtd-64bd6ab-allow-fallback",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-default-20261117T154700.968763Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-default-20261117T154700.968763Z-000001.json",
+      "sha256": "fa4724313bb6b62d2af9a6661d7d03dbe6782c78fa42dd1e7d0ed292a514d560",
+      "figure_id": "CELL-PACE-gmrtd-64bd6ab-default",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-guard-20261117T154701.008118Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-guard-20261117T154701.008118Z-000001.json",
+      "sha256": "d4edec7282f00b5ec7d89f7bcac9a55c7cf8c901eb092add935c3e22c796a490",
+      "figure_id": "CELL-PACE-gmrtd-64bd6ab-guard",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-default-20261117T154700.957729Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-default-20261117T154700.957729Z-000001.json",
+      "sha256": "d4588ac4e03baa3e9628e5a7121986a4d026dd685b3d70ca461165a59c40e201",
+      "figure_id": "CELL-PACE-gmrtd-8fea245-default",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-8fea245-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-guard-20261117T154700.996122Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-guard-20261117T154700.996122Z-000001.json",
+      "sha256": "69f81bde60d973c893fc34cae9d0b825e9e279623b58a68c1d0680ffd104bc40",
+      "figure_id": "CELL-PACE-gmrtd-8fea245-guard",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-8fea245-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-allow-fallback-20261117T154701.032513Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-allow-fallback-20261117T154701.032513Z-000001.json",
+      "sha256": "0f65ea060301fefc3656bacd070126c18519038b88a29ec5f8092217d03aab30",
+      "figure_id": "CELL-PACE-gmrtd-b861835-allow-fallback",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-b861835-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-default-20261117T154701.019391Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-default-20261117T154701.019391Z-000001.json",
+      "sha256": "a7a46401ec93e3c8bcdd8d41b26fcd5dfe9a6add5f18f2a86356ed2e067cf29a",
+      "figure_id": "CELL-PACE-gmrtd-b861835-default",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-b861835-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-guard-20261117T154701.044039Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-guard-20261117T154701.044039Z-000001.json",
+      "sha256": "809ba80732f0fa07d01e99fb96633f3d6af3a89fc06e4182543012fa104923d5",
+      "figure_id": "CELL-PACE-gmrtd-b861835-guard",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-b861835-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-jmrtd-catch-continue-20261117T154702.951239Z-000001",
+      "path": "PACE-mse-set-at-6fff-jmrtd-catch-continue-20261117T154702.951239Z-000001.json",
+      "sha256": "ca5d09291700ae4c143d031a7de0094e891a403ccf36aa1214ff7e94cac38d24",
+      "figure_id": "CELL-PACE-jmrtd-catch-continue",
+      "scenario_id": "PACE-mse-set-at-6fff-jmrtd-catch-continue",
+      "outcome": "silent",
+      "observability_score": 0
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-jmrtd-propagate-20261117T154701.826964Z-000001",
+      "path": "PACE-mse-set-at-6fff-jmrtd-propagate-20261117T154701.826964Z-000001.json",
+      "sha256": "8ffb368f63cd248d4a31a095711be7d4f6bc442c62d3428b3112cac90bd64632",
+      "figure_id": "CELL-PACE-jmrtd-propagate",
+      "scenario_id": "PACE-mse-set-at-6fff-jmrtd-propagate",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-passauf-default-1794930426000645-000001",
+      "path": "PACE-mse-set-at-6fff-passauf-default-1794930426000645-000001.json",
+      "sha256": "d827bb10f3c9723aab59fcb7b2718fe09879a9377e323d8faf4e875ff9cb0913",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-6fff-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    }
+  ],
+  "entries": {
+    "CELL-PACE-dmrtd-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-dmrtd-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "dmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dart/dmrtd_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11010|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-dmrtd-default-1794930424675789-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-dmrtd-default-1794930424675789-000001.json"
+      ],
+      "bundle_sha256": "964676b71d4536c4922c46c5296d3ec2d89f22a90601d3499771f990850efa14"
+    },
+    "CELL-PACE-emrtd-dotnet-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-emrtd-dotnet-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "emrtd-dotnet",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dotnet/EmrtdDotnetRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-emrtd-dotnet-default-20261117T154704.459059Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-emrtd-dotnet-default-20261117T154704.459059Z-000001.json"
+      ],
+      "bundle_sha256": "e2b3b0ac8bbef1ec5d62ccd96c537290875cc79d9288e09807d08c099df4c77c"
+    },
+    "CELL-PACE-gmrtd-64bd6ab-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-allow-fallback",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "64bd6ab-allow-fallback",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261117T154700.982134Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261117T154700.982134Z-000001.json"
+      ],
+      "bundle_sha256": "34ddf5492b7f5dbc3d0d53cf2f4e339ceca40339d49299193e3b5915ca2889fe"
+    },
+    "CELL-PACE-gmrtd-64bd6ab-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "64bd6ab-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-default-20261117T154700.968763Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-default-20261117T154700.968763Z-000001.json"
+      ],
+      "bundle_sha256": "a5b355de426b51d21fd756602014a47c56e577ee34c5e18fa36298a0b946b368"
+    },
+    "CELL-PACE-gmrtd-64bd6ab-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-guard",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "64bd6ab-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-guard-20261117T154701.008118Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-guard-20261117T154701.008118Z-000001.json"
+      ],
+      "bundle_sha256": "cb0499b51af556c029878783fabf698b11d5de0783ba671730a6f1538ab63d7d"
+    },
+    "CELL-PACE-gmrtd-8fea245-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-8fea245-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "8fea245-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-default-20261117T154700.957729Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-default-20261117T154700.957729Z-000001.json"
+      ],
+      "bundle_sha256": "52e2dc56ef8594b0d088fbb91e20e7f59433b5945689ce6af4aaa095d4ef219c"
+    },
+    "CELL-PACE-gmrtd-8fea245-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-8fea245-guard",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "8fea245-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-guard-20261117T154700.996122Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-guard-20261117T154700.996122Z-000001.json"
+      ],
+      "bundle_sha256": "2a0dd8f4c9ed4ab72790fbaa1d8815ae05b11f5b5a1f27349d27141b3ae037cc"
+    },
+    "CELL-PACE-gmrtd-b861835-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-b861835-allow-fallback",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "b861835-allow-fallback",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-allow-fallback-20261117T154701.032513Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-allow-fallback-20261117T154701.032513Z-000001.json"
+      ],
+      "bundle_sha256": "eb2dce126ed0552a10d8277cf729d9d3c54e34be6dc6a6d7d9cf57130242637c"
+    },
+    "CELL-PACE-gmrtd-b861835-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-b861835-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "b861835-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-default-20261117T154701.019391Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-default-20261117T154701.019391Z-000001.json"
+      ],
+      "bundle_sha256": "607b8253a257509b3650754233a41ff5a1599296ce23fb4b9a02dcacab7ea27b"
+    },
+    "CELL-PACE-gmrtd-b861835-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-b861835-guard",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "b861835-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-guard-20261117T154701.044039Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-guard-20261117T154701.044039Z-000001.json"
+      ],
+      "bundle_sha256": "302153fa138d99c6af9c1ce32f28719c059561ce30ac24dc99093905fb50849f"
+    },
+    "CELL-PACE-jmrtd-catch-continue": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-jmrtd-catch-continue",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "catch-continue",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 1,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 100.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "silent",
+        "behaviour_classes": [
+          {
+            "signature": "silent|11000|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-jmrtd-catch-continue-20261117T154702.951239Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-jmrtd-catch-continue-20261117T154702.951239Z-000001.json"
+      ],
+      "bundle_sha256": "8c769e68a59172264c80c3f209a47e6959d96b48110edab10e9ad61c5e542aca"
+    },
+    "CELL-PACE-jmrtd-propagate": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-jmrtd-propagate",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "propagate",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11010|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-jmrtd-propagate-20261117T154701.826964Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-jmrtd-propagate-20261117T154701.826964Z-000001.json"
+      ],
+      "bundle_sha256": "bffc5cb6b3ac9bd2d591d732cebb5659d99aa7d5160bfdfa9180a939ab2e9b44"
+    },
+    "CELL-PACE-passauf-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-passauf-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "passauf",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "rust/passauf_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-passauf-default-1794930426000645-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-passauf-default-1794930426000645-000001.json"
+      ],
+      "bundle_sha256": "f65990db36497db35b21d72ece940c06b45b5b8881b6f126755fdb965843902a"
+    },
+    "TABLE-01": {
+      "type": "table",
+      "path": "summary.md",
+      "sha256": "8282e22fd52c61f0a79da4b325716e3af6e3e4134ddbff13ba1f5001449e72ae",
+      "suite": "smoke",
+      "commit": "80c02f9cd949870987ec1276b38c5e4b579d1224"
+    },
+    "SUMMARY-01": {
+      "type": "summary",
+      "path": "summary.json",
+      "sha256": "963c2af3539306fa7e55795439801811a2d8345aa6c2c058623143cb15afc0a6",
+      "suite": "smoke",
+      "commit": "80c02f9cd949870987ec1276b38c5e4b579d1224"
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "go": "go version go1.26.10 linux/amd64",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18"
+  }
+}
+Canonical manifest: logs/smoke-20261117T154644Z/artifact-manifest.json
+Derived: logs/smoke-20261117T154644Z/summary.json, logs/smoke-20261117T154644Z/summary.md
+
+SUITE OK — 13 runs under logs/smoke-20261117T154644Z/
+VERIFY OK — logs/smoke-20261117T154644Z/artifact-manifest.json
+SMOKE OK (logs/smoke-20261117T154644Z)
+==> [4/4] suites: u6-jmrtd
+==> Resolving org.jmrtd:jmrtd:0.8.9 from Maven Central
+Installed /home/test/.m2/repository/org/jmrtd/jmrtd/0.8.9/jmrtd-0.8.9.jar
+SHA-256 OK (89959D0C8CB8CF7B93699B18D135675A7B8760489BDDD924EE3174C447FA5409)
+Nov 17, 2026 5:47:16 PM org.jmrtd.protocol.PACEProtocol doPACEStep4
+WARNING: Could not parse step 4 response
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(DataInputStream.java:297)
+	at net.sf.scuba.tlv.TLVInputStream.readTag(TLVInputStream.java:93)
+	at org.jmrtd.protocol.PACEProtocol.doPACEStep4(PACEProtocol.java:670)
+	at org.jmrtd.protocol.PACEProtocol.doPACE(PACEProtocol.java:322)
+	at org.jmrtd.protocol.PACEProtocol.doPACE(PACEProtocol.java:204)
+	at org.jmrtd.PassportService.doPACE(PassportService.java:450)
+	at org.callerboundary.jmrtd.JmrtdRead.readWithPace(JmrtdRead.java:173)
+	at org.callerboundary.jmrtd.JmrtdRead.main(JmrtdRead.java:92)
+
+17.11.2026 17:47:16  [CRITICAL] 
+Established PACE channel
+VSC-pace-ga4body-empty-7c propagate jmrtd (propagate): silent
+Nov 17, 2026 5:47:17 PM org.jmrtd.protocol.PACEProtocol doPACEStep4
+WARNING: Could not parse step 4 response
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readUnsignedByte(DataInputStream.java:297)
+	at net.sf.scuba.tlv.TLVInputStream.readTag(TLVInputStream.java:93)
+	at org.jmrtd.protocol.PACEProtocol.doPACEStep4(PACEProtocol.java:670)
+	at org.jmrtd.protocol.PACEProtocol.doPACE(PACEProtocol.java:322)
+	at org.jmrtd.protocol.PACEProtocol.doPACE(PACEProtocol.java:204)
+	at org.jmrtd.PassportService.doPACE(PassportService.java:450)
+	at org.callerboundary.jmrtd.JmrtdRead.readWithPace(JmrtdRead.java:173)
+	at org.callerboundary.jmrtd.JmrtdRead.main(JmrtdRead.java:92)
+
+17.11.2026 17:47:18  [CRITICAL] 
+Established PACE channel
+VSC-pace-ga4body-empty-7c catch-continue jmrtd (catch-continue): silent
+Nov 17, 2026 5:47:19 PM org.jmrtd.protocol.PACEProtocol doPACEStep4
+WARNING: Could not parse step 4 response
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readFully(DataInputStream.java:210)
+	at java.base/java.io.DataInputStream.readFully(DataInputStream.java:179)
+	at net.sf.scuba.tlv.TLVInputStream.readValue(TLVInputStream.java:186)
+	at org.jmrtd.protocol.PACEProtocol.doPACEStep4(PACEProtocol.java:675)
+	at org.jmrtd.protocol.PACEProtocol.doPACE(PACEProtocol.java:322)
+	at org.jmrtd.protocol.PACEProtocol.doPACE(PACEProtocol.java:204)
+	at org.jmrtd.PassportService.doPACE(PassportService.java:450)
+	at org.callerboundary.jmrtd.JmrtdRead.readWithPace(JmrtdRead.java:173)
+	at org.callerboundary.jmrtd.JmrtdRead.main(JmrtdRead.java:92)
+
+17.11.2026 17:47:19  [CRITICAL] 
+Established PACE channel
+VSC-pace-ga4body-truncated-86 propagate jmrtd (propagate): silent
+Nov 17, 2026 5:47:20 PM org.jmrtd.protocol.PACEProtocol doPACEStep4
+WARNING: Could not parse step 4 response
+java.io.EOFException
+	at java.base/java.io.DataInputStream.readFully(DataInputStream.java:210)
+	at java.base/java.io.DataInputStream.readFully(DataInputStream.java:179)
+	at net.sf.scuba.tlv.TLVInputStream.readValue(TLVInputStream.java:186)
+	at org.jmrtd.protocol.PACEProtocol.doPACEStep4(PACEProtocol.java:675)
+	at org.jmrtd.protocol.PACEProtocol.doPACE(PACEProtocol.java:322)
+	at org.jmrtd.protocol.PACEProtocol.doPACE(PACEProtocol.java:204)
+	at org.jmrtd.PassportService.doPACE(PassportService.java:450)
+	at org.callerboundary.jmrtd.JmrtdRead.readWithPace(JmrtdRead.java:173)
+	at org.callerboundary.jmrtd.JmrtdRead.main(JmrtdRead.java:92)
+
+17.11.2026 17:47:21  [CRITICAL] 
+Established PACE channel
+VSC-pace-ga4body-truncated-86 catch-continue jmrtd (catch-continue): silent
+17.11.2026 17:47:22  [CRITICAL] 
+Established PACE channel
+VSC-pace-ga4body-wrong-token propagate jmrtd (propagate): surfaced
+17.11.2026 17:47:23  [CRITICAL] 
+Established PACE channel
+VSC-pace-ga4body-wrong-token catch-continue jmrtd (catch-continue): surfaced
+17.11.2026 17:47:25  [CRITICAL] 
+Established PACE channel
+VSC-pace-ga4body-no-data propagate jmrtd (propagate): surfaced
+17.11.2026 17:47:26  [CRITICAL] 
+Established PACE channel
+VSC-pace-ga4body-no-data catch-continue jmrtd (catch-continue): surfaced
+17.11.2026 17:47:28  [CRITICAL] 
+Established PACE channel
+VSC-pace-success propagate jmrtd (propagate): not_applicable
+17.11.2026 17:47:29  [CRITICAL] 
+Established PACE channel
+VSC-pace-success catch-continue jmrtd (catch-continue): not_applicable
+{
+  "artifact_version": 1,
+  "provenance_version": 1,
+  "run_schema_version": 1,
+  "suite": "u6-jmrtd",
+  "commit": "80c02f9cd949870987ec1276b38c5e4b579d1224",
+  "harness_dirty": false,
+  "suite_seed": 1,
+  "generated_at": "2026-11-17T15:47:29Z",
+  "methodology_note": "In-process simulators are deterministic (no RNG, no concurrency). Each profile is therefore run at N=1; multi-profile cells (e.g. the 50-profile AC-01 sweep) establish consistency across profiles, not repeated identical trials. The \u226595% finding threshold applies only to multi-profile cells (n \u2265 2); single-profile cells are reported with the threshold marked not applicable.",
+  "pipeline": {},
+  "per_run": [
+    {
+      "run_id": "VSC-pace-ga4body-empty-7c-jmrtd-catch-continue-20261117T154718.178741Z-000001",
+      "path": "VSC-pace-ga4body-empty-7c-jmrtd-catch-continue-20261117T154718.178741Z-000001.json",
+      "sha256": "77ff5a436f469db4ced18ad831e679fee06e0986c60b5f5a7feb9a5e89320a0e",
+      "figure_id": "CELL-VSC-PACE-GA4BODY-jmrtd-catch-continue",
+      "scenario_id": "VSC-pace-ga4body-empty-7c-jmrtd-catch-continue",
+      "outcome": "silent",
+      "observability_score": 0
+    },
+    {
+      "run_id": "VSC-pace-ga4body-no-data-jmrtd-catch-continue-20261117T154726.689676Z-000001",
+      "path": "VSC-pace-ga4body-no-data-jmrtd-catch-continue-20261117T154726.689676Z-000001.json",
+      "sha256": "e4d827ee286973a9779ccd00579ac46edb8b20ac971df3421dbba3ddc9b37b17",
+      "figure_id": "CELL-VSC-PACE-GA4BODY-jmrtd-catch-continue",
+      "scenario_id": "VSC-pace-ga4body-no-data-jmrtd-catch-continue",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga4body-truncated-86-jmrtd-catch-continue-20261117T154721.197195Z-000001",
+      "path": "VSC-pace-ga4body-truncated-86-jmrtd-catch-continue-20261117T154721.197195Z-000001.json",
+      "sha256": "aa7a1a8edae227fdf6101e8f1e9200325ec4cd8367bbb4323c14b8ac908f229e",
+      "figure_id": "CELL-VSC-PACE-GA4BODY-jmrtd-catch-continue",
+      "scenario_id": "VSC-pace-ga4body-truncated-86-jmrtd-catch-continue",
+      "outcome": "silent",
+      "observability_score": 0
+    },
+    {
+      "run_id": "VSC-pace-ga4body-wrong-token-jmrtd-catch-continue-20261117T154723.920772Z-000001",
+      "path": "VSC-pace-ga4body-wrong-token-jmrtd-catch-continue-20261117T154723.920772Z-000001.json",
+      "sha256": "ae879c99100843ada409aa695de7ea5a26bfbae498a017830755f9a76511abc6",
+      "figure_id": "CELL-VSC-PACE-GA4BODY-jmrtd-catch-continue",
+      "scenario_id": "VSC-pace-ga4body-wrong-token-jmrtd-catch-continue",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga4body-empty-7c-jmrtd-propagate-20261117T154716.677310Z-000001",
+      "path": "VSC-pace-ga4body-empty-7c-jmrtd-propagate-20261117T154716.677310Z-000001.json",
+      "sha256": "24ec3a43b3a8d358ba5669ad101ce633caf83d317508a174e7ce0b44ef2843a0",
+      "figure_id": "CELL-VSC-PACE-GA4BODY-jmrtd-propagate",
+      "scenario_id": "VSC-pace-ga4body-empty-7c-jmrtd-propagate",
+      "outcome": "silent",
+      "observability_score": 0
+    },
+    {
+      "run_id": "VSC-pace-ga4body-no-data-jmrtd-propagate-20261117T154725.229057Z-000001",
+      "path": "VSC-pace-ga4body-no-data-jmrtd-propagate-20261117T154725.229057Z-000001.json",
+      "sha256": "cc0a45fcc30fc4e31a15c0c1eaaa1dbea23b5b120d9caafdfcca558d9cf457f6",
+      "figure_id": "CELL-VSC-PACE-GA4BODY-jmrtd-propagate",
+      "scenario_id": "VSC-pace-ga4body-no-data-jmrtd-propagate",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga4body-truncated-86-jmrtd-propagate-20261117T154719.656172Z-000001",
+      "path": "VSC-pace-ga4body-truncated-86-jmrtd-propagate-20261117T154719.656172Z-000001.json",
+      "sha256": "9a30ac6aaae024a91115f2060daf40574896248e14fbacea1b8f882968b2eb56",
+      "figure_id": "CELL-VSC-PACE-GA4BODY-jmrtd-propagate",
+      "scenario_id": "VSC-pace-ga4body-truncated-86-jmrtd-propagate",
+      "outcome": "silent",
+      "observability_score": 0
+    },
+    {
+      "run_id": "VSC-pace-ga4body-wrong-token-jmrtd-propagate-20261117T154722.449491Z-000001",
+      "path": "VSC-pace-ga4body-wrong-token-jmrtd-propagate-20261117T154722.449491Z-000001.json",
+      "sha256": "08c9f96e8d705fd06463a335c42ef3d85806d8018340b24cf275dc9b5c14dda5",
+      "figure_id": "CELL-VSC-PACE-GA4BODY-jmrtd-propagate",
+      "scenario_id": "VSC-pace-ga4body-wrong-token-jmrtd-propagate",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-success-jmrtd-catch-continue-20261117T154729.624714Z-000001",
+      "path": "VSC-pace-success-jmrtd-catch-continue-20261117T154729.624714Z-000001.json",
+      "sha256": "c7317026f94054c896d0a5c1868ae6b114982115dd937454b03125b0ff3e7645",
+      "figure_id": "CELL-VSC-pace-success-jmrtd-catch-continue",
+      "scenario_id": "VSC-pace-success-jmrtd-catch-continue",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-pace-success-jmrtd-propagate-20261117T154728.178106Z-000001",
+      "path": "VSC-pace-success-jmrtd-propagate-20261117T154728.178106Z-000001.json",
+      "sha256": "f869b04b0ea01d84ff97a7919a38b47c216aacbe35eb98b17962629567ddf8d3",
+      "figure_id": "CELL-VSC-pace-success-jmrtd-propagate",
+      "scenario_id": "VSC-pace-success-jmrtd-propagate",
+      "outcome": "not_applicable",
+      "observability_score": null
+    }
+  ],
+  "entries": {
+    "CELL-VSC-PACE-GA4BODY-jmrtd-catch-continue": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-VSC-PACE-GA4BODY-jmrtd-catch-continue",
+        "cell": "VSC-PACE-GA4BODY",
+        "test_cases": [
+          "VSC-pace-ga4body-empty-7c",
+          "VSC-pace-ga4body-no-data",
+          "VSC-pace-ga4body-truncated-86",
+          "VSC-pace-ga4body-wrong-token"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_independent",
+        "variant": "catch-continue",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/u6/VSC-pace-ga4body-empty-7c.json",
+            "sha256": "cd82b75031e5d9a94d85783151de680a926b68eb17d28286a6c2180da411d67f"
+          },
+          {
+            "path": "profiles/u6/VSC-pace-ga4body-no-data.json",
+            "sha256": "49e75fa648a23b28f6f06e4ee1fa304db3c0e900dfa12ed258f7289530d8a72b"
+          },
+          {
+            "path": "profiles/u6/VSC-pace-ga4body-truncated-86.json",
+            "sha256": "da2ae572d69f2c9aeec54388930b06f4ceaef2fddff9c3b797a62d257d42181e"
+          },
+          {
+            "path": "profiles/u6/VSC-pace-ga4body-wrong-token.json",
+            "sha256": "f954b5d7f2dfd74950d4d84bc16be7c59588843ffb4230fedb5c3804755750d5"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 4
+      },
+      "observation": {
+        "n": 4,
+        "n_scored": 4,
+        "counts": {
+          "silent": 2,
+          "status_only": 0,
+          "surfaced": 2,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 50.0,
+          "status_only": 0.0,
+          "surfaced": 50.0
+        },
+        "dominant_outcome": "silent",
+        "behaviour_classes": [
+          {
+            "signature": "silent|10100|",
+            "count": 2,
+            "example_run": "VSC-pace-ga4body-empty-7c-jmrtd-catch-continue-20261117T154718.178741Z-000001"
+          },
+          {
+            "signature": "surfaced|11010|",
+            "count": 2,
+            "example_run": "VSC-pace-ga4body-no-data-jmrtd-catch-continue-20261117T154726.689676Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-pace-ga4body-empty-7c-jmrtd-catch-continue-20261117T154718.178741Z-000001.json",
+        "VSC-pace-ga4body-no-data-jmrtd-catch-continue-20261117T154726.689676Z-000001.json",
+        "VSC-pace-ga4body-truncated-86-jmrtd-catch-continue-20261117T154721.197195Z-000001.json",
+        "VSC-pace-ga4body-wrong-token-jmrtd-catch-continue-20261117T154723.920772Z-000001.json"
+      ],
+      "bundle_sha256": "a20d95df08ae2af8475c3bc13e22939d2d12277e62240060217a2ca4017ef263"
+    },
+    "CELL-VSC-PACE-GA4BODY-jmrtd-propagate": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-VSC-PACE-GA4BODY-jmrtd-propagate",
+        "cell": "VSC-PACE-GA4BODY",
+        "test_cases": [
+          "VSC-pace-ga4body-empty-7c",
+          "VSC-pace-ga4body-no-data",
+          "VSC-pace-ga4body-truncated-86",
+          "VSC-pace-ga4body-wrong-token"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_independent",
+        "variant": "propagate",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/u6/VSC-pace-ga4body-empty-7c.json",
+            "sha256": "cd82b75031e5d9a94d85783151de680a926b68eb17d28286a6c2180da411d67f"
+          },
+          {
+            "path": "profiles/u6/VSC-pace-ga4body-no-data.json",
+            "sha256": "49e75fa648a23b28f6f06e4ee1fa304db3c0e900dfa12ed258f7289530d8a72b"
+          },
+          {
+            "path": "profiles/u6/VSC-pace-ga4body-truncated-86.json",
+            "sha256": "da2ae572d69f2c9aeec54388930b06f4ceaef2fddff9c3b797a62d257d42181e"
+          },
+          {
+            "path": "profiles/u6/VSC-pace-ga4body-wrong-token.json",
+            "sha256": "f954b5d7f2dfd74950d4d84bc16be7c59588843ffb4230fedb5c3804755750d5"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 4
+      },
+      "observation": {
+        "n": 4,
+        "n_scored": 4,
+        "counts": {
+          "silent": 2,
+          "status_only": 0,
+          "surfaced": 2,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 50.0,
+          "status_only": 0.0,
+          "surfaced": 50.0
+        },
+        "dominant_outcome": "silent",
+        "behaviour_classes": [
+          {
+            "signature": "silent|10100|",
+            "count": 2,
+            "example_run": "VSC-pace-ga4body-empty-7c-jmrtd-propagate-20261117T154716.677310Z-000001"
+          },
+          {
+            "signature": "surfaced|11010|",
+            "count": 2,
+            "example_run": "VSC-pace-ga4body-no-data-jmrtd-propagate-20261117T154725.229057Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-pace-ga4body-empty-7c-jmrtd-propagate-20261117T154716.677310Z-000001.json",
+        "VSC-pace-ga4body-no-data-jmrtd-propagate-20261117T154725.229057Z-000001.json",
+        "VSC-pace-ga4body-truncated-86-jmrtd-propagate-20261117T154719.656172Z-000001.json",
+        "VSC-pace-ga4body-wrong-token-jmrtd-propagate-20261117T154722.449491Z-000001.json"
+      ],
+      "bundle_sha256": "dde3bdbe2d13c5f1ac6e8d602a47370db6701a2ac331d05edf05718b51ef8266"
+    },
+    "CELL-VSC-pace-success-jmrtd-catch-continue": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-pace-success-jmrtd-catch-continue",
+        "cell": "VSC-pace-success",
+        "test_cases": [
+          "VSC-pace-success"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_success",
+        "variant": "catch-continue",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-pace-success.json",
+            "sha256": "ade2e69d793b22e3807e4be3bf052cb459e1fbafbe07b75e7997b8deafe0d551"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00100|",
+            "count": 1,
+            "example_run": "VSC-pace-success-jmrtd-catch-continue-20261117T154729.624714Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-pace-success-jmrtd-catch-continue-20261117T154729.624714Z-000001.json"
+      ],
+      "bundle_sha256": "71be7b59e075269092176f26a6ce8431d8032cd358f8346b7dba8b6560782330"
+    },
+    "CELL-VSC-pace-success-jmrtd-propagate": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-pace-success-jmrtd-propagate",
+        "cell": "VSC-pace-success",
+        "test_cases": [
+          "VSC-pace-success"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_success",
+        "variant": "propagate",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-pace-success.json",
+            "sha256": "ade2e69d793b22e3807e4be3bf052cb459e1fbafbe07b75e7997b8deafe0d551"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00100|",
+            "count": 1,
+            "example_run": "VSC-pace-success-jmrtd-propagate-20261117T154728.178106Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-pace-success-jmrtd-propagate-20261117T154728.178106Z-000001.json"
+      ],
+      "bundle_sha256": "f3bdd9b309973d3ca5eec703782d08edab167ee3e23630cd515d7aed73c97bc0"
+    },
+    "TABLE-01": {
+      "type": "table",
+      "path": "summary.md",
+      "sha256": "d1007e49b6555a21d2a1a5ab0b5d3a11a2bee08fcfa4facf6427eabe42982ba3",
+      "suite": "u6-jmrtd",
+      "commit": "80c02f9cd949870987ec1276b38c5e4b579d1224"
+    },
+    "SUMMARY-01": {
+      "type": "summary",
+      "path": "summary.json",
+      "sha256": "e73df57b76f8f5fc7dbc21ab276340ea64b5c5d8fad3b2b21639a41512ceb3d0",
+      "suite": "u6-jmrtd",
+      "commit": "80c02f9cd949870987ec1276b38c5e4b579d1224"
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "go": "go version go1.26.10 linux/amd64",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18"
+  }
+}
+Canonical manifest: logs/suite-u6-jmrtd-20261117T154630Z/artifact-manifest.json
+Derived: logs/suite-u6-jmrtd-20261117T154630Z/summary.json, logs/suite-u6-jmrtd-20261117T154630Z/summary.md
+
+SUITE OK — 10 runs under logs/suite-u6-jmrtd-20261117T154630Z/
+
+Canonical manifest: logs/suite-u6-jmrtd-20261117T154630Z/artifact-manifest.json
+Derived: logs/suite-u6-jmrtd-20261117T154630Z/summary.json, logs/suite-u6-jmrtd-20261117T154630Z/summary.md
+VERIFY OK — logs/suite-u6-jmrtd-20261117T154630Z/artifact-manifest.json
+
+EVALUATE OK (commit 80c02f9cd949870987ec1276b38c5e4b579d1224)
+artifacts/ca-aa-80c02f9cd949870987ec1276b38c5e4b579d1224-artifact-manifest.json
+artifacts/ca-aa-80c02f9cd949870987ec1276b38c5e4b579d1224-summary.md
+artifacts/controls-80c02f9cd949870987ec1276b38c5e4b579d1224-artifact-manifest.json
+artifacts/controls-80c02f9cd949870987ec1276b38c5e4b579d1224-summary.md
+artifacts/independent-80c02f9cd949870987ec1276b38c5e4b579d1224-artifact-manifest.json
+artifacts/independent-80c02f9cd949870987ec1276b38c5e4b579d1224-summary.md
+artifacts/independent-repeat-80c02f9cd949870987ec1276b38c5e4b579d1224-artifact-manifest.json
+artifacts/independent-repeat-80c02f9cd949870987ec1276b38c5e4b579d1224-summary.md
+artifacts/pace-80c02f9cd949870987ec1276b38c5e4b579d1224-artifact-manifest.json
+artifacts/pace-80c02f9cd949870987ec1276b38c5e4b579d1224-summary.md
+artifacts/u6-jmrtd-80c02f9cd949870987ec1276b38c5e4b579d1224-artifact-manifest.json
+artifacts/u6-jmrtd-80c02f9cd949870987ec1276b38c5e4b579d1224-summary.md

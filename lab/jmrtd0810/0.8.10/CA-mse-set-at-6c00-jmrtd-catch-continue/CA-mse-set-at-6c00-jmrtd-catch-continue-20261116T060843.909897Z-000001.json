@@ -1,0 +1,121 @@
+{
+  "run_id": "CA-mse-set-at-6c00-jmrtd-catch-continue-20261116T060843.909897Z-000001",
+  "test_case": "CA-mse-set-at-6c00",
+  "library": "jmrtd",
+  "mechanism": "CA",
+  "condition": "ca_reject_after_bac",
+  "tier": "wire",
+  "variant": "catch-continue",
+  "figure_id": null,
+  "provenance": {
+    "harness_commit": "6db4bbe65d8baab61298f1faa040bcbeb4a953e0",
+    "harness_dirty": false,
+    "jmrtd_version": "0.8.10",
+    "profile_path": "profiles/ca/CA-mse-set-at-6c00.json",
+    "profile_sha256": "4292fa790225567504a2c4412449db91a1ee2aa4ff2b5e9f39fb536d85ac34d2",
+    "suite_id": "release-0.8.10",
+    "suite_seed": 1,
+    "suite_n": 1,
+    "run_index": 1,
+    "driver": "java/JmrtdRead",
+    "variant": "catch-continue",
+    "caller_options": "integrator\u003dcatch-continue",
+    "captured_at_utc": "2026-11-16T06:08:43.941636190Z"
+  },
+  "outcome": "silent",
+  "observability_score": 0,
+  "observability_meaning": "silent: call succeeded, failure not reachable by the caller",
+  "integrator": "catch-continue",
+  "fault_point": "CA/mse_set_at",
+  "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": false
+  },
+  "step_exception": "org.jmrtd.CardServiceProtocolException",
+  "step_err": "Exception during MSE Set AT Int Auth (SW \u003d 0x6C00: CORRECT LENGTH 0) (step: 1)",
+  "read_err": "",
+  "bac_success": true,
+  "trace": [
+    {
+      "label": "INS A4",
+      "capdu": "00A4020C02011C",
+      "rapdu": "6A82",
+      "success": false
+    },
+    {
+      "label": "INS A4",
+      "capdu": "00A4040C07A0000002471001",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "label": "INS 84",
+      "capdu": "0084000008",
+      "rapdu": "4608F919887022129000",
+      "success": true
+    },
+    {
+      "label": "INS 82",
+      "capdu": "008200002871132D957994DE976B649E1BE128FF7102D51284D1C4B2D649B30FB3EA11A5E53FC159282D19B52528",
+      "rapdu": "46B9342A41396CD77BE2D13DF9F344D853F12724A34BB6A73BC7EF8A1DC2893B3452BDBB6DA53F159000",
+      "success": true
+    },
+    {
+      "label": "INS A4",
+      "capdu": "0CA4020C1587090173A1E239AE4177448E08F8D70F44C21DC9FB00",
+      "rapdu": "990290008E0830CE59A72DEC43AD9000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "0CB000000D9701088E08099CB29A14623AB500",
+      "rapdu": "871101535DEA2F5BAC54CCCCB42F5CD76285AC990290008E084752C013C113E4E89000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "0CB000080D9701D78E08BDE4F361392C3FA000",
+      "rapdu": "8781D9015DE31B1B0613D116771AD359ECA2BB8D52A3EC8CD0FD275222F4CDAC2011E25A4350A5F95A1C3E91D58BB10496021C5F468A9BA6A36A7593B0017B30337E35E3F66781A32DAFCE458EBEABDEBEDC0B97ED0C6F4BEA6EE626E24317B40C629B86ECB5CFA2C7649DFBBCB3B4CD2AF270B8D9478D7BEA67A9581D4FC50CBAD19F23BE5438C74228909941DB8A792F7DED0E38236A9A1EF7BFCCA3F04F8B3AED7676C6C8B30C64C74485E3F68EBBA40E701C5D16959C2834D44B7604A16E5452EEB4B9DE275A87AE8E03067303D03918B146B2DC5C50FE76CBE1990290008E089BA27BEA2D1214B99000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "0CB000DF0D9701DF8E08B3B616869D2CCF6F00",
+      "rapdu": "8781E10170EEEFB95670625BD1E4169DAFF16B5352EFEBF7E8D32132EFCF68CF1F6FD9A8CD1807B2D730F52D77DEDBCAD3DFAE0DC18A60C99E68750301D6747B7B68D85585F3C589BF57C8D5EAEAC43B99E10E66495A7F9F5C1D8EF875E4AF1C826AA11541D0CEEF8EEDA81E4B9BB3A6AB76B5CC0D7E4893B4EC7B38F9603AFDB0C5C7057F8B15C3BEE6D4B0C38A3061656F577E1CB61052D8F8F695622F32E21D336F6489F940780B485945AF0D953D208AB601B2148908B42FCC396009DC821CB5EBC6CF87E8465FB7D3E42ED0DE70096FCA035514E3A3858F1139B2093674B641F33A990290008E0850A6861B8B0D10F89000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "0CB001BE0D97015A8E08FA67639A067F563C00",
+      "rapdu": "876101EA2297073396C3B257C752D41E2488ACAF2F901FC328D9D0DBBFB3EE2FA3B4908B284F80416EA5C0487576C274A8B62321EF72F15D0C1F4D50C56CA590550BA0D787684553F757CF270032D1357EC4227ADAC0C42C8AA16F743B4CD1F1A2D4C0990290008E089F74C0C9CEFEA5EE9000",
+      "success": true
+    },
+    {
+      "label": "INS 22",
+      "capdu": "0C2241A41D8711016BC1587AA859D0F27BEF852813861E948E08EC4D2E4DB5706D2500",
+      "rapdu": "99026C008E087D09FAA9CFC0F1D66C00",
+      "success": false
+    },
+    {
+      "label": "INS A4",
+      "capdu": "0CA4020C1587090112D600A67FBB8CA68E08511BE23B98A0FB2400",
+      "rapdu": "990290008E0848E7158BF6B896339000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "0CB000000D9701088E08C205BF38A67979FF00",
+      "rapdu": "871101709E7A3900D440C4DFC141C441A17D5B990290008E0866218423A73CFB969000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "0CB000080D97010F8E089E9916B386808D6500",
+      "rapdu": "871101D65440C2E31C71AA1923DD6E7AB9F10F990290008E0838B40A29BFCA05E09000",
+      "success": true
+    }
+  ]
+}

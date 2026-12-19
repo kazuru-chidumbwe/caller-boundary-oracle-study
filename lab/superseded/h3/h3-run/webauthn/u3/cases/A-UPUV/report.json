@@ -1,0 +1,8 @@
+{
+  "case": "A-UPUV",
+  "ceremony": "authentication",
+  "fault": "A-UPUV",
+  "injected": true,
+  "response_sha256": "01965aaab43d282d0bd898e984f85cc553e3babf50aed3bf078be76284e91b6f",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

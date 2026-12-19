@@ -1,0 +1,13 @@
+{
+  "id": "G0Cu7wjF6lpbJyFFJT9nqQ",
+  "rawId": "G0Cu7wjF6lpbJyFFJT9nqQ",
+  "type": "public-key",
+  "response": {
+    "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiUHRXSkY0RnJUM3BBSUUyRDRMVjFlSXJscEQya1A5WWhvanprSHZlT25UOCIsIm9yaWdpbiI6Imh0dHBzOi8vcnAuY2JvLnRlc3QiLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+    "authenticatorData": "v7_zdfoKzasY3kpcOmqzkCmXmcQSuzVfxbFieOxm_NUFAAAACw",
+    "signature": "MEUCIQCiloRi_hrI5UU2d7XluwlhmTejOOAAD-w5-AvGe8fwlQIgYZ1z2-nBzzeej3uJ3o3wwx8T9DJy2E3se0YHVHFQnwE",
+    "userHandle": "Y2JvLXVzZXItMDAwMQ"
+  },
+  "clientExtensionResults": {},
+  "authenticatorAttachment": "cross-platform"
+}

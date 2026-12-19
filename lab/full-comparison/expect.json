@@ -1,0 +1,10 @@
+{
+ "pairs": 2229,
+ "reporting": 95,
+ "mutants": 58,
+ "sites": 12,
+ "distinct": 45,
+ "any_error": 32,
+ "output": 32,
+ "p4": 21
+}

@@ -1,0 +1,105 @@
+{
+ "channel": "C7",
+ "date": "2026-12-13",
+ "queries": [
+  "gnutls_handshake GNUTLS_CLIENT language:C",
+  "gnutls_handshake GNUTLS_CLIENT language:C++"
+ ],
+ "search_log": [
+  {
+   "query": "gnutls_handshake GNUTLS_CLIENT language:C size:0..999",
+   "total": 0,
+   "mode": "stratum",
+   "page": null,
+   "got": 0
+  },
+  {
+   "query": "gnutls_handshake GNUTLS_CLIENT language:C size:1000..2999",
+   "total": 192,
+   "mode": "stratum-enumerated",
+   "got": 200
+  },
+  {
+   "query": "gnutls_handshake GNUTLS_CLIENT language:C size:3000..5999",
+   "total": 1184,
+   "mode": "stratum-random-page",
+   "page": 5,
+   "got": 100
+  },
+  {
+   "query": "gnutls_handshake GNUTLS_CLIENT language:C size:6000..9999",
+   "total": 2784,
+   "mode": "stratum-random-page",
+   "page": 2,
+   "got": 100
+  },
+  {
+   "query": "gnutls_handshake GNUTLS_CLIENT language:C size:10000..19999",
+   "total": 1494,
+   "mode": "stratum-random-page",
+   "page": 6,
+   "got": 100
+  },
+  {
+   "query": "gnutls_handshake GNUTLS_CLIENT language:C size:20000..39999",
+   "total": 1610,
+   "mode": "stratum-random-page",
+   "page": 10,
+   "got": 100
+  },
+  {
+   "query": "gnutls_handshake GNUTLS_CLIENT language:C size:40000..79999",
+   "total": 1860,
+   "mode": "stratum-random-page",
+   "page": 4,
+   "got": 100
+  },
+  {
+   "query": "gnutls_handshake GNUTLS_CLIENT language:C size:80000..159999",
+   "total": 510,
+   "mode": "stratum-enumerated",
+   "got": 600
+  },
+  {
+   "query": "gnutls_handshake GNUTLS_CLIENT language:C size:160000..384000",
+   "total": 31,
+   "mode": "stratum-enumerated",
+   "got": 31
+  },
+  {
+   "query": "gnutls_handshake GNUTLS_CLIENT language:C++",
+   "total": 468,
+   "mode": "enumerated",
+   "got": 500
+  }
+ ],
+ "hits": 1831,
+ "unique_files": 1831,
+ "excluded": {
+  "self": 0,
+  "test": 39,
+  "vendor": 35,
+  "own": 717,
+  "nofilter": 342,
+  "fetchfail": 0,
+  "neg": 48,
+  "copy": 0
+ },
+ "population_repos": 600,
+ "sampled_repos": 200,
+ "sampled": true,
+ "r_file": 142,
+ "r_file_pct": 71.0,
+ "r_file_wilson95": [
+  0.6436,
+  0.7685
+ ],
+ "r_repo": 152,
+ "r_repo_pct": 76.0,
+ "r_repo_wilson95": [
+  0.6963,
+  0.8139
+ ],
+ "non_example_repos": 199,
+ "r_repo_non_example": 151
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "run_id": "CA-mse-set-at-6300-nfcpassportreader-default-20261219T141737Z-000001",
+    "scenario_id": "CA-mse-set-at-6300-nfcpassportreader-default",
+    "profile": "profiles/ca/CA-mse-set-at-6300.json",
+    "mechanism": "CA",
+    "mrz_key": "L898902C<369080619406236",
+    "optin": false
+  },
+  {
+    "run_id": "CA-mse-set-at-6700-nfcpassportreader-default-20261219T141737Z-000002",
+    "scenario_id": "CA-mse-set-at-6700-nfcpassportreader-default",
+    "profile": "profiles/ca/CA-mse-set-at-6700.json",
+    "mechanism": "CA",
+    "mrz_key": "L898902C<369080619406236",
+    "optin": false
+  },
+  {
+    "run_id": "CA-mse-set-at-6800-nfcpassportreader-default-20261219T141737Z-000003",
+    "scenario_id": "CA-mse-set-at-6800-nfcpassportreader-default",
+    "profile": "profiles/ca/CA-mse-set-at-6800.json",
+    "mechanism": "CA",
+    "mrz_key": "L898902C<369080619406236",
+    "optin": false
+  },
+  {
+    "run_id": "CA-mse-set-at-6900-nfcpassportreader-default-20261219T141737Z-000004",
+    "scenario_id": "CA-mse-set-at-6900-nfcpassportreader-default",
+    "profile": "profiles/ca/CA-mse-set-at-6900.json",
+    "mechanism": "CA",
+    "mrz_key": "L898902C<369080619406236",
+    "optin": false
+  },
+  {
+    "run_id": "CA-mse-set-at-6982-nfcpassportreader-default-20261219T141737Z-000005",
+    "scenario_id": "CA-mse-set-at-6982-nfcpassportreader-default",
+    "profile": "profiles/ca/CA-mse-set-at-6982.json",
+    "mechanism": "CA",
+    "mrz_key": "L898902C<369080619406236",
+    "optin": false
+  },
+  {
+    "run_id": "CA-mse-set-at-6a00-nfcpassportreader-default-20261219T141737Z-000006",
+    "scenario_id": "CA-mse-set-at-6a00-nfcpassportreader-default",
+    "profile": "profiles/ca/CA-mse-set-at-6a00.json",
+    "mechanism": "CA",
+    "mrz_key": "L898902C<369080619406236",
+    "optin": false
+  },
+  {
+    "run_id": "CA-mse-set-at-6a80-nfcpassportreader-default-20261219T141737Z-000007",
+    "scenario_id": "CA-mse-set-at-6a80-nfcpassportreader-default",
+    "profile": "profiles/ca/CA-mse-set-at-6a80.json",
+    "mechanism": "CA",
+    "mrz_key": "L898902C<369080619406236",
+    "optin": false
+  },
+  {
+    "run_id": "CA-mse-set-at-6a88-nfcpassportreader-default-20261219T141737Z-000008",
+    "scenario_id": "CA-mse-set-at-6a88-nfcpassportreader-default",
+    "profile": "profiles/ca/CA-mse-set-at-6a88.json",
+    "mechanism": "CA",
+    "mrz_key": "L898902C<369080619406236",
+    "optin": false
+  },
+  {
+    "run_id": "CA-mse-set-at-6b00-nfcpassportreader-default-20261219T141737Z-000009",
+    "scenario_id": "CA-mse-set-at-6b00-nfcpassportreader-default",
+    "profile": "profiles/ca/CA-mse-set-at-6b00.json",
+    "mechanism": "CA",
+    "mrz_key": "L898902C<369080619406236",
+    "optin": false
+  },
+  {
+    "run_id": "CA-mse-set-at-6c00-nfcpassportreader-default-20261219T141737Z-000010",
+    "scenario_id": "CA-mse-set-at-6c00-nfcpassportreader-default",
+    "profile": "profiles/ca/CA-mse-set-at-6c00.json",
+    "mechanism": "CA",
+    "mrz_key": "L898902C<369080619406236",
+    "optin": false
+  },
+  {
+    "run_id": "CA-mse-set-at-6e00-nfcpassportreader-default-20261219T141737Z-000011",
+    "scenario_id": "CA-mse-set-at-6e00-nfcpassportreader-default",
+    "profile": "profiles/ca/CA-mse-set-at-6e00.json",
+    "mechanism": "CA",
+    "mrz_key": "L898902C<369080619406236",
+    "optin": false
+  },
+  {
+    "run_id": "CA-mse-set-at-6f00-nfcpassportreader-default-20261219T141737Z-000012",
+    "scenario_id": "CA-mse-set-at-6f00-nfcpassportreader-default",
+    "profile": "profiles/ca/CA-mse-set-at-6f00.json",
+    "mechanism": "CA",
+    "mrz_key": "L898902C<369080619406236",
+    "optin": false
+  },
+  {
+    "run_id": "CA-mse-set-at-6fff-nfcpassportreader-default-20261219T141737Z-000013",
+    "scenario_id": "CA-mse-set-at-6fff-nfcpassportreader-default",
+    "profile": "profiles/ca/CA-mse-set-at-6fff.json",
+    "mechanism": "CA",
+    "mrz_key": "L898902C<369080619406236",
+    "optin": false
+  },
+  {
+    "run_id": "CTRL-ca-success-nfcpassportreader-default-20261219T141737Z-000014",
+    "scenario_id": "CTRL-ca-success-nfcpassportreader-default",
+    "profile": "n10b/profiles/CTRL-ca-success.json",
+    "mechanism": "CA",
+    "mrz_key": "L898902C<369080619406236",
+    "optin": false
+  },
+  {
+    "run_id": "CTRL-bac-only-nfcpassportreader-default-20261219T141737Z-000015",
+    "scenario_id": "CTRL-bac-only-nfcpassportreader-default",
+    "profile": "profiles/controls/CTRL-bac-only.json",
+    "mechanism": "PACE",
+    "mrz_key": "L898902C<369080619406236",
+    "optin": false
+  }
+]

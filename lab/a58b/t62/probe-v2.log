@@ -1,0 +1,6 @@
+31 cases written to /home/test/cbo/t62/probe-v2/cases
+07:57:34 go-webauthn: 519 sites, 513 probed, 59 reached
+07:58:05 java-webauthn-server: 185 sites, 185 probed, 10 reached
+07:59:14 webauthn4j: 551 sites, 550 probed, 15 reached
+07:59:42 fido2-net-lib: 274 sites, 274 probed, 66 reached
+wrote /home/test/cbo/t62/out-probe2/reach.json

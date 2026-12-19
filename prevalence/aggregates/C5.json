@@ -1,0 +1,271 @@
+{
+ "channel": "C5",
+ "date": "2026-12-12",
+ "queries": [
+  "SSL_VERIFY_NONE SSL_connect language:C",
+  "SSL_VERIFY_NONE SSL_connect language:C++",
+  "SSL_VERIFY_NONE SSL_set_connect_state language:C",
+  "SSL_VERIFY_NONE SSL_set_connect_state language:C++"
+ ],
+ "search_log": [
+  {
+   "query": "SSL_VERIFY_NONE SSL_connect language:C size:0..999",
+   "total": 3,
+   "mode": "stratum-enumerated",
+   "got": 3
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_connect language:C size:1000..2999",
+   "total": 228,
+   "mode": "stratum-enumerated",
+   "got": 300
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_connect language:C size:3000..5999",
+   "total": 818,
+   "mode": "stratum-enumerated",
+   "got": 900
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_connect language:C size:6000..9999",
+   "total": 839,
+   "mode": "stratum-enumerated",
+   "got": 900
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_connect language:C size:10000..19999",
+   "total": 2448,
+   "mode": "stratum-random-page",
+   "page": 1,
+   "got": 100
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_connect language:C size:20000..39999",
+   "total": 2472,
+   "mode": "stratum-random-page",
+   "page": 3,
+   "got": 100
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_connect language:C size:40000..79999",
+   "total": 3936,
+   "mode": "stratum-random-page",
+   "page": 8,
+   "got": 100
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_connect language:C size:80000..159999",
+   "total": 33792,
+   "mode": "stratum-random-page",
+   "page": 4,
+   "got": 100
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_connect language:C size:160000..384000",
+   "total": 2636,
+   "mode": "stratum-random-page",
+   "page": 7,
+   "got": 100
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_connect language:C++ size:0..999",
+   "total": 0,
+   "mode": "stratum",
+   "page": null,
+   "got": 0
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_connect language:C++ size:1000..2999",
+   "total": 22,
+   "mode": "stratum-enumerated",
+   "got": 22
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_connect language:C++ size:3000..5999",
+   "total": 147,
+   "mode": "stratum-enumerated",
+   "got": 173
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_connect language:C++ size:6000..9999",
+   "total": 197,
+   "mode": "stratum-enumerated",
+   "got": 200
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_connect language:C++ size:10000..19999",
+   "total": 502,
+   "mode": "stratum-enumerated",
+   "got": 600
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_connect language:C++ size:20000..39999",
+   "total": 640,
+   "mode": "stratum-enumerated",
+   "got": 700
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_connect language:C++ size:40000..79999",
+   "total": 299,
+   "mode": "stratum-enumerated",
+   "got": 300
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_connect language:C++ size:80000..159999",
+   "total": 555,
+   "mode": "stratum-enumerated",
+   "got": 600
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_connect language:C++ size:160000..384000",
+   "total": 2948,
+   "mode": "stratum-random-page",
+   "page": 4,
+   "got": 100
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_set_connect_state language:C size:0..999",
+   "total": 0,
+   "mode": "stratum",
+   "page": null,
+   "got": 0
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_set_connect_state language:C size:1000..2999",
+   "total": 11,
+   "mode": "stratum-enumerated",
+   "got": 11
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_set_connect_state language:C size:3000..5999",
+   "total": 31,
+   "mode": "stratum-enumerated",
+   "got": 31
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_set_connect_state language:C size:6000..9999",
+   "total": 234,
+   "mode": "stratum-enumerated",
+   "got": 290
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_set_connect_state language:C size:10000..19999",
+   "total": 1362,
+   "mode": "stratum-random-page",
+   "page": 10,
+   "got": 100
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_set_connect_state language:C size:20000..39999",
+   "total": 798,
+   "mode": "stratum-enumerated",
+   "got": 800
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_set_connect_state language:C size:40000..79999",
+   "total": 2844,
+   "mode": "stratum-random-page",
+   "page": 2,
+   "got": 100
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_set_connect_state language:C size:80000..159999",
+   "total": 30336,
+   "mode": "stratum-random-page",
+   "page": 10,
+   "got": 100
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_set_connect_state language:C size:160000..384000",
+   "total": 2856,
+   "mode": "stratum-random-page",
+   "page": 5,
+   "got": 100
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_set_connect_state language:C++ size:0..999",
+   "total": 0,
+   "mode": "stratum",
+   "page": null,
+   "got": 0
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_set_connect_state language:C++ size:1000..2999",
+   "total": 0,
+   "mode": "stratum",
+   "page": null,
+   "got": 0
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_set_connect_state language:C++ size:3000..5999",
+   "total": 28,
+   "mode": "stratum-enumerated",
+   "got": 28
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_set_connect_state language:C++ size:6000..9999",
+   "total": 90,
+   "mode": "stratum-enumerated",
+   "got": 90
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_set_connect_state language:C++ size:10000..19999",
+   "total": 337,
+   "mode": "stratum-enumerated",
+   "got": 400
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_set_connect_state language:C++ size:20000..39999",
+   "total": 389,
+   "mode": "stratum-enumerated",
+   "got": 400
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_set_connect_state language:C++ size:40000..79999",
+   "total": 372,
+   "mode": "stratum-enumerated",
+   "got": 400
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_set_connect_state language:C++ size:80000..159999",
+   "total": 318,
+   "mode": "stratum-enumerated",
+   "got": 400
+  },
+  {
+   "query": "SSL_VERIFY_NONE SSL_set_connect_state language:C++ size:160000..384000",
+   "total": 589,
+   "mode": "stratum-enumerated",
+   "got": 600
+  }
+ ],
+ "hits": 9148,
+ "unique_files": 7931,
+ "excluded": {
+  "self": 1,
+  "test": 231,
+  "vendor": 261,
+  "own": 2281,
+  "nofilter": 1833,
+  "fetchfail": 15,
+  "neg": 0,
+  "copy": 1
+ },
+ "population_repos": 2725,
+ "sampled_repos": 200,
+ "sampled": true,
+ "r_file": 65,
+ "r_file_pct": 32.5,
+ "r_file_wilson95": [
+  0.2639,
+  0.3927
+ ],
+ "r_repo": 96,
+ "r_repo_pct": 48.0,
+ "r_repo_wilson95": [
+  0.4118,
+  0.549
+ ],
+ "non_example_repos": 190,
+ "r_repo_non_example": 94
+}

@@ -1,0 +1,19 @@
+dmrtd	commit	line
+base	3b6c091	T64 secp256r1 field=32 leading-zero-x k=379 xBytes=31 yBytes=32 toBytes=63
+base	3b6c091	T64 secp256r1 field=32 leading-zero-y k=43 xBytes=32 yBytes=31 toBytes=63
+base	3b6c091	T64 secp256r1 verdict=D6_PRESENT
+base	3b6c091	T64 brainpoolp256r1 field=32 leading-zero-x k=856 xBytes=31 yBytes=32 toBytes=63
+base	3b6c091	T64 brainpoolp256r1 field=32 leading-zero-y k=909 xBytes=32 yBytes=31 toBytes=63
+base	3b6c091	T64 brainpoolp256r1 verdict=D6_PRESENT
+base	3b6c091	T64 brainpoolp384r1 field=48 leading-zero-x k=98 xBytes=47 yBytes=48 toBytes=95
+base	3b6c091	T64 brainpoolp384r1 field=48 leading-zero-y k=44 xBytes=48 yBytes=47 toBytes=95
+base	3b6c091	T64 brainpoolp384r1 verdict=D6_PRESENT
+pr53	55c7d2f	T64 secp256r1 field=32 leading-zero-x k=379 xBytes=32 yBytes=32 toBytes=64
+pr53	55c7d2f	T64 secp256r1 field=32 leading-zero-y k=43 xBytes=32 yBytes=32 toBytes=64
+pr53	55c7d2f	T64 secp256r1 verdict=D6_ABSENT
+pr53	55c7d2f	T64 brainpoolp256r1 field=32 leading-zero-x k=856 xBytes=32 yBytes=32 toBytes=64
+pr53	55c7d2f	T64 brainpoolp256r1 field=32 leading-zero-y k=909 xBytes=32 yBytes=32 toBytes=64
+pr53	55c7d2f	T64 brainpoolp256r1 verdict=D6_ABSENT
+pr53	55c7d2f	T64 brainpoolp384r1 field=48 leading-zero-x k=98 xBytes=48 yBytes=48 toBytes=96
+pr53	55c7d2f	T64 brainpoolp384r1 field=48 leading-zero-y k=44 xBytes=48 yBytes=48 toBytes=96
+pr53	55c7d2f	T64 brainpoolp384r1 verdict=D6_ABSENT

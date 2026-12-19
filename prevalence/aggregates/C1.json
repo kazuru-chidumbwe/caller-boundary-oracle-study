@@ -1,0 +1,42 @@
+{
+ "channel": "C1",
+ "date": "2026-12-12",
+ "queries": [
+  "ReadDocument \"gmrtd/gmrtd\" language:Go"
+ ],
+ "search_log": [
+  {
+   "reused_hits": "C1-hits.json",
+   "items": 17
+  }
+ ],
+ "hits": 17,
+ "unique_files": 17,
+ "excluded": {
+  "self": 8,
+  "test": 0,
+  "vendor": 0,
+  "own": 9,
+  "nofilter": 0,
+  "fetchfail": 0,
+  "neg": 0,
+  "copy": 0
+ },
+ "population_repos": 0,
+ "sampled_repos": 0,
+ "sampled": false,
+ "r_file": 0,
+ "r_file_pct": null,
+ "r_file_wilson95": [
+  null,
+  null
+ ],
+ "r_repo": 0,
+ "r_repo_pct": null,
+ "r_repo_wilson95": [
+  null,
+  null
+ ],
+ "non_example_repos": 0,
+ "r_repo_non_example": 0
+}

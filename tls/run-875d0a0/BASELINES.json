@@ -1,0 +1,68 @@
+{
+  "pairs": 377,
+  "readings": {
+    "any_error": {
+      "surfaced": {
+        "reported": 231,
+        "not_reported": 0
+      },
+      "silent": {
+        "reported": 0,
+        "not_reported": 66
+      },
+      "status_only": {
+        "reported": 0,
+        "not_reported": 80
+      }
+    },
+    "accept_reject": {
+      "surfaced": {
+        "reported": 231,
+        "not_reported": 0
+      },
+      "silent": {
+        "reported": 0,
+        "not_reported": 66
+      },
+      "status_only": {
+        "reported": 0,
+        "not_reported": 80
+      }
+    },
+    "error_spec": {
+      "surfaced": {
+        "reported": 231,
+        "not_reported": 0
+      },
+      "silent": {
+        "reported": 0,
+        "not_reported": 66
+      },
+      "status_only": {
+        "reported": 80,
+        "not_reported": 0
+      }
+    }
+  },
+  "accept_reject_flagged_cases": [
+    "T-CAFALSE",
+    "T-CN",
+    "T-CRIT",
+    "T-EKU",
+    "T-EXP",
+    "T-HOST",
+    "T-KU",
+    "T-NC",
+    "T-NOBC",
+    "T-NYV",
+    "T-PATHLEN",
+    "T-REV",
+    "T-ROOT",
+    "T-SELF",
+    "T-SIG",
+    "T-WILD"
+  ],
+  "accept_reject_unflagged_cases": [
+    "T-CV"
+  ]
+}

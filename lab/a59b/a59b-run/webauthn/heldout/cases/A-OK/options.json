@@ -1,0 +1,23 @@
+{
+  "rpId": "rp.cbo.test",
+  "rpName": "CBO test RP",
+  "origin": "https://rp.cbo.test",
+  "challenge": "ru8UbVzZPpoqAzu21QqUnAMLogTv8eso8M4RxK6N4_I",
+  "userId": "Y2JvLXVzZXItMDAwMQ",
+  "userName": "cbo-user",
+  "requireUserVerification": true,
+  "pubKeyCredParams": [
+    -7
+  ],
+  "credential": {
+    "id": "G0Cu7wjF6lpbJyFFJT9nqQ",
+    "publicKeyCose": "pQECAyYgASFYIOgKyWUNHhV_7UISTCT4545ztgjgex7YiBgZ1lCSjJU7Ilgg291pnNmj_F3gqwcKKpWDXgyKCQaT_kPVvjYdME3Igus",
+    "publicKeySpki": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE6ArJZQ0eFX_tQhJMJPjnjnO2COB7HtiIGBnWUJKMlTvb3Wmc2aP8XeCrBwoqlYNeDIoJBpP-Q9W-Nh0wTciC6w",
+    "alg": -7,
+    "signCount": 10,
+    "userId": "Y2JvLXVzZXItMDAwMQ"
+  },
+  "allowCredentials": [
+    "G0Cu7wjF6lpbJyFFJT9nqQ"
+  ]
+}

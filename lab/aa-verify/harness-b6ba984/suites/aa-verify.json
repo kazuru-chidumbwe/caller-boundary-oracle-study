@@ -1,0 +1,2080 @@
+{
+ "suite_id": "aa-verify",
+ "description": "JMRTD Active Authentication: propagate, catch-continue and propagate-verify (caller verifies the response against DG15) on 0.8.9 and 0.8.10; 13 refused status words on both chips, a trusted chip that signs and one that answers 9000 with a bad signature.",
+ "seed": 1,
+ "n": 1,
+ "releases": [
+  "0.8.9",
+  "0.8.10"
+ ],
+ "entries": [
+  {
+   "scenario_id": "AA-internal-authenticate-6300-jmrtd-propagate",
+   "test_case": "AA-internal-authenticate-6300",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/aa/AA-internal-authenticate-6300.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6300-jmrtd-catch-continue",
+   "test_case": "AA-internal-authenticate-6300",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/aa/AA-internal-authenticate-6300.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6300-jmrtd-propagate-verify",
+   "test_case": "AA-internal-authenticate-6300",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/aa/AA-internal-authenticate-6300.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6700-jmrtd-propagate",
+   "test_case": "AA-internal-authenticate-6700",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/aa/AA-internal-authenticate-6700.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6700-jmrtd-catch-continue",
+   "test_case": "AA-internal-authenticate-6700",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/aa/AA-internal-authenticate-6700.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6700-jmrtd-propagate-verify",
+   "test_case": "AA-internal-authenticate-6700",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/aa/AA-internal-authenticate-6700.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6800-jmrtd-propagate",
+   "test_case": "AA-internal-authenticate-6800",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/aa/AA-internal-authenticate-6800.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6800-jmrtd-catch-continue",
+   "test_case": "AA-internal-authenticate-6800",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/aa/AA-internal-authenticate-6800.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6800-jmrtd-propagate-verify",
+   "test_case": "AA-internal-authenticate-6800",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/aa/AA-internal-authenticate-6800.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6900-jmrtd-propagate",
+   "test_case": "AA-internal-authenticate-6900",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/aa/AA-internal-authenticate-6900.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6900-jmrtd-catch-continue",
+   "test_case": "AA-internal-authenticate-6900",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/aa/AA-internal-authenticate-6900.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6900-jmrtd-propagate-verify",
+   "test_case": "AA-internal-authenticate-6900",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/aa/AA-internal-authenticate-6900.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6982-jmrtd-propagate",
+   "test_case": "AA-internal-authenticate-6982",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/aa/AA-internal-authenticate-6982.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6982-jmrtd-catch-continue",
+   "test_case": "AA-internal-authenticate-6982",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/aa/AA-internal-authenticate-6982.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6982-jmrtd-propagate-verify",
+   "test_case": "AA-internal-authenticate-6982",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/aa/AA-internal-authenticate-6982.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6a00-jmrtd-propagate",
+   "test_case": "AA-internal-authenticate-6a00",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/aa/AA-internal-authenticate-6a00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6a00-jmrtd-catch-continue",
+   "test_case": "AA-internal-authenticate-6a00",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/aa/AA-internal-authenticate-6a00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6a00-jmrtd-propagate-verify",
+   "test_case": "AA-internal-authenticate-6a00",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/aa/AA-internal-authenticate-6a00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6a80-jmrtd-propagate",
+   "test_case": "AA-internal-authenticate-6a80",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/aa/AA-internal-authenticate-6a80.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6a80-jmrtd-catch-continue",
+   "test_case": "AA-internal-authenticate-6a80",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/aa/AA-internal-authenticate-6a80.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6a80-jmrtd-propagate-verify",
+   "test_case": "AA-internal-authenticate-6a80",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/aa/AA-internal-authenticate-6a80.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6a88-jmrtd-propagate",
+   "test_case": "AA-internal-authenticate-6a88",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/aa/AA-internal-authenticate-6a88.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6a88-jmrtd-catch-continue",
+   "test_case": "AA-internal-authenticate-6a88",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/aa/AA-internal-authenticate-6a88.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6a88-jmrtd-propagate-verify",
+   "test_case": "AA-internal-authenticate-6a88",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/aa/AA-internal-authenticate-6a88.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6b00-jmrtd-propagate",
+   "test_case": "AA-internal-authenticate-6b00",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/aa/AA-internal-authenticate-6b00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6b00-jmrtd-catch-continue",
+   "test_case": "AA-internal-authenticate-6b00",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/aa/AA-internal-authenticate-6b00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6b00-jmrtd-propagate-verify",
+   "test_case": "AA-internal-authenticate-6b00",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/aa/AA-internal-authenticate-6b00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6c00-jmrtd-propagate",
+   "test_case": "AA-internal-authenticate-6c00",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/aa/AA-internal-authenticate-6c00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6c00-jmrtd-catch-continue",
+   "test_case": "AA-internal-authenticate-6c00",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/aa/AA-internal-authenticate-6c00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6c00-jmrtd-propagate-verify",
+   "test_case": "AA-internal-authenticate-6c00",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/aa/AA-internal-authenticate-6c00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6e00-jmrtd-propagate",
+   "test_case": "AA-internal-authenticate-6e00",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/aa/AA-internal-authenticate-6e00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6e00-jmrtd-catch-continue",
+   "test_case": "AA-internal-authenticate-6e00",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/aa/AA-internal-authenticate-6e00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6e00-jmrtd-propagate-verify",
+   "test_case": "AA-internal-authenticate-6e00",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/aa/AA-internal-authenticate-6e00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6f00-jmrtd-propagate",
+   "test_case": "AA-internal-authenticate-6f00",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/aa/AA-internal-authenticate-6f00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6f00-jmrtd-catch-continue",
+   "test_case": "AA-internal-authenticate-6f00",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/aa/AA-internal-authenticate-6f00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6f00-jmrtd-propagate-verify",
+   "test_case": "AA-internal-authenticate-6f00",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/aa/AA-internal-authenticate-6f00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6fff-jmrtd-propagate",
+   "test_case": "AA-internal-authenticate-6fff",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/aa/AA-internal-authenticate-6fff.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6fff-jmrtd-catch-continue",
+   "test_case": "AA-internal-authenticate-6fff",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/aa/AA-internal-authenticate-6fff.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "AA-internal-authenticate-6fff-jmrtd-propagate-verify",
+   "test_case": "AA-internal-authenticate-6fff",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/aa/AA-internal-authenticate-6fff.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6300-jmrtd-propagate",
+   "test_case": "VSC-aa-internal-authenticate-6300",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6300.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6300-jmrtd-catch-continue",
+   "test_case": "VSC-aa-internal-authenticate-6300",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6300.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6300-jmrtd-propagate-verify",
+   "test_case": "VSC-aa-internal-authenticate-6300",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6300.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6700-jmrtd-propagate",
+   "test_case": "VSC-aa-internal-authenticate-6700",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6700.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6700-jmrtd-catch-continue",
+   "test_case": "VSC-aa-internal-authenticate-6700",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6700.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6700-jmrtd-propagate-verify",
+   "test_case": "VSC-aa-internal-authenticate-6700",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6700.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6800-jmrtd-propagate",
+   "test_case": "VSC-aa-internal-authenticate-6800",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6800.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6800-jmrtd-catch-continue",
+   "test_case": "VSC-aa-internal-authenticate-6800",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6800.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6800-jmrtd-propagate-verify",
+   "test_case": "VSC-aa-internal-authenticate-6800",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6800.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6900-jmrtd-propagate",
+   "test_case": "VSC-aa-internal-authenticate-6900",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6900.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6900-jmrtd-catch-continue",
+   "test_case": "VSC-aa-internal-authenticate-6900",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6900.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6900-jmrtd-propagate-verify",
+   "test_case": "VSC-aa-internal-authenticate-6900",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6900.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6982-jmrtd-propagate",
+   "test_case": "VSC-aa-internal-authenticate-6982",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6982.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6982-jmrtd-catch-continue",
+   "test_case": "VSC-aa-internal-authenticate-6982",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6982.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6982-jmrtd-propagate-verify",
+   "test_case": "VSC-aa-internal-authenticate-6982",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6982.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6a00-jmrtd-propagate",
+   "test_case": "VSC-aa-internal-authenticate-6a00",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6a00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6a00-jmrtd-catch-continue",
+   "test_case": "VSC-aa-internal-authenticate-6a00",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6a00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6a00-jmrtd-propagate-verify",
+   "test_case": "VSC-aa-internal-authenticate-6a00",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6a00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6a80-jmrtd-propagate",
+   "test_case": "VSC-aa-internal-authenticate-6a80",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6a80.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6a80-jmrtd-catch-continue",
+   "test_case": "VSC-aa-internal-authenticate-6a80",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6a80.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6a80-jmrtd-propagate-verify",
+   "test_case": "VSC-aa-internal-authenticate-6a80",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6a80.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6a88-jmrtd-propagate",
+   "test_case": "VSC-aa-internal-authenticate-6a88",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6a88.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6a88-jmrtd-catch-continue",
+   "test_case": "VSC-aa-internal-authenticate-6a88",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6a88.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6a88-jmrtd-propagate-verify",
+   "test_case": "VSC-aa-internal-authenticate-6a88",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6a88.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6b00-jmrtd-propagate",
+   "test_case": "VSC-aa-internal-authenticate-6b00",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6b00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6b00-jmrtd-catch-continue",
+   "test_case": "VSC-aa-internal-authenticate-6b00",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6b00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6b00-jmrtd-propagate-verify",
+   "test_case": "VSC-aa-internal-authenticate-6b00",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6b00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6c00-jmrtd-propagate",
+   "test_case": "VSC-aa-internal-authenticate-6c00",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6c00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6c00-jmrtd-catch-continue",
+   "test_case": "VSC-aa-internal-authenticate-6c00",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6c00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6c00-jmrtd-propagate-verify",
+   "test_case": "VSC-aa-internal-authenticate-6c00",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6c00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6e00-jmrtd-propagate",
+   "test_case": "VSC-aa-internal-authenticate-6e00",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6e00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6e00-jmrtd-catch-continue",
+   "test_case": "VSC-aa-internal-authenticate-6e00",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6e00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6e00-jmrtd-propagate-verify",
+   "test_case": "VSC-aa-internal-authenticate-6e00",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6e00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6f00-jmrtd-propagate",
+   "test_case": "VSC-aa-internal-authenticate-6f00",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6f00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6f00-jmrtd-catch-continue",
+   "test_case": "VSC-aa-internal-authenticate-6f00",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6f00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6f00-jmrtd-propagate-verify",
+   "test_case": "VSC-aa-internal-authenticate-6f00",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6f00.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6fff-jmrtd-propagate",
+   "test_case": "VSC-aa-internal-authenticate-6fff",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6fff.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "returned_error": true
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6fff-jmrtd-catch-continue",
+   "test_case": "VSC-aa-internal-authenticate-6fff",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6fff.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "VSC-aa-internal-authenticate-6fff-jmrtd-propagate-verify",
+   "test_case": "VSC-aa-internal-authenticate-6fff",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "VSC-AA",
+   "kind": "refused",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/independent/VSC-aa-internal-authenticate-6fff.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": false
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "returned_error": true,
+     "aa_signature_verified": null
+    }
+   }
+  },
+  {
+   "scenario_id": "OPT-AA-ok-jmrtd-propagate",
+   "test_case": "OPT-AA-ok",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "AA-trusted-ok",
+   "kind": "ok",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/nfcpr-optin/OPT-AA-ok.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "not_applicable",
+     "fired": false,
+     "failed": false,
+     "succeeded": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "not_applicable",
+     "fired": false,
+     "failed": false,
+     "succeeded": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "OPT-AA-ok-jmrtd-catch-continue",
+   "test_case": "OPT-AA-ok",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "AA-trusted-ok",
+   "kind": "ok",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/nfcpr-optin/OPT-AA-ok.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "not_applicable",
+     "fired": false,
+     "failed": false,
+     "succeeded": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "not_applicable",
+     "fired": false,
+     "failed": false,
+     "succeeded": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "OPT-AA-ok-jmrtd-propagate-verify",
+   "test_case": "OPT-AA-ok",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "AA-trusted-ok",
+   "kind": "ok",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/nfcpr-optin/OPT-AA-ok.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "not_applicable",
+     "fired": false,
+     "failed": false,
+     "succeeded": true,
+     "returned_error": false,
+     "aa_signature_verified": true,
+     "aa_response_length": 128
+    },
+    "0.8.10": {
+     "outcome": "not_applicable",
+     "fired": false,
+     "failed": false,
+     "succeeded": true,
+     "returned_error": false,
+     "aa_signature_verified": true,
+     "aa_response_length": 128
+    }
+   }
+  },
+  {
+   "scenario_id": "OPT-AA-bad-signature-jmrtd-propagate",
+   "test_case": "OPT-AA-bad-signature",
+   "library": "jmrtd",
+   "variant": "propagate",
+   "cell": "AA-trusted-bad-signature",
+   "kind": "bad-signature",
+   "driver": "java",
+   "integrator": "propagate",
+   "profile": "profiles/nfcpr-optin/OPT-AA-bad-signature.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "failed": false,
+     "succeeded": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "failed": false,
+     "succeeded": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "OPT-AA-bad-signature-jmrtd-catch-continue",
+   "test_case": "OPT-AA-bad-signature",
+   "library": "jmrtd",
+   "variant": "catch-continue",
+   "cell": "AA-trusted-bad-signature",
+   "kind": "bad-signature",
+   "driver": "java",
+   "integrator": "catch-continue",
+   "profile": "profiles/nfcpr-optin/OPT-AA-bad-signature.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "silent",
+     "fired": true,
+     "failed": false,
+     "succeeded": true,
+     "returned_error": false
+    },
+    "0.8.10": {
+     "outcome": "silent",
+     "fired": true,
+     "failed": false,
+     "succeeded": true,
+     "returned_error": false
+    }
+   }
+  },
+  {
+   "scenario_id": "OPT-AA-bad-signature-jmrtd-propagate-verify",
+   "test_case": "OPT-AA-bad-signature",
+   "library": "jmrtd",
+   "variant": "propagate-verify",
+   "cell": "AA-trusted-bad-signature",
+   "kind": "bad-signature",
+   "driver": "java",
+   "integrator": "propagate-verify",
+   "profile": "profiles/nfcpr-optin/OPT-AA-bad-signature.json",
+   "expect": {
+    "0.8.9": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "succeeded": false,
+     "returned_error": true,
+     "aa_signature_verified": false,
+     "aa_response_length": 128
+    },
+    "0.8.10": {
+     "outcome": "surfaced",
+     "fired": true,
+     "failed": true,
+     "succeeded": false,
+     "returned_error": true,
+     "aa_signature_verified": false,
+     "aa_response_length": 128
+    }
+   }
+  }
+ ]
+}

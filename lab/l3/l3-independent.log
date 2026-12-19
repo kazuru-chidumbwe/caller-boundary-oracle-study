@@ -1,0 +1,469 @@
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.99
+16.11.2026 08:44:23  [CRITICAL] 
+VSC-pace-ga1-6a80 default emrtd-dotnet: status_only
+16.11.2026 08:44:24  [CRITICAL] 
+VSC-pace-ga1-6f00 default emrtd-dotnet: status_only
+16.11.2026 08:44:26  [CRITICAL] 
+VSC-pace-ga2-6a80 default emrtd-dotnet: status_only
+16.11.2026 08:44:28  [CRITICAL] 
+VSC-pace-ga2-6f00 default emrtd-dotnet: status_only
+16.11.2026 08:44:30  [CRITICAL] 
+VSC-pace-ga3-6a80 default emrtd-dotnet: status_only
+16.11.2026 08:44:32  [CRITICAL] 
+VSC-pace-ga3-6f00 default emrtd-dotnet: status_only
+16.11.2026 08:44:34  [CRITICAL] 
+VSC-pace-ga4-6300 default emrtd-dotnet: status_only
+16.11.2026 08:44:36  [CRITICAL] 
+VSC-pace-ga4-6a80 default emrtd-dotnet: status_only
+16.11.2026 08:44:38  [CRITICAL] 
+VSC-pace-ga4-6f00 default emrtd-dotnet: status_only
+16.11.2026 08:44:39  [CRITICAL] 
+VSC-pace-mse-6a80 default emrtd-dotnet: status_only
+16.11.2026 08:44:41  [CRITICAL] 
+VSC-pace-mse-6a88 default emrtd-dotnet: status_only
+16.11.2026 08:44:42  [CRITICAL] 
+VSC-pace-mse-6f00 default emrtd-dotnet: status_only
+16.11.2026 08:44:44  [CRITICAL] 
+Established PACE channel
+VSC-pace-success-multi-info default emrtd-dotnet: not_applicable
+16.11.2026 08:44:46  [CRITICAL] 
+Established PACE channel
+VSC-pace-success default emrtd-dotnet: not_applicable
+{
+  "artifact_version": 1,
+  "provenance_version": 1,
+  "run_schema_version": 1,
+  "suite": "l3-independent",
+  "commit": "9816be88c1c2c02a039da8a82e8bf2cc6c3f30ea",
+  "harness_dirty": false,
+  "suite_seed": 1,
+  "generated_at": "2026-11-16T06:44:46Z",
+  "methodology_note": "In-process simulators are deterministic (no RNG, no concurrency). Each profile is therefore run at N=1; multi-profile cells (e.g. the 50-profile AC-01 sweep) establish consistency across profiles, not repeated identical trials. The \u226595% finding threshold applies only to multi-profile cells (n \u2265 2); single-profile cells are reported with the threshold marked not applicable.",
+  "pipeline": {},
+  "per_run": [
+    {
+      "run_id": "VSC-pace-ga1-6a80-emrtd-dotnet-default-20261116T064423.162697Z-000001",
+      "path": "VSC-pace-ga1-6a80-emrtd-dotnet-default-20261116T064423.162697Z-000001.json",
+      "sha256": "fa82e4fcb11de97f7bef956859f75d7fd152a675de26f93faf7df23b41acc259",
+      "figure_id": "CELL-VSC-PACE-emrtd-dotnet-default",
+      "scenario_id": "VSC-pace-ga1-6a80-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga1-6f00-emrtd-dotnet-default-20261116T064424.851073Z-000001",
+      "path": "VSC-pace-ga1-6f00-emrtd-dotnet-default-20261116T064424.851073Z-000001.json",
+      "sha256": "de3799ea366d27333954a6eb136c33f83a0e9ad6b9d3da19063d75a32eacad44",
+      "figure_id": "CELL-VSC-PACE-emrtd-dotnet-default",
+      "scenario_id": "VSC-pace-ga1-6f00-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga2-6a80-emrtd-dotnet-default-20261116T064426.607596Z-000001",
+      "path": "VSC-pace-ga2-6a80-emrtd-dotnet-default-20261116T064426.607596Z-000001.json",
+      "sha256": "e26f25a7cccf4a0995ac43c469c43774cb8e915473af0ba242216d2f40f4e1d7",
+      "figure_id": "CELL-VSC-PACE-emrtd-dotnet-default",
+      "scenario_id": "VSC-pace-ga2-6a80-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga2-6f00-emrtd-dotnet-default-20261116T064428.380616Z-000001",
+      "path": "VSC-pace-ga2-6f00-emrtd-dotnet-default-20261116T064428.380616Z-000001.json",
+      "sha256": "bd123cbd1dba25fe9d3345ce68190ea626db98f6fe8a910e1b6feebee1479da0",
+      "figure_id": "CELL-VSC-PACE-emrtd-dotnet-default",
+      "scenario_id": "VSC-pace-ga2-6f00-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga3-6a80-emrtd-dotnet-default-20261116T064430.253005Z-000001",
+      "path": "VSC-pace-ga3-6a80-emrtd-dotnet-default-20261116T064430.253005Z-000001.json",
+      "sha256": "eae1e0321e824ee9b3f4e1bc0ea61b2a8c678be8427a2778ff09a4cdf04567e3",
+      "figure_id": "CELL-VSC-PACE-emrtd-dotnet-default",
+      "scenario_id": "VSC-pace-ga3-6a80-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga3-6f00-emrtd-dotnet-default-20261116T064432.141992Z-000001",
+      "path": "VSC-pace-ga3-6f00-emrtd-dotnet-default-20261116T064432.141992Z-000001.json",
+      "sha256": "6411086105607011071eec3c8469b0924b1e300c3b0c7c8ff412604868f16e10",
+      "figure_id": "CELL-VSC-PACE-emrtd-dotnet-default",
+      "scenario_id": "VSC-pace-ga3-6f00-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga4-6300-emrtd-dotnet-default-20261116T064434.111976Z-000001",
+      "path": "VSC-pace-ga4-6300-emrtd-dotnet-default-20261116T064434.111976Z-000001.json",
+      "sha256": "cc41891df2b7de8c4f065032e46c133e74461fa44f1f123ecb0d1e6eed4a1a94",
+      "figure_id": "CELL-VSC-PACE-emrtd-dotnet-default",
+      "scenario_id": "VSC-pace-ga4-6300-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga4-6a80-emrtd-dotnet-default-20261116T064436.074677Z-000001",
+      "path": "VSC-pace-ga4-6a80-emrtd-dotnet-default-20261116T064436.074677Z-000001.json",
+      "sha256": "3fcb49ed9096e65930eb4d318897ba7e31129c32682653e1c5ff6f1029c071a0",
+      "figure_id": "CELL-VSC-PACE-emrtd-dotnet-default",
+      "scenario_id": "VSC-pace-ga4-6a80-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga4-6f00-emrtd-dotnet-default-20261116T064438.028876Z-000001",
+      "path": "VSC-pace-ga4-6f00-emrtd-dotnet-default-20261116T064438.028876Z-000001.json",
+      "sha256": "ffe509185d312b4145e4fafa142fdbe1f0054e73af6199ce7b336606dbbb5494",
+      "figure_id": "CELL-VSC-PACE-emrtd-dotnet-default",
+      "scenario_id": "VSC-pace-ga4-6f00-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6a80-emrtd-dotnet-default-20261116T064439.658830Z-000001",
+      "path": "VSC-pace-mse-6a80-emrtd-dotnet-default-20261116T064439.658830Z-000001.json",
+      "sha256": "cc20b3ee0908576acdf049cfb06ac6ba2e740c7c31481749965f1a15ed2633ba",
+      "figure_id": "CELL-VSC-PACE-emrtd-dotnet-default",
+      "scenario_id": "VSC-pace-mse-6a80-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6a88-emrtd-dotnet-default-20261116T064441.290093Z-000001",
+      "path": "VSC-pace-mse-6a88-emrtd-dotnet-default-20261116T064441.290093Z-000001.json",
+      "sha256": "ffa05209c0516dde98ff6fc1434373cd61267eefd8e0d20fd4d908c5ac0e99aa",
+      "figure_id": "CELL-VSC-PACE-emrtd-dotnet-default",
+      "scenario_id": "VSC-pace-mse-6a88-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6f00-emrtd-dotnet-default-20261116T064442.920171Z-000001",
+      "path": "VSC-pace-mse-6f00-emrtd-dotnet-default-20261116T064442.920171Z-000001.json",
+      "sha256": "763e02d549c6a013d29975b38f882220c3df50963bb7f59685815926933bf179",
+      "figure_id": "CELL-VSC-PACE-emrtd-dotnet-default",
+      "scenario_id": "VSC-pace-mse-6f00-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-success-emrtd-dotnet-default-20261116T064446.599678Z-000001",
+      "path": "VSC-pace-success-emrtd-dotnet-default-20261116T064446.599678Z-000001.json",
+      "sha256": "893a79a77f9991120081a19fa73157db4e42742b4b94a4b794ad49fadf8c3e2e",
+      "figure_id": "CELL-VSC-pace-success-emrtd-dotnet-default",
+      "scenario_id": "VSC-pace-success-emrtd-dotnet-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-pace-success-multi-info-emrtd-dotnet-default-20261116T064444.758519Z-000001",
+      "path": "VSC-pace-success-multi-info-emrtd-dotnet-default-20261116T064444.758519Z-000001.json",
+      "sha256": "c9df9618b4f115cd1c0b2781114c963b4606c919897f277fcfadfe8e96ad630b",
+      "figure_id": "CELL-VSC-pace-success-multi-info-emrtd-dotnet-default",
+      "scenario_id": "VSC-pace-success-multi-info-emrtd-dotnet-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    }
+  ],
+  "entries": {
+    "CELL-VSC-PACE-emrtd-dotnet-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-VSC-PACE-emrtd-dotnet-default",
+        "cell": "VSC-PACE",
+        "test_cases": [
+          "VSC-pace-ga1-6a80",
+          "VSC-pace-ga1-6f00",
+          "VSC-pace-ga2-6a80",
+          "VSC-pace-ga2-6f00",
+          "VSC-pace-ga3-6a80",
+          "VSC-pace-ga3-6f00",
+          "VSC-pace-ga4-6300",
+          "VSC-pace-ga4-6a80",
+          "VSC-pace-ga4-6f00",
+          "VSC-pace-mse-6a80",
+          "VSC-pace-mse-6a88",
+          "VSC-pace-mse-6f00"
+        ],
+        "library": "emrtd-dotnet",
+        "mechanism": "PACE",
+        "condition": "pace_fail_independent",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-pace-ga1-6a80.json",
+            "sha256": "04cee71ef61a5a38b7e06587d6743b7b816bd554b22d87c6f9e6946ff4d88b10"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-ga1-6f00.json",
+            "sha256": "2cfc1e255d658131b1ae61dec453cf61882b4ac866a279e3fd042397fb14b57e"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-ga2-6a80.json",
+            "sha256": "8b6f050d051c281860e95d20b5e3f89f4d8a215a786798743987d5981f6b4ebf"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-ga2-6f00.json",
+            "sha256": "fa9c68995d61b1777004139fce2311e270020aa78b6bb592a39b5fc89495c7eb"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-ga3-6a80.json",
+            "sha256": "b14336609400a46316e7c3ad6d24d6c8dcc8b8e3561a63082f69e3e71282132f"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-ga3-6f00.json",
+            "sha256": "65fa73767e6732d5b4ba36e5dcc7d0ae7db69ab83636e30402332380efc76b8f"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-ga4-6300.json",
+            "sha256": "4d6131938b9014d7d6667e7f1a98d523ea515a8b96450dfae4e6855b4f2aa41f"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-ga4-6a80.json",
+            "sha256": "28bcd0560e82d3f1b49f2c5e053f94bc864fb21cb54d3540f4cc3c329ed0ce18"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-ga4-6f00.json",
+            "sha256": "700bf0227daac9f88fb9738825424b737a4d1aad940cceeb005f31da8d0d2a70"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6a80.json",
+            "sha256": "35d04ea7b3f119ce44604d0b58bbb38ccdac1c344a003b469fb83495b5475d24"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6a88.json",
+            "sha256": "70a66208dd5a122e1f1e1e5cd3d266e235411154662d9bf9bf3fe450d63502a7"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6f00.json",
+            "sha256": "083b56f46a4b01141b98b5a0367a621653aa6300690d5b1ea099b7dd2d87dbda"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dotnet/EmrtdDotnetRead",
+        "middleware": null,
+        "suite_n": 12
+      },
+      "observation": {
+        "n": 12,
+        "n_scored": 12,
+        "counts": {
+          "silent": 0,
+          "status_only": 12,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/general_authenticate_step4",
+            "count": 3,
+            "example_run": "VSC-pace-ga4-6300-emrtd-dotnet-default-20261116T064434.111976Z-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 3,
+            "example_run": "VSC-pace-mse-6a80-emrtd-dotnet-default-20261116T064439.658830Z-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/general_authenticate_step1",
+            "count": 2,
+            "example_run": "VSC-pace-ga1-6a80-emrtd-dotnet-default-20261116T064423.162697Z-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/general_authenticate_step2",
+            "count": 2,
+            "example_run": "VSC-pace-ga2-6a80-emrtd-dotnet-default-20261116T064426.607596Z-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/general_authenticate_step3",
+            "count": 2,
+            "example_run": "VSC-pace-ga3-6a80-emrtd-dotnet-default-20261116T064430.253005Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "VSC-pace-ga1-6a80-emrtd-dotnet-default-20261116T064423.162697Z-000001.json",
+        "VSC-pace-ga1-6f00-emrtd-dotnet-default-20261116T064424.851073Z-000001.json",
+        "VSC-pace-ga2-6a80-emrtd-dotnet-default-20261116T064426.607596Z-000001.json",
+        "VSC-pace-ga2-6f00-emrtd-dotnet-default-20261116T064428.380616Z-000001.json",
+        "VSC-pace-ga3-6a80-emrtd-dotnet-default-20261116T064430.253005Z-000001.json",
+        "VSC-pace-ga3-6f00-emrtd-dotnet-default-20261116T064432.141992Z-000001.json",
+        "VSC-pace-ga4-6300-emrtd-dotnet-default-20261116T064434.111976Z-000001.json",
+        "VSC-pace-ga4-6a80-emrtd-dotnet-default-20261116T064436.074677Z-000001.json",
+        "VSC-pace-ga4-6f00-emrtd-dotnet-default-20261116T064438.028876Z-000001.json",
+        "VSC-pace-mse-6a80-emrtd-dotnet-default-20261116T064439.658830Z-000001.json",
+        "VSC-pace-mse-6a88-emrtd-dotnet-default-20261116T064441.290093Z-000001.json",
+        "VSC-pace-mse-6f00-emrtd-dotnet-default-20261116T064442.920171Z-000001.json"
+      ],
+      "bundle_sha256": "b398a3b0a8324784414d2c776114fe48857865050bccc733a2c4ef06261fbe42"
+    },
+    "CELL-VSC-pace-success-emrtd-dotnet-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-pace-success-emrtd-dotnet-default",
+        "cell": "VSC-pace-success",
+        "test_cases": [
+          "VSC-pace-success"
+        ],
+        "library": "emrtd-dotnet",
+        "mechanism": "PACE",
+        "condition": "pace_success",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-pace-success.json",
+            "sha256": "ade2e69d793b22e3807e4be3bf052cb459e1fbafbe07b75e7997b8deafe0d551"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dotnet/EmrtdDotnetRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00100|",
+            "count": 1,
+            "example_run": "VSC-pace-success-emrtd-dotnet-default-20261116T064446.599678Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-pace-success-emrtd-dotnet-default-20261116T064446.599678Z-000001.json"
+      ],
+      "bundle_sha256": "31f4461f5739d329079e4acfb3018d1a8aa154c1d9703183a3c04e46d2df1c44"
+    },
+    "CELL-VSC-pace-success-multi-info-emrtd-dotnet-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-pace-success-multi-info-emrtd-dotnet-default",
+        "cell": "VSC-pace-success-multi-info",
+        "test_cases": [
+          "VSC-pace-success-multi-info"
+        ],
+        "library": "emrtd-dotnet",
+        "mechanism": "PACE",
+        "condition": "pace_success",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-pace-success-multi-info.json",
+            "sha256": "efbbfee4c0e3b9efde383e13fd53ff98575d5b97df8f600aa5c82d0eea455adf"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dotnet/EmrtdDotnetRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00100|",
+            "count": 1,
+            "example_run": "VSC-pace-success-multi-info-emrtd-dotnet-default-20261116T064444.758519Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-pace-success-multi-info-emrtd-dotnet-default-20261116T064444.758519Z-000001.json"
+      ],
+      "bundle_sha256": "558c49c1c73fbc22d9f751cc21e94d84fd192f986a85d57ad1a6cf0f4b7a2abb"
+    },
+    "TABLE-01": {
+      "type": "table",
+      "path": "summary.md",
+      "sha256": "43175ad8361b79dd8db24acbee7f7ea5ba0a87b826567779869cc53c37a35cbf",
+      "suite": "l3-independent",
+      "commit": "9816be88c1c2c02a039da8a82e8bf2cc6c3f30ea"
+    },
+    "SUMMARY-01": {
+      "type": "summary",
+      "path": "summary.json",
+      "sha256": "5061187edcb79f5db695df0168346c759235cd89098463f5d5fe01c73cc41159",
+      "suite": "l3-independent",
+      "commit": "9816be88c1c2c02a039da8a82e8bf2cc6c3f30ea"
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "go": "go version go1.26.10 linux/amd64",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18"
+  }
+}
+Canonical manifest: /home/test/cbo/l3-run/l3-independent/artifact-manifest.json
+Derived: /home/test/cbo/l3-run/l3-independent/summary.json, /home/test/cbo/l3-run/l3-independent/summary.md
+
+SUITE OK — 14 runs under /home/test/cbo/l3-run/l3-independent/
+VERIFY OK — /home/test/cbo/l3-run/l3-independent/artifact-manifest.json
+SUITE OK (/home/test/cbo/l3-run/l3-independent)

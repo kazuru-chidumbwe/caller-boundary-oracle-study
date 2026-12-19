@@ -1,0 +1,15 @@
+2026-12-14T21:13:50 start: harness 40c96b7d2e042733a96ee250e6b729a23aa597fe, 1026 mutants in 6 library versions
+2026-12-14T21:17:47 REF dmrtd x: 19 runs reproduce the expectations, identical in 3 runs (attempt 1)
+2026-12-14T21:17:50 dmrtd x: 2/2 mutants done
+2026-12-14T21:22:22 REF emrtd-dotnet x: 15 runs reproduce the expectations, identical in 3 runs (attempt 1)
+2026-12-14T21:25:18 emrtd-dotnet x: 2/2 mutants done
+2026-12-14T21:25:38 REF gmrtd 64bd6ab: attempt 1, 1 scenarios differ between the 3 runs: ['VSC-pace-success-gmrtd-64bd6ab-default']
+2026-12-14T21:25:49 REF gmrtd 64bd6ab: 69 runs reproduce the expectations, identical in 3 runs (attempt 2)
+2026-12-14T21:25:52 gmrtd 64bd6ab: 2/2 mutants done
+2026-12-14T21:26:04 REF gmrtd 8fea245: 46 runs reproduce the expectations, identical in 3 runs (attempt 1)
+2026-12-14T21:26:06 gmrtd 8fea245: 2/2 mutants done
+2026-12-14T21:26:21 REF gmrtd b861835: 69 runs reproduce the expectations, identical in 3 runs (attempt 1)
+2026-12-14T21:26:24 gmrtd b861835: 2/2 mutants done
+2026-12-14T21:35:24 REF jmrtd x: 46 runs reproduce the expectations, identical in 3 runs (attempt 1)
+2026-12-14T21:36:03 jmrtd x: 2/2 mutants done
+2026-12-14T21:36:03 finished

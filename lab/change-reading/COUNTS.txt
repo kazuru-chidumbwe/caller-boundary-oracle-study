@@ -1,0 +1,11 @@
+changes.json: 45 rows, 95 failure-reporting pairs, 45 distinct changes (site, operator, caller role)
+class C removed: rows [33, 34], 5 pairs
+merged: [(1, 2), (4, 5), (7, 8), (10, 11), (38, 39), (41, 42)]
+distinct changes: 37 (22 A, 15 B)
+pairs: 90
+sites: 11 (11 gmrtd): M1-0027, M1-0030, M1-0051, M1-0104, M1-0105, M1-0106, M1-0113, M1-0529, M1-0531, M1-0532, M1-0533
+pairs by library: {'gmrtd': 90}
+detected by any error: 30 (missed 7)
+detected by accept-or-reject comparison: 30 (missed 7)
+detected by conformance verdict: 15 (missed 22)
+JSON {"rows": 45, "distinct": 37, "A": 22, "B": 15, "pairs": 90, "sites": 11, "sites_by_library": {"gmrtd": 11}, "detected": {"any_error": 30, "output": 30, "p4": 15}, "missed": {"any_error": 7, "output": 7, "p4": 22}}

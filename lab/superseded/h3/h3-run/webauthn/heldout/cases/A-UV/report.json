@@ -1,0 +1,8 @@
+{
+  "case": "A-UV",
+  "ceremony": "authentication",
+  "fault": "A-UV",
+  "injected": true,
+  "response_sha256": "6602744e581d3d46a8ef23a3b682410b2fe9bd5e68e7688ae1054b51599e6445",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

@@ -1,0 +1,73 @@
+{
+  "run_id": "VSC-bac-only-serving-wrong-mrz-jmrtd-propagate-20261116T061341.914839Z-000001",
+  "test_case": "VSC-bac-only-serving-wrong-mrz",
+  "library": "jmrtd",
+  "mechanism": "PACE",
+  "condition": "bac_only_wrong_key",
+  "tier": "independent",
+  "variant": "propagate",
+  "figure_id": null,
+  "provenance": {
+    "harness_commit": "6db4bbe65d8baab61298f1faa040bcbeb4a953e0",
+    "harness_dirty": false,
+    "jmrtd_version": "0.8.9",
+    "profile_path": "profiles/u7b/VSC-bac-only-serving-wrong-mrz.json",
+    "profile_sha256": "f0c6f79d29af049853a3fbbab1359295cd39608ca40bafd15c429ab15d3aa9a2",
+    "suite_id": "release-0.8.10",
+    "suite_seed": 1,
+    "suite_n": 1,
+    "run_index": 1,
+    "driver": "java/JmrtdRead",
+    "variant": "propagate",
+    "caller_options": "integrator\u003dpropagate",
+    "captured_at_utc": "2026-11-16T06:13:41.962028918Z"
+  },
+  "outcome": "surfaced",
+  "observability_score": 2,
+  "observability_meaning": "surfaced: error returned or thrown to the caller",
+  "integrator": "propagate",
+  "fault_point": "",
+  "observation": {
+    "fired": true,
+    "failed": false,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": false
+  },
+  "step_exception": "",
+  "step_err": "",
+  "read_err": "BAC: BAC failed in MUTUAL AUTH (SW \u003d 0x6988: SM DATA OBJECTS INCORRECT) (step: 2)",
+  "bac_success": false,
+  "trace": [
+    {
+      "label": "INS A4",
+      "capdu": "00A4020C02011C",
+      "rapdu": "6A82",
+      "success": false
+    },
+    {
+      "label": "INS A4",
+      "capdu": "00A4040C07A0000002471001",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "label": "INS 84",
+      "capdu": "0084000008",
+      "rapdu": "068148AF44D4C1449000",
+      "success": true
+    },
+    {
+      "label": "INS 82",
+      "capdu": "0082000028450BA2FFFB460E30F0148722EF86CFCE9BC4A7715D8A66D873F2E11FFC06109C29FCBF740A0E80AA28",
+      "rapdu": "6988",
+      "success": false
+    },
+    {
+      "label": "INS 82",
+      "capdu": "0082000028450BA2FFFB460E30F0148722EF86CFCE9BC4A7715D8A66D873F2E11FFC06109C29FCBF740A0E80AA",
+      "rapdu": "6988",
+      "success": false
+    }
+  ]
+}

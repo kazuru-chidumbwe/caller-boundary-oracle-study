@@ -1,0 +1,8 @@
+{
+  "case": "A-ORIGPORT",
+  "ceremony": "authentication",
+  "fault": "A-ORIGPORT",
+  "injected": true,
+  "response_sha256": "9f4fd6b6c06660fbd53336cf65e56ab30c16618dbe678173e07ead56f6e71f66",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

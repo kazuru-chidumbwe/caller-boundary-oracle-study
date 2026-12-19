@@ -1,0 +1,187 @@
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.95
+CTRL-bac-only default emrtd-dotnet: not_applicable
+CTRL-pace-proprietary-params default emrtd-dotnet: not_applicable
+
+Canonical manifest: /home/test/cbo/l3-run/l3-controls/artifact-manifest.json
+Derived: /home/test/cbo/l3-run/l3-controls/summary.json, /home/test/cbo/l3-run/l3-controls/summary.md
+{
+  "artifact_version": 1,
+  "provenance_version": 1,
+  "run_schema_version": 1,
+  "suite": "l3-controls",
+  "commit": "9816be88c1c2c02a039da8a82e8bf2cc6c3f30ea",
+  "harness_dirty": false,
+  "suite_seed": 1,
+  "generated_at": "2026-11-16T06:44:18Z",
+  "methodology_note": "In-process simulators are deterministic (no RNG, no concurrency). Each profile is therefore run at N=1; multi-profile cells (e.g. the 50-profile AC-01 sweep) establish consistency across profiles, not repeated identical trials. The \u226595% finding threshold applies only to multi-profile cells (n \u2265 2); single-profile cells are reported with the threshold marked not applicable.",
+  "pipeline": {},
+  "per_run": [
+    {
+      "run_id": "CTRL-bac-only-emrtd-dotnet-default-20261116T064417.006289Z-000001",
+      "path": "CTRL-bac-only-emrtd-dotnet-default-20261116T064417.006289Z-000001.json",
+      "sha256": "ae198b03df983795061bfa92525f6368cce45bb3b3287c70e57262a091c059ab",
+      "figure_id": "CELL-CTRL-bac-only-emrtd-dotnet-default",
+      "scenario_id": "CTRL-bac-only-emrtd-dotnet-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "CTRL-pace-proprietary-params-emrtd-dotnet-default-20261116T064418.428281Z-000001",
+      "path": "CTRL-pace-proprietary-params-emrtd-dotnet-default-20261116T064418.428281Z-000001.json",
+      "sha256": "ad7fd4e39a1cff0b727c978118e088188a7cbca44e8ddd422d65699cb0b57831",
+      "figure_id": "CELL-CTRL-pace-proprietary-params-emrtd-dotnet-default",
+      "scenario_id": "CTRL-pace-proprietary-params-emrtd-dotnet-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    }
+  ],
+  "entries": {
+    "CELL-CTRL-bac-only-emrtd-dotnet-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-bac-only-emrtd-dotnet-default",
+        "cell": "CTRL-bac-only",
+        "test_cases": [
+          "CTRL-bac-only"
+        ],
+        "library": "emrtd-dotnet",
+        "mechanism": "PACE",
+        "condition": "pace_not_advertised",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-bac-only.json",
+            "sha256": "f0bffe835801e7763ccb00a623485ba71e643b6f0957cb86a8c299b07df417e1"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dotnet/EmrtdDotnetRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00001|",
+            "count": 1,
+            "example_run": "CTRL-bac-only-emrtd-dotnet-default-20261116T064417.006289Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-bac-only-emrtd-dotnet-default-20261116T064417.006289Z-000001.json"
+      ],
+      "bundle_sha256": "c106e9b692b1aeb8985bbedb7fb6b692172439913420611997ec592b7d2f2d4d"
+    },
+    "CELL-CTRL-pace-proprietary-params-emrtd-dotnet-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "CTRL-pace-proprietary-params-emrtd-dotnet-default",
+        "cell": "CTRL-pace-proprietary-params",
+        "test_cases": [
+          "CTRL-pace-proprietary-params"
+        ],
+        "library": "emrtd-dotnet",
+        "mechanism": "PACE",
+        "condition": "pace_unsupported_locally",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/controls/CTRL-pace-proprietary-params.json",
+            "sha256": "7d3977d79fdeb22a7e79728f5a18f0ddd626510ea77d2bfb10cc925971216678"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dotnet/EmrtdDotnetRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00001|",
+            "count": 1,
+            "example_run": "CTRL-pace-proprietary-params-emrtd-dotnet-default-20261116T064418.428281Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "CTRL-pace-proprietary-params-emrtd-dotnet-default-20261116T064418.428281Z-000001.json"
+      ],
+      "bundle_sha256": "da2fcc29150fee26cb79620e7927e33d70e4a1dedfab0d28028f4febbfa91424"
+    },
+    "TABLE-01": {
+      "type": "table",
+      "path": "summary.md",
+      "sha256": "84bcfd8f6538a847e2cfcd11f32f977d9a22d5521bbbeb98d2550c037cb5304d",
+      "suite": "l3-controls",
+      "commit": "9816be88c1c2c02a039da8a82e8bf2cc6c3f30ea"
+    },
+    "SUMMARY-01": {
+      "type": "summary",
+      "path": "summary.json",
+      "sha256": "2487c23a3eb48910b3e81f676928c973cfd13e2c01c15090137eebbef0c2569c",
+      "suite": "l3-controls",
+      "commit": "9816be88c1c2c02a039da8a82e8bf2cc6c3f30ea"
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "go": "go version go1.26.10 linux/amd64",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18"
+  }
+}
+SUITE OK — 2 runs under /home/test/cbo/l3-run/l3-controls/
+VERIFY OK — /home/test/cbo/l3-run/l3-controls/artifact-manifest.json
+SUITE OK (/home/test/cbo/l3-run/l3-controls)

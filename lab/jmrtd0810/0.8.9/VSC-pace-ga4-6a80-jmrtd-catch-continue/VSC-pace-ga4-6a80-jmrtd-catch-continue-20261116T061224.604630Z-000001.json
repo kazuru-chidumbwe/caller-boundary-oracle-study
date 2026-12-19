@@ -1,0 +1,127 @@
+{
+  "run_id": "VSC-pace-ga4-6a80-jmrtd-catch-continue-20261116T061224.604630Z-000001",
+  "test_case": "VSC-pace-ga4-6a80",
+  "library": "jmrtd",
+  "mechanism": "PACE",
+  "condition": "pace_fail_independent",
+  "tier": "independent",
+  "variant": "catch-continue",
+  "figure_id": null,
+  "provenance": {
+    "harness_commit": "6db4bbe65d8baab61298f1faa040bcbeb4a953e0",
+    "harness_dirty": false,
+    "jmrtd_version": "0.8.9",
+    "profile_path": "profiles/independent/VSC-pace-ga4-6a80.json",
+    "profile_sha256": "28bcd0560e82d3f1b49f2c5e053f94bc864fb21cb54d3540f4cc3c329ed0ce18",
+    "suite_id": "release-0.8.10",
+    "suite_seed": 1,
+    "suite_n": 1,
+    "run_index": 1,
+    "driver": "java/JmrtdRead",
+    "variant": "catch-continue",
+    "caller_options": "integrator\u003dcatch-continue",
+    "captured_at_utc": "2026-11-16T06:12:24.648389525Z"
+  },
+  "outcome": "silent",
+  "observability_score": 0,
+  "observability_meaning": "silent: call succeeded, failure not reachable by the caller",
+  "integrator": "catch-continue",
+  "fault_point": "PACE/general_authenticate_step4",
+  "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": false
+  },
+  "step_exception": "org.jmrtd.CardServiceProtocolException",
+  "step_err": "PCD side exception in authentication token generation step (SW \u003d 0x6A80: WRONG DATA or FILEHEADER INCONSISTENT) (step: 4)",
+  "read_err": "",
+  "bac_success": true,
+  "trace": [
+    {
+      "label": "INS A4",
+      "capdu": "00A4020C02011C",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "00B0000008",
+      "rapdu": "31143012060A04009000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "00B000080E",
+      "rapdu": "7F0007020204020202010202010D9000",
+      "success": true
+    },
+    {
+      "label": "INS 22",
+      "capdu": "0022C1A412800A04007F0007020204020283010184010D",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "label": "INS 86",
+      "capdu": "10860000027C0000",
+      "rapdu": "7C128010E9765FF1DD5FBD15D3E939B293F851729000",
+      "success": true
+    },
+    {
+      "label": "INS 86",
+      "capdu": "10860000457C43814104300F35B67CCE0B5F06556D23B0EADCC75E4ABB4347849754489A338B1FB374EEA967BCA6695B6BEAE829C50495DB80EB2C8985E29F70780375BDCB8BFF65E8C100",
+      "rapdu": "7C438241049E10B9BB3E83D9D9C1FBF83AFBF7546ECEEF4376388D73ED20D2999A2D8FA692699F4B1BECA358873554453F8D97CD24323BA6999B3A3590AAA365BEDD46CD009000",
+      "success": true
+    },
+    {
+      "label": "INS 86",
+      "capdu": "10860000457C438341044D72AA7FED4B0958F3320208FDF410AFD813FF903E7FC9D077EDAAD126CD648E344F3B5B31F21C80EF8E353F2F07A86E78A5C06C63034D8195DA41EBAF065F1A00",
+      "rapdu": "7C4384410487B61FF5D451F1F1060492B51BEF728C133D7CBDAB48B6C564788D5A935292BD17911C8CA44014ADD11D0AAD21C85FB7FA109F4D3DCBC928E170AB2FAEFDB4B89000",
+      "success": true
+    },
+    {
+      "label": "INS 86",
+      "capdu": "008600000C7C0A850872C1A90AD8612C3100",
+      "rapdu": "6A80",
+      "success": false
+    },
+    {
+      "label": "INS A4",
+      "capdu": "00A4040C07A0000002471001",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "label": "INS 84",
+      "capdu": "0084000008",
+      "rapdu": "A3DD27C06E2B049E9000",
+      "success": true
+    },
+    {
+      "label": "INS 82",
+      "capdu": "00820000288CE0964D85890E5C49ACF32AFADC8C66637E9E12DA7A5505DB6A510010F8CA95C341BBF5B194AD1B28",
+      "rapdu": "344676EA5A688E1895BA31B1D955EEFFFF3A0D1CC08379DB858D474495E78BCB89E25DA3FEB4A1AF9000",
+      "success": true
+    },
+    {
+      "label": "INS A4",
+      "capdu": "0CA4020C158709016DB0E7127EDBE1B88E082D3474F26B82951F00",
+      "rapdu": "990290008E08FBA64DEC9907DD699000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "0CB000000D9701088E083AC28FD6AB9206DF00",
+      "rapdu": "871101AE947BEDE654EBF6817D31C405A5BACC990290008E081B48281F74C84EA29000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "0CB000080D97010D8E08B88E784CADBFDCB000",
+      "rapdu": "871101B5E553C30002E9A84DAC6877AE95F2B3990290008E08962C69F4AD3E0B519000",
+      "success": true
+    }
+  ]
+}

@@ -1,0 +1,4332 @@
+==> Resolving org.jmrtd:jmrtd:0.8.9 from Maven Central
+Installed /home/test/.m2/repository/org/jmrtd/jmrtd/0.8.9/jmrtd-0.8.9.jar
+SHA-256 OK (89959D0C8CB8CF7B93699B18D135675A7B8760489BDDD924EE3174C447FA5409)
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.00
+warning: unused import: `describe_protocol_oid`
+  --> /home/test/cbo/_vendor/passauf/src/dg_parsers/ef_cardaccess.rs:12:5
+   |
+12 |     describe_protocol_oid, format_oid, EFCardAccess, PaceInfo, SecurityInfo, UnknownSecurityInfo,
+   |     ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+AA-internal-authenticate-6a80 default dmrtd: surfaced
+13.12.2026 12:28:27  [CRITICAL] 
+Established PACE channel
+VSC-aa-internal-authenticate-6a80 default dmrtd: surfaced
+PACE-general-authenticate-6f00 default dmrtd: surfaced
+13.12.2026 12:28:30  [CRITICAL] 
+VSC-pace-ga1-6f00 default dmrtd: surfaced
+PACE-mse-set-at-6a80 default dmrtd: surfaced
+13.12.2026 12:28:31  [CRITICAL] 
+VSC-pace-mse-6a80 default dmrtd: surfaced
+PACE-general-authenticate-6f00 default emrtd-dotnet: status_only
+13.12.2026 12:28:34  [CRITICAL] 
+VSC-pace-ga1-6f00 default emrtd-dotnet: status_only
+PACE-mse-set-at-6a80 default emrtd-dotnet: status_only
+13.12.2026 12:28:37  [CRITICAL] 
+VSC-pace-mse-6a80 default emrtd-dotnet: status_only
+2026/12/13 12:28:37 INFO Selecting MF
+2026/12/13 12:28:37 INFO Read EF.CardAccess
+2026/12/13 12:28:37 INFO Selecting MRTD AID
+2026/12/13 12:28:37 INFO Read EF.DIR
+2026/12/13 12:28:37 INFO Read EF.SOD
+2026/12/13 12:28:37 INFO Read EF.COM
+2026/12/13 12:28:37 INFO Reading DG DG=1
+2026/12/13 12:28:37 INFO Reading DG DG=2
+2026/12/13 12:28:37 INFO Reading DG DG=15
+2026/12/13 12:28:37 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:37 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+AA-internal-authenticate-6a80 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only
+2026/12/13 12:28:37 INFO Selecting MF
+2026/12/13 12:28:37 INFO Read EF.CardAccess
+2026/12/13 12:28:37 INFO Selecting MRTD AID
+2026/12/13 12:28:37 INFO Read EF.DIR
+2026/12/13 12:28:37 INFO Read EF.SOD
+2026/12/13 12:28:37 INFO Read EF.COM
+2026/12/13 12:28:37 INFO Reading DG DG=1
+2026/12/13 12:28:37 INFO Reading DG DG=15
+2026/12/13 12:28:37 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:37 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-aa-internal-authenticate-6a80 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only
+2026/12/13 12:28:37 INFO Selecting MF
+2026/12/13 12:28:37 INFO Read EF.CardAccess
+2026/12/13 12:28:37 INFO Selecting MRTD AID
+2026/12/13 12:28:37 INFO Read EF.DIR
+2026/12/13 12:28:37 INFO Read EF.SOD
+2026/12/13 12:28:37 INFO Read EF.COM
+2026/12/13 12:28:37 INFO Reading DG DG=1
+2026/12/13 12:28:37 INFO Reading DG DG=2
+2026/12/13 12:28:37 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:37 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-general-authenticate-6f00 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only
+2026/12/13 12:28:37 INFO Selecting MF
+2026/12/13 12:28:37 INFO Read EF.CardAccess
+2026/12/13 12:28:37 INFO Selecting MRTD AID
+2026/12/13 12:28:37 INFO Read EF.DIR
+2026/12/13 12:28:37 INFO Read EF.SOD
+2026/12/13 12:28:37 INFO Read EF.COM
+2026/12/13 12:28:37 INFO Reading DG DG=1
+2026/12/13 12:28:37 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:37 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-pace-ga1-6f00 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only
+2026/12/13 12:28:37 INFO Selecting MF
+2026/12/13 12:28:37 INFO Read EF.CardAccess
+2026/12/13 12:28:37 INFO Selecting MRTD AID
+2026/12/13 12:28:37 INFO Read EF.DIR
+2026/12/13 12:28:37 INFO Read EF.SOD
+2026/12/13 12:28:37 INFO Read EF.COM
+2026/12/13 12:28:37 INFO Reading DG DG=1
+2026/12/13 12:28:37 INFO Reading DG DG=2
+2026/12/13 12:28:37 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:37 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-mse-set-at-6a80 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only
+2026/12/13 12:28:37 INFO Selecting MF
+2026/12/13 12:28:37 INFO Read EF.CardAccess
+2026/12/13 12:28:37 INFO Selecting MRTD AID
+2026/12/13 12:28:37 INFO Read EF.DIR
+2026/12/13 12:28:37 INFO Read EF.SOD
+2026/12/13 12:28:37 INFO Read EF.COM
+2026/12/13 12:28:37 INFO Reading DG DG=1
+2026/12/13 12:28:37 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:37 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-pace-mse-6a80 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only
+2026/12/13 12:28:38 INFO Selecting MF
+2026/12/13 12:28:38 INFO Read EF.CardAccess
+2026/12/13 12:28:38 INFO Selecting MRTD AID
+2026/12/13 12:28:38 INFO Read EF.DIR
+2026/12/13 12:28:38 INFO Read EF.SOD
+2026/12/13 12:28:38 INFO Read EF.COM
+2026/12/13 12:28:38 INFO Reading DG DG=1
+2026/12/13 12:28:38 INFO Reading DG DG=2
+2026/12/13 12:28:38 INFO Reading DG DG=15
+2026/12/13 12:28:38 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:38 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+AA-internal-authenticate-6a80 64bd6ab-default gmrtd 64bd6ab: status_only
+2026/12/13 12:28:38 INFO Selecting MF
+2026/12/13 12:28:38 INFO Read EF.CardAccess
+2026/12/13 12:28:38 INFO Selecting MRTD AID
+2026/12/13 12:28:38 INFO Read EF.DIR
+2026/12/13 12:28:38 INFO Read EF.SOD
+2026/12/13 12:28:38 INFO Read EF.COM
+2026/12/13 12:28:38 INFO Reading DG DG=1
+2026/12/13 12:28:38 INFO Reading DG DG=15
+2026/12/13 12:28:38 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:38 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-aa-internal-authenticate-6a80 64bd6ab-default gmrtd 64bd6ab: status_only
+2026/12/13 12:28:38 INFO Selecting MF
+2026/12/13 12:28:38 INFO Read EF.CardAccess
+PACE-general-authenticate-6f00 64bd6ab-default gmrtd 64bd6ab: surfaced
+2026/12/13 12:28:38 INFO Selecting MF
+2026/12/13 12:28:38 INFO Read EF.CardAccess
+VSC-pace-ga1-6f00 64bd6ab-default gmrtd 64bd6ab: surfaced
+2026/12/13 12:28:38 INFO Selecting MF
+2026/12/13 12:28:38 INFO Read EF.CardAccess
+PACE-mse-set-at-6a80 64bd6ab-default gmrtd 64bd6ab: surfaced
+2026/12/13 12:28:38 INFO Selecting MF
+2026/12/13 12:28:38 INFO Read EF.CardAccess
+VSC-pace-mse-6a80 64bd6ab-default gmrtd 64bd6ab: surfaced
+2026/12/13 12:28:38 INFO Selecting MF
+2026/12/13 12:28:38 INFO Read EF.CardAccess
+2026/12/13 12:28:38 INFO Selecting MRTD AID
+2026/12/13 12:28:38 INFO Read EF.DIR
+2026/12/13 12:28:38 INFO Read EF.SOD
+2026/12/13 12:28:38 INFO Read EF.COM
+2026/12/13 12:28:38 INFO Reading DG DG=1
+2026/12/13 12:28:38 INFO Reading DG DG=2
+2026/12/13 12:28:38 INFO Reading DG DG=15
+2026/12/13 12:28:38 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:38 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+AA-internal-authenticate-6a80 64bd6ab-guard gmrtd 64bd6ab: surfaced
+2026/12/13 12:28:38 INFO Selecting MF
+2026/12/13 12:28:38 INFO Read EF.CardAccess
+2026/12/13 12:28:38 INFO Selecting MRTD AID
+2026/12/13 12:28:38 INFO Read EF.DIR
+2026/12/13 12:28:38 INFO Read EF.SOD
+2026/12/13 12:28:38 INFO Read EF.COM
+2026/12/13 12:28:38 INFO Reading DG DG=1
+2026/12/13 12:28:38 INFO Reading DG DG=15
+2026/12/13 12:28:38 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:38 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-aa-internal-authenticate-6a80 64bd6ab-guard gmrtd 64bd6ab: surfaced
+2026/12/13 12:28:38 INFO Selecting MF
+2026/12/13 12:28:38 INFO Read EF.CardAccess
+PACE-general-authenticate-6f00 64bd6ab-guard gmrtd 64bd6ab: surfaced
+2026/12/13 12:28:38 INFO Selecting MF
+2026/12/13 12:28:38 INFO Read EF.CardAccess
+VSC-pace-ga1-6f00 64bd6ab-guard gmrtd 64bd6ab: surfaced
+2026/12/13 12:28:38 INFO Selecting MF
+2026/12/13 12:28:38 INFO Read EF.CardAccess
+PACE-mse-set-at-6a80 64bd6ab-guard gmrtd 64bd6ab: surfaced
+2026/12/13 12:28:38 INFO Selecting MF
+2026/12/13 12:28:38 INFO Read EF.CardAccess
+VSC-pace-mse-6a80 64bd6ab-guard gmrtd 64bd6ab: surfaced
+2026/12/13 12:28:38 INFO Selecting MF
+2026/12/13 12:28:38 INFO Read EF.CardAccess
+2026/12/13 12:28:38 INFO Selecting MRTD AID
+2026/12/13 12:28:38 INFO Read EF.DIR
+2026/12/13 12:28:38 INFO Read EF.SOD
+2026/12/13 12:28:38 INFO Read EF.COM
+2026/12/13 12:28:38 INFO Reading DG DG=1
+2026/12/13 12:28:38 INFO Reading DG DG=2
+2026/12/13 12:28:38 INFO Reading DG DG=15
+2026/12/13 12:28:38 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:38 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+AA-internal-authenticate-6a80 8fea245-default gmrtd 8fea245: status_only
+2026/12/13 12:28:38 INFO Selecting MF
+2026/12/13 12:28:38 INFO Read EF.CardAccess
+2026/12/13 12:28:38 INFO Selecting MRTD AID
+2026/12/13 12:28:38 INFO Read EF.DIR
+2026/12/13 12:28:38 INFO Read EF.SOD
+2026/12/13 12:28:38 INFO Read EF.COM
+2026/12/13 12:28:38 INFO Reading DG DG=1
+2026/12/13 12:28:38 INFO Reading DG DG=15
+2026/12/13 12:28:38 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:38 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-aa-internal-authenticate-6a80 8fea245-default gmrtd 8fea245: status_only
+2026/12/13 12:28:38 INFO Selecting MF
+2026/12/13 12:28:38 INFO Read EF.CardAccess
+2026/12/13 12:28:38 INFO Selecting MRTD AID
+2026/12/13 12:28:38 INFO Read EF.DIR
+2026/12/13 12:28:38 INFO Read EF.SOD
+2026/12/13 12:28:38 INFO Read EF.COM
+2026/12/13 12:28:38 INFO Reading DG DG=1
+2026/12/13 12:28:38 INFO Reading DG DG=2
+2026/12/13 12:28:38 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:38 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-general-authenticate-6f00 8fea245-default gmrtd 8fea245: status_only
+2026/12/13 12:28:39 INFO Selecting MF
+2026/12/13 12:28:39 INFO Read EF.CardAccess
+2026/12/13 12:28:39 INFO Selecting MRTD AID
+2026/12/13 12:28:39 INFO Read EF.DIR
+2026/12/13 12:28:39 INFO Read EF.SOD
+2026/12/13 12:28:39 INFO Read EF.COM
+2026/12/13 12:28:39 INFO Reading DG DG=1
+2026/12/13 12:28:39 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-pace-ga1-6f00 8fea245-default gmrtd 8fea245: status_only
+2026/12/13 12:28:39 INFO Selecting MF
+2026/12/13 12:28:39 INFO Read EF.CardAccess
+2026/12/13 12:28:39 INFO Selecting MRTD AID
+2026/12/13 12:28:39 INFO Read EF.DIR
+2026/12/13 12:28:39 INFO Read EF.SOD
+2026/12/13 12:28:39 INFO Read EF.COM
+2026/12/13 12:28:39 INFO Reading DG DG=1
+2026/12/13 12:28:39 INFO Reading DG DG=2
+2026/12/13 12:28:39 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-mse-set-at-6a80 8fea245-default gmrtd 8fea245: status_only
+2026/12/13 12:28:39 INFO Selecting MF
+2026/12/13 12:28:39 INFO Read EF.CardAccess
+2026/12/13 12:28:39 INFO Selecting MRTD AID
+2026/12/13 12:28:39 INFO Read EF.DIR
+2026/12/13 12:28:39 INFO Read EF.SOD
+2026/12/13 12:28:39 INFO Read EF.COM
+2026/12/13 12:28:39 INFO Reading DG DG=1
+2026/12/13 12:28:39 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-pace-mse-6a80 8fea245-default gmrtd 8fea245: status_only
+2026/12/13 12:28:39 INFO Selecting MF
+2026/12/13 12:28:39 INFO Read EF.CardAccess
+2026/12/13 12:28:39 INFO Selecting MRTD AID
+2026/12/13 12:28:39 INFO Read EF.DIR
+2026/12/13 12:28:39 INFO Read EF.SOD
+2026/12/13 12:28:39 INFO Read EF.COM
+2026/12/13 12:28:39 INFO Reading DG DG=1
+2026/12/13 12:28:39 INFO Reading DG DG=2
+2026/12/13 12:28:39 INFO Reading DG DG=15
+2026/12/13 12:28:39 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+AA-internal-authenticate-6a80 8fea245-guard gmrtd 8fea245: surfaced
+2026/12/13 12:28:39 INFO Selecting MF
+2026/12/13 12:28:39 INFO Read EF.CardAccess
+2026/12/13 12:28:39 INFO Selecting MRTD AID
+2026/12/13 12:28:39 INFO Read EF.DIR
+2026/12/13 12:28:39 INFO Read EF.SOD
+2026/12/13 12:28:39 INFO Read EF.COM
+2026/12/13 12:28:39 INFO Reading DG DG=1
+2026/12/13 12:28:39 INFO Reading DG DG=15
+2026/12/13 12:28:39 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-aa-internal-authenticate-6a80 8fea245-guard gmrtd 8fea245: surfaced
+2026/12/13 12:28:39 INFO Selecting MF
+2026/12/13 12:28:39 INFO Read EF.CardAccess
+2026/12/13 12:28:39 INFO Selecting MRTD AID
+2026/12/13 12:28:39 INFO Read EF.DIR
+2026/12/13 12:28:39 INFO Read EF.SOD
+2026/12/13 12:28:39 INFO Read EF.COM
+2026/12/13 12:28:39 INFO Reading DG DG=1
+2026/12/13 12:28:39 INFO Reading DG DG=2
+2026/12/13 12:28:39 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-general-authenticate-6f00 8fea245-guard gmrtd 8fea245: surfaced
+2026/12/13 12:28:39 INFO Selecting MF
+2026/12/13 12:28:39 INFO Read EF.CardAccess
+2026/12/13 12:28:39 INFO Selecting MRTD AID
+2026/12/13 12:28:39 INFO Read EF.DIR
+2026/12/13 12:28:39 INFO Read EF.SOD
+2026/12/13 12:28:39 INFO Read EF.COM
+2026/12/13 12:28:39 INFO Reading DG DG=1
+2026/12/13 12:28:39 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-pace-ga1-6f00 8fea245-guard gmrtd 8fea245: surfaced
+2026/12/13 12:28:39 INFO Selecting MF
+2026/12/13 12:28:39 INFO Read EF.CardAccess
+2026/12/13 12:28:39 INFO Selecting MRTD AID
+2026/12/13 12:28:39 INFO Read EF.DIR
+2026/12/13 12:28:39 INFO Read EF.SOD
+2026/12/13 12:28:39 INFO Read EF.COM
+2026/12/13 12:28:39 INFO Reading DG DG=1
+2026/12/13 12:28:39 INFO Reading DG DG=2
+2026/12/13 12:28:39 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-mse-set-at-6a80 8fea245-guard gmrtd 8fea245: surfaced
+2026/12/13 12:28:39 INFO Selecting MF
+2026/12/13 12:28:39 INFO Read EF.CardAccess
+2026/12/13 12:28:39 INFO Selecting MRTD AID
+2026/12/13 12:28:39 INFO Read EF.DIR
+2026/12/13 12:28:39 INFO Read EF.SOD
+2026/12/13 12:28:39 INFO Read EF.COM
+2026/12/13 12:28:39 INFO Reading DG DG=1
+2026/12/13 12:28:39 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-pace-mse-6a80 8fea245-guard gmrtd 8fea245: surfaced
+2026/12/13 12:28:39 INFO Selecting MF
+2026/12/13 12:28:39 INFO Read EF.CardAccess
+2026/12/13 12:28:39 INFO Selecting MRTD AID
+2026/12/13 12:28:39 INFO Read EF.DIR
+2026/12/13 12:28:39 INFO Read EF.SOD
+2026/12/13 12:28:39 INFO Read EF.COM
+2026/12/13 12:28:39 INFO Reading DG DG=1
+2026/12/13 12:28:39 INFO Reading DG DG=2
+2026/12/13 12:28:39 INFO Reading DG DG=15
+2026/12/13 12:28:39 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+AA-internal-authenticate-6a80 b861835-allow-fallback gmrtd b861835: status_only
+2026/12/13 12:28:39 INFO Selecting MF
+2026/12/13 12:28:39 INFO Read EF.CardAccess
+2026/12/13 12:28:39 INFO Selecting MRTD AID
+2026/12/13 12:28:39 INFO Read EF.DIR
+2026/12/13 12:28:39 INFO Read EF.SOD
+2026/12/13 12:28:39 INFO Read EF.COM
+2026/12/13 12:28:39 INFO Reading DG DG=1
+2026/12/13 12:28:39 INFO Reading DG DG=15
+2026/12/13 12:28:39 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-aa-internal-authenticate-6a80 b861835-allow-fallback gmrtd b861835: status_only
+2026/12/13 12:28:39 INFO Selecting MF
+2026/12/13 12:28:39 INFO Read EF.CardAccess
+2026/12/13 12:28:39 INFO Selecting MRTD AID
+2026/12/13 12:28:39 INFO Read EF.DIR
+2026/12/13 12:28:39 INFO Read EF.SOD
+2026/12/13 12:28:39 INFO Read EF.COM
+2026/12/13 12:28:39 INFO Reading DG DG=1
+2026/12/13 12:28:39 INFO Reading DG DG=2
+2026/12/13 12:28:39 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:39 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-general-authenticate-6f00 b861835-allow-fallback gmrtd b861835: status_only
+2026/12/13 12:28:40 INFO Selecting MF
+2026/12/13 12:28:40 INFO Read EF.CardAccess
+2026/12/13 12:28:40 INFO Selecting MRTD AID
+2026/12/13 12:28:40 INFO Read EF.DIR
+2026/12/13 12:28:40 INFO Read EF.SOD
+2026/12/13 12:28:40 INFO Read EF.COM
+2026/12/13 12:28:40 INFO Reading DG DG=1
+2026/12/13 12:28:40 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:40 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-pace-ga1-6f00 b861835-allow-fallback gmrtd b861835: status_only
+2026/12/13 12:28:40 INFO Selecting MF
+2026/12/13 12:28:40 INFO Read EF.CardAccess
+2026/12/13 12:28:40 INFO Selecting MRTD AID
+2026/12/13 12:28:40 INFO Read EF.DIR
+2026/12/13 12:28:40 INFO Read EF.SOD
+2026/12/13 12:28:40 INFO Read EF.COM
+2026/12/13 12:28:40 INFO Reading DG DG=1
+2026/12/13 12:28:40 INFO Reading DG DG=2
+2026/12/13 12:28:40 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:40 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-mse-set-at-6a80 b861835-allow-fallback gmrtd b861835: status_only
+2026/12/13 12:28:40 INFO Selecting MF
+2026/12/13 12:28:40 INFO Read EF.CardAccess
+2026/12/13 12:28:40 INFO Selecting MRTD AID
+2026/12/13 12:28:40 INFO Read EF.DIR
+2026/12/13 12:28:40 INFO Read EF.SOD
+2026/12/13 12:28:40 INFO Read EF.COM
+2026/12/13 12:28:40 INFO Reading DG DG=1
+2026/12/13 12:28:40 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:40 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-pace-mse-6a80 b861835-allow-fallback gmrtd b861835: status_only
+2026/12/13 12:28:40 INFO Selecting MF
+2026/12/13 12:28:40 INFO Read EF.CardAccess
+2026/12/13 12:28:40 INFO Selecting MRTD AID
+2026/12/13 12:28:40 INFO Read EF.DIR
+2026/12/13 12:28:40 INFO Read EF.SOD
+2026/12/13 12:28:40 INFO Read EF.COM
+2026/12/13 12:28:40 INFO Reading DG DG=1
+2026/12/13 12:28:40 INFO Reading DG DG=2
+2026/12/13 12:28:40 INFO Reading DG DG=15
+2026/12/13 12:28:40 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:40 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+AA-internal-authenticate-6a80 b861835-default gmrtd b861835: status_only
+2026/12/13 12:28:40 INFO Selecting MF
+2026/12/13 12:28:40 INFO Read EF.CardAccess
+2026/12/13 12:28:40 INFO Selecting MRTD AID
+2026/12/13 12:28:40 INFO Read EF.DIR
+2026/12/13 12:28:40 INFO Read EF.SOD
+2026/12/13 12:28:40 INFO Read EF.COM
+2026/12/13 12:28:40 INFO Reading DG DG=1
+2026/12/13 12:28:40 INFO Reading DG DG=15
+2026/12/13 12:28:40 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:40 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+VSC-aa-internal-authenticate-6a80 b861835-default gmrtd b861835: status_only
+2026/12/13 12:28:40 INFO Selecting MF
+2026/12/13 12:28:40 INFO Read EF.CardAccess
+PACE-general-authenticate-6f00 b861835-default gmrtd b861835: surfaced
+2026/12/13 12:28:40 INFO Selecting MF
+2026/12/13 12:28:40 INFO Read EF.CardAccess
+VSC-pace-ga1-6f00 b861835-default gmrtd b861835: surfaced
+2026/12/13 12:28:40 INFO Selecting MF
+2026/12/13 12:28:40 INFO Read EF.CardAccess
+PACE-mse-set-at-6a80 b861835-default gmrtd b861835: surfaced
+2026/12/13 12:28:40 INFO Selecting MF
+2026/12/13 12:28:40 INFO Read EF.CardAccess
+VSC-pace-mse-6a80 b861835-default gmrtd b861835: surfaced
+2026/12/13 12:28:40 INFO Selecting MF
+2026/12/13 12:28:40 INFO Read EF.CardAccess
+2026/12/13 12:28:40 INFO Selecting MRTD AID
+2026/12/13 12:28:40 INFO Read EF.DIR
+2026/12/13 12:28:40 INFO Read EF.SOD
+2026/12/13 12:28:40 INFO Read EF.COM
+2026/12/13 12:28:40 INFO Reading DG DG=1
+2026/12/13 12:28:40 INFO Reading DG DG=2
+2026/12/13 12:28:40 INFO Reading DG DG=15
+2026/12/13 12:28:40 INFO Chip Authentication (AA/CA)
+2026/12/13 12:28:40 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+AA-internal-authenticate-6a80 b861835-guard gmrtd b861835: surfaced
+2026/12/13 12:28:40 INFO Selecting MF
+2026/12/13 12:28:40 INFO Read EF.CardAccess
+VSC-aa-internal-authenticate-6a80 b861835-guard gmrtd b861835: not_applicable
+2026/12/13 12:28:40 INFO Selecting MF
+2026/12/13 12:28:40 INFO Read EF.CardAccess
+PACE-general-authenticate-6f00 b861835-guard gmrtd b861835: surfaced
+2026/12/13 12:28:40 INFO Selecting MF
+2026/12/13 12:28:40 INFO Read EF.CardAccess
+VSC-pace-ga1-6f00 b861835-guard gmrtd b861835: surfaced
+2026/12/13 12:28:40 INFO Selecting MF
+2026/12/13 12:28:40 INFO Read EF.CardAccess
+PACE-mse-set-at-6a80 b861835-guard gmrtd b861835: surfaced
+2026/12/13 12:28:40 INFO Selecting MF
+2026/12/13 12:28:40 INFO Read EF.CardAccess
+VSC-pace-mse-6a80 b861835-guard gmrtd b861835: surfaced
+Dec 13, 2026 12:28:42 PM org.jmrtd.protocol.AAAPDUSender sendInternalAuthenticate
+WARNING: Internal Authenticate may not have succeeded, got status word 6a80
+AA-internal-authenticate-6a80 catch-continue jmrtd (catch-continue): silent
+Dec 13, 2026 12:28:44 PM org.jmrtd.protocol.AAAPDUSender sendInternalAuthenticate
+WARNING: Internal Authenticate may not have succeeded, got status word 6a80
+13.12.2026 12:28:44  [CRITICAL] 
+Established PACE channel
+VSC-aa-internal-authenticate-6a80 catch-continue jmrtd (catch-continue): silent
+PACE-general-authenticate-6f00 catch-continue jmrtd (catch-continue): silent
+13.12.2026 12:28:46  [CRITICAL] 
+VSC-pace-ga1-6f00 catch-continue jmrtd (catch-continue): silent
+PACE-mse-set-at-6a80 catch-continue jmrtd (catch-continue): silent
+13.12.2026 12:28:49  [CRITICAL] 
+VSC-pace-mse-6a80 catch-continue jmrtd (catch-continue): silent
+Dec 13, 2026 12:28:50 PM org.jmrtd.protocol.AAAPDUSender sendInternalAuthenticate
+WARNING: Internal Authenticate may not have succeeded, got status word 6a80
+AA-internal-authenticate-6a80 propagate jmrtd (propagate): silent
+Dec 13, 2026 12:28:51 PM org.jmrtd.protocol.AAAPDUSender sendInternalAuthenticate
+WARNING: Internal Authenticate may not have succeeded, got status word 6a80
+13.12.2026 12:28:52  [CRITICAL] 
+Established PACE channel
+VSC-aa-internal-authenticate-6a80 propagate jmrtd (propagate): silent
+PACE-general-authenticate-6f00 propagate jmrtd (propagate): surfaced
+13.12.2026 12:28:53  [CRITICAL] 
+VSC-pace-ga1-6f00 propagate jmrtd (propagate): surfaced
+PACE-mse-set-at-6a80 propagate jmrtd (propagate): surfaced
+13.12.2026 12:28:55  [CRITICAL] 
+VSC-pace-mse-6a80 propagate jmrtd (propagate): surfaced
+PACE-general-authenticate-6f00 default passauf: status_only
+13.12.2026 12:28:58  [CRITICAL] 
+VSC-pace-ga1-6f00 default passauf: status_only
+PACE-mse-set-at-6a80 default passauf: status_only
+13.12.2026 12:29:01  [CRITICAL] 
+VSC-pace-mse-6a80 default passauf: status_only
+{
+  "artifact_version": 1,
+  "provenance_version": 1,
+  "run_schema_version": 1,
+  "suite": "crosscheck",
+  "commit": "40c96b7d2e042733a96ee250e6b729a23aa597fe",
+  "harness_dirty": false,
+  "suite_seed": 1,
+  "generated_at": "2026-12-13T10:29:01Z",
+  "methodology_note": "Each profile is run suite_n times (default 1). A cell's finding threshold (95% of its scored runs in one outcome) applies only to cells with at least two scored runs; single-run cells are reported with the threshold marked not applicable.",
+  "pipeline": {},
+  "per_run": [
+    {
+      "run_id": "AA-internal-authenticate-6a80-dmrtd-default-1797157706163600-000001",
+      "path": "AA-internal-authenticate-6a80-dmrtd-default-1797157706163600-000001.json",
+      "sha256": "5ebda0a4d26ea368864a15d1aaae408c12c5375581e80f1dfe50620ce11ebe30",
+      "figure_id": "CELL-AA-dmrtd-default",
+      "scenario_id": "AA-internal-authenticate-6a80-dmrtd-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "AA-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.539246Z-000001",
+      "path": "AA-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.539246Z-000001.json",
+      "sha256": "7b05bf92e58bc3bce3100a6bd6bf362965c17ad11c97930805f47bc136e35723",
+      "figure_id": "CELL-AA-gmrtd-64bd6ab-allow-fallback",
+      "scenario_id": "AA-internal-authenticate-6a80-gmrtd-64bd6ab-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "AA-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.008322Z-000001",
+      "path": "AA-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.008322Z-000001.json",
+      "sha256": "24be079624f4443c4b5843b57ecb65450886195cb1c5f089a6ed3c85b05a2322",
+      "figure_id": "CELL-AA-gmrtd-64bd6ab-default",
+      "scenario_id": "AA-internal-authenticate-6a80-gmrtd-64bd6ab-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "AA-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.417907Z-000001",
+      "path": "AA-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.417907Z-000001.json",
+      "sha256": "5e23ec2e8c95ab0063914e5bcc497b4e7a54a56b0b7ab888437e9db1bc57c38f",
+      "figure_id": "CELL-AA-gmrtd-64bd6ab-guard",
+      "scenario_id": "AA-internal-authenticate-6a80-gmrtd-64bd6ab-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "AA-internal-authenticate-6a80-gmrtd-8fea245-8fea245-default-20261213T102838.817370Z-000001",
+      "path": "AA-internal-authenticate-6a80-gmrtd-8fea245-8fea245-default-20261213T102838.817370Z-000001.json",
+      "sha256": "988e27ca480f60a6e80b3d8b6aed84349be6bd518aa8bbe4be6165b670fb441f",
+      "figure_id": "CELL-AA-gmrtd-8fea245-default",
+      "scenario_id": "AA-internal-authenticate-6a80-gmrtd-8fea245-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "AA-internal-authenticate-6a80-gmrtd-8fea245-8fea245-guard-20261213T102839.282601Z-000001",
+      "path": "AA-internal-authenticate-6a80-gmrtd-8fea245-8fea245-guard-20261213T102839.282601Z-000001.json",
+      "sha256": "b09a60a34a80f27a65f1804ab763ae29877378ebafd1e9ecedd075b4a8bd02d5",
+      "figure_id": "CELL-AA-gmrtd-8fea245-guard",
+      "scenario_id": "AA-internal-authenticate-6a80-gmrtd-8fea245-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "AA-internal-authenticate-6a80-gmrtd-b861835-b861835-allow-fallback-20261213T102839.755671Z-000001",
+      "path": "AA-internal-authenticate-6a80-gmrtd-b861835-b861835-allow-fallback-20261213T102839.755671Z-000001.json",
+      "sha256": "3080ca294b9a59a7a0e348a5f4df92f4f3c747fec29be6dd5821b1ee511f40b4",
+      "figure_id": "CELL-AA-gmrtd-b861835-allow-fallback",
+      "scenario_id": "AA-internal-authenticate-6a80-gmrtd-b861835-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "AA-internal-authenticate-6a80-gmrtd-b861835-b861835-default-20261213T102840.215696Z-000001",
+      "path": "AA-internal-authenticate-6a80-gmrtd-b861835-b861835-default-20261213T102840.215696Z-000001.json",
+      "sha256": "ee8118dc2955743bb326040fa65c2ba47d809d81def0d8e20c1df0ac6d94e7a8",
+      "figure_id": "CELL-AA-gmrtd-b861835-default",
+      "scenario_id": "AA-internal-authenticate-6a80-gmrtd-b861835-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "AA-internal-authenticate-6a80-gmrtd-b861835-b861835-guard-20261213T102840.628049Z-000001",
+      "path": "AA-internal-authenticate-6a80-gmrtd-b861835-b861835-guard-20261213T102840.628049Z-000001.json",
+      "sha256": "f78ede6668862c4d6c704641e8d4b5184706a55c93764a8194213aff6c398b4e",
+      "figure_id": "CELL-AA-gmrtd-b861835-guard",
+      "scenario_id": "AA-internal-authenticate-6a80-gmrtd-b861835-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "AA-internal-authenticate-6a80-jmrtd-catch-continue-20261213T102842.253589Z-000001",
+      "path": "AA-internal-authenticate-6a80-jmrtd-catch-continue-20261213T102842.253589Z-000001.json",
+      "sha256": "86f6bc4d57c690eaf06c1078482245e573c33c5fd50e41edeb35baa62fa92060",
+      "figure_id": "CELL-AA-jmrtd-catch-continue",
+      "scenario_id": "AA-internal-authenticate-6a80-jmrtd-catch-continue",
+      "outcome": "silent",
+      "observability_score": 0
+    },
+    {
+      "run_id": "AA-internal-authenticate-6a80-jmrtd-propagate-20261213T102850.316396Z-000001",
+      "path": "AA-internal-authenticate-6a80-jmrtd-propagate-20261213T102850.316396Z-000001.json",
+      "sha256": "8c4e9e9f55c5a545775f709242655c1a01c2f36e58e33c44fe254af36073b670",
+      "figure_id": "CELL-AA-jmrtd-propagate",
+      "scenario_id": "AA-internal-authenticate-6a80-jmrtd-propagate",
+      "outcome": "silent",
+      "observability_score": 0
+    },
+    {
+      "run_id": "PACE-general-authenticate-6f00-dmrtd-default-1797157709175017-000001",
+      "path": "PACE-general-authenticate-6f00-dmrtd-default-1797157709175017-000001.json",
+      "sha256": "258bc54a08cb33bc9f2dd65e6165efd14118137d98704151374d63281a69cb6b",
+      "figure_id": "CELL-PACE-dmrtd-default",
+      "scenario_id": "PACE-general-authenticate-6f00-dmrtd-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a80-dmrtd-default-1797157710740139-000001",
+      "path": "PACE-mse-set-at-6a80-dmrtd-default-1797157710740139-000001.json",
+      "sha256": "932202bc2cf7e9a66c774d6654926872ad07ee741217aff0bd6ddcf42360d3c5",
+      "figure_id": "CELL-PACE-dmrtd-default",
+      "scenario_id": "PACE-mse-set-at-6a80-dmrtd-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-6f00-emrtd-dotnet-default-20261213T102832.624075Z-000001",
+      "path": "PACE-general-authenticate-6f00-emrtd-dotnet-default-20261213T102832.624075Z-000001.json",
+      "sha256": "13219599dc0d5ff0867b9c66cf85d8b7c28f2a1be363f3920db91ab930185442",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-general-authenticate-6f00-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a80-emrtd-dotnet-default-20261213T102835.824037Z-000001",
+      "path": "PACE-mse-set-at-6a80-emrtd-dotnet-default-20261213T102835.824037Z-000001.json",
+      "sha256": "8899627711898814408c2ec0e8a9843584f0a47fd63e4c3e01c8d6debf3ae82c",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-6a80-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6f00-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.717350Z-000001",
+      "path": "PACE-general-authenticate-6f00-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.717350Z-000001.json",
+      "sha256": "f01dfc828094ae120f2bba8da5e542e84a73e2a8ec67db65c8422eaed1071e1d",
+      "figure_id": "CELL-PACE-gmrtd-64bd6ab-allow-fallback",
+      "scenario_id": "PACE-general-authenticate-6f00-gmrtd-64bd6ab-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a80-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.860595Z-000001",
+      "path": "PACE-mse-set-at-6a80-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.860595Z-000001.json",
+      "sha256": "b3a8c2d568057032c52a29005a083633508fa74c4bf9eca7af6fb10298a3837e",
+      "figure_id": "CELL-PACE-gmrtd-64bd6ab-allow-fallback",
+      "scenario_id": "PACE-mse-set-at-6a80-gmrtd-64bd6ab-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6f00-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.184255Z-000001",
+      "path": "PACE-general-authenticate-6f00-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.184255Z-000001.json",
+      "sha256": "6d107d3f3ff78a593cadb403028f65f4dd1bc553325b49ff703e61b04004e0a6",
+      "figure_id": "CELL-PACE-gmrtd-64bd6ab-default",
+      "scenario_id": "PACE-general-authenticate-6f00-gmrtd-64bd6ab-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a80-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.301082Z-000001",
+      "path": "PACE-mse-set-at-6a80-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.301082Z-000001.json",
+      "sha256": "16f7b7d3f2e69e2a27e994a7ac6a5b0b35c726dd05ce7b76831b90de101b2e88",
+      "figure_id": "CELL-PACE-gmrtd-64bd6ab-default",
+      "scenario_id": "PACE-mse-set-at-6a80-gmrtd-64bd6ab-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-6f00-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.582965Z-000001",
+      "path": "PACE-general-authenticate-6f00-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.582965Z-000001.json",
+      "sha256": "096f4023278791e6d460607da2edc723993861c8bff33f793e970a76469eb2de",
+      "figure_id": "CELL-PACE-gmrtd-64bd6ab-guard",
+      "scenario_id": "PACE-general-authenticate-6f00-gmrtd-64bd6ab-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a80-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.698433Z-000001",
+      "path": "PACE-mse-set-at-6a80-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.698433Z-000001.json",
+      "sha256": "8d7c2363b98420781ab23ef2fc99d693a132aac2f430a51eb2f43c6cad1e154a",
+      "figure_id": "CELL-PACE-gmrtd-64bd6ab-guard",
+      "scenario_id": "PACE-mse-set-at-6a80-gmrtd-64bd6ab-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-6f00-gmrtd-8fea245-8fea245-default-20261213T102838.986867Z-000001",
+      "path": "PACE-general-authenticate-6f00-gmrtd-8fea245-8fea245-default-20261213T102838.986867Z-000001.json",
+      "sha256": "08ac1ae5f7c8748c488ad455a1d951c5890610594822dc4eba452df6acf8204b",
+      "figure_id": "CELL-PACE-gmrtd-8fea245-default",
+      "scenario_id": "PACE-general-authenticate-6f00-gmrtd-8fea245-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a80-gmrtd-8fea245-8fea245-default-20261213T102839.133776Z-000001",
+      "path": "PACE-mse-set-at-6a80-gmrtd-8fea245-8fea245-default-20261213T102839.133776Z-000001.json",
+      "sha256": "b5be973b4ba37562e678b93635b3d58502145dc5485671063319d4259ced8f3c",
+      "figure_id": "CELL-PACE-gmrtd-8fea245-default",
+      "scenario_id": "PACE-mse-set-at-6a80-gmrtd-8fea245-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6f00-gmrtd-8fea245-8fea245-guard-20261213T102839.465137Z-000001",
+      "path": "PACE-general-authenticate-6f00-gmrtd-8fea245-8fea245-guard-20261213T102839.465137Z-000001.json",
+      "sha256": "91978b949a2f5bac0d0f908b861508305c280660550049d74ec2cadfdaafd115",
+      "figure_id": "CELL-PACE-gmrtd-8fea245-guard",
+      "scenario_id": "PACE-general-authenticate-6f00-gmrtd-8fea245-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a80-gmrtd-8fea245-8fea245-guard-20261213T102839.610108Z-000001",
+      "path": "PACE-mse-set-at-6a80-gmrtd-8fea245-8fea245-guard-20261213T102839.610108Z-000001.json",
+      "sha256": "b3387d995215fe5fbc4c5b7100bfa6e470741274bf2b69adc22d51f808017c82",
+      "figure_id": "CELL-PACE-gmrtd-8fea245-guard",
+      "scenario_id": "PACE-mse-set-at-6a80-gmrtd-8fea245-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-6f00-gmrtd-b861835-b861835-allow-fallback-20261213T102839.933092Z-000001",
+      "path": "PACE-general-authenticate-6f00-gmrtd-b861835-b861835-allow-fallback-20261213T102839.933092Z-000001.json",
+      "sha256": "f373b10df7a17f6754dd1e0e1feb3b4a697299033392e3e07f49ed95d0ed9c93",
+      "figure_id": "CELL-PACE-gmrtd-b861835-allow-fallback",
+      "scenario_id": "PACE-general-authenticate-6f00-gmrtd-b861835-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a80-gmrtd-b861835-b861835-allow-fallback-20261213T102840.076469Z-000001",
+      "path": "PACE-mse-set-at-6a80-gmrtd-b861835-b861835-allow-fallback-20261213T102840.076469Z-000001.json",
+      "sha256": "3498b2517c5981678a31d49a481c5e42f4fc5533d2eb34591e30a17be11c82be",
+      "figure_id": "CELL-PACE-gmrtd-b861835-allow-fallback",
+      "scenario_id": "PACE-mse-set-at-6a80-gmrtd-b861835-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6f00-gmrtd-b861835-b861835-default-20261213T102840.393078Z-000001",
+      "path": "PACE-general-authenticate-6f00-gmrtd-b861835-b861835-default-20261213T102840.393078Z-000001.json",
+      "sha256": "9347577eb54674bc9740ebf7279d7db3a33593cd95ed0b77c6c834a9b7873500",
+      "figure_id": "CELL-PACE-gmrtd-b861835-default",
+      "scenario_id": "PACE-general-authenticate-6f00-gmrtd-b861835-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a80-gmrtd-b861835-b861835-default-20261213T102840.510227Z-000001",
+      "path": "PACE-mse-set-at-6a80-gmrtd-b861835-b861835-default-20261213T102840.510227Z-000001.json",
+      "sha256": "e9f5ea4667f7deb849f63c8dc9916a08833ceabf143ade318fe6980e6c4bbe37",
+      "figure_id": "CELL-PACE-gmrtd-b861835-default",
+      "scenario_id": "PACE-mse-set-at-6a80-gmrtd-b861835-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-6f00-gmrtd-b861835-b861835-guard-20261213T102840.778407Z-000001",
+      "path": "PACE-general-authenticate-6f00-gmrtd-b861835-b861835-guard-20261213T102840.778407Z-000001.json",
+      "sha256": "4de8f1b0944ac61adab57f2f0fe8fc9cccec059457d06459fc87e19c4c7496e3",
+      "figure_id": "CELL-PACE-gmrtd-b861835-guard",
+      "scenario_id": "PACE-general-authenticate-6f00-gmrtd-b861835-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a80-gmrtd-b861835-b861835-guard-20261213T102840.893117Z-000001",
+      "path": "PACE-mse-set-at-6a80-gmrtd-b861835-b861835-guard-20261213T102840.893117Z-000001.json",
+      "sha256": "078380ce7e62c04dbe13303791bd2de16d55d89ee564e5fc6235aa32eb530eca",
+      "figure_id": "CELL-PACE-gmrtd-b861835-guard",
+      "scenario_id": "PACE-mse-set-at-6a80-gmrtd-b861835-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-6f00-jmrtd-catch-continue-20261213T102845.268210Z-000001",
+      "path": "PACE-general-authenticate-6f00-jmrtd-catch-continue-20261213T102845.268210Z-000001.json",
+      "sha256": "3e17b00e2b32cbbb00a50137a55a5753792f2943f544c249fca0f29dcb397020",
+      "figure_id": "CELL-PACE-jmrtd-catch-continue",
+      "scenario_id": "PACE-general-authenticate-6f00-jmrtd-catch-continue",
+      "outcome": "silent",
+      "observability_score": 0
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a80-jmrtd-catch-continue-20261213T102847.796214Z-000001",
+      "path": "PACE-mse-set-at-6a80-jmrtd-catch-continue-20261213T102847.796214Z-000001.json",
+      "sha256": "7db369dfb90606388bec10e7ba15803ce0bae84a68e41f0d359bde8bcaa1a86a",
+      "figure_id": "CELL-PACE-jmrtd-catch-continue",
+      "scenario_id": "PACE-mse-set-at-6a80-jmrtd-catch-continue",
+      "outcome": "silent",
+      "observability_score": 0
+    },
+    {
+      "run_id": "PACE-general-authenticate-6f00-jmrtd-propagate-20261213T102852.875369Z-000001",
+      "path": "PACE-general-authenticate-6f00-jmrtd-propagate-20261213T102852.875369Z-000001.json",
+      "sha256": "aae6dde6e1a32ea789418c597637ef4515520e2ea74f513d39e50b39e69f2ae2",
+      "figure_id": "CELL-PACE-jmrtd-propagate",
+      "scenario_id": "PACE-general-authenticate-6f00-jmrtd-propagate",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a80-jmrtd-propagate-20261213T102854.792574Z-000001",
+      "path": "PACE-mse-set-at-6a80-jmrtd-propagate-20261213T102854.792574Z-000001.json",
+      "sha256": "4605823cf263dea3eb8d38b86872058f54441107b2683e9eaa745ac5a16a1382",
+      "figure_id": "CELL-PACE-jmrtd-propagate",
+      "scenario_id": "PACE-mse-set-at-6a80-jmrtd-propagate",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-6f00-passauf-default-1797157737092220-000001",
+      "path": "PACE-general-authenticate-6f00-passauf-default-1797157737092220-000001.json",
+      "sha256": "1dd306d14694a83f63c27574f44e3a6fe9dc5d38e861ec704dccc23114fd592c",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-general-authenticate-6f00-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a80-passauf-default-1797157739720254-000001",
+      "path": "PACE-mse-set-at-6a80-passauf-default-1797157739720254-000001.json",
+      "sha256": "8afb8f556ab5d7a0363aa8d3e15a9cee397b2f8895b7d724c215e35ef4ed6adc",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-6a80-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-aa-internal-authenticate-6a80-dmrtd-default-1797157707925753-000001",
+      "path": "VSC-aa-internal-authenticate-6a80-dmrtd-default-1797157707925753-000001.json",
+      "sha256": "bcda00db8a7883831d0a94f120fe3152344a00f97de8248890a7b3192e26af0b",
+      "figure_id": "CELL-VSC-AA-dmrtd-default",
+      "scenario_id": "VSC-aa-internal-authenticate-6a80-dmrtd-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-aa-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.703451Z-000001",
+      "path": "VSC-aa-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.703451Z-000001.json",
+      "sha256": "a5a5ce7c015621a6a530186a458f51f743d67d7f44aa6148e2f31fc37c1d7df5",
+      "figure_id": "CELL-VSC-AA-gmrtd-64bd6ab-allow-fallback",
+      "scenario_id": "VSC-aa-internal-authenticate-6a80-gmrtd-64bd6ab-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-aa-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.174465Z-000001",
+      "path": "VSC-aa-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.174465Z-000001.json",
+      "sha256": "3b6d5776b63cb96aee020ade038756c1820b3ae8798cfa464072fcd8bfe9bd63",
+      "figure_id": "CELL-VSC-AA-gmrtd-64bd6ab-default",
+      "scenario_id": "VSC-aa-internal-authenticate-6a80-gmrtd-64bd6ab-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-aa-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.570253Z-000001",
+      "path": "VSC-aa-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.570253Z-000001.json",
+      "sha256": "6a84bc23af604fa66adcfd653667365e1c08914ff8ccbe0d0b99a65dbd550795",
+      "figure_id": "CELL-VSC-AA-gmrtd-64bd6ab-guard",
+      "scenario_id": "VSC-aa-internal-authenticate-6a80-gmrtd-64bd6ab-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-aa-internal-authenticate-6a80-gmrtd-8fea245-8fea245-default-20261213T102838.973324Z-000001",
+      "path": "VSC-aa-internal-authenticate-6a80-gmrtd-8fea245-8fea245-default-20261213T102838.973324Z-000001.json",
+      "sha256": "a0f676bd5766bdc90d9ae036e84de1b018248494b271648cc08ae70aae544602",
+      "figure_id": "CELL-VSC-AA-gmrtd-8fea245-default",
+      "scenario_id": "VSC-aa-internal-authenticate-6a80-gmrtd-8fea245-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-aa-internal-authenticate-6a80-gmrtd-8fea245-8fea245-guard-20261213T102839.452651Z-000001",
+      "path": "VSC-aa-internal-authenticate-6a80-gmrtd-8fea245-8fea245-guard-20261213T102839.452651Z-000001.json",
+      "sha256": "e9c3116a9507dffa3e90b091289f14dae2b6dcc145e189660183b28641367097",
+      "figure_id": "CELL-VSC-AA-gmrtd-8fea245-guard",
+      "scenario_id": "VSC-aa-internal-authenticate-6a80-gmrtd-8fea245-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-aa-internal-authenticate-6a80-gmrtd-b861835-b861835-allow-fallback-20261213T102839.921253Z-000001",
+      "path": "VSC-aa-internal-authenticate-6a80-gmrtd-b861835-b861835-allow-fallback-20261213T102839.921253Z-000001.json",
+      "sha256": "775f617226be07c9b1d97f8990c88d1f37a8206fdfdd9d0d70b3d248b1253af0",
+      "figure_id": "CELL-VSC-AA-gmrtd-b861835-allow-fallback",
+      "scenario_id": "VSC-aa-internal-authenticate-6a80-gmrtd-b861835-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-aa-internal-authenticate-6a80-gmrtd-b861835-b861835-default-20261213T102840.380022Z-000001",
+      "path": "VSC-aa-internal-authenticate-6a80-gmrtd-b861835-b861835-default-20261213T102840.380022Z-000001.json",
+      "sha256": "b9dc6aa81e062ca30f7d56147a775d55353fcbc4350f09053e442f225389a011",
+      "figure_id": "CELL-VSC-AA-gmrtd-b861835-default",
+      "scenario_id": "VSC-aa-internal-authenticate-6a80-gmrtd-b861835-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-aa-internal-authenticate-6a80-gmrtd-b861835-b861835-guard-20261213T102840.767881Z-000001",
+      "path": "VSC-aa-internal-authenticate-6a80-gmrtd-b861835-b861835-guard-20261213T102840.767881Z-000001.json",
+      "sha256": "6a1e98631a655df99bbcc78e12af1c183ac4b88830a0a8fee45422a2e2997c1c",
+      "figure_id": "CELL-VSC-AA-gmrtd-b861835-guard",
+      "scenario_id": "VSC-aa-internal-authenticate-6a80-gmrtd-b861835-guard",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-aa-internal-authenticate-6a80-jmrtd-catch-continue-20261213T102844.108961Z-000001",
+      "path": "VSC-aa-internal-authenticate-6a80-jmrtd-catch-continue-20261213T102844.108961Z-000001.json",
+      "sha256": "e334ecd7de78b724515a28e1da6aa0e204c8f99acf4917c3ba6658f3a60e167e",
+      "figure_id": "CELL-VSC-AA-jmrtd-catch-continue",
+      "scenario_id": "VSC-aa-internal-authenticate-6a80-jmrtd-catch-continue",
+      "outcome": "silent",
+      "observability_score": 0
+    },
+    {
+      "run_id": "VSC-aa-internal-authenticate-6a80-jmrtd-propagate-20261213T102852.033142Z-000001",
+      "path": "VSC-aa-internal-authenticate-6a80-jmrtd-propagate-20261213T102852.033142Z-000001.json",
+      "sha256": "206122f1ec85b712c84b679a6234c949170f58dfe4dbd6ecf0f8fb89106ae530",
+      "figure_id": "CELL-VSC-AA-jmrtd-propagate",
+      "scenario_id": "VSC-aa-internal-authenticate-6a80-jmrtd-propagate",
+      "outcome": "silent",
+      "observability_score": 0
+    },
+    {
+      "run_id": "VSC-pace-ga1-6f00-dmrtd-default-1797157710534192-000001",
+      "path": "VSC-pace-ga1-6f00-dmrtd-default-1797157710534192-000001.json",
+      "sha256": "e9307978d7095b84834719356967c995ad797f4ff93d7c051518f472f8ccce64",
+      "figure_id": "CELL-VSC-PACE-dmrtd-default",
+      "scenario_id": "VSC-pace-ga1-6f00-dmrtd-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-mse-6a80-dmrtd-default-1797157711064491-000001",
+      "path": "VSC-pace-mse-6a80-dmrtd-default-1797157711064491-000001.json",
+      "sha256": "193b84d9868973078ecc40107b129ade368644a21451f94facd09a34b6ec1b69",
+      "figure_id": "CELL-VSC-PACE-dmrtd-default",
+      "scenario_id": "VSC-pace-mse-6a80-dmrtd-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga1-6f00-emrtd-dotnet-default-20261213T102834.319167Z-000001",
+      "path": "VSC-pace-ga1-6f00-emrtd-dotnet-default-20261213T102834.319167Z-000001.json",
+      "sha256": "799c5ed7c4e87f86b24a288a0b7b7e8de40d200b929cb77f3e2fdf92b3fe0254",
+      "figure_id": "CELL-VSC-PACE-emrtd-dotnet-default",
+      "scenario_id": "VSC-pace-ga1-6f00-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6a80-emrtd-dotnet-default-20261213T102837.499382Z-000001",
+      "path": "VSC-pace-mse-6a80-emrtd-dotnet-default-20261213T102837.499382Z-000001.json",
+      "sha256": "745d25d882292cee929d083c7393f9a9ce272d0ad826e348efea4e691fb52f08",
+      "figure_id": "CELL-VSC-PACE-emrtd-dotnet-default",
+      "scenario_id": "VSC-pace-mse-6a80-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga1-6f00-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.849168Z-000001",
+      "path": "VSC-pace-ga1-6f00-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.849168Z-000001.json",
+      "sha256": "6a036d1cb83fd0c7245e4e07de98c5c22308260bc4e4ccd690fb1dc3650e7ffc",
+      "figure_id": "CELL-VSC-PACE-gmrtd-64bd6ab-allow-fallback",
+      "scenario_id": "VSC-pace-ga1-6f00-gmrtd-64bd6ab-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6a80-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.995392Z-000001",
+      "path": "VSC-pace-mse-6a80-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.995392Z-000001.json",
+      "sha256": "6c8758701f910c36f4181e0770d7f80e0954c88f0366aac15d73152b8dd7129f",
+      "figure_id": "CELL-VSC-PACE-gmrtd-64bd6ab-allow-fallback",
+      "scenario_id": "VSC-pace-mse-6a80-gmrtd-64bd6ab-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga1-6f00-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.290560Z-000001",
+      "path": "VSC-pace-ga1-6f00-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.290560Z-000001.json",
+      "sha256": "8a1a9e323441489b88617e180ab8dfad02bce453b453fff4a8b2689536475eb9",
+      "figure_id": "CELL-VSC-PACE-gmrtd-64bd6ab-default",
+      "scenario_id": "VSC-pace-ga1-6f00-gmrtd-64bd6ab-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-mse-6a80-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.406386Z-000001",
+      "path": "VSC-pace-mse-6a80-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.406386Z-000001.json",
+      "sha256": "56dd7406f8fe513cf18bf20872d78b1a535d8e772257b269938f63ecb79eb26a",
+      "figure_id": "CELL-VSC-PACE-gmrtd-64bd6ab-default",
+      "scenario_id": "VSC-pace-mse-6a80-gmrtd-64bd6ab-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga1-6f00-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.686591Z-000001",
+      "path": "VSC-pace-ga1-6f00-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.686591Z-000001.json",
+      "sha256": "f906c12b8124c109fd7b2588f88ba8881f9546a7947a97db3735c0fc3144accb",
+      "figure_id": "CELL-VSC-PACE-gmrtd-64bd6ab-guard",
+      "scenario_id": "VSC-pace-ga1-6f00-gmrtd-64bd6ab-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-mse-6a80-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.804031Z-000001",
+      "path": "VSC-pace-mse-6a80-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.804031Z-000001.json",
+      "sha256": "35b0e6a81a0ff03c2fd9615e6389afcb555432b6697e48e67b0451541a8f6e94",
+      "figure_id": "CELL-VSC-PACE-gmrtd-64bd6ab-guard",
+      "scenario_id": "VSC-pace-mse-6a80-gmrtd-64bd6ab-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga1-6f00-gmrtd-8fea245-8fea245-default-20261213T102839.119751Z-000001",
+      "path": "VSC-pace-ga1-6f00-gmrtd-8fea245-8fea245-default-20261213T102839.119751Z-000001.json",
+      "sha256": "ad6f91292bed8262c7e3acda655ae481795bd2ae35d5e3161ef9793a6477a24a",
+      "figure_id": "CELL-VSC-PACE-gmrtd-8fea245-default",
+      "scenario_id": "VSC-pace-ga1-6f00-gmrtd-8fea245-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6a80-gmrtd-8fea245-8fea245-default-20261213T102839.270376Z-000001",
+      "path": "VSC-pace-mse-6a80-gmrtd-8fea245-8fea245-default-20261213T102839.270376Z-000001.json",
+      "sha256": "84618e0bd458d86fcefc7961a47ed2f0ab220939781dbf2be3148d4beb8240b6",
+      "figure_id": "CELL-VSC-PACE-gmrtd-8fea245-default",
+      "scenario_id": "VSC-pace-mse-6a80-gmrtd-8fea245-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga1-6f00-gmrtd-8fea245-8fea245-guard-20261213T102839.597463Z-000001",
+      "path": "VSC-pace-ga1-6f00-gmrtd-8fea245-8fea245-guard-20261213T102839.597463Z-000001.json",
+      "sha256": "d2a23f3363342c835957e8108df18459bcc766cb2eeaeb128cb02dd282f0a833",
+      "figure_id": "CELL-VSC-PACE-gmrtd-8fea245-guard",
+      "scenario_id": "VSC-pace-ga1-6f00-gmrtd-8fea245-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-mse-6a80-gmrtd-8fea245-8fea245-guard-20261213T102839.744316Z-000001",
+      "path": "VSC-pace-mse-6a80-gmrtd-8fea245-8fea245-guard-20261213T102839.744316Z-000001.json",
+      "sha256": "e7ace434e9c1a9fb22e7d9d709910d6058dc3b8aad6f28ff21fb1a026671533f",
+      "figure_id": "CELL-VSC-PACE-gmrtd-8fea245-guard",
+      "scenario_id": "VSC-pace-mse-6a80-gmrtd-8fea245-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga1-6f00-gmrtd-b861835-b861835-allow-fallback-20261213T102840.063944Z-000001",
+      "path": "VSC-pace-ga1-6f00-gmrtd-b861835-b861835-allow-fallback-20261213T102840.063944Z-000001.json",
+      "sha256": "3946e62ac38cf2b551f428b56a0881befd435668d1c55f6d11d9d2e360be9caf",
+      "figure_id": "CELL-VSC-PACE-gmrtd-b861835-allow-fallback",
+      "scenario_id": "VSC-pace-ga1-6f00-gmrtd-b861835-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6a80-gmrtd-b861835-b861835-allow-fallback-20261213T102840.204498Z-000001",
+      "path": "VSC-pace-mse-6a80-gmrtd-b861835-b861835-allow-fallback-20261213T102840.204498Z-000001.json",
+      "sha256": "fcb397fcc0c5bcdf628f8a112bae92315e897aabb24321ec30711e9307b0a392",
+      "figure_id": "CELL-VSC-PACE-gmrtd-b861835-allow-fallback",
+      "scenario_id": "VSC-pace-mse-6a80-gmrtd-b861835-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga1-6f00-gmrtd-b861835-b861835-default-20261213T102840.499558Z-000001",
+      "path": "VSC-pace-ga1-6f00-gmrtd-b861835-b861835-default-20261213T102840.499558Z-000001.json",
+      "sha256": "ddc3fa8425268768f8d540a992c48b6b6265b323d55923e914bd438df836098b",
+      "figure_id": "CELL-VSC-PACE-gmrtd-b861835-default",
+      "scenario_id": "VSC-pace-ga1-6f00-gmrtd-b861835-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-mse-6a80-gmrtd-b861835-b861835-default-20261213T102840.615190Z-000001",
+      "path": "VSC-pace-mse-6a80-gmrtd-b861835-b861835-default-20261213T102840.615190Z-000001.json",
+      "sha256": "5e2e7e87decc19103d5dc6540d1be2b80dc4fa0a2e6f4eac13e38ac09c56bf95",
+      "figure_id": "CELL-VSC-PACE-gmrtd-b861835-default",
+      "scenario_id": "VSC-pace-mse-6a80-gmrtd-b861835-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga1-6f00-gmrtd-b861835-b861835-guard-20261213T102840.882233Z-000001",
+      "path": "VSC-pace-ga1-6f00-gmrtd-b861835-b861835-guard-20261213T102840.882233Z-000001.json",
+      "sha256": "169e25d4335591f7fc783097cf698ff4d3d80c02d1c85e76d9176446a1f313dd",
+      "figure_id": "CELL-VSC-PACE-gmrtd-b861835-guard",
+      "scenario_id": "VSC-pace-ga1-6f00-gmrtd-b861835-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-mse-6a80-gmrtd-b861835-b861835-guard-20261213T102840.997171Z-000001",
+      "path": "VSC-pace-mse-6a80-gmrtd-b861835-b861835-guard-20261213T102840.997171Z-000001.json",
+      "sha256": "a169dc5583434a3da7b3284eb74ed4d0f35083d71a0cb10321556bf50393264f",
+      "figure_id": "CELL-VSC-PACE-gmrtd-b861835-guard",
+      "scenario_id": "VSC-pace-mse-6a80-gmrtd-b861835-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga1-6f00-jmrtd-catch-continue-20261213T102846.607015Z-000001",
+      "path": "VSC-pace-ga1-6f00-jmrtd-catch-continue-20261213T102846.607015Z-000001.json",
+      "sha256": "d64a2305cb6fcaf1894247b695988a2c3a5c1c41c5229d376153814d83c63d9d",
+      "figure_id": "CELL-VSC-PACE-jmrtd-catch-continue",
+      "scenario_id": "VSC-pace-ga1-6f00-jmrtd-catch-continue",
+      "outcome": "silent",
+      "observability_score": 0
+    },
+    {
+      "run_id": "VSC-pace-mse-6a80-jmrtd-catch-continue-20261213T102849.064819Z-000001",
+      "path": "VSC-pace-mse-6a80-jmrtd-catch-continue-20261213T102849.064819Z-000001.json",
+      "sha256": "b08d0786cea2486c70de92f7de4fb8eb5828be5a81d3e351d66bdb9f62771fea",
+      "figure_id": "CELL-VSC-PACE-jmrtd-catch-continue",
+      "scenario_id": "VSC-pace-mse-6a80-jmrtd-catch-continue",
+      "outcome": "silent",
+      "observability_score": 0
+    },
+    {
+      "run_id": "VSC-pace-ga1-6f00-jmrtd-propagate-20261213T102853.903338Z-000001",
+      "path": "VSC-pace-ga1-6f00-jmrtd-propagate-20261213T102853.903338Z-000001.json",
+      "sha256": "e8e7e29b2d7630ec5d36e41a39727718355f95061e28c0e051f284294cabc433",
+      "figure_id": "CELL-VSC-PACE-jmrtd-propagate",
+      "scenario_id": "VSC-pace-ga1-6f00-jmrtd-propagate",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-mse-6a80-jmrtd-propagate-20261213T102855.748795Z-000001",
+      "path": "VSC-pace-mse-6a80-jmrtd-propagate-20261213T102855.748795Z-000001.json",
+      "sha256": "4168c5c201caf0b802eff96aeee21ea7f783f8b1e8fb0752b46d4156ba3430f4",
+      "figure_id": "CELL-VSC-PACE-jmrtd-propagate",
+      "scenario_id": "VSC-pace-mse-6a80-jmrtd-propagate",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga1-6f00-passauf-default-1797157738479145-000001",
+      "path": "VSC-pace-ga1-6f00-passauf-default-1797157738479145-000001.json",
+      "sha256": "507fcd3b4817b0ef7ef8ecf079f046e68cf8174ea26aed70dce851b60f737ca0",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-ga1-6f00-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6a80-passauf-default-1797157741082900-000001",
+      "path": "VSC-pace-mse-6a80-passauf-default-1797157741082900-000001.json",
+      "sha256": "2237f780c8baa730330696675ec7989f3f2f03757f0573b0d0da49ee268c5334",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-mse-6a80-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    }
+  ],
+  "entries": {
+    "CELL-AA-dmrtd-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "AA-internal-authenticate-6a80-dmrtd-default",
+        "cell": "AA",
+        "test_cases": [
+          "AA-internal-authenticate-6a80"
+        ],
+        "library": "dmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_bac",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/aa/AA-internal-authenticate-6a80.json",
+            "sha256": "211c3ab1cf862b7db55f83c4a2bc1d20978bbc0182fb9dc837a208a25b56b64c"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dart/dmrtd_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11010|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "AA-internal-authenticate-6a80-dmrtd-default-1797157706163600-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "AA-internal-authenticate-6a80-dmrtd-default-1797157706163600-000001.json"
+      ],
+      "bundle_sha256": "d6618749e289c8f5b15f4d75af5d48fa6c9c0c9047262cda4afea7542c119389"
+    },
+    "CELL-AA-gmrtd-64bd6ab-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "AA-internal-authenticate-6a80-gmrtd-64bd6ab-allow-fallback",
+        "cell": "AA",
+        "test_cases": [
+          "AA-internal-authenticate-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_bac",
+        "variant": "64bd6ab-allow-fallback",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/aa/AA-internal-authenticate-6a80.json",
+            "sha256": "211c3ab1cf862b7db55f83c4a2bc1d20978bbc0182fb9dc837a208a25b56b64c"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "AA-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.539246Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "AA-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.539246Z-000001.json"
+      ],
+      "bundle_sha256": "0dbb8a291b6d8461ac7331aeca2373311c719fc5ece3744619bcb7f19363d1a5"
+    },
+    "CELL-AA-gmrtd-64bd6ab-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "AA-internal-authenticate-6a80-gmrtd-64bd6ab-default",
+        "cell": "AA",
+        "test_cases": [
+          "AA-internal-authenticate-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_bac",
+        "variant": "64bd6ab-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/aa/AA-internal-authenticate-6a80.json",
+            "sha256": "211c3ab1cf862b7db55f83c4a2bc1d20978bbc0182fb9dc837a208a25b56b64c"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "AA-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.008322Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "AA-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.008322Z-000001.json"
+      ],
+      "bundle_sha256": "901a9fdc21cb28100fac0b7f3a6fe94a9c41db29fa70a5221026c19b83a2ba8a"
+    },
+    "CELL-AA-gmrtd-64bd6ab-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "AA-internal-authenticate-6a80-gmrtd-64bd6ab-guard",
+        "cell": "AA",
+        "test_cases": [
+          "AA-internal-authenticate-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_bac",
+        "variant": "64bd6ab-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/aa/AA-internal-authenticate-6a80.json",
+            "sha256": "211c3ab1cf862b7db55f83c4a2bc1d20978bbc0182fb9dc837a208a25b56b64c"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "AA-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.417907Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "AA-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.417907Z-000001.json"
+      ],
+      "bundle_sha256": "8d7a5f1c49a5e9f0f1566265d6571ffd1a044b3337b3c2678d764349f1d24ab8"
+    },
+    "CELL-AA-gmrtd-8fea245-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "AA-internal-authenticate-6a80-gmrtd-8fea245-default",
+        "cell": "AA",
+        "test_cases": [
+          "AA-internal-authenticate-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_bac",
+        "variant": "8fea245-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/aa/AA-internal-authenticate-6a80.json",
+            "sha256": "211c3ab1cf862b7db55f83c4a2bc1d20978bbc0182fb9dc837a208a25b56b64c"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "AA-internal-authenticate-6a80-gmrtd-8fea245-8fea245-default-20261213T102838.817370Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "AA-internal-authenticate-6a80-gmrtd-8fea245-8fea245-default-20261213T102838.817370Z-000001.json"
+      ],
+      "bundle_sha256": "a363d0ff8be88a68e98a1323c440d597d6ae7eda2f43bfdb6dd8e4cd4f4aad98"
+    },
+    "CELL-AA-gmrtd-8fea245-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "AA-internal-authenticate-6a80-gmrtd-8fea245-guard",
+        "cell": "AA",
+        "test_cases": [
+          "AA-internal-authenticate-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_bac",
+        "variant": "8fea245-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/aa/AA-internal-authenticate-6a80.json",
+            "sha256": "211c3ab1cf862b7db55f83c4a2bc1d20978bbc0182fb9dc837a208a25b56b64c"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "AA-internal-authenticate-6a80-gmrtd-8fea245-8fea245-guard-20261213T102839.282601Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "AA-internal-authenticate-6a80-gmrtd-8fea245-8fea245-guard-20261213T102839.282601Z-000001.json"
+      ],
+      "bundle_sha256": "91a1b0f2ac3bf555be71e5aff289a391642b0f7665d8e381ce552b7fb9eb27b5"
+    },
+    "CELL-AA-gmrtd-b861835-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "AA-internal-authenticate-6a80-gmrtd-b861835-allow-fallback",
+        "cell": "AA",
+        "test_cases": [
+          "AA-internal-authenticate-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_bac",
+        "variant": "b861835-allow-fallback",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/aa/AA-internal-authenticate-6a80.json",
+            "sha256": "211c3ab1cf862b7db55f83c4a2bc1d20978bbc0182fb9dc837a208a25b56b64c"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "AA-internal-authenticate-6a80-gmrtd-b861835-b861835-allow-fallback-20261213T102839.755671Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "AA-internal-authenticate-6a80-gmrtd-b861835-b861835-allow-fallback-20261213T102839.755671Z-000001.json"
+      ],
+      "bundle_sha256": "05c3ff721b83d0767ebacbdbf3258f67ee1453e0a319da9855082ec368e5efaf"
+    },
+    "CELL-AA-gmrtd-b861835-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "AA-internal-authenticate-6a80-gmrtd-b861835-default",
+        "cell": "AA",
+        "test_cases": [
+          "AA-internal-authenticate-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_bac",
+        "variant": "b861835-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/aa/AA-internal-authenticate-6a80.json",
+            "sha256": "211c3ab1cf862b7db55f83c4a2bc1d20978bbc0182fb9dc837a208a25b56b64c"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "AA-internal-authenticate-6a80-gmrtd-b861835-b861835-default-20261213T102840.215696Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "AA-internal-authenticate-6a80-gmrtd-b861835-b861835-default-20261213T102840.215696Z-000001.json"
+      ],
+      "bundle_sha256": "5ed3ee1ab491bda46f872c4b1685b2b688e3cf83899bbe098e0fb84ca6dc1596"
+    },
+    "CELL-AA-gmrtd-b861835-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "AA-internal-authenticate-6a80-gmrtd-b861835-guard",
+        "cell": "AA",
+        "test_cases": [
+          "AA-internal-authenticate-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_bac",
+        "variant": "b861835-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/aa/AA-internal-authenticate-6a80.json",
+            "sha256": "211c3ab1cf862b7db55f83c4a2bc1d20978bbc0182fb9dc837a208a25b56b64c"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "AA-internal-authenticate-6a80-gmrtd-b861835-b861835-guard-20261213T102840.628049Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "AA-internal-authenticate-6a80-gmrtd-b861835-b861835-guard-20261213T102840.628049Z-000001.json"
+      ],
+      "bundle_sha256": "bb9d2eea72844edda95ea1a02e186d10e251112e85b24169b20775ebe504e85a"
+    },
+    "CELL-AA-jmrtd-catch-continue": {
+      "type": "finding",
+      "scenario": {
+        "id": "AA-internal-authenticate-6a80-jmrtd-catch-continue",
+        "cell": "AA",
+        "test_cases": [
+          "AA-internal-authenticate-6a80"
+        ],
+        "library": "jmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_bac",
+        "variant": "catch-continue",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/aa/AA-internal-authenticate-6a80.json",
+            "sha256": "211c3ab1cf862b7db55f83c4a2bc1d20978bbc0182fb9dc837a208a25b56b64c"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 1,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 100.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "silent",
+        "behaviour_classes": [
+          {
+            "signature": "silent|10100|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "AA-internal-authenticate-6a80-jmrtd-catch-continue-20261213T102842.253589Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "AA-internal-authenticate-6a80-jmrtd-catch-continue-20261213T102842.253589Z-000001.json"
+      ],
+      "bundle_sha256": "62fbd732ca1f680d1ca35583392691561b79d3e1149e508cdbadcdc734a04975"
+    },
+    "CELL-AA-jmrtd-propagate": {
+      "type": "finding",
+      "scenario": {
+        "id": "AA-internal-authenticate-6a80-jmrtd-propagate",
+        "cell": "AA",
+        "test_cases": [
+          "AA-internal-authenticate-6a80"
+        ],
+        "library": "jmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_bac",
+        "variant": "propagate",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/aa/AA-internal-authenticate-6a80.json",
+            "sha256": "211c3ab1cf862b7db55f83c4a2bc1d20978bbc0182fb9dc837a208a25b56b64c"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 1,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 100.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "silent",
+        "behaviour_classes": [
+          {
+            "signature": "silent|10100|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "AA-internal-authenticate-6a80-jmrtd-propagate-20261213T102850.316396Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "AA-internal-authenticate-6a80-jmrtd-propagate-20261213T102850.316396Z-000001.json"
+      ],
+      "bundle_sha256": "cc9e2deb3a38f19a9b61fe51c8d213ecfa33cd21f14c43f6400ba6e374a3e5d8"
+    },
+    "CELL-PACE-dmrtd-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-PACE-dmrtd-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-general-authenticate-6f00",
+          "PACE-mse-set-at-6a80"
+        ],
+        "library": "dmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6f00.json",
+            "sha256": "6f899321fc654d9c343e05058b157955db30f29d164010a389a4908d60e8b9cb"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a80.json",
+            "sha256": "2cf932196f90cec74948a72a7167c0a2af155923c904c08433d08c1242a79ea0"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dart/dmrtd_read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 2,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11010|PACE/general_authenticate",
+            "count": 1,
+            "example_run": "PACE-general-authenticate-6f00-dmrtd-default-1797157709175017-000001"
+          },
+          {
+            "signature": "surfaced|11010|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6a80-dmrtd-default-1797157710740139-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "PACE-general-authenticate-6f00-dmrtd-default-1797157709175017-000001.json",
+        "PACE-mse-set-at-6a80-dmrtd-default-1797157710740139-000001.json"
+      ],
+      "bundle_sha256": "0a66a70ec7bd3649720d1154d39b83d0cef2a55ee717acb491c9c97c772d59b9"
+    },
+    "CELL-PACE-emrtd-dotnet-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-PACE-emrtd-dotnet-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-general-authenticate-6f00",
+          "PACE-mse-set-at-6a80"
+        ],
+        "library": "emrtd-dotnet",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6f00.json",
+            "sha256": "6f899321fc654d9c343e05058b157955db30f29d164010a389a4908d60e8b9cb"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a80.json",
+            "sha256": "2cf932196f90cec74948a72a7167c0a2af155923c904c08433d08c1242a79ea0"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dotnet/EmrtdDotnetRead",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 2,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/general_authenticate",
+            "count": 1,
+            "example_run": "PACE-general-authenticate-6f00-emrtd-dotnet-default-20261213T102832.624075Z-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6a80-emrtd-dotnet-default-20261213T102835.824037Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "PACE-general-authenticate-6f00-emrtd-dotnet-default-20261213T102832.624075Z-000001.json",
+        "PACE-mse-set-at-6a80-emrtd-dotnet-default-20261213T102835.824037Z-000001.json"
+      ],
+      "bundle_sha256": "64115636d8bae01cf741042ddaa3b06c67a0fcce881cbe99084bffe0d2eef147"
+    },
+    "CELL-PACE-gmrtd-64bd6ab-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-PACE-gmrtd-64bd6ab-allow-fallback",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-general-authenticate-6f00",
+          "PACE-mse-set-at-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "64bd6ab-allow-fallback",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6f00.json",
+            "sha256": "6f899321fc654d9c343e05058b157955db30f29d164010a389a4908d60e8b9cb"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a80.json",
+            "sha256": "2cf932196f90cec74948a72a7167c0a2af155923c904c08433d08c1242a79ea0"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 2,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/general_authenticate",
+            "count": 1,
+            "example_run": "PACE-general-authenticate-6f00-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.717350Z-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6a80-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.860595Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "PACE-general-authenticate-6f00-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.717350Z-000001.json",
+        "PACE-mse-set-at-6a80-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.860595Z-000001.json"
+      ],
+      "bundle_sha256": "8f66967b7881e345daf9ac63853049c7bebf34204b0ae69b5e832a98f0dfbda6"
+    },
+    "CELL-PACE-gmrtd-64bd6ab-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-PACE-gmrtd-64bd6ab-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-general-authenticate-6f00",
+          "PACE-mse-set-at-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "64bd6ab-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6f00.json",
+            "sha256": "6f899321fc654d9c343e05058b157955db30f29d164010a389a4908d60e8b9cb"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a80.json",
+            "sha256": "2cf932196f90cec74948a72a7167c0a2af155923c904c08433d08c1242a79ea0"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 2,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/general_authenticate",
+            "count": 1,
+            "example_run": "PACE-general-authenticate-6f00-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.184255Z-000001"
+          },
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6a80-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.301082Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "PACE-general-authenticate-6f00-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.184255Z-000001.json",
+        "PACE-mse-set-at-6a80-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.301082Z-000001.json"
+      ],
+      "bundle_sha256": "3c1fffb5affbb20d7881d91f276fd7ea5da8168e1bc706df76636d72df74db3d"
+    },
+    "CELL-PACE-gmrtd-64bd6ab-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-PACE-gmrtd-64bd6ab-guard",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-general-authenticate-6f00",
+          "PACE-mse-set-at-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "64bd6ab-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6f00.json",
+            "sha256": "6f899321fc654d9c343e05058b157955db30f29d164010a389a4908d60e8b9cb"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a80.json",
+            "sha256": "2cf932196f90cec74948a72a7167c0a2af155923c904c08433d08c1242a79ea0"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 2,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/general_authenticate",
+            "count": 1,
+            "example_run": "PACE-general-authenticate-6f00-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.582965Z-000001"
+          },
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6a80-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.698433Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "PACE-general-authenticate-6f00-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.582965Z-000001.json",
+        "PACE-mse-set-at-6a80-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.698433Z-000001.json"
+      ],
+      "bundle_sha256": "28bb44cec7178b28d936a150779731a8a245bfd896826757bf52c4b658340c3b"
+    },
+    "CELL-PACE-gmrtd-8fea245-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-PACE-gmrtd-8fea245-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-general-authenticate-6f00",
+          "PACE-mse-set-at-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "8fea245-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6f00.json",
+            "sha256": "6f899321fc654d9c343e05058b157955db30f29d164010a389a4908d60e8b9cb"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a80.json",
+            "sha256": "2cf932196f90cec74948a72a7167c0a2af155923c904c08433d08c1242a79ea0"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 2,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/general_authenticate",
+            "count": 1,
+            "example_run": "PACE-general-authenticate-6f00-gmrtd-8fea245-8fea245-default-20261213T102838.986867Z-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6a80-gmrtd-8fea245-8fea245-default-20261213T102839.133776Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "PACE-general-authenticate-6f00-gmrtd-8fea245-8fea245-default-20261213T102838.986867Z-000001.json",
+        "PACE-mse-set-at-6a80-gmrtd-8fea245-8fea245-default-20261213T102839.133776Z-000001.json"
+      ],
+      "bundle_sha256": "afaaaa6bfdb8ef7661cdc048f2ad606ba4f47d3878d30f0a4f722ed470fe1799"
+    },
+    "CELL-PACE-gmrtd-8fea245-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-PACE-gmrtd-8fea245-guard",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-general-authenticate-6f00",
+          "PACE-mse-set-at-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "8fea245-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6f00.json",
+            "sha256": "6f899321fc654d9c343e05058b157955db30f29d164010a389a4908d60e8b9cb"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a80.json",
+            "sha256": "2cf932196f90cec74948a72a7167c0a2af155923c904c08433d08c1242a79ea0"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 2,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/general_authenticate",
+            "count": 1,
+            "example_run": "PACE-general-authenticate-6f00-gmrtd-8fea245-8fea245-guard-20261213T102839.465137Z-000001"
+          },
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6a80-gmrtd-8fea245-8fea245-guard-20261213T102839.610108Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "PACE-general-authenticate-6f00-gmrtd-8fea245-8fea245-guard-20261213T102839.465137Z-000001.json",
+        "PACE-mse-set-at-6a80-gmrtd-8fea245-8fea245-guard-20261213T102839.610108Z-000001.json"
+      ],
+      "bundle_sha256": "afccfc57a9f8a602e16ea46fc4a003b23194d9ab40bf88f221a15584cc9130b2"
+    },
+    "CELL-PACE-gmrtd-b861835-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-PACE-gmrtd-b861835-allow-fallback",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-general-authenticate-6f00",
+          "PACE-mse-set-at-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "b861835-allow-fallback",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6f00.json",
+            "sha256": "6f899321fc654d9c343e05058b157955db30f29d164010a389a4908d60e8b9cb"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a80.json",
+            "sha256": "2cf932196f90cec74948a72a7167c0a2af155923c904c08433d08c1242a79ea0"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 2,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/general_authenticate",
+            "count": 1,
+            "example_run": "PACE-general-authenticate-6f00-gmrtd-b861835-b861835-allow-fallback-20261213T102839.933092Z-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6a80-gmrtd-b861835-b861835-allow-fallback-20261213T102840.076469Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "PACE-general-authenticate-6f00-gmrtd-b861835-b861835-allow-fallback-20261213T102839.933092Z-000001.json",
+        "PACE-mse-set-at-6a80-gmrtd-b861835-b861835-allow-fallback-20261213T102840.076469Z-000001.json"
+      ],
+      "bundle_sha256": "f7c074091a9cd9b23f93731422d1462eb8b228e9ab4f5a06d2abe958f42dbe8e"
+    },
+    "CELL-PACE-gmrtd-b861835-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-PACE-gmrtd-b861835-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-general-authenticate-6f00",
+          "PACE-mse-set-at-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "b861835-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6f00.json",
+            "sha256": "6f899321fc654d9c343e05058b157955db30f29d164010a389a4908d60e8b9cb"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a80.json",
+            "sha256": "2cf932196f90cec74948a72a7167c0a2af155923c904c08433d08c1242a79ea0"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 2,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/general_authenticate",
+            "count": 1,
+            "example_run": "PACE-general-authenticate-6f00-gmrtd-b861835-b861835-default-20261213T102840.393078Z-000001"
+          },
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6a80-gmrtd-b861835-b861835-default-20261213T102840.510227Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "PACE-general-authenticate-6f00-gmrtd-b861835-b861835-default-20261213T102840.393078Z-000001.json",
+        "PACE-mse-set-at-6a80-gmrtd-b861835-b861835-default-20261213T102840.510227Z-000001.json"
+      ],
+      "bundle_sha256": "ebee7a07eceda794514f42f355c2a0368729e8e3f24a78853f55edb4102699db"
+    },
+    "CELL-PACE-gmrtd-b861835-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-PACE-gmrtd-b861835-guard",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-general-authenticate-6f00",
+          "PACE-mse-set-at-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "b861835-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6f00.json",
+            "sha256": "6f899321fc654d9c343e05058b157955db30f29d164010a389a4908d60e8b9cb"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a80.json",
+            "sha256": "2cf932196f90cec74948a72a7167c0a2af155923c904c08433d08c1242a79ea0"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 2,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/general_authenticate",
+            "count": 1,
+            "example_run": "PACE-general-authenticate-6f00-gmrtd-b861835-b861835-guard-20261213T102840.778407Z-000001"
+          },
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6a80-gmrtd-b861835-b861835-guard-20261213T102840.893117Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "PACE-general-authenticate-6f00-gmrtd-b861835-b861835-guard-20261213T102840.778407Z-000001.json",
+        "PACE-mse-set-at-6a80-gmrtd-b861835-b861835-guard-20261213T102840.893117Z-000001.json"
+      ],
+      "bundle_sha256": "aa68a37f6cd0b47ddc345cf80708b5cbb7d3583e49c833995b8768a7d944f9ed"
+    },
+    "CELL-PACE-jmrtd-catch-continue": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-PACE-jmrtd-catch-continue",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-general-authenticate-6f00",
+          "PACE-mse-set-at-6a80"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "catch-continue",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6f00.json",
+            "sha256": "6f899321fc654d9c343e05058b157955db30f29d164010a389a4908d60e8b9cb"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a80.json",
+            "sha256": "2cf932196f90cec74948a72a7167c0a2af155923c904c08433d08c1242a79ea0"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 2,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 100.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "silent",
+        "behaviour_classes": [
+          {
+            "signature": "silent|11000|PACE/general_authenticate",
+            "count": 1,
+            "example_run": "PACE-general-authenticate-6f00-jmrtd-catch-continue-20261213T102845.268210Z-000001"
+          },
+          {
+            "signature": "silent|11000|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6a80-jmrtd-catch-continue-20261213T102847.796214Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "PACE-general-authenticate-6f00-jmrtd-catch-continue-20261213T102845.268210Z-000001.json",
+        "PACE-mse-set-at-6a80-jmrtd-catch-continue-20261213T102847.796214Z-000001.json"
+      ],
+      "bundle_sha256": "5903759b20a893b3fbeec8a35508999393e55ad34ea4572c0473f4c6d6cde0df"
+    },
+    "CELL-PACE-jmrtd-propagate": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-PACE-jmrtd-propagate",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-general-authenticate-6f00",
+          "PACE-mse-set-at-6a80"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "propagate",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6f00.json",
+            "sha256": "6f899321fc654d9c343e05058b157955db30f29d164010a389a4908d60e8b9cb"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a80.json",
+            "sha256": "2cf932196f90cec74948a72a7167c0a2af155923c904c08433d08c1242a79ea0"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 2,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11010|PACE/general_authenticate",
+            "count": 1,
+            "example_run": "PACE-general-authenticate-6f00-jmrtd-propagate-20261213T102852.875369Z-000001"
+          },
+          {
+            "signature": "surfaced|11010|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6a80-jmrtd-propagate-20261213T102854.792574Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "PACE-general-authenticate-6f00-jmrtd-propagate-20261213T102852.875369Z-000001.json",
+        "PACE-mse-set-at-6a80-jmrtd-propagate-20261213T102854.792574Z-000001.json"
+      ],
+      "bundle_sha256": "7b3a45c36111c6eaeb1e8b8686969ca57745b31b89c91ae536ac058a6b6fae24"
+    },
+    "CELL-PACE-passauf-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-PACE-passauf-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-general-authenticate-6f00",
+          "PACE-mse-set-at-6a80"
+        ],
+        "library": "passauf",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6f00.json",
+            "sha256": "6f899321fc654d9c343e05058b157955db30f29d164010a389a4908d60e8b9cb"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a80.json",
+            "sha256": "2cf932196f90cec74948a72a7167c0a2af155923c904c08433d08c1242a79ea0"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "rust/passauf_read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 2,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/general_authenticate",
+            "count": 1,
+            "example_run": "PACE-general-authenticate-6f00-passauf-default-1797157737092220-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6a80-passauf-default-1797157739720254-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "PACE-general-authenticate-6f00-passauf-default-1797157737092220-000001.json",
+        "PACE-mse-set-at-6a80-passauf-default-1797157739720254-000001.json"
+      ],
+      "bundle_sha256": "8ed8576b3b9a403f1a6ded5d43ab468282b62d7a2dd473173cc41e43baf2bf37"
+    },
+    "CELL-VSC-AA-dmrtd-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-aa-internal-authenticate-6a80-dmrtd-default",
+        "cell": "VSC-AA",
+        "test_cases": [
+          "VSC-aa-internal-authenticate-6a80"
+        ],
+        "library": "dmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_pace",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-aa-internal-authenticate-6a80.json",
+            "sha256": "7f19a8b1be89e69fc8dfde138b206817d11c44cb8f3097b2cbdca7dbb98ba7d3"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dart/dmrtd_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11010|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "VSC-aa-internal-authenticate-6a80-dmrtd-default-1797157707925753-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-aa-internal-authenticate-6a80-dmrtd-default-1797157707925753-000001.json"
+      ],
+      "bundle_sha256": "92428af04d5fb7d42dde4de791353ab5e49742800bc6466292da407f9ed7c40b"
+    },
+    "CELL-VSC-AA-gmrtd-64bd6ab-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-aa-internal-authenticate-6a80-gmrtd-64bd6ab-allow-fallback",
+        "cell": "VSC-AA",
+        "test_cases": [
+          "VSC-aa-internal-authenticate-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_pace",
+        "variant": "64bd6ab-allow-fallback",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-aa-internal-authenticate-6a80.json",
+            "sha256": "7f19a8b1be89e69fc8dfde138b206817d11c44cb8f3097b2cbdca7dbb98ba7d3"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "VSC-aa-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.703451Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-aa-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.703451Z-000001.json"
+      ],
+      "bundle_sha256": "2f25c8fed1de655b1e5cc75c81917ddb6e470beb41e5b9f25ef13dcf3b8675cd"
+    },
+    "CELL-VSC-AA-gmrtd-64bd6ab-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-aa-internal-authenticate-6a80-gmrtd-64bd6ab-default",
+        "cell": "VSC-AA",
+        "test_cases": [
+          "VSC-aa-internal-authenticate-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_pace",
+        "variant": "64bd6ab-default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-aa-internal-authenticate-6a80.json",
+            "sha256": "7f19a8b1be89e69fc8dfde138b206817d11c44cb8f3097b2cbdca7dbb98ba7d3"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "VSC-aa-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.174465Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-aa-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.174465Z-000001.json"
+      ],
+      "bundle_sha256": "29a46aed6828ff5f56cf8e67c77c45cfbfe063fe24d5a1a0035cf63131605467"
+    },
+    "CELL-VSC-AA-gmrtd-64bd6ab-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-aa-internal-authenticate-6a80-gmrtd-64bd6ab-guard",
+        "cell": "VSC-AA",
+        "test_cases": [
+          "VSC-aa-internal-authenticate-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_pace",
+        "variant": "64bd6ab-guard",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-aa-internal-authenticate-6a80.json",
+            "sha256": "7f19a8b1be89e69fc8dfde138b206817d11c44cb8f3097b2cbdca7dbb98ba7d3"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "VSC-aa-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.570253Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-aa-internal-authenticate-6a80-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.570253Z-000001.json"
+      ],
+      "bundle_sha256": "6548dfd7e49c54fd734a8deae66bb2c0d09988d031568dd0136654252ba9dcea"
+    },
+    "CELL-VSC-AA-gmrtd-8fea245-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-aa-internal-authenticate-6a80-gmrtd-8fea245-default",
+        "cell": "VSC-AA",
+        "test_cases": [
+          "VSC-aa-internal-authenticate-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_pace",
+        "variant": "8fea245-default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-aa-internal-authenticate-6a80.json",
+            "sha256": "7f19a8b1be89e69fc8dfde138b206817d11c44cb8f3097b2cbdca7dbb98ba7d3"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "VSC-aa-internal-authenticate-6a80-gmrtd-8fea245-8fea245-default-20261213T102838.973324Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-aa-internal-authenticate-6a80-gmrtd-8fea245-8fea245-default-20261213T102838.973324Z-000001.json"
+      ],
+      "bundle_sha256": "398ab01a8723bccbc8ade7339e9a637d6c620f322598d32266fdffb4da2d6bb9"
+    },
+    "CELL-VSC-AA-gmrtd-8fea245-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-aa-internal-authenticate-6a80-gmrtd-8fea245-guard",
+        "cell": "VSC-AA",
+        "test_cases": [
+          "VSC-aa-internal-authenticate-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_pace",
+        "variant": "8fea245-guard",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-aa-internal-authenticate-6a80.json",
+            "sha256": "7f19a8b1be89e69fc8dfde138b206817d11c44cb8f3097b2cbdca7dbb98ba7d3"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "VSC-aa-internal-authenticate-6a80-gmrtd-8fea245-8fea245-guard-20261213T102839.452651Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-aa-internal-authenticate-6a80-gmrtd-8fea245-8fea245-guard-20261213T102839.452651Z-000001.json"
+      ],
+      "bundle_sha256": "efdcba40d7b2c97abc558e04dfadaf5970476685bfeca3c5fd00ef66920e0756"
+    },
+    "CELL-VSC-AA-gmrtd-b861835-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-aa-internal-authenticate-6a80-gmrtd-b861835-allow-fallback",
+        "cell": "VSC-AA",
+        "test_cases": [
+          "VSC-aa-internal-authenticate-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_pace",
+        "variant": "b861835-allow-fallback",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-aa-internal-authenticate-6a80.json",
+            "sha256": "7f19a8b1be89e69fc8dfde138b206817d11c44cb8f3097b2cbdca7dbb98ba7d3"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "VSC-aa-internal-authenticate-6a80-gmrtd-b861835-b861835-allow-fallback-20261213T102839.921253Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-aa-internal-authenticate-6a80-gmrtd-b861835-b861835-allow-fallback-20261213T102839.921253Z-000001.json"
+      ],
+      "bundle_sha256": "f5d5f496cff2a26d7600cc360c852e88f2876e5954ae402b23a5be2355d0f45f"
+    },
+    "CELL-VSC-AA-gmrtd-b861835-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-aa-internal-authenticate-6a80-gmrtd-b861835-default",
+        "cell": "VSC-AA",
+        "test_cases": [
+          "VSC-aa-internal-authenticate-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_pace",
+        "variant": "b861835-default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-aa-internal-authenticate-6a80.json",
+            "sha256": "7f19a8b1be89e69fc8dfde138b206817d11c44cb8f3097b2cbdca7dbb98ba7d3"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "VSC-aa-internal-authenticate-6a80-gmrtd-b861835-b861835-default-20261213T102840.380022Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-aa-internal-authenticate-6a80-gmrtd-b861835-b861835-default-20261213T102840.380022Z-000001.json"
+      ],
+      "bundle_sha256": "9c1a18c1003ff52913a462a7bce0867df538c5a11e902c251355df071df7ffad"
+    },
+    "CELL-VSC-AA-gmrtd-b861835-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-aa-internal-authenticate-6a80-gmrtd-b861835-guard",
+        "cell": "VSC-AA",
+        "test_cases": [
+          "VSC-aa-internal-authenticate-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_pace",
+        "variant": "b861835-guard",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-aa-internal-authenticate-6a80.json",
+            "sha256": "7f19a8b1be89e69fc8dfde138b206817d11c44cb8f3097b2cbdca7dbb98ba7d3"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 0,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 1,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": null,
+        "behaviour_classes": [
+          {
+            "signature": "not_applicable|00010|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "VSC-aa-internal-authenticate-6a80-gmrtd-b861835-b861835-guard-20261213T102840.767881Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-aa-internal-authenticate-6a80-gmrtd-b861835-b861835-guard-20261213T102840.767881Z-000001.json"
+      ],
+      "bundle_sha256": "4aacb0571ee73b1b68f7c6c737728f9281962aa97bd7f5850dae8d959db9905c"
+    },
+    "CELL-VSC-AA-jmrtd-catch-continue": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-aa-internal-authenticate-6a80-jmrtd-catch-continue",
+        "cell": "VSC-AA",
+        "test_cases": [
+          "VSC-aa-internal-authenticate-6a80"
+        ],
+        "library": "jmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_pace",
+        "variant": "catch-continue",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-aa-internal-authenticate-6a80.json",
+            "sha256": "7f19a8b1be89e69fc8dfde138b206817d11c44cb8f3097b2cbdca7dbb98ba7d3"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 1,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 100.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "silent",
+        "behaviour_classes": [
+          {
+            "signature": "silent|10100|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "VSC-aa-internal-authenticate-6a80-jmrtd-catch-continue-20261213T102844.108961Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-aa-internal-authenticate-6a80-jmrtd-catch-continue-20261213T102844.108961Z-000001.json"
+      ],
+      "bundle_sha256": "34fcf1693ce51e79061fac78ef758d2f5e42b45cb8877a12fa73589b8359544a"
+    },
+    "CELL-VSC-AA-jmrtd-propagate": {
+      "type": "finding",
+      "scenario": {
+        "id": "VSC-aa-internal-authenticate-6a80-jmrtd-propagate",
+        "cell": "VSC-AA",
+        "test_cases": [
+          "VSC-aa-internal-authenticate-6a80"
+        ],
+        "library": "jmrtd",
+        "mechanism": "AA",
+        "condition": "aa_reject_after_pace",
+        "variant": "propagate",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-aa-internal-authenticate-6a80.json",
+            "sha256": "7f19a8b1be89e69fc8dfde138b206817d11c44cb8f3097b2cbdca7dbb98ba7d3"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 1,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 100.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "silent",
+        "behaviour_classes": [
+          {
+            "signature": "silent|10100|AA/internal_authenticate",
+            "count": 1,
+            "example_run": "VSC-aa-internal-authenticate-6a80-jmrtd-propagate-20261213T102852.033142Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-aa-internal-authenticate-6a80-jmrtd-propagate-20261213T102852.033142Z-000001.json"
+      ],
+      "bundle_sha256": "78b49eab0ecb7a8cabe140c9084dce983c80d994a237defb678f6313848b3515"
+    },
+    "CELL-VSC-PACE-dmrtd-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-VSC-PACE-dmrtd-default",
+        "cell": "VSC-PACE",
+        "test_cases": [
+          "VSC-pace-ga1-6f00",
+          "VSC-pace-mse-6a80"
+        ],
+        "library": "dmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_independent",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-pace-ga1-6f00.json",
+            "sha256": "2cfc1e255d658131b1ae61dec453cf61882b4ac866a279e3fd042397fb14b57e"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6a80.json",
+            "sha256": "35d04ea7b3f119ce44604d0b58bbb38ccdac1c344a003b469fb83495b5475d24"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dart/dmrtd_read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 2,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11010|PACE/general_authenticate_step1",
+            "count": 1,
+            "example_run": "VSC-pace-ga1-6f00-dmrtd-default-1797157710534192-000001"
+          },
+          {
+            "signature": "surfaced|11010|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "VSC-pace-mse-6a80-dmrtd-default-1797157711064491-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "VSC-pace-ga1-6f00-dmrtd-default-1797157710534192-000001.json",
+        "VSC-pace-mse-6a80-dmrtd-default-1797157711064491-000001.json"
+      ],
+      "bundle_sha256": "b6cbbe9b0ebb0a44ba250f89971944292a62d326868d6e41f3053fd4a887a180"
+    },
+    "CELL-VSC-PACE-emrtd-dotnet-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-VSC-PACE-emrtd-dotnet-default",
+        "cell": "VSC-PACE",
+        "test_cases": [
+          "VSC-pace-ga1-6f00",
+          "VSC-pace-mse-6a80"
+        ],
+        "library": "emrtd-dotnet",
+        "mechanism": "PACE",
+        "condition": "pace_fail_independent",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-pace-ga1-6f00.json",
+            "sha256": "2cfc1e255d658131b1ae61dec453cf61882b4ac866a279e3fd042397fb14b57e"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6a80.json",
+            "sha256": "35d04ea7b3f119ce44604d0b58bbb38ccdac1c344a003b469fb83495b5475d24"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dotnet/EmrtdDotnetRead",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 2,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/general_authenticate_step1",
+            "count": 1,
+            "example_run": "VSC-pace-ga1-6f00-emrtd-dotnet-default-20261213T102834.319167Z-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "VSC-pace-mse-6a80-emrtd-dotnet-default-20261213T102837.499382Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "VSC-pace-ga1-6f00-emrtd-dotnet-default-20261213T102834.319167Z-000001.json",
+        "VSC-pace-mse-6a80-emrtd-dotnet-default-20261213T102837.499382Z-000001.json"
+      ],
+      "bundle_sha256": "f8732a11aed5e77f905f075924c789d8ad3a62ba8ca52dbe437fe920e51a36fb"
+    },
+    "CELL-VSC-PACE-gmrtd-64bd6ab-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-VSC-PACE-gmrtd-64bd6ab-allow-fallback",
+        "cell": "VSC-PACE",
+        "test_cases": [
+          "VSC-pace-ga1-6f00",
+          "VSC-pace-mse-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_independent",
+        "variant": "64bd6ab-allow-fallback",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-pace-ga1-6f00.json",
+            "sha256": "2cfc1e255d658131b1ae61dec453cf61882b4ac866a279e3fd042397fb14b57e"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6a80.json",
+            "sha256": "35d04ea7b3f119ce44604d0b58bbb38ccdac1c344a003b469fb83495b5475d24"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 2,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/general_authenticate_step1",
+            "count": 1,
+            "example_run": "VSC-pace-ga1-6f00-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.849168Z-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "VSC-pace-mse-6a80-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.995392Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "VSC-pace-ga1-6f00-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.849168Z-000001.json",
+        "VSC-pace-mse-6a80-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261213T102837.995392Z-000001.json"
+      ],
+      "bundle_sha256": "ec13e566673a4b4b829f542b4031a9277a69fdc63557762054faa810d7ebc766"
+    },
+    "CELL-VSC-PACE-gmrtd-64bd6ab-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-VSC-PACE-gmrtd-64bd6ab-default",
+        "cell": "VSC-PACE",
+        "test_cases": [
+          "VSC-pace-ga1-6f00",
+          "VSC-pace-mse-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_independent",
+        "variant": "64bd6ab-default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-pace-ga1-6f00.json",
+            "sha256": "2cfc1e255d658131b1ae61dec453cf61882b4ac866a279e3fd042397fb14b57e"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6a80.json",
+            "sha256": "35d04ea7b3f119ce44604d0b58bbb38ccdac1c344a003b469fb83495b5475d24"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 2,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/general_authenticate_step1",
+            "count": 1,
+            "example_run": "VSC-pace-ga1-6f00-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.290560Z-000001"
+          },
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "VSC-pace-mse-6a80-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.406386Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "VSC-pace-ga1-6f00-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.290560Z-000001.json",
+        "VSC-pace-mse-6a80-gmrtd-64bd6ab-64bd6ab-default-20261213T102838.406386Z-000001.json"
+      ],
+      "bundle_sha256": "c961068baf9ca3d04c64e138df5bd58f725465e9e4eb42133e9f4d2177b4c1e4"
+    },
+    "CELL-VSC-PACE-gmrtd-64bd6ab-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-VSC-PACE-gmrtd-64bd6ab-guard",
+        "cell": "VSC-PACE",
+        "test_cases": [
+          "VSC-pace-ga1-6f00",
+          "VSC-pace-mse-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_independent",
+        "variant": "64bd6ab-guard",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-pace-ga1-6f00.json",
+            "sha256": "2cfc1e255d658131b1ae61dec453cf61882b4ac866a279e3fd042397fb14b57e"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6a80.json",
+            "sha256": "35d04ea7b3f119ce44604d0b58bbb38ccdac1c344a003b469fb83495b5475d24"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 2,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/general_authenticate_step1",
+            "count": 1,
+            "example_run": "VSC-pace-ga1-6f00-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.686591Z-000001"
+          },
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "VSC-pace-mse-6a80-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.804031Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "VSC-pace-ga1-6f00-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.686591Z-000001.json",
+        "VSC-pace-mse-6a80-gmrtd-64bd6ab-64bd6ab-guard-20261213T102838.804031Z-000001.json"
+      ],
+      "bundle_sha256": "ebe0f1a68f1692c6360004a0479f98174427f6c7ae30f7e02f28499e16333c6a"
+    },
+    "CELL-VSC-PACE-gmrtd-8fea245-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-VSC-PACE-gmrtd-8fea245-default",
+        "cell": "VSC-PACE",
+        "test_cases": [
+          "VSC-pace-ga1-6f00",
+          "VSC-pace-mse-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_independent",
+        "variant": "8fea245-default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-pace-ga1-6f00.json",
+            "sha256": "2cfc1e255d658131b1ae61dec453cf61882b4ac866a279e3fd042397fb14b57e"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6a80.json",
+            "sha256": "35d04ea7b3f119ce44604d0b58bbb38ccdac1c344a003b469fb83495b5475d24"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 2,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/general_authenticate_step1",
+            "count": 1,
+            "example_run": "VSC-pace-ga1-6f00-gmrtd-8fea245-8fea245-default-20261213T102839.119751Z-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "VSC-pace-mse-6a80-gmrtd-8fea245-8fea245-default-20261213T102839.270376Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "VSC-pace-ga1-6f00-gmrtd-8fea245-8fea245-default-20261213T102839.119751Z-000001.json",
+        "VSC-pace-mse-6a80-gmrtd-8fea245-8fea245-default-20261213T102839.270376Z-000001.json"
+      ],
+      "bundle_sha256": "c4e6266399dde4c0ee48cbfdee4b3e02d9123d6dd3527adcbd20f286d3d1d166"
+    },
+    "CELL-VSC-PACE-gmrtd-8fea245-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-VSC-PACE-gmrtd-8fea245-guard",
+        "cell": "VSC-PACE",
+        "test_cases": [
+          "VSC-pace-ga1-6f00",
+          "VSC-pace-mse-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_independent",
+        "variant": "8fea245-guard",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-pace-ga1-6f00.json",
+            "sha256": "2cfc1e255d658131b1ae61dec453cf61882b4ac866a279e3fd042397fb14b57e"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6a80.json",
+            "sha256": "35d04ea7b3f119ce44604d0b58bbb38ccdac1c344a003b469fb83495b5475d24"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 2,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/general_authenticate_step1",
+            "count": 1,
+            "example_run": "VSC-pace-ga1-6f00-gmrtd-8fea245-8fea245-guard-20261213T102839.597463Z-000001"
+          },
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "VSC-pace-mse-6a80-gmrtd-8fea245-8fea245-guard-20261213T102839.744316Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "VSC-pace-ga1-6f00-gmrtd-8fea245-8fea245-guard-20261213T102839.597463Z-000001.json",
+        "VSC-pace-mse-6a80-gmrtd-8fea245-8fea245-guard-20261213T102839.744316Z-000001.json"
+      ],
+      "bundle_sha256": "a546065aee4ca9aa6a004f1459237f6adf48f3578879fb404936cefc8302a843"
+    },
+    "CELL-VSC-PACE-gmrtd-b861835-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-VSC-PACE-gmrtd-b861835-allow-fallback",
+        "cell": "VSC-PACE",
+        "test_cases": [
+          "VSC-pace-ga1-6f00",
+          "VSC-pace-mse-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_independent",
+        "variant": "b861835-allow-fallback",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-pace-ga1-6f00.json",
+            "sha256": "2cfc1e255d658131b1ae61dec453cf61882b4ac866a279e3fd042397fb14b57e"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6a80.json",
+            "sha256": "35d04ea7b3f119ce44604d0b58bbb38ccdac1c344a003b469fb83495b5475d24"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 2,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/general_authenticate_step1",
+            "count": 1,
+            "example_run": "VSC-pace-ga1-6f00-gmrtd-b861835-b861835-allow-fallback-20261213T102840.063944Z-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "VSC-pace-mse-6a80-gmrtd-b861835-b861835-allow-fallback-20261213T102840.204498Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "VSC-pace-ga1-6f00-gmrtd-b861835-b861835-allow-fallback-20261213T102840.063944Z-000001.json",
+        "VSC-pace-mse-6a80-gmrtd-b861835-b861835-allow-fallback-20261213T102840.204498Z-000001.json"
+      ],
+      "bundle_sha256": "591aed8ad760d31ef65ed99c3c025d08d9434421693eab3b7f091d89788ea9d4"
+    },
+    "CELL-VSC-PACE-gmrtd-b861835-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-VSC-PACE-gmrtd-b861835-default",
+        "cell": "VSC-PACE",
+        "test_cases": [
+          "VSC-pace-ga1-6f00",
+          "VSC-pace-mse-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_independent",
+        "variant": "b861835-default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-pace-ga1-6f00.json",
+            "sha256": "2cfc1e255d658131b1ae61dec453cf61882b4ac866a279e3fd042397fb14b57e"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6a80.json",
+            "sha256": "35d04ea7b3f119ce44604d0b58bbb38ccdac1c344a003b469fb83495b5475d24"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 2,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/general_authenticate_step1",
+            "count": 1,
+            "example_run": "VSC-pace-ga1-6f00-gmrtd-b861835-b861835-default-20261213T102840.499558Z-000001"
+          },
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "VSC-pace-mse-6a80-gmrtd-b861835-b861835-default-20261213T102840.615190Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "VSC-pace-ga1-6f00-gmrtd-b861835-b861835-default-20261213T102840.499558Z-000001.json",
+        "VSC-pace-mse-6a80-gmrtd-b861835-b861835-default-20261213T102840.615190Z-000001.json"
+      ],
+      "bundle_sha256": "2439aae67a6dfea43bc9d87870bff291dc3bc7c801e7baf20eb068ab42907704"
+    },
+    "CELL-VSC-PACE-gmrtd-b861835-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-VSC-PACE-gmrtd-b861835-guard",
+        "cell": "VSC-PACE",
+        "test_cases": [
+          "VSC-pace-ga1-6f00",
+          "VSC-pace-mse-6a80"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_independent",
+        "variant": "b861835-guard",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-pace-ga1-6f00.json",
+            "sha256": "2cfc1e255d658131b1ae61dec453cf61882b4ac866a279e3fd042397fb14b57e"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6a80.json",
+            "sha256": "35d04ea7b3f119ce44604d0b58bbb38ccdac1c344a003b469fb83495b5475d24"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 2,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/general_authenticate_step1",
+            "count": 1,
+            "example_run": "VSC-pace-ga1-6f00-gmrtd-b861835-b861835-guard-20261213T102840.882233Z-000001"
+          },
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "VSC-pace-mse-6a80-gmrtd-b861835-b861835-guard-20261213T102840.997171Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "VSC-pace-ga1-6f00-gmrtd-b861835-b861835-guard-20261213T102840.882233Z-000001.json",
+        "VSC-pace-mse-6a80-gmrtd-b861835-b861835-guard-20261213T102840.997171Z-000001.json"
+      ],
+      "bundle_sha256": "7bd087f9194911a92d653f62bfb727b01646c4d829c7b1123fd4b9fb8dc72de9"
+    },
+    "CELL-VSC-PACE-jmrtd-catch-continue": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-VSC-PACE-jmrtd-catch-continue",
+        "cell": "VSC-PACE",
+        "test_cases": [
+          "VSC-pace-ga1-6f00",
+          "VSC-pace-mse-6a80"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_independent",
+        "variant": "catch-continue",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-pace-ga1-6f00.json",
+            "sha256": "2cfc1e255d658131b1ae61dec453cf61882b4ac866a279e3fd042397fb14b57e"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6a80.json",
+            "sha256": "35d04ea7b3f119ce44604d0b58bbb38ccdac1c344a003b469fb83495b5475d24"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 2,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 100.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "silent",
+        "behaviour_classes": [
+          {
+            "signature": "silent|11000|PACE/general_authenticate_step1",
+            "count": 1,
+            "example_run": "VSC-pace-ga1-6f00-jmrtd-catch-continue-20261213T102846.607015Z-000001"
+          },
+          {
+            "signature": "silent|11000|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "VSC-pace-mse-6a80-jmrtd-catch-continue-20261213T102849.064819Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "VSC-pace-ga1-6f00-jmrtd-catch-continue-20261213T102846.607015Z-000001.json",
+        "VSC-pace-mse-6a80-jmrtd-catch-continue-20261213T102849.064819Z-000001.json"
+      ],
+      "bundle_sha256": "b202ee95ebf1762abb9336c87147065ac3883aa163422a1424f62f8f6c9c008b"
+    },
+    "CELL-VSC-PACE-jmrtd-propagate": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-VSC-PACE-jmrtd-propagate",
+        "cell": "VSC-PACE",
+        "test_cases": [
+          "VSC-pace-ga1-6f00",
+          "VSC-pace-mse-6a80"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_independent",
+        "variant": "propagate",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-pace-ga1-6f00.json",
+            "sha256": "2cfc1e255d658131b1ae61dec453cf61882b4ac866a279e3fd042397fb14b57e"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6a80.json",
+            "sha256": "35d04ea7b3f119ce44604d0b58bbb38ccdac1c344a003b469fb83495b5475d24"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 2,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11010|PACE/general_authenticate_step1",
+            "count": 1,
+            "example_run": "VSC-pace-ga1-6f00-jmrtd-propagate-20261213T102853.903338Z-000001"
+          },
+          {
+            "signature": "surfaced|11010|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "VSC-pace-mse-6a80-jmrtd-propagate-20261213T102855.748795Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "VSC-pace-ga1-6f00-jmrtd-propagate-20261213T102853.903338Z-000001.json",
+        "VSC-pace-mse-6a80-jmrtd-propagate-20261213T102855.748795Z-000001.json"
+      ],
+      "bundle_sha256": "db8609bb5db377a03b761f03f02f51d6420e6df09df628ae65710431b0296c68"
+    },
+    "CELL-VSC-PACE-passauf-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-VSC-PACE-passauf-default",
+        "cell": "VSC-PACE",
+        "test_cases": [
+          "VSC-pace-ga1-6f00",
+          "VSC-pace-mse-6a80"
+        ],
+        "library": "passauf",
+        "mechanism": "PACE",
+        "condition": "pace_fail_independent",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/independent/VSC-pace-ga1-6f00.json",
+            "sha256": "2cfc1e255d658131b1ae61dec453cf61882b4ac866a279e3fd042397fb14b57e"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6a80.json",
+            "sha256": "35d04ea7b3f119ce44604d0b58bbb38ccdac1c344a003b469fb83495b5475d24"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "rust/passauf_read",
+        "middleware": null,
+        "suite_n": 2
+      },
+      "observation": {
+        "n": 2,
+        "n_scored": 2,
+        "counts": {
+          "silent": 0,
+          "status_only": 2,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/general_authenticate_step1",
+            "count": 1,
+            "example_run": "VSC-pace-ga1-6f00-passauf-default-1797157738479145-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "VSC-pace-mse-6a80-passauf-default-1797157741082900-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "VSC-pace-ga1-6f00-passauf-default-1797157738479145-000001.json",
+        "VSC-pace-mse-6a80-passauf-default-1797157741082900-000001.json"
+      ],
+      "bundle_sha256": "8f142ffd963eb5d20a0d748f783d41a645391e57a306cd76103e0b1eb0846caa"
+    },
+    "TABLE-01": {
+      "type": "table",
+      "path": "summary.md",
+      "sha256": "9e5b1fb691929aebbfddb304456c8f974c2a437ab2293af6e660f7eb45510a32",
+      "suite": "crosscheck",
+      "commit": "40c96b7d2e042733a96ee250e6b729a23aa597fe"
+    },
+    "SUMMARY-01": {
+      "type": "summary",
+      "path": "summary.json",
+      "sha256": "5634b20993c06076f7bba85e61aee3008cae1346a4d6a66e743756d90ce56cb6",
+      "suite": "crosscheck",
+      "commit": "40c96b7d2e042733a96ee250e6b729a23aa597fe"
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "go": "go version go1.26.12 linux/amd64",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18"
+  }
+}
+Canonical manifest: /home/test/cbo/v101c-run/logs/suite-crosscheck-20261213T102808Z/artifact-manifest.json
+Derived: /home/test/cbo/v101c-run/logs/suite-crosscheck-20261213T102808Z/summary.json, /home/test/cbo/v101c-run/logs/suite-crosscheck-20261213T102808Z/summary.md
+
+SUITE OK — 74 runs under /home/test/cbo/v101c-run/logs/suite-crosscheck-20261213T102808Z/
+VERIFY OK — /home/test/cbo/v101c-run/logs/suite-crosscheck-20261213T102808Z/artifact-manifest.json
+SUITE OK (/home/test/cbo/v101c-run/logs/suite-crosscheck-20261213T102808Z)

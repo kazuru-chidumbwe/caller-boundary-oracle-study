@@ -1,0 +1,9 @@
+C1: ok (3 checks)
+C2: ok (7 checks)
+C3: ok (7 checks)
+C4: ok (5 checks)
+C4, socket reachable: ok (2 checks)
+C5: ok (5 checks)
+C6: ok (7 checks)
+C7: ok (7 checks)
+Table 6: all rates recomputed

@@ -1,0 +1,32 @@
+## gmrtd: explicit: names the step and the error; runs with the signal set 773, status-only 383
+   example: ('PACE-general-authenticate-6300', '64bd6ab-allow-fallback', {'pace_err': '[DoPACE] getNonce error: [getNonce] GeneralAuthenticate error: [GeneralAuthenticate] DoAPD', 'chip_auth_err': '', 'active_auth_err': ''})
+   controls with the signal set (8):
+     CTRL-pace-proprietary-params [64bd6ab-allow-fallback] {'pace_err': '[DoPACE] selectPaceConfig error: [selectPaceConfig] standardisedDomainParams error: PACE p', 'chip_auth_err': '', 'active_auth_err': ''}
+     CTRL-pace-proprietary-params [64bd6ab-default] {'pace_err': '[DoPACE] selectPaceConfig error: [selectPaceConfig] standardisedDomainParams error: PACE p', 'chip_auth_err': '', 'active_auth_err': ''}
+     CTRL-pace-proprietary-params [64bd6ab-guard] {'pace_err': '[DoPACE] selectPaceConfig error: [selectPaceConfig] standardisedDomainParams error: PACE p', 'chip_auth_err': '', 'active_auth_err': ''}
+     CTRL-pace-proprietary-params [8fea245-default] {'pace_err': '[DoPACE] selectPaceConfig error: [selectPaceConfig] standardisedDomainParams error: PACE p', 'chip_auth_err': '', 'active_auth_err': ''}
+     CTRL-pace-proprietary-params [8fea245-guard] {'pace_err': '[DoPACE] selectPaceConfig error: [selectPaceConfig] standardisedDomainParams error: PACE p', 'chip_auth_err': '', 'active_auth_err': ''}
+     CTRL-pace-proprietary-params [b861835-allow-fallback] {'pace_err': '[DoPACE] selectPaceConfig error: [selectPaceConfig] standardisedDomainParams error: PACE p', 'chip_auth_err': '', 'active_auth_err': ''}
+     CTRL-pace-proprietary-params [b861835-default] {'pace_err': '[DoPACE] selectPaceConfig error: [selectPaceConfig] standardisedDomainParams error: PACE p', 'chip_auth_err': '', 'active_auth_err': ''}
+     CTRL-pace-proprietary-params [b861835-guard] {'pace_err': '[DoPACE] selectPaceConfig error: [selectPaceConfig] standardisedDomainParams error: PACE p', 'chip_auth_err': '', 'active_auth_err': ''}
+## emrtd-dotnet: inferred from the access control; runs with the signal set 42, status-only 38
+   example: ('PACE-general-authenticate-6300', 'default', {'access_control': 'BAC (3DES)'})
+   controls with the signal set (2):
+     CTRL-bac-only [default] {'access_control': 'BAC (3DES)'}
+     CTRL-pace-proprietary-params [default] {'access_control': 'BAC (3DES)'}
+## passauf: inferred from the access control; runs with the signal set 40, status-only 36
+   example: ('PACE-general-authenticate-6300', 'default', {'access_control': 'BAC'})
+   controls with the signal set (2):
+     CTRL-bac-only [default] {'access_control': 'BAC'}
+     CTRL-pace-proprietary-params [default] {'access_control': 'BAC'}
+## nfcpassportreader: explicit: a status per step; runs with the signal set 85, status-only 54
+   example: ('AA-internal-authenticate-6300', 'default', {'pace_status': 'failed', 'chip_authentication_status': 'notDone', 'active_authentication_passed': 'False'})
+   controls with the signal set (2):
+     CTRL-bac-only [default] {'pace_status': 'failed', 'chip_authentication_status': 'notDone', 'active_authentication_passed': 'False'}
+     CTRL-pace-proprietary-params [default] {'pace_status': 'failed', 'chip_authentication_status': 'notDone', 'active_authentication_passed': 'False'}
+## jmrtd: none (always false); runs with the signal set 0, status-only 0
+   example: none
+   controls with the signal set (0):
+## dmrtd: none (always false); runs with the signal set 0, status-only 0
+   example: none
+   controls with the signal set (0):

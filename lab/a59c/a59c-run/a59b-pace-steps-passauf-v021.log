@@ -1,0 +1,1939 @@
+==> [1/4] gmrtd pins
+gmrtd pins OK: 8fea245 64bd6ab b861835
+==> [2/4] tests
+go vet ./...
+go test ./...
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/classifier	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/chip-serve	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/gmrtd-read	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/guard	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdcompat	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdrun	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/output	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/profile	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/provenance	0.010s
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/runid	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/simulator	[no test files]
+go vet -modfile=gomod/gmrtd-8fea245.mod -tags gmrtd_8fea245 ./...
+go test -modfile=gomod/gmrtd-8fea245.mod -tags gmrtd_8fea245 ./...
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/classifier	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/chip-serve	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/gmrtd-read	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/guard	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdcompat	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdrun	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/output	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/profile	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/provenance	0.012s
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/runid	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/simulator	[no test files]
+go vet -modfile=gomod/gmrtd-b861835.mod -tags gmrtd_b861835 ./...
+go test -modfile=gomod/gmrtd-b861835.mod -tags gmrtd_b861835 ./...
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/classifier	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/chip-serve	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/cmd/gmrtd-read	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/guard	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdcompat	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/gmrtdrun	(cached)
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/output	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/profile	[no test files]
+ok  	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/provenance	0.011s
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/internal/runid	[no test files]
+?   	github.com/kazuru-chidumbwe/caller-boundary-oracle/simulator	[no test files]
+cd classifier && ../.venv/bin/python3 -m unittest test_schemas test_observability_vectors -v
+test_minimal_manifest_valid (test_schemas.TestSchemas.test_minimal_manifest_valid) ... ok
+test_run_rejects_bad_score (test_schemas.TestSchemas.test_run_rejects_bad_score) ... ok
+test_run_rejects_unknown_outcome (test_schemas.TestSchemas.test_run_rejects_unknown_outcome) ... ok
+test_run_requires_observation (test_schemas.TestSchemas.test_run_requires_observation) ... ok
+test_scored_run_valid (test_schemas.TestSchemas.test_scored_run_valid) ... ok
+test_unscored_run_valid (test_schemas.TestSchemas.test_unscored_run_valid) ... ok
+test_entries_reference_profiles_and_outcomes (test_schemas.TestSuites.test_entries_reference_profiles_and_outcomes) ... ok
+test_not_fired_is_not_surfaced (test_observability_vectors.TestObservabilityVectors.test_not_fired_is_not_surfaced) ... ok
+test_shared_vectors (test_observability_vectors.TestObservabilityVectors.test_shared_vectors) ... ok
+test_total (test_observability_vectors.TestObservabilityVectors.test_total) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.154s
+
+OK
+cd drivers/jmrtd && mvn -q test
+. ../_vendor/dotnet.env && dotnet build drivers/dotnet -c Release -o drivers/dotnet/bin/out -nologo -v q \
+  && dotnet drivers/dotnet/bin/out/EmrtdDotnetRead.dll -check-vectors testdata/observability-vectors.json
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.99
+vectors OK
+. ../_vendor/dart.env && cd drivers/dart && dart pub get > /dev/null && mkdir -p build \
+  && dart compile exe bin/dmrtd_read.dart -o build/dmrtd_read > /dev/null \
+  && cd ../.. && drivers/dart/build/dmrtd_read -check-vectors testdata/observability-vectors.json
+vectors OK
+==> [3/4] smoke
+==> Resolving org.jmrtd:jmrtd:0.8.9 from Maven Central
+Installed /home/test/.m2/repository/org/jmrtd/jmrtd/0.8.9/jmrtd-0.8.9.jar
+SHA-256 OK (89959D0C8CB8CF7B93699B18D135675A7B8760489BDDD924EE3174C447FA5409)
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.96
+warning: unused import: `describe_protocol_oid`
+  --> /home/test/cbo/_vendor/passauf-v0.2.1/src/dg_parsers/ef_cardaccess.rs:12:5
+   |
+12 |     describe_protocol_oid, format_oid, EFCardAccess, PaceInfo, SecurityInfo, UnknownSecurityInfo,
+   |     ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+2026/11/18 08:48:09 INFO Selecting MF
+2026/11/18 08:48:09 INFO Read EF.CardAccess
+2026/11/18 08:48:09 INFO Selecting MRTD AID
+2026/11/18 08:48:09 INFO Read EF.DIR
+2026/11/18 08:48:09 INFO Read EF.SOD
+2026/11/18 08:48:09 INFO Read EF.COM
+2026/11/18 08:48:09 INFO Reading DG DG=1
+2026/11/18 08:48:09 INFO Reading DG DG=2
+2026/11/18 08:48:09 INFO Chip Authentication (AA/CA)
+2026/11/18 08:48:09 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-mse-set-at-6fff 8fea245-default gmrtd 8fea245: status_only
+2026/11/18 08:48:09 INFO Selecting MF
+2026/11/18 08:48:09 INFO Read EF.CardAccess
+PACE-mse-set-at-6fff 64bd6ab-default gmrtd 64bd6ab: surfaced
+2026/11/18 08:48:10 INFO Selecting MF
+2026/11/18 08:48:10 INFO Read EF.CardAccess
+2026/11/18 08:48:10 INFO Selecting MRTD AID
+2026/11/18 08:48:10 INFO Read EF.DIR
+2026/11/18 08:48:10 INFO Read EF.SOD
+2026/11/18 08:48:10 INFO Read EF.COM
+2026/11/18 08:48:10 INFO Reading DG DG=1
+2026/11/18 08:48:10 INFO Reading DG DG=2
+2026/11/18 08:48:10 INFO Chip Authentication (AA/CA)
+2026/11/18 08:48:10 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-mse-set-at-6fff 64bd6ab-allow-fallback gmrtd 64bd6ab: status_only
+2026/11/18 08:48:10 INFO Selecting MF
+2026/11/18 08:48:10 INFO Read EF.CardAccess
+2026/11/18 08:48:10 INFO Selecting MRTD AID
+2026/11/18 08:48:10 INFO Read EF.DIR
+2026/11/18 08:48:10 INFO Read EF.SOD
+2026/11/18 08:48:10 INFO Read EF.COM
+2026/11/18 08:48:10 INFO Reading DG DG=1
+2026/11/18 08:48:10 INFO Reading DG DG=2
+2026/11/18 08:48:10 INFO Chip Authentication (AA/CA)
+2026/11/18 08:48:10 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-mse-set-at-6fff 8fea245-guard gmrtd 8fea245: surfaced
+2026/11/18 08:48:10 INFO Selecting MF
+2026/11/18 08:48:10 INFO Read EF.CardAccess
+PACE-mse-set-at-6fff 64bd6ab-guard gmrtd 64bd6ab: surfaced
+2026/11/18 08:48:10 INFO Selecting MF
+2026/11/18 08:48:10 INFO Read EF.CardAccess
+PACE-mse-set-at-6fff b861835-default gmrtd b861835: surfaced
+2026/11/18 08:48:10 INFO Selecting MF
+2026/11/18 08:48:10 INFO Read EF.CardAccess
+2026/11/18 08:48:10 INFO Selecting MRTD AID
+2026/11/18 08:48:10 INFO Read EF.DIR
+2026/11/18 08:48:10 INFO Read EF.SOD
+2026/11/18 08:48:10 INFO Read EF.COM
+2026/11/18 08:48:10 INFO Reading DG DG=1
+2026/11/18 08:48:10 INFO Reading DG DG=2
+2026/11/18 08:48:10 INFO Chip Authentication (AA/CA)
+2026/11/18 08:48:10 INFO ** ReadDocument FINISHED ** VerifiedChipAuthStatus=n/a
+PACE-mse-set-at-6fff b861835-allow-fallback gmrtd b861835: status_only
+2026/11/18 08:48:10 INFO Selecting MF
+2026/11/18 08:48:10 INFO Read EF.CardAccess
+PACE-mse-set-at-6fff b861835-guard gmrtd b861835: surfaced
+PACE-mse-set-at-6fff propagate jmrtd (propagate): surfaced
+PACE-mse-set-at-6fff catch-continue jmrtd (catch-continue): silent
+PACE-mse-set-at-6fff default emrtd-dotnet: status_only
+PACE-mse-set-at-6fff default dmrtd: surfaced
+PACE-mse-set-at-6fff default passauf: status_only
+{
+  "artifact_version": 1,
+  "provenance_version": 1,
+  "run_schema_version": 1,
+  "suite": "smoke",
+  "commit": "2a4b71a2ee0c539aa0f3fceb8f1499e90203c752",
+  "harness_dirty": false,
+  "suite_seed": 1,
+  "generated_at": "2026-11-18T06:48:15Z",
+  "methodology_note": "In-process simulators are deterministic (no RNG, no concurrency). Each profile is therefore run at N=1; multi-profile cells (e.g. the 50-profile AC-01 sweep) establish consistency across profiles, not repeated identical trials. The \u226595% finding threshold applies only to multi-profile cells (n \u2265 2); single-profile cells are reported with the threshold marked not applicable.",
+  "pipeline": {},
+  "per_run": [
+    {
+      "run_id": "PACE-mse-set-at-6fff-dmrtd-default-1794984493851841-000001",
+      "path": "PACE-mse-set-at-6fff-dmrtd-default-1794984493851841-000001.json",
+      "sha256": "96d4620844bf56b4ff589ed616cdf04d9070bee71d3efeadfc3c61df7368c69d",
+      "figure_id": "CELL-PACE-dmrtd-default",
+      "scenario_id": "PACE-mse-set-at-6fff-dmrtd-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-emrtd-dotnet-default-20261118T064813.635882Z-000001",
+      "path": "PACE-mse-set-at-6fff-emrtd-dotnet-default-20261118T064813.635882Z-000001.json",
+      "sha256": "2e92744d3b9e0b5cb33d7731810e83f8f8db87ede14fb30f52346096b65908aa",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-6fff-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261118T064810.017332Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261118T064810.017332Z-000001.json",
+      "sha256": "48a720e64ef2f2016a60ae8304e553eaec4afbf69618f533db9e05733cb3e431",
+      "figure_id": "CELL-PACE-gmrtd-64bd6ab-allow-fallback",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-default-20261118T064810.003640Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-default-20261118T064810.003640Z-000001.json",
+      "sha256": "7a2487eecec38673346b3337e47cfd027696352941dd14f44409fd796a31f3bc",
+      "figure_id": "CELL-PACE-gmrtd-64bd6ab-default",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-guard-20261118T064810.042200Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-guard-20261118T064810.042200Z-000001.json",
+      "sha256": "d204853e78630018f4bbe9346bdce474ea2851ffed4854bdfaa9ced9d5f79d3d",
+      "figure_id": "CELL-PACE-gmrtd-64bd6ab-guard",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-default-20261118T064809.990626Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-default-20261118T064809.990626Z-000001.json",
+      "sha256": "9989f02660bad1ba66e61a809a10996b0da949a51b7fa6a28fc4e2436cc1fa37",
+      "figure_id": "CELL-PACE-gmrtd-8fea245-default",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-8fea245-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-guard-20261118T064810.030868Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-guard-20261118T064810.030868Z-000001.json",
+      "sha256": "54626047e4599eb4a67fa7f902fb60880181997171ded8809b9cf6fa755c805f",
+      "figure_id": "CELL-PACE-gmrtd-8fea245-guard",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-8fea245-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-allow-fallback-20261118T064810.066976Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-allow-fallback-20261118T064810.066976Z-000001.json",
+      "sha256": "fd2cde1e7148548725a544df93a5f667085d62b14989f8e1a0e121e562c129ad",
+      "figure_id": "CELL-PACE-gmrtd-b861835-allow-fallback",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-b861835-allow-fallback",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-default-20261118T064810.053831Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-default-20261118T064810.053831Z-000001.json",
+      "sha256": "e4871187cfb1dcf7fad8ea2cbf4334aa45bc49d77fb324cafe6913582bd2238d",
+      "figure_id": "CELL-PACE-gmrtd-b861835-default",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-b861835-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-guard-20261118T064810.078009Z-000001",
+      "path": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-guard-20261118T064810.078009Z-000001.json",
+      "sha256": "90edfaa93294905ba2c90ce5a9e25ca97edfc776a9adf70826c1b185d2e36e31",
+      "figure_id": "CELL-PACE-gmrtd-b861835-guard",
+      "scenario_id": "PACE-mse-set-at-6fff-gmrtd-b861835-guard",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-jmrtd-catch-continue-20261118T064812.016838Z-000001",
+      "path": "PACE-mse-set-at-6fff-jmrtd-catch-continue-20261118T064812.016838Z-000001.json",
+      "sha256": "1889f1af6c888e4ae821937ae7b3b6917b10e7a501bfa221d7b5b4bdce9707f7",
+      "figure_id": "CELL-PACE-jmrtd-catch-continue",
+      "scenario_id": "PACE-mse-set-at-6fff-jmrtd-catch-continue",
+      "outcome": "silent",
+      "observability_score": 0
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-jmrtd-propagate-20261118T064810.911009Z-000001",
+      "path": "PACE-mse-set-at-6fff-jmrtd-propagate-20261118T064810.911009Z-000001.json",
+      "sha256": "4bdcf9969b715ca5812e39b90678b1e48c49168b1ea19960a41d1808fa3d2d58",
+      "figure_id": "CELL-PACE-jmrtd-propagate",
+      "scenario_id": "PACE-mse-set-at-6fff-jmrtd-propagate",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-passauf-default-1794984495172710-000001",
+      "path": "PACE-mse-set-at-6fff-passauf-default-1794984495172710-000001.json",
+      "sha256": "0868ddc115a3092271f41e1fea34e877852014fee6ec43b91cba7a02086848a4",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-6fff-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    }
+  ],
+  "entries": {
+    "CELL-PACE-dmrtd-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-dmrtd-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "dmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dart/dmrtd_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11010|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-dmrtd-default-1794984493851841-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-dmrtd-default-1794984493851841-000001.json"
+      ],
+      "bundle_sha256": "c5db7ae732a5141c2de295f8ffc59c14f8da2c46bb9c754bcddcae771a378c52"
+    },
+    "CELL-PACE-emrtd-dotnet-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-emrtd-dotnet-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "emrtd-dotnet",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dotnet/EmrtdDotnetRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-emrtd-dotnet-default-20261118T064813.635882Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-emrtd-dotnet-default-20261118T064813.635882Z-000001.json"
+      ],
+      "bundle_sha256": "7fc71a227e83c9265a4e65e1567302faa46a2370b62c72d472f36c09f55e0fda"
+    },
+    "CELL-PACE-gmrtd-64bd6ab-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-allow-fallback",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "64bd6ab-allow-fallback",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261118T064810.017332Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-allow-fallback-20261118T064810.017332Z-000001.json"
+      ],
+      "bundle_sha256": "408371e7f9737a3c2e868d2d00abcbfc3e8bbcbe6f9c99d576a27ac7804ce2d2"
+    },
+    "CELL-PACE-gmrtd-64bd6ab-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "64bd6ab-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-default-20261118T064810.003640Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-default-20261118T064810.003640Z-000001.json"
+      ],
+      "bundle_sha256": "52e6b9662084fecb6c1f0dd8552c1a0e1206071be3876735928956717480149f"
+    },
+    "CELL-PACE-gmrtd-64bd6ab-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-guard",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "64bd6ab-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-guard-20261118T064810.042200Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-64bd6ab-64bd6ab-guard-20261118T064810.042200Z-000001.json"
+      ],
+      "bundle_sha256": "a4117e890857b12f06f3ee3d3a89f1d6457486979aa0d96d9c05c8e5d39ba331"
+    },
+    "CELL-PACE-gmrtd-8fea245-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-8fea245-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "8fea245-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-default-20261118T064809.990626Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-default-20261118T064809.990626Z-000001.json"
+      ],
+      "bundle_sha256": "7b951a5e69f71c7bc557d93dd87c0b9f9b3e52e87e77c0cdc2f9d10b3174a328"
+    },
+    "CELL-PACE-gmrtd-8fea245-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-8fea245-guard",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "8fea245-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-guard-20261118T064810.030868Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-8fea245-8fea245-guard-20261118T064810.030868Z-000001.json"
+      ],
+      "bundle_sha256": "4bfed33f04435e29e2207263b0b7a3966ce5d1b29cdc92720cfd95617ac13c35"
+    },
+    "CELL-PACE-gmrtd-b861835-allow-fallback": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-b861835-allow-fallback",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "b861835-allow-fallback",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-allow-fallback-20261118T064810.066976Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-allow-fallback-20261118T064810.066976Z-000001.json"
+      ],
+      "bundle_sha256": "3a0313c5bc7707e97eabc60f16a7bd954db33f34584bb1f680844c6c07cba47b"
+    },
+    "CELL-PACE-gmrtd-b861835-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-b861835-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "b861835-default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-default-20261118T064810.053831Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-default-20261118T064810.053831Z-000001.json"
+      ],
+      "bundle_sha256": "2d9c599f97bfa003f5b4ae381ae1113ad7f0a05094a8511739edc4b6c660700f"
+    },
+    "CELL-PACE-gmrtd-b861835-guard": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-gmrtd-b861835-guard",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "gmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "b861835-guard",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "go/gmrtd-read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11011|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-guard-20261118T064810.078009Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-gmrtd-b861835-b861835-guard-20261118T064810.078009Z-000001.json"
+      ],
+      "bundle_sha256": "e2e5397f903cbc12c7d62c285aceaf4e815a579758d973d9f4b83aa915e41e86"
+    },
+    "CELL-PACE-jmrtd-catch-continue": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-jmrtd-catch-continue",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "catch-continue",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 1,
+          "status_only": 0,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 100.0,
+          "status_only": 0.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "silent",
+        "behaviour_classes": [
+          {
+            "signature": "silent|11000|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-jmrtd-catch-continue-20261118T064812.016838Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-jmrtd-catch-continue-20261118T064812.016838Z-000001.json"
+      ],
+      "bundle_sha256": "03aa4d679dc8c6b4d6b8ec989e188c340c283da5f445f776b579a9fd93cf3b19"
+    },
+    "CELL-PACE-jmrtd-propagate": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-jmrtd-propagate",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "jmrtd",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "propagate",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "java/JmrtdRead",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 0,
+          "surfaced": 1,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 0.0,
+          "surfaced": 100.0
+        },
+        "dominant_outcome": "surfaced",
+        "behaviour_classes": [
+          {
+            "signature": "surfaced|11010|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-jmrtd-propagate-20261118T064810.911009Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-jmrtd-propagate-20261118T064810.911009Z-000001.json"
+      ],
+      "bundle_sha256": "e3c2ef9f5514de7ae730d9556eec467bd36710ea339c13239eae821d7a4ee517"
+    },
+    "CELL-PACE-passauf-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "PACE-mse-set-at-6fff-passauf-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-mse-set-at-6fff"
+        ],
+        "library": "passauf",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "rust/passauf_read",
+        "middleware": null,
+        "suite_n": 1
+      },
+      "observation": {
+        "n": 1,
+        "n_scored": 1,
+        "counts": {
+          "silent": 0,
+          "status_only": 1,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6fff-passauf-default-1794984495172710-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": false,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-mse-set-at-6fff-passauf-default-1794984495172710-000001.json"
+      ],
+      "bundle_sha256": "09eeab1f17c7d34429bd43f9a78b65ec7fe63af97e8930c4ecb035485647f954"
+    },
+    "TABLE-01": {
+      "type": "table",
+      "path": "summary.md",
+      "sha256": "ba7102b4e4aff2801ce60f2f331ac160bcd3056ceae00e56ee5c8f4576515eec",
+      "suite": "smoke",
+      "commit": "2a4b71a2ee0c539aa0f3fceb8f1499e90203c752"
+    },
+    "SUMMARY-01": {
+      "type": "summary",
+      "path": "summary.json",
+      "sha256": "208f3d5560d7fcfc93ebc68c09553ac56dd2739d8177adca6d5c5468cad3a410",
+      "suite": "smoke",
+      "commit": "2a4b71a2ee0c539aa0f3fceb8f1499e90203c752"
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "go": "go version go1.26.10 linux/amd64",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18"
+  }
+}
+Canonical manifest: logs/smoke-20261118T064749Z/artifact-manifest.json
+Derived: logs/smoke-20261118T064749Z/summary.json, logs/smoke-20261118T064749Z/summary.md
+
+SUITE OK — 13 runs under logs/smoke-20261118T064749Z/
+VERIFY OK — logs/smoke-20261118T064749Z/artifact-manifest.json
+SMOKE OK (logs/smoke-20261118T064749Z)
+==> [4/4] suites: a59b-pace-steps-passauf-v021
+warning: unused import: `describe_protocol_oid`
+  --> /home/test/cbo/_vendor/passauf-v0.2.1/src/dg_parsers/ef_cardaccess.rs:12:5
+   |
+12 |     describe_protocol_oid, format_oid, EFCardAccess, PaceInfo, SecurityInfo, UnknownSecurityInfo,
+   |     ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+18.11.2026 08:48:17  [CRITICAL] 
+VSC-pace-ga2-6300 v0.2.1 passauf: status_only
+18.11.2026 08:48:18  [CRITICAL] 
+VSC-pace-ga2-6700 v0.2.1 passauf: status_only
+18.11.2026 08:48:20  [CRITICAL] 
+VSC-pace-ga2-6800 v0.2.1 passauf: status_only
+18.11.2026 08:48:21  [CRITICAL] 
+VSC-pace-ga2-6900 v0.2.1 passauf: status_only
+18.11.2026 08:48:23  [CRITICAL] 
+VSC-pace-ga2-6982 v0.2.1 passauf: status_only
+18.11.2026 08:48:24  [CRITICAL] 
+VSC-pace-ga2-6a00 v0.2.1 passauf: status_only
+18.11.2026 08:48:26  [CRITICAL] 
+VSC-pace-ga2-6a88 v0.2.1 passauf: status_only
+18.11.2026 08:48:27  [CRITICAL] 
+VSC-pace-ga2-6b00 v0.2.1 passauf: status_only
+18.11.2026 08:48:28  [CRITICAL] 
+Established PACE channel
+VSC-pace-ga2-6c00 v0.2.1 passauf: silent
+18.11.2026 08:48:30  [CRITICAL] 
+VSC-pace-ga2-6e00 v0.2.1 passauf: status_only
+18.11.2026 08:48:31  [CRITICAL] 
+VSC-pace-ga2-6fff v0.2.1 passauf: status_only
+18.11.2026 08:48:32  [CRITICAL] 
+VSC-pace-ga2-no-response v0.2.1 passauf: surfaced
+18.11.2026 08:48:33  [CRITICAL] 
+VSC-pace-ga2-timeout v0.2.1 passauf: surfaced
+18.11.2026 08:48:33  [CRITICAL] 
+VSC-pace-ga2-transport-abort v0.2.1 passauf: surfaced
+18.11.2026 08:48:35  [CRITICAL] 
+VSC-pace-ga3-6300 v0.2.1 passauf: status_only
+18.11.2026 08:48:36  [CRITICAL] 
+VSC-pace-ga3-6700 v0.2.1 passauf: status_only
+18.11.2026 08:48:38  [CRITICAL] 
+VSC-pace-ga3-6800 v0.2.1 passauf: status_only
+18.11.2026 08:48:39  [CRITICAL] 
+VSC-pace-ga3-6900 v0.2.1 passauf: status_only
+18.11.2026 08:48:41  [CRITICAL] 
+VSC-pace-ga3-6982 v0.2.1 passauf: status_only
+18.11.2026 08:48:42  [CRITICAL] 
+VSC-pace-ga3-6a00 v0.2.1 passauf: status_only
+18.11.2026 08:48:44  [CRITICAL] 
+VSC-pace-ga3-6a88 v0.2.1 passauf: status_only
+18.11.2026 08:48:45  [CRITICAL] 
+VSC-pace-ga3-6b00 v0.2.1 passauf: status_only
+18.11.2026 08:48:47  [CRITICAL] 
+Established PACE channel
+VSC-pace-ga3-6c00 v0.2.1 passauf: silent
+18.11.2026 08:48:48  [CRITICAL] 
+VSC-pace-ga3-6e00 v0.2.1 passauf: status_only
+18.11.2026 08:48:49  [CRITICAL] 
+VSC-pace-ga3-6fff v0.2.1 passauf: status_only
+18.11.2026 08:48:50  [CRITICAL] 
+VSC-pace-ga3-no-response v0.2.1 passauf: surfaced
+18.11.2026 08:48:51  [CRITICAL] 
+VSC-pace-ga3-timeout v0.2.1 passauf: surfaced
+18.11.2026 08:48:52  [CRITICAL] 
+VSC-pace-ga3-transport-abort v0.2.1 passauf: surfaced
+18.11.2026 08:48:53  [CRITICAL] 
+VSC-pace-ga4-6700 v0.2.1 passauf: status_only
+18.11.2026 08:48:55  [CRITICAL] 
+VSC-pace-ga4-6800 v0.2.1 passauf: status_only
+18.11.2026 08:48:56  [CRITICAL] 
+VSC-pace-ga4-6900 v0.2.1 passauf: status_only
+18.11.2026 08:48:58  [CRITICAL] 
+VSC-pace-ga4-6982 v0.2.1 passauf: status_only
+18.11.2026 08:48:59  [CRITICAL] 
+VSC-pace-ga4-6a00 v0.2.1 passauf: status_only
+18.11.2026 08:49:01  [CRITICAL] 
+VSC-pace-ga4-6a88 v0.2.1 passauf: status_only
+18.11.2026 08:49:02  [CRITICAL] 
+VSC-pace-ga4-6b00 v0.2.1 passauf: status_only
+18.11.2026 08:49:04  [CRITICAL] 
+Established PACE channel
+VSC-pace-ga4-6c00 v0.2.1 passauf: silent
+18.11.2026 08:49:05  [CRITICAL] 
+VSC-pace-ga4-6e00 v0.2.1 passauf: status_only
+18.11.2026 08:49:07  [CRITICAL] 
+VSC-pace-ga4-6fff v0.2.1 passauf: status_only
+18.11.2026 08:49:08  [CRITICAL] 
+VSC-pace-ga4-no-response v0.2.1 passauf: surfaced
+18.11.2026 08:49:08  [CRITICAL] 
+VSC-pace-ga4-timeout v0.2.1 passauf: surfaced
+18.11.2026 08:49:09  [CRITICAL] 
+VSC-pace-ga4-transport-abort v0.2.1 passauf: surfaced
+{
+  "artifact_version": 1,
+  "provenance_version": 1,
+  "run_schema_version": 1,
+  "suite": "a59b-pace-steps-passauf-v021",
+  "commit": "2a4b71a2ee0c539aa0f3fceb8f1499e90203c752",
+  "harness_dirty": false,
+  "suite_seed": 1,
+  "generated_at": "2026-11-18T06:49:09Z",
+  "methodology_note": "In-process simulators are deterministic (no RNG, no concurrency). Each profile is therefore run at N=1; multi-profile cells (e.g. the 50-profile AC-01 sweep) establish consistency across profiles, not repeated identical trials. The \u226595% finding threshold applies only to multi-profile cells (n \u2265 2); single-profile cells are reported with the threshold marked not applicable.",
+  "pipeline": {},
+  "per_run": [
+    {
+      "run_id": "VSC-pace-ga2-6300-passauf-v0.2.1-1794984497475170-000001",
+      "path": "VSC-pace-ga2-6300-passauf-v0.2.1-1794984497475170-000001.json",
+      "sha256": "434ef00034da59d5abeb4eab32622e3a41d2fdc867efb80484691adb4d47623e",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga2-6300-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga2-6700-passauf-v0.2.1-1794984498903149-000001",
+      "path": "VSC-pace-ga2-6700-passauf-v0.2.1-1794984498903149-000001.json",
+      "sha256": "251a4163b27edd669906e72f7bc215ed282149e526c482884b33437ae5e56ba1",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga2-6700-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga2-6800-passauf-v0.2.1-1794984500335277-000001",
+      "path": "VSC-pace-ga2-6800-passauf-v0.2.1-1794984500335277-000001.json",
+      "sha256": "7d60662a6b4f0d444ddc1614c0ceac52d473cfd4b6799920a24fac207d8c271a",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga2-6800-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga2-6900-passauf-v0.2.1-1794984501775084-000001",
+      "path": "VSC-pace-ga2-6900-passauf-v0.2.1-1794984501775084-000001.json",
+      "sha256": "e537486d79247f74bc581c988788505c7fe54e1d875cf805e9216db98b799ea9",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga2-6900-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga2-6982-passauf-v0.2.1-1794984503203163-000001",
+      "path": "VSC-pace-ga2-6982-passauf-v0.2.1-1794984503203163-000001.json",
+      "sha256": "e32a75c8f0da2f812f8e87b8f1c29752e221a9f1cea9516c8229b607876ef031",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga2-6982-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga2-6a00-passauf-v0.2.1-1794984504631138-000001",
+      "path": "VSC-pace-ga2-6a00-passauf-v0.2.1-1794984504631138-000001.json",
+      "sha256": "2e4a0ab149d7a34e893a0d3ecf42f2eeb2b3b9a435e6b4b06db273fbcec38375",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga2-6a00-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga2-6a88-passauf-v0.2.1-1794984506059140-000001",
+      "path": "VSC-pace-ga2-6a88-passauf-v0.2.1-1794984506059140-000001.json",
+      "sha256": "f5f3baa0cc29e88acf9daecb5322102953f1073b8e3451cce6ada19930c901b6",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga2-6a88-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga2-6b00-passauf-v0.2.1-1794984507487149-000001",
+      "path": "VSC-pace-ga2-6b00-passauf-v0.2.1-1794984507487149-000001.json",
+      "sha256": "21c083da5c6add181eb0c9ae3b4285bfac9568d67b7fead9ab8db7be0d727f29",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga2-6b00-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga2-6c00-passauf-v0.2.1-1794984508942441-000001",
+      "path": "VSC-pace-ga2-6c00-passauf-v0.2.1-1794984508942441-000001.json",
+      "sha256": "4df9df652002b659d2d5e8e724a1f60c79599d88687d403c1ec1730a617bf218",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga2-6c00-passauf021-default",
+      "outcome": "silent",
+      "observability_score": 0
+    },
+    {
+      "run_id": "VSC-pace-ga2-6e00-passauf-v0.2.1-1794984510371185-000001",
+      "path": "VSC-pace-ga2-6e00-passauf-v0.2.1-1794984510371185-000001.json",
+      "sha256": "6c942a8e50289d15822a21e2f0d3856e3f465e820560b88cbab2e880bdb1baaa",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga2-6e00-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga2-6fff-passauf-v0.2.1-1794984511803203-000001",
+      "path": "VSC-pace-ga2-6fff-passauf-v0.2.1-1794984511803203-000001.json",
+      "sha256": "f6944f2445a21b588ca06f67797e28bdf70a9f832a6f172563fd49de831af385",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga2-6fff-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga2-no-response-passauf-v0.2.1-1794984512457534-000001",
+      "path": "VSC-pace-ga2-no-response-passauf-v0.2.1-1794984512457534-000001.json",
+      "sha256": "b7358a27d5dfa4216a33e0abf672f699a330aeadb7a7d35decbd1c3fcb82a8ef",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga2-no-response-passauf021-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga2-timeout-passauf-v0.2.1-1794984513163675-000001",
+      "path": "VSC-pace-ga2-timeout-passauf-v0.2.1-1794984513163675-000001.json",
+      "sha256": "a139847c546b615859464791c9228a545205a52d8a12d2b24dfd25a3ee669f2f",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga2-timeout-passauf021-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga2-transport-abort-passauf-v0.2.1-1794984513817580-000001",
+      "path": "VSC-pace-ga2-transport-abort-passauf-v0.2.1-1794984513817580-000001.json",
+      "sha256": "5688d5edcee4796a5abc3d05f486ce07183bb22e5e1feb94534bb12c46a74e2d",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga2-transport-abort-passauf021-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga3-6300-passauf-v0.2.1-1794984515295156-000001",
+      "path": "VSC-pace-ga3-6300-passauf-v0.2.1-1794984515295156-000001.json",
+      "sha256": "2604e2b6ee8b7d54570d65ec772c2a76acb435e3eca4fe6fc843e6fb127053d3",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga3-6300-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga3-6700-passauf-v0.2.1-1794984516775168-000001",
+      "path": "VSC-pace-ga3-6700-passauf-v0.2.1-1794984516775168-000001.json",
+      "sha256": "19715be20e221abfe177b53d5632aba160cd9b84eb5a2c8378821b8bc488d5fe",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga3-6700-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga3-6800-passauf-v0.2.1-1794984518255173-000001",
+      "path": "VSC-pace-ga3-6800-passauf-v0.2.1-1794984518255173-000001.json",
+      "sha256": "d6fdc93e931eae220618f3666c3b0e8f6646a44f84311fdf86b2efef4d7c26fb",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga3-6800-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga3-6900-passauf-v0.2.1-1794984519731173-000001",
+      "path": "VSC-pace-ga3-6900-passauf-v0.2.1-1794984519731173-000001.json",
+      "sha256": "542aaf615daf540e4294e182e75b8ca449a510398eaa2b33ce5d3c0275199bf3",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga3-6900-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga3-6982-passauf-v0.2.1-1794984521207164-000001",
+      "path": "VSC-pace-ga3-6982-passauf-v0.2.1-1794984521207164-000001.json",
+      "sha256": "c8aea867262bd4f6d3f3df5b7d5d24aff3c5128dce1afabba8a11853e75f8bef",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga3-6982-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga3-6a00-passauf-v0.2.1-1794984522683156-000001",
+      "path": "VSC-pace-ga3-6a00-passauf-v0.2.1-1794984522683156-000001.json",
+      "sha256": "35eb6d5efe4d385bb546828730054dbdfd6f63f86b636215aaff800fc00ec1a4",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga3-6a00-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga3-6a88-passauf-v0.2.1-1794984524159123-000001",
+      "path": "VSC-pace-ga3-6a88-passauf-v0.2.1-1794984524159123-000001.json",
+      "sha256": "e7bb26a2a16fc0a4d52f6b07e301f7c4fa165c0f37419710a344c1b71852b9e0",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga3-6a88-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga3-6b00-passauf-v0.2.1-1794984525639150-000001",
+      "path": "VSC-pace-ga3-6b00-passauf-v0.2.1-1794984525639150-000001.json",
+      "sha256": "fd3edb6c30513aee445698293029405cc4bd7f976a5c9452c477c7f39516c57a",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga3-6b00-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga3-6c00-passauf-v0.2.1-1794984527094471-000001",
+      "path": "VSC-pace-ga3-6c00-passauf-v0.2.1-1794984527094471-000001.json",
+      "sha256": "555e95d61922e879edfbbf0fcdbb5ee97340a63d52ec388ebab0cf11475602c3",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga3-6c00-passauf021-default",
+      "outcome": "silent",
+      "observability_score": 0
+    },
+    {
+      "run_id": "VSC-pace-ga3-6e00-passauf-v0.2.1-1794984528571143-000001",
+      "path": "VSC-pace-ga3-6e00-passauf-v0.2.1-1794984528571143-000001.json",
+      "sha256": "e61d6e3f4b2cef45256738da92ae5c6a227da0a644e6858d9240e928608b5b42",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga3-6e00-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga3-6fff-passauf-v0.2.1-1794984530043175-000001",
+      "path": "VSC-pace-ga3-6fff-passauf-v0.2.1-1794984530043175-000001.json",
+      "sha256": "7fd410368f54e96bfa3f89bf7e33583c12c8a1a02731ce90a793f6dc0ef86488",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga3-6fff-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga3-no-response-passauf-v0.2.1-1794984530745532-000001",
+      "path": "VSC-pace-ga3-no-response-passauf-v0.2.1-1794984530745532-000001.json",
+      "sha256": "32838022bd853e95279b2214a0e0f23e0f422a0d99cced12702e7efbbad687ca",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga3-no-response-passauf021-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga3-timeout-passauf-v0.2.1-1794984531499647-000001",
+      "path": "VSC-pace-ga3-timeout-passauf-v0.2.1-1794984531499647-000001.json",
+      "sha256": "12da0c18789f03e603dce38df3b94b1935d68d4eb993f1d6046633a35282205f",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga3-timeout-passauf021-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga3-transport-abort-passauf-v0.2.1-1794984532201497-000001",
+      "path": "VSC-pace-ga3-transport-abort-passauf-v0.2.1-1794984532201497-000001.json",
+      "sha256": "41db5b37ad67e6d0e535268fd2836a17fa90c690632c831adbf728704b6867e2",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga3-transport-abort-passauf021-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga4-6700-passauf-v0.2.1-1794984533723168-000001",
+      "path": "VSC-pace-ga4-6700-passauf-v0.2.1-1794984533723168-000001.json",
+      "sha256": "ed676fa4c6c9c033794afb4834f06833440efa5a4ee957c307c419ea4725e254",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga4-6700-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga4-6800-passauf-v0.2.1-1794984535247145-000001",
+      "path": "VSC-pace-ga4-6800-passauf-v0.2.1-1794984535247145-000001.json",
+      "sha256": "6eb0f61158eb3ece4c679711cf65d07d3d91187a7c2133f819ea9665004e6a2c",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga4-6800-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga4-6900-passauf-v0.2.1-1794984536771124-000001",
+      "path": "VSC-pace-ga4-6900-passauf-v0.2.1-1794984536771124-000001.json",
+      "sha256": "8665c020625e345f7c85f0cf866521671f272e299e8f818720d298daffa2e782",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga4-6900-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga4-6982-passauf-v0.2.1-1794984538295137-000001",
+      "path": "VSC-pace-ga4-6982-passauf-v0.2.1-1794984538295137-000001.json",
+      "sha256": "772923d69fbfca20fc626a94451d2ac0644d594c6f36b71ccf257064d44c7152",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga4-6982-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga4-6a00-passauf-v0.2.1-1794984539819160-000001",
+      "path": "VSC-pace-ga4-6a00-passauf-v0.2.1-1794984539819160-000001.json",
+      "sha256": "a134ed5e01a25f5070fbc337e10d1990407c0be62034e15e043250bec082223e",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga4-6a00-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga4-6a88-passauf-v0.2.1-1794984541343194-000001",
+      "path": "VSC-pace-ga4-6a88-passauf-v0.2.1-1794984541343194-000001.json",
+      "sha256": "a16065308c5ba11ccdf54a1f800823354d4b0543cb7683135bb10b5709be0888",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga4-6a88-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga4-6b00-passauf-v0.2.1-1794984542867116-000001",
+      "path": "VSC-pace-ga4-6b00-passauf-v0.2.1-1794984542867116-000001.json",
+      "sha256": "63b2be458eb909c9ae8a9843511857679942e0890133fcb727c76f8474bc00a6",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga4-6b00-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga4-6c00-passauf-v0.2.1-1794984544326473-000001",
+      "path": "VSC-pace-ga4-6c00-passauf-v0.2.1-1794984544326473-000001.json",
+      "sha256": "371908fe0db608efffdc03023d814526359f3191eb02df195358a70018611c91",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga4-6c00-passauf021-default",
+      "outcome": "silent",
+      "observability_score": 0
+    },
+    {
+      "run_id": "VSC-pace-ga4-6e00-passauf-v0.2.1-1794984545851152-000001",
+      "path": "VSC-pace-ga4-6e00-passauf-v0.2.1-1794984545851152-000001.json",
+      "sha256": "f749112beefe35c13f4d049f68a1297d3e78c173be232db4cc7fcc4a59b2b066",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga4-6e00-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga4-6fff-passauf-v0.2.1-1794984547375131-000001",
+      "path": "VSC-pace-ga4-6fff-passauf-v0.2.1-1794984547375131-000001.json",
+      "sha256": "4a694e95499cb20f0cf62014eec609e397cf08db948052ea5d9cc7e09d985aa5",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga4-6fff-passauf021-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga4-no-response-passauf-v0.2.1-1794984548125072-000001",
+      "path": "VSC-pace-ga4-no-response-passauf-v0.2.1-1794984548125072-000001.json",
+      "sha256": "22cd5238331faea044d9ac184e9369d96197eb2cc3d851394903dcf56227d1ed",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga4-no-response-passauf021-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga4-timeout-passauf-v0.2.1-1794984548923224-000001",
+      "path": "VSC-pace-ga4-timeout-passauf-v0.2.1-1794984548923224-000001.json",
+      "sha256": "f2a8aa84b981c2773bf67d975a308b2d373fe164de71a5f61168c8b77b3d8de0",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga4-timeout-passauf021-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga4-transport-abort-passauf-v0.2.1-1794984549673057-000001",
+      "path": "VSC-pace-ga4-transport-abort-passauf-v0.2.1-1794984549673057-000001.json",
+      "sha256": "a4184bf522a80ad9e93e198d1595c175ed7de3cd0a87147a6328bc55efda1c54",
+      "figure_id": "CELL-VSC-PACE-passauf-v0.2.1",
+      "scenario_id": "VSC-pace-ga4-transport-abort-passauf021-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    }
+  ],
+  "entries": {
+    "CELL-VSC-PACE-passauf-v0.2.1": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-VSC-PACE-passauf-v0.2.1",
+        "cell": "VSC-PACE",
+        "test_cases": [
+          "VSC-pace-ga2-6300",
+          "VSC-pace-ga2-6700",
+          "VSC-pace-ga2-6800",
+          "VSC-pace-ga2-6900",
+          "VSC-pace-ga2-6982",
+          "VSC-pace-ga2-6a00",
+          "VSC-pace-ga2-6a88",
+          "VSC-pace-ga2-6b00",
+          "VSC-pace-ga2-6c00",
+          "VSC-pace-ga2-6e00",
+          "VSC-pace-ga2-6fff",
+          "VSC-pace-ga2-no-response",
+          "VSC-pace-ga2-timeout",
+          "VSC-pace-ga2-transport-abort",
+          "VSC-pace-ga3-6300",
+          "VSC-pace-ga3-6700",
+          "VSC-pace-ga3-6800",
+          "VSC-pace-ga3-6900",
+          "VSC-pace-ga3-6982",
+          "VSC-pace-ga3-6a00",
+          "VSC-pace-ga3-6a88",
+          "VSC-pace-ga3-6b00",
+          "VSC-pace-ga3-6c00",
+          "VSC-pace-ga3-6e00",
+          "VSC-pace-ga3-6fff",
+          "VSC-pace-ga3-no-response",
+          "VSC-pace-ga3-timeout",
+          "VSC-pace-ga3-transport-abort",
+          "VSC-pace-ga4-6700",
+          "VSC-pace-ga4-6800",
+          "VSC-pace-ga4-6900",
+          "VSC-pace-ga4-6982",
+          "VSC-pace-ga4-6a00",
+          "VSC-pace-ga4-6a88",
+          "VSC-pace-ga4-6b00",
+          "VSC-pace-ga4-6c00",
+          "VSC-pace-ga4-6e00",
+          "VSC-pace-ga4-6fff",
+          "VSC-pace-ga4-no-response",
+          "VSC-pace-ga4-timeout",
+          "VSC-pace-ga4-transport-abort"
+        ],
+        "library": "passauf",
+        "mechanism": "PACE",
+        "condition": "pace_fail_independent",
+        "variant": "v0.2.1",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/a59b/VSC-pace-ga2-6300.json",
+            "sha256": "689e64dec28bf34b03690ede3f167a3e40f8035bdae39582281759f950ebd261"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga2-6700.json",
+            "sha256": "4f3ea93023d7d66649f62cbb76eb44d4579cbe8855eb6c06471b1046fcee7186"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga2-6800.json",
+            "sha256": "3f127ea7ced0e05c4c523e352bffd384f6d1ed682f7fd576e80645faa7a094bf"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga2-6900.json",
+            "sha256": "dfc13fc4984cdc20dc528f02fd2cf6c13200afbe4c6091670bdab4010542b134"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga2-6982.json",
+            "sha256": "293abf5e22758b4d57c62ff26a9d86e1a88736ba1d065e75770e839ed8b914df"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga2-6a00.json",
+            "sha256": "cae2cf125fe076fc18526e046e4ed6f8d716d4e3cc3dba5b12bd7774c5377e25"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga2-6a88.json",
+            "sha256": "647a60d51daee9bb6d891196727cae63260cfda126ccf8e670ba2224950b677f"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga2-6b00.json",
+            "sha256": "37d2b2f52cf824750cd44adcbe225729f7644fb089ef78dad3ecdcbbc626a2d6"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga2-6c00.json",
+            "sha256": "6a3f1e718503f9c2a66734e90e837ed1038b5d245468c8b1342c5b0b33ac6838"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga2-6e00.json",
+            "sha256": "3f565c14322fccfe21d2abbf46b7394024eaf304ad5660e381af732592816548"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga2-6fff.json",
+            "sha256": "b985326ba7392468433d2c29da17f963d103509417c5734b3e8ff44e89ce5fd4"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga2-no-response.json",
+            "sha256": "a040abcfb6e74c5d580416afa4df97bca2c192c07be3c085709b259282deb2c0"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga2-timeout.json",
+            "sha256": "d1fd7fd29f9bd9068c78958906e34680ecf64576cf056876162f0d3289a59d66"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga2-transport-abort.json",
+            "sha256": "29bc4b9af8298b9a4864340dae9410cb4d2e71b0615219d37ef3eeae55c8bf0e"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga3-6300.json",
+            "sha256": "7e993c9e8ba21ee3f52acfcbf5a65ce898fff17a06c4dc12ae488aa2a0bb0977"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga3-6700.json",
+            "sha256": "766915acc093ce609dca4dc72933127a1ac2f8c80a57dd4bf21ee10fb756e5fe"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga3-6800.json",
+            "sha256": "42d54eb04a5c04ef1e8c694b6b00fc45279ff3fba632a1808479d90a9d7a6b3a"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga3-6900.json",
+            "sha256": "ac42b2a6d4178b8b4876692998b2c680333a9553c9c3be738881b6632c2a0c63"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga3-6982.json",
+            "sha256": "7c5da3fa9ee1865bcdf94082b9ce635f88da612a9ebbae3c95a116f482e6f6c8"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga3-6a00.json",
+            "sha256": "50b8c886e495ecac1cf4ecd8f51b77c1bdb3b1f7cee50a769388bfa0e87a09ae"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga3-6a88.json",
+            "sha256": "bdbe716be6dc31fa73b3b078b5e922e2653c4aca882e7bb4abc2871e38866dc3"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga3-6b00.json",
+            "sha256": "63b2ce9efebacaacdf77741f596d6ad0a3a268073e30f12897d194621c64b644"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga3-6c00.json",
+            "sha256": "48985478d07810533f930515a0be1233f3fa694e0d9b85bb09e9771021872efb"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga3-6e00.json",
+            "sha256": "c3569566c0224448251f010887ac3a51f3543aad316af26f144a657885b191c7"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga3-6fff.json",
+            "sha256": "510b9900c2a676e5dad508299a4f8d7a5a875d3f50816db399aaba66330fa030"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga3-no-response.json",
+            "sha256": "5cedb510a0298d242f1b1676ee21f24678df0a04f67a078c4945feb3c8f99baf"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga3-timeout.json",
+            "sha256": "5ce12e10ec16df365f0eb9c8738bef9d930b3882c00abda15b19f83c64dc8062"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga3-transport-abort.json",
+            "sha256": "4c5d9b4a2b0168a6fd2032385f050f35973abc501b037e9e15d9dbffd6057aaa"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga4-6700.json",
+            "sha256": "fcb6ee5830510f78139b9b3913ec15d414fd4002b9c7782db1f3d26770463c8b"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga4-6800.json",
+            "sha256": "667bff94f3d067eb9b39a55889f9f09af57e8fa3b765f0bd21f80b959900025e"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga4-6900.json",
+            "sha256": "459992f9288adc3b6ef9ec58929792937d193fd40bc69c4ae29616f24951408e"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga4-6982.json",
+            "sha256": "1a34179fc6029fd6a1c26b2b238a812d1e3cc6085a4ce5dee33ec446bdbfddfb"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga4-6a00.json",
+            "sha256": "116b22af408c57bb947f1fe8fdc105cf77aa814b9c2f0e4390c04f38d9ddd22e"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga4-6a88.json",
+            "sha256": "0b1a2b3abf316538a2c73d4ede7748ecfbafb5a4b4f541188a5152cfc9a69fae"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga4-6b00.json",
+            "sha256": "3784fcacec4687f47737a624e45c3e864848cd400986b044fb9153e5117c8e8b"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga4-6c00.json",
+            "sha256": "9c84d005eea98e9fb39e8d4905c702c63085787d8d69ddb6a413dc7ad6f7c26f"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga4-6e00.json",
+            "sha256": "7d4ec01bf639fd63b0f74bd59326b4a05d4dd184b456d03af6ad7b2965b4936f"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga4-6fff.json",
+            "sha256": "7ab0c27b77c3a9cffb418480a4b605c998c1337a71ed91b4c0adf2cbe9db93be"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga4-no-response.json",
+            "sha256": "9b92ec1dd8c0deb7576d7c2f6a0bfa94b6b7a1e6caa3632a844ccfa1d6f5a81e"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga4-timeout.json",
+            "sha256": "276791fd6f279cb775373b05c5be47cf462dca88edf5cd8dfca5aa1b096eea07"
+          },
+          {
+            "path": "profiles/a59b/VSC-pace-ga4-transport-abort.json",
+            "sha256": "45b4b37e71f121e17d133df72be69fea215a00120e72ab0abfa90542bc2e2f8d"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "rust/passauf_read",
+        "middleware": null,
+        "suite_n": 41
+      },
+      "observation": {
+        "n": 41,
+        "n_scored": 41,
+        "counts": {
+          "silent": 3,
+          "status_only": 29,
+          "surfaced": 9,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 7.32,
+          "status_only": 70.73,
+          "surfaced": 21.95
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/general_authenticate_step2",
+            "count": 10,
+            "example_run": "VSC-pace-ga2-6300-passauf-v0.2.1-1794984497475170-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/general_authenticate_step3",
+            "count": 10,
+            "example_run": "VSC-pace-ga3-6300-passauf-v0.2.1-1794984515295156-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/general_authenticate_step4",
+            "count": 9,
+            "example_run": "VSC-pace-ga4-6700-passauf-v0.2.1-1794984533723168-000001"
+          },
+          {
+            "signature": "surfaced|10010|PACE/general_authenticate_step2",
+            "count": 3,
+            "example_run": "VSC-pace-ga2-no-response-passauf-v0.2.1-1794984512457534-000001"
+          },
+          {
+            "signature": "surfaced|10010|PACE/general_authenticate_step3",
+            "count": 3,
+            "example_run": "VSC-pace-ga3-no-response-passauf-v0.2.1-1794984530745532-000001"
+          },
+          {
+            "signature": "surfaced|10010|PACE/general_authenticate_step4",
+            "count": 3,
+            "example_run": "VSC-pace-ga4-no-response-passauf-v0.2.1-1794984548125072-000001"
+          },
+          {
+            "signature": "silent|10100|PACE/general_authenticate_step2",
+            "count": 1,
+            "example_run": "VSC-pace-ga2-6c00-passauf-v0.2.1-1794984508942441-000001"
+          },
+          {
+            "signature": "silent|10100|PACE/general_authenticate_step3",
+            "count": 1,
+            "example_run": "VSC-pace-ga3-6c00-passauf-v0.2.1-1794984527094471-000001"
+          },
+          {
+            "signature": "silent|10100|PACE/general_authenticate_step4",
+            "count": 1,
+            "example_run": "VSC-pace-ga4-6c00-passauf-v0.2.1-1794984544326473-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-pace-ga2-6300-passauf-v0.2.1-1794984497475170-000001.json",
+        "VSC-pace-ga2-6700-passauf-v0.2.1-1794984498903149-000001.json",
+        "VSC-pace-ga2-6800-passauf-v0.2.1-1794984500335277-000001.json",
+        "VSC-pace-ga2-6900-passauf-v0.2.1-1794984501775084-000001.json",
+        "VSC-pace-ga2-6982-passauf-v0.2.1-1794984503203163-000001.json",
+        "VSC-pace-ga2-6a00-passauf-v0.2.1-1794984504631138-000001.json",
+        "VSC-pace-ga2-6a88-passauf-v0.2.1-1794984506059140-000001.json",
+        "VSC-pace-ga2-6b00-passauf-v0.2.1-1794984507487149-000001.json",
+        "VSC-pace-ga2-6c00-passauf-v0.2.1-1794984508942441-000001.json",
+        "VSC-pace-ga2-6e00-passauf-v0.2.1-1794984510371185-000001.json",
+        "VSC-pace-ga2-6fff-passauf-v0.2.1-1794984511803203-000001.json",
+        "VSC-pace-ga2-no-response-passauf-v0.2.1-1794984512457534-000001.json",
+        "VSC-pace-ga2-timeout-passauf-v0.2.1-1794984513163675-000001.json",
+        "VSC-pace-ga2-transport-abort-passauf-v0.2.1-1794984513817580-000001.json",
+        "VSC-pace-ga3-6300-passauf-v0.2.1-1794984515295156-000001.json",
+        "VSC-pace-ga3-6700-passauf-v0.2.1-1794984516775168-000001.json",
+        "VSC-pace-ga3-6800-passauf-v0.2.1-1794984518255173-000001.json",
+        "VSC-pace-ga3-6900-passauf-v0.2.1-1794984519731173-000001.json",
+        "VSC-pace-ga3-6982-passauf-v0.2.1-1794984521207164-000001.json",
+        "VSC-pace-ga3-6a00-passauf-v0.2.1-1794984522683156-000001.json",
+        "VSC-pace-ga3-6a88-passauf-v0.2.1-1794984524159123-000001.json",
+        "VSC-pace-ga3-6b00-passauf-v0.2.1-1794984525639150-000001.json",
+        "VSC-pace-ga3-6c00-passauf-v0.2.1-1794984527094471-000001.json",
+        "VSC-pace-ga3-6e00-passauf-v0.2.1-1794984528571143-000001.json",
+        "VSC-pace-ga3-6fff-passauf-v0.2.1-1794984530043175-000001.json",
+        "VSC-pace-ga3-no-response-passauf-v0.2.1-1794984530745532-000001.json",
+        "VSC-pace-ga3-timeout-passauf-v0.2.1-1794984531499647-000001.json",
+        "VSC-pace-ga3-transport-abort-passauf-v0.2.1-1794984532201497-000001.json",
+        "VSC-pace-ga4-6700-passauf-v0.2.1-1794984533723168-000001.json",
+        "VSC-pace-ga4-6800-passauf-v0.2.1-1794984535247145-000001.json",
+        "VSC-pace-ga4-6900-passauf-v0.2.1-1794984536771124-000001.json",
+        "VSC-pace-ga4-6982-passauf-v0.2.1-1794984538295137-000001.json",
+        "VSC-pace-ga4-6a00-passauf-v0.2.1-1794984539819160-000001.json",
+        "VSC-pace-ga4-6a88-passauf-v0.2.1-1794984541343194-000001.json",
+        "VSC-pace-ga4-6b00-passauf-v0.2.1-1794984542867116-000001.json",
+        "VSC-pace-ga4-6c00-passauf-v0.2.1-1794984544326473-000001.json",
+        "VSC-pace-ga4-6e00-passauf-v0.2.1-1794984545851152-000001.json",
+        "VSC-pace-ga4-6fff-passauf-v0.2.1-1794984547375131-000001.json",
+        "VSC-pace-ga4-no-response-passauf-v0.2.1-1794984548125072-000001.json",
+        "VSC-pace-ga4-timeout-passauf-v0.2.1-1794984548923224-000001.json",
+        "VSC-pace-ga4-transport-abort-passauf-v0.2.1-1794984549673057-000001.json"
+      ],
+      "bundle_sha256": "06e1ca1e794fcaf7201768ed3c50af14e685342859079f1f0703b853ea6a833f"
+    },
+    "TABLE-01": {
+      "type": "table",
+      "path": "summary.md",
+      "sha256": "e28187a778576b23abf915107395c46bc9dffd106455c15ac740a55c6f54cf57",
+      "suite": "a59b-pace-steps-passauf-v021",
+      "commit": "2a4b71a2ee0c539aa0f3fceb8f1499e90203c752"
+    },
+    "SUMMARY-01": {
+      "type": "summary",
+      "path": "summary.json",
+      "sha256": "cdc758eb203ad09db99f1fe7ecb1c20a4e850180230ed409b3e08b52b2b0be38",
+      "suite": "a59b-pace-steps-passauf-v021",
+      "commit": "2a4b71a2ee0c539aa0f3fceb8f1499e90203c752"
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "go": "go version go1.26.10 linux/amd64",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18"
+  }
+}
+Canonical manifest: logs/suite-a59b-pace-steps-passauf-v021-20261118T064735Z/artifact-manifest.json
+Derived: logs/suite-a59b-pace-steps-passauf-v021-20261118T064735Z/summary.json, logs/suite-a59b-pace-steps-passauf-v021-20261118T064735Z/summary.md
+
+SUITE OK — 41 runs under logs/suite-a59b-pace-steps-passauf-v021-20261118T064735Z/
+
+Canonical manifest: logs/suite-a59b-pace-steps-passauf-v021-20261118T064735Z/artifact-manifest.json
+Derived: logs/suite-a59b-pace-steps-passauf-v021-20261118T064735Z/summary.json, logs/suite-a59b-pace-steps-passauf-v021-20261118T064735Z/summary.md
+VERIFY OK — logs/suite-a59b-pace-steps-passauf-v021-20261118T064735Z/artifact-manifest.json
+
+EVALUATE OK (commit 2a4b71a2ee0c539aa0f3fceb8f1499e90203c752)
+artifacts/a59b-pace-steps-passauf-v021-2a4b71a2ee0c539aa0f3fceb8f1499e90203c752-artifact-manifest.json
+artifacts/a59b-pace-steps-passauf-v021-2a4b71a2ee0c539aa0f3fceb8f1499e90203c752-summary.md

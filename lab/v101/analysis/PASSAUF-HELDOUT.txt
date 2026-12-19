@@ -1,0 +1,22 @@
+== MSE:Set AT, GA step 1, controls, independent (af4a92d): cells 48 (runs 148), matched 40, not matched 6, not applicable (not scored) 2, expected but not run 0
+   MISMATCH ('PACE-general-authenticate-no-response', 'status_only', Counter({'surfaced': 1}))
+   MISMATCH ('PACE-general-authenticate-timeout', 'status_only', Counter({'surfaced': 1}))
+   MISMATCH ('PACE-general-authenticate-transport-abort', 'status_only', Counter({'surfaced': 1}))
+   MISMATCH ('PACE-mse-set-at-no-response', 'status_only', Counter({'surfaced': 1}))
+   MISMATCH ('PACE-mse-set-at-timeout', 'status_only', Counter({'surfaced': 1}))
+   MISMATCH ('PACE-mse-set-at-transport-abort', 'status_only', Counter({'surfaced': 1}))
+   NA PACE-general-authenticate-6c00 expected status_only
+   NA PACE-mse-set-at-6c00 expected status_only
+== GA steps 2 to 4 (8bb47e7): cells 41 (runs 41), matched 29, not matched 9, not applicable (not scored) 3, expected but not run 0
+   MISMATCH ('VSC-pace-ga2-no-response', 'status_only', Counter({'surfaced': 1}))
+   MISMATCH ('VSC-pace-ga2-timeout', 'status_only', Counter({'surfaced': 1}))
+   MISMATCH ('VSC-pace-ga2-transport-abort', 'status_only', Counter({'surfaced': 1}))
+   MISMATCH ('VSC-pace-ga3-no-response', 'status_only', Counter({'surfaced': 1}))
+   MISMATCH ('VSC-pace-ga3-timeout', 'status_only', Counter({'surfaced': 1}))
+   MISMATCH ('VSC-pace-ga3-transport-abort', 'status_only', Counter({'surfaced': 1}))
+   MISMATCH ('VSC-pace-ga4-no-response', 'status_only', Counter({'surfaced': 1}))
+   MISMATCH ('VSC-pace-ga4-timeout', 'status_only', Counter({'surfaced': 1}))
+   MISMATCH ('VSC-pace-ga4-transport-abort', 'status_only', Counter({'surfaced': 1}))
+   NA VSC-pace-ga2-6c00 expected status_only
+   NA VSC-pace-ga3-6c00 expected status_only
+   NA VSC-pace-ga4-6c00 expected status_only

@@ -1,0 +1,30 @@
+n10b-50477191620 c30b19b -> 35a2e4f records 28 28 common 28
+  c30b19b {'not_applicable': 3, 'surfaced': 25}
+  35a2e4f {'not_applicable': 3, 'status_only': 25}
+  {'changed': 25, 'any_error': 25, 'output': 25, 'p4': 0}
+  {('surfaced', 'status_only'): 25}
+n10b-50477191620 ff771ca -> 9e02fab records 55 55 common 55
+  ff771ca {'status_only': 30, 'surfaced': 4, 'not_applicable': 21}
+  9e02fab {'status_only': 30, 'surfaced': 4, 'not_applicable': 21}
+  {}
+  {}
+n10b-50479291954 c30b19b -> 35a2e4f records 28 28 common 28
+  c30b19b {'not_applicable': 3, 'surfaced': 25}
+  35a2e4f {'not_applicable': 3, 'status_only': 25}
+  {'changed': 25, 'any_error': 25, 'output': 25, 'p4': 0}
+  {('surfaced', 'status_only'): 25}
+n10b-50479291954 ff771ca -> 9e02fab records 55 55 common 55
+  ff771ca {'status_only': 30, 'surfaced': 4, 'not_applicable': 21}
+  9e02fab {'status_only': 30, 'surfaced': 4, 'not_applicable': 21}
+  {}
+  {}
+n10b-50497777170 c30b19b -> 35a2e4f records 28 28 common 28
+  c30b19b {'not_applicable': 3, 'surfaced': 25}
+  35a2e4f {'not_applicable': 3, 'status_only': 25}
+  {'changed': 25, 'any_error': 25, 'output': 25, 'p4': 0}
+  {('surfaced', 'status_only'): 25}
+n10b-50497777170 c526b42 -> 4541285 records 15 15 common 15
+  c526b42 {'silent': 13, 'not_applicable': 2}
+  4541285 {'status_only': 13, 'not_applicable': 2}
+  {'changed': 13, 'any_error': 0, 'output': 0, 'p4': 13}
+  {('silent', 'status_only'): 13}

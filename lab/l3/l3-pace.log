@@ -1,0 +1,618 @@
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.17
+PACE-general-authenticate-6300 default emrtd-dotnet: status_only
+PACE-general-authenticate-6700 default emrtd-dotnet: status_only
+PACE-general-authenticate-6800 default emrtd-dotnet: status_only
+PACE-general-authenticate-6900 default emrtd-dotnet: status_only
+PACE-general-authenticate-6982 default emrtd-dotnet: status_only
+PACE-general-authenticate-6a00 default emrtd-dotnet: status_only
+PACE-general-authenticate-6a80 default emrtd-dotnet: status_only
+PACE-general-authenticate-6a88 default emrtd-dotnet: status_only
+PACE-general-authenticate-6b00 default emrtd-dotnet: status_only
+PACE-general-authenticate-6c00 default emrtd-dotnet: status_only
+PACE-general-authenticate-6e00 default emrtd-dotnet: status_only
+PACE-general-authenticate-6f00 default emrtd-dotnet: status_only
+PACE-general-authenticate-6fff default emrtd-dotnet: status_only
+PACE-general-authenticate-no-response default emrtd-dotnet: status_only
+PACE-general-authenticate-timeout default emrtd-dotnet: status_only
+PACE-general-authenticate-transport-abort default emrtd-dotnet: status_only
+PACE-mse-set-at-6300 default emrtd-dotnet: status_only
+PACE-mse-set-at-6700 default emrtd-dotnet: status_only
+PACE-mse-set-at-6800 default emrtd-dotnet: status_only
+PACE-mse-set-at-6900 default emrtd-dotnet: status_only
+PACE-mse-set-at-6982 default emrtd-dotnet: status_only
+PACE-mse-set-at-6a00 default emrtd-dotnet: status_only
+PACE-mse-set-at-6a80 default emrtd-dotnet: status_only
+PACE-mse-set-at-6a88 default emrtd-dotnet: status_only
+PACE-mse-set-at-6b00 default emrtd-dotnet: status_only
+PACE-mse-set-at-6c00 default emrtd-dotnet: status_only
+PACE-mse-set-at-6e00 default emrtd-dotnet: status_only
+PACE-mse-set-at-6f00 default emrtd-dotnet: status_only
+PACE-mse-set-at-6fff default emrtd-dotnet: status_only
+PACE-mse-set-at-no-response default emrtd-dotnet: status_only
+PACE-mse-set-at-timeout default emrtd-dotnet: status_only
+PACE-mse-set-at-transport-abort default emrtd-dotnet: status_only
+{
+  "artifact_version": 1,
+  "provenance_version": 1,
+  "run_schema_version": 1,
+  "suite": "l3-pace",
+  "commit": "9816be88c1c2c02a039da8a82e8bf2cc6c3f30ea",
+  "harness_dirty": false,
+  "suite_seed": 1,
+  "generated_at": "2026-11-16T06:44:12Z",
+  "methodology_note": "In-process simulators are deterministic (no RNG, no concurrency). Each profile is therefore run at N=1; multi-profile cells (e.g. the 50-profile AC-01 sweep) establish consistency across profiles, not repeated identical trials. The \u226595% finding threshold applies only to multi-profile cells (n \u2265 2); single-profile cells are reported with the threshold marked not applicable.",
+  "pipeline": {},
+  "per_run": [
+    {
+      "run_id": "PACE-general-authenticate-6300-emrtd-dotnet-default-20261116T064325.768485Z-000001",
+      "path": "PACE-general-authenticate-6300-emrtd-dotnet-default-20261116T064325.768485Z-000001.json",
+      "sha256": "8868782c4a53efc196b39ce92d8608da951dedab2772000f243ed6646c79d2df",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-general-authenticate-6300-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6700-emrtd-dotnet-default-20261116T064327.220030Z-000001",
+      "path": "PACE-general-authenticate-6700-emrtd-dotnet-default-20261116T064327.220030Z-000001.json",
+      "sha256": "2623b9ea3218b6e5234760aaaf3b1c1f35d85674fba618a9a64bd70815e8190e",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-general-authenticate-6700-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6800-emrtd-dotnet-default-20261116T064328.734450Z-000001",
+      "path": "PACE-general-authenticate-6800-emrtd-dotnet-default-20261116T064328.734450Z-000001.json",
+      "sha256": "de9ae49b9d55fa7c745d32bc792a6c0a48c95c4853611196b8f3b7ca2abe535d",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-general-authenticate-6800-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6900-emrtd-dotnet-default-20261116T064330.178632Z-000001",
+      "path": "PACE-general-authenticate-6900-emrtd-dotnet-default-20261116T064330.178632Z-000001.json",
+      "sha256": "ea91653792e5f27bb553390eb4bf16812017666f87a66f037bc51830257a77c4",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-general-authenticate-6900-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6982-emrtd-dotnet-default-20261116T064331.721514Z-000001",
+      "path": "PACE-general-authenticate-6982-emrtd-dotnet-default-20261116T064331.721514Z-000001.json",
+      "sha256": "adc3370c7e19199b68312529b6aa490fe98f2dce573eede2c8aea1e7beaee828",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-general-authenticate-6982-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6a00-emrtd-dotnet-default-20261116T064333.257526Z-000001",
+      "path": "PACE-general-authenticate-6a00-emrtd-dotnet-default-20261116T064333.257526Z-000001.json",
+      "sha256": "8c2d710c2a59e73215a5e2f9d5971d8b17488d198d3d6c60b671bf7d83c8dd53",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-general-authenticate-6a00-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6a80-emrtd-dotnet-default-20261116T064334.803194Z-000001",
+      "path": "PACE-general-authenticate-6a80-emrtd-dotnet-default-20261116T064334.803194Z-000001.json",
+      "sha256": "72c2bbf1056f58d9c01875f455bf5c3dd1d97861c4d93d1a0e4b98f3817d2452",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-general-authenticate-6a80-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6a88-emrtd-dotnet-default-20261116T064336.342006Z-000001",
+      "path": "PACE-general-authenticate-6a88-emrtd-dotnet-default-20261116T064336.342006Z-000001.json",
+      "sha256": "9ee9a8c1d84180477756422eef8380c719ff265c5ace9722986f531d376d46e2",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-general-authenticate-6a88-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6b00-emrtd-dotnet-default-20261116T064337.874589Z-000001",
+      "path": "PACE-general-authenticate-6b00-emrtd-dotnet-default-20261116T064337.874589Z-000001.json",
+      "sha256": "c40a458467753ea49c42edc8dbf5b51ff7580023a6b1f0ce68c38a0e7f4aff57",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-general-authenticate-6b00-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6c00-emrtd-dotnet-default-20261116T064339.399716Z-000001",
+      "path": "PACE-general-authenticate-6c00-emrtd-dotnet-default-20261116T064339.399716Z-000001.json",
+      "sha256": "2bc8f1e267196b661a7c21a1f553569be61b28c6c23c3a65efa9804612802d6b",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-general-authenticate-6c00-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6e00-emrtd-dotnet-default-20261116T064340.928406Z-000001",
+      "path": "PACE-general-authenticate-6e00-emrtd-dotnet-default-20261116T064340.928406Z-000001.json",
+      "sha256": "f1c15efa85e68be8865c2790d89dc3bcef33aa0d146c9a629f943b18e367fbc2",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-general-authenticate-6e00-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6f00-emrtd-dotnet-default-20261116T064342.476161Z-000001",
+      "path": "PACE-general-authenticate-6f00-emrtd-dotnet-default-20261116T064342.476161Z-000001.json",
+      "sha256": "1f3c7d264b1ecd20895024ad4d1ba22d1dcf38fb79fb70ce29e3e827f15d613f",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-general-authenticate-6f00-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6fff-emrtd-dotnet-default-20261116T064344.006314Z-000001",
+      "path": "PACE-general-authenticate-6fff-emrtd-dotnet-default-20261116T064344.006314Z-000001.json",
+      "sha256": "79467def0dfd50724809a7dc87f589ce3d1afca03d8658d24d9502f24f639215",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-general-authenticate-6fff-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-no-response-emrtd-dotnet-default-20261116T064345.555752Z-000001",
+      "path": "PACE-general-authenticate-no-response-emrtd-dotnet-default-20261116T064345.555752Z-000001.json",
+      "sha256": "6c59b802071fb1493ea00acee4f365457f85a8e2ec13b3a7b5dcf1bf2029956c",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-general-authenticate-no-response-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-timeout-emrtd-dotnet-default-20261116T064347.091345Z-000001",
+      "path": "PACE-general-authenticate-timeout-emrtd-dotnet-default-20261116T064347.091345Z-000001.json",
+      "sha256": "4703e4ec46aa63b9969b459c67d2b4a3b3954ddf5c00650c068cae0f2ce9b296",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-general-authenticate-timeout-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-transport-abort-emrtd-dotnet-default-20261116T064348.650351Z-000001",
+      "path": "PACE-general-authenticate-transport-abort-emrtd-dotnet-default-20261116T064348.650351Z-000001.json",
+      "sha256": "689f857dc1f00a998aaf9a4281ce23ee381803d44b4e375471d599a4d130d531",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-general-authenticate-transport-abort-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6300-emrtd-dotnet-default-20261116T064350.120660Z-000001",
+      "path": "PACE-mse-set-at-6300-emrtd-dotnet-default-20261116T064350.120660Z-000001.json",
+      "sha256": "5408aa410cb50dd97eb859bf36d56378a4fd48d1aff658099a639c05855a783d",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-6300-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6700-emrtd-dotnet-default-20261116T064351.620392Z-000001",
+      "path": "PACE-mse-set-at-6700-emrtd-dotnet-default-20261116T064351.620392Z-000001.json",
+      "sha256": "2ae93caede77b4d18dcf4fb8cbda48ccc2b26519f3ba8c5701ee5166ff6eb83e",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-6700-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6800-emrtd-dotnet-default-20261116T064353.102540Z-000001",
+      "path": "PACE-mse-set-at-6800-emrtd-dotnet-default-20261116T064353.102540Z-000001.json",
+      "sha256": "a06735163f7d9cfd7d2630d4c470b359741f866386ebb90619e950697160de39",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-6800-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6900-emrtd-dotnet-default-20261116T064354.593874Z-000001",
+      "path": "PACE-mse-set-at-6900-emrtd-dotnet-default-20261116T064354.593874Z-000001.json",
+      "sha256": "4fe03b9e430cd656e2f7dd0442fd17eff61e9af004264756163fa4ac9cf66c15",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-6900-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6982-emrtd-dotnet-default-20261116T064356.096257Z-000001",
+      "path": "PACE-mse-set-at-6982-emrtd-dotnet-default-20261116T064356.096257Z-000001.json",
+      "sha256": "7b907e7911cf166aa22cad250e1368679e3ee8a87a33798ff9b2e14af5de9a8e",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-6982-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a00-emrtd-dotnet-default-20261116T064357.554879Z-000001",
+      "path": "PACE-mse-set-at-6a00-emrtd-dotnet-default-20261116T064357.554879Z-000001.json",
+      "sha256": "21dab8f773ba723c430559e868999fdf305a11277e77ad9a282ced720a189f32",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-6a00-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a80-emrtd-dotnet-default-20261116T064359.051841Z-000001",
+      "path": "PACE-mse-set-at-6a80-emrtd-dotnet-default-20261116T064359.051841Z-000001.json",
+      "sha256": "148d40a723f6cce8cb1b829f919a6554d4348ba15942c858d6559d5af1675c4a",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-6a80-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a88-emrtd-dotnet-default-20261116T064400.559232Z-000001",
+      "path": "PACE-mse-set-at-6a88-emrtd-dotnet-default-20261116T064400.559232Z-000001.json",
+      "sha256": "52206ce5dbdca40ebb96346406dc869d164f97071a5062df81c88cb4cb5ea741",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-6a88-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6b00-emrtd-dotnet-default-20261116T064402.063245Z-000001",
+      "path": "PACE-mse-set-at-6b00-emrtd-dotnet-default-20261116T064402.063245Z-000001.json",
+      "sha256": "04fbb30ed248501a4139b5edb6b025d29684792cc2e878fef31f92526a980365",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-6b00-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6c00-emrtd-dotnet-default-20261116T064403.556811Z-000001",
+      "path": "PACE-mse-set-at-6c00-emrtd-dotnet-default-20261116T064403.556811Z-000001.json",
+      "sha256": "da58273ac7e372e5b27f04dbb8514b4da80379a33fab88f8e4002c6a7f3f0edb",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-6c00-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6e00-emrtd-dotnet-default-20261116T064405.072045Z-000001",
+      "path": "PACE-mse-set-at-6e00-emrtd-dotnet-default-20261116T064405.072045Z-000001.json",
+      "sha256": "ca7a53efff9fc894cb5dd229ade8488d23437b4b75e03ee8da018b18227d0d66",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-6e00-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6f00-emrtd-dotnet-default-20261116T064406.583386Z-000001",
+      "path": "PACE-mse-set-at-6f00-emrtd-dotnet-default-20261116T064406.583386Z-000001.json",
+      "sha256": "0ac84713d418aaf2222cd89d82fe92ae8c6ac4fce98397ed593a2a0019b4bcc6",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-6f00-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-emrtd-dotnet-default-20261116T064408.087604Z-000001",
+      "path": "PACE-mse-set-at-6fff-emrtd-dotnet-default-20261116T064408.087604Z-000001.json",
+      "sha256": "1e7114dadca9147a548d34b4e7834e869a3c28807f1575abc23b0a695d2ddee0",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-6fff-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-no-response-emrtd-dotnet-default-20261116T064409.579295Z-000001",
+      "path": "PACE-mse-set-at-no-response-emrtd-dotnet-default-20261116T064409.579295Z-000001.json",
+      "sha256": "d42e1157c81df8d23aea0af0afd07d2a7f994edaa664c7cdc435480344237388",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-no-response-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-timeout-emrtd-dotnet-default-20261116T064411.073290Z-000001",
+      "path": "PACE-mse-set-at-timeout-emrtd-dotnet-default-20261116T064411.073290Z-000001.json",
+      "sha256": "52d0409f6465135ac0a6a5f70aed5642a85f37014f4db4cf99ed1f6dad5b1261",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-timeout-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-transport-abort-emrtd-dotnet-default-20261116T064412.562978Z-000001",
+      "path": "PACE-mse-set-at-transport-abort-emrtd-dotnet-default-20261116T064412.562978Z-000001.json",
+      "sha256": "a1e1db9a78f6c07065d4fb5103bce4fca5f5c8d3815369999c2a617d865ae0a6",
+      "figure_id": "CELL-PACE-emrtd-dotnet-default",
+      "scenario_id": "PACE-mse-set-at-transport-abort-emrtd-dotnet-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    }
+  ],
+  "entries": {
+    "CELL-PACE-emrtd-dotnet-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-PACE-emrtd-dotnet-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-general-authenticate-6300",
+          "PACE-general-authenticate-6700",
+          "PACE-general-authenticate-6800",
+          "PACE-general-authenticate-6900",
+          "PACE-general-authenticate-6982",
+          "PACE-general-authenticate-6a00",
+          "PACE-general-authenticate-6a80",
+          "PACE-general-authenticate-6a88",
+          "PACE-general-authenticate-6b00",
+          "PACE-general-authenticate-6c00",
+          "PACE-general-authenticate-6e00",
+          "PACE-general-authenticate-6f00",
+          "PACE-general-authenticate-6fff",
+          "PACE-general-authenticate-no-response",
+          "PACE-general-authenticate-timeout",
+          "PACE-general-authenticate-transport-abort",
+          "PACE-mse-set-at-6300",
+          "PACE-mse-set-at-6700",
+          "PACE-mse-set-at-6800",
+          "PACE-mse-set-at-6900",
+          "PACE-mse-set-at-6982",
+          "PACE-mse-set-at-6a00",
+          "PACE-mse-set-at-6a80",
+          "PACE-mse-set-at-6a88",
+          "PACE-mse-set-at-6b00",
+          "PACE-mse-set-at-6c00",
+          "PACE-mse-set-at-6e00",
+          "PACE-mse-set-at-6f00",
+          "PACE-mse-set-at-6fff",
+          "PACE-mse-set-at-no-response",
+          "PACE-mse-set-at-timeout",
+          "PACE-mse-set-at-transport-abort"
+        ],
+        "library": "emrtd-dotnet",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6300.json",
+            "sha256": "bbb131ca76e10584e3fe4648704048d881bd28393a3aa29d8a5b9ef96fa14aa6"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6700.json",
+            "sha256": "97f878c5c8e76e497f4ce1f52a5fa5ae843def22d2f9a2a6e76924e797be0fc8"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6800.json",
+            "sha256": "9f17cbe7e53721b2e3598ca0d56d8d6d23466293387fd0cf88f954bf3e8d26d0"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6900.json",
+            "sha256": "395c5acb6182f022fb6f9b53238499263698b4b076031ce8c66a535122401e72"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6982.json",
+            "sha256": "0c663ad32b0cf55ed9e9add6f783bd546d9a094f0c4d4545d22caed48c9c759a"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6a00.json",
+            "sha256": "658488ddb1b0e3114a771b3c3211798c5b6d10519559f59dda27ab7ddde76949"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6a80.json",
+            "sha256": "c020169ee5aa6b0544c70d0c8f52a9ce8d69c3240796250de75db45407151e91"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6a88.json",
+            "sha256": "963c9a7c8c0314e5fc6f26f492926ba6a8821b49510b2fad9d19508c974b6718"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6b00.json",
+            "sha256": "6d107d7da4f4557f11e6061723740a5ea8b37af121464459faed2dd6ce54c9a5"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6c00.json",
+            "sha256": "b84d1f45641a7deabf084ee69a4c2e0a940feab70aef93cc4696f1f6e8819279"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6e00.json",
+            "sha256": "9389c4721e57583c3768a098659bda07b862126159d666c32ea1e759cc8a32c4"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6f00.json",
+            "sha256": "6f899321fc654d9c343e05058b157955db30f29d164010a389a4908d60e8b9cb"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6fff.json",
+            "sha256": "9acfb232606d99268c201048ab933ee3538e288ddec3f9164b75de9b1aa717d8"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-no-response.json",
+            "sha256": "0b38712f29501cdac3a571eb773bb41d84873816745d5b72ec7c2d91b5d747b4"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-timeout.json",
+            "sha256": "4399620ccb1a456cff8dbef277b7af4760ef5b78c7d660eb5b049961c7f41afb"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-transport-abort.json",
+            "sha256": "321b87014f45a393d04f7ffcc7feb3592f378b190c8f229dd2957433858123f8"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6300.json",
+            "sha256": "b259f24aaaf61031cac7405dd495f42f5d644fb02f900582b49957a0387a1638"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6700.json",
+            "sha256": "e0f136f14998061a017995e4b0a08ea6c3f698cf3bb07fb5fdf27b1329ee9242"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6800.json",
+            "sha256": "b2406ab8262c4d4887ddba44c585ff6265cc328c297a5135982bce54b0986546"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6900.json",
+            "sha256": "3dd3350f61ea8039a6e31c80fbe3df0b64fd3b36621d28cc28e7f1e9cb48295a"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6982.json",
+            "sha256": "d9bcff884628a78a59ab7abfc9548146a6c53618c8ee93f95e2136a3eb2e28f4"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a00.json",
+            "sha256": "0d5891143be59de98849582f9531e693492e57852c088939dd62683fe4d551f3"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a80.json",
+            "sha256": "2cf932196f90cec74948a72a7167c0a2af155923c904c08433d08c1242a79ea0"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a88.json",
+            "sha256": "a6b23960e8a880e1c23a46633ff105bba571c2f5a1edee11bdb303e199e824bc"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6b00.json",
+            "sha256": "ff260fad6a0ad899f420207213da31f1780298d821f87a86f97de3ca7238c3ed"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6c00.json",
+            "sha256": "f8de65990894334a595231a3edc87766ccc05bdcbdc3b7c9b2876ad9ace563c2"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6e00.json",
+            "sha256": "192ffb9b28aba54da9ba1e8c04b85c03e0daef9c1d516ab5a1e60706e0cbb79c"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6f00.json",
+            "sha256": "52704da88e9640b8aadfe59b211d05be7206f4779218ebbd45ce85d843b53651"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-no-response.json",
+            "sha256": "b94ed00d77b068ee563db83fbaab5b92c58407d48ddd4a4576ddd2b32ec73e6e"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-timeout.json",
+            "sha256": "e5656fe0905a99c9644835a0b176f0ea7e967d37819f09c8707dc214262d67a8"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-transport-abort.json",
+            "sha256": "10386516523353c1ac4ec8dc697a79b7d666f61d0147b0f4b7f4e2c6c8e6375d"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "dotnet/EmrtdDotnetRead",
+        "middleware": null,
+        "suite_n": 32
+      },
+      "observation": {
+        "n": 32,
+        "n_scored": 32,
+        "counts": {
+          "silent": 0,
+          "status_only": 32,
+          "surfaced": 0,
+          "not_applicable": 0,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 100.0,
+          "surfaced": 0.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/general_authenticate",
+            "count": 16,
+            "example_run": "PACE-general-authenticate-6300-emrtd-dotnet-default-20261116T064325.768485Z-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 16,
+            "example_run": "PACE-mse-set-at-6300-emrtd-dotnet-default-20261116T064350.120660Z-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": true
+      },
+      "artifact_refs": [
+        "PACE-general-authenticate-6300-emrtd-dotnet-default-20261116T064325.768485Z-000001.json",
+        "PACE-general-authenticate-6700-emrtd-dotnet-default-20261116T064327.220030Z-000001.json",
+        "PACE-general-authenticate-6800-emrtd-dotnet-default-20261116T064328.734450Z-000001.json",
+        "PACE-general-authenticate-6900-emrtd-dotnet-default-20261116T064330.178632Z-000001.json",
+        "PACE-general-authenticate-6982-emrtd-dotnet-default-20261116T064331.721514Z-000001.json",
+        "PACE-general-authenticate-6a00-emrtd-dotnet-default-20261116T064333.257526Z-000001.json",
+        "PACE-general-authenticate-6a80-emrtd-dotnet-default-20261116T064334.803194Z-000001.json",
+        "PACE-general-authenticate-6a88-emrtd-dotnet-default-20261116T064336.342006Z-000001.json",
+        "PACE-general-authenticate-6b00-emrtd-dotnet-default-20261116T064337.874589Z-000001.json",
+        "PACE-general-authenticate-6c00-emrtd-dotnet-default-20261116T064339.399716Z-000001.json",
+        "PACE-general-authenticate-6e00-emrtd-dotnet-default-20261116T064340.928406Z-000001.json",
+        "PACE-general-authenticate-6f00-emrtd-dotnet-default-20261116T064342.476161Z-000001.json",
+        "PACE-general-authenticate-6fff-emrtd-dotnet-default-20261116T064344.006314Z-000001.json",
+        "PACE-general-authenticate-no-response-emrtd-dotnet-default-20261116T064345.555752Z-000001.json",
+        "PACE-general-authenticate-timeout-emrtd-dotnet-default-20261116T064347.091345Z-000001.json",
+        "PACE-general-authenticate-transport-abort-emrtd-dotnet-default-20261116T064348.650351Z-000001.json",
+        "PACE-mse-set-at-6300-emrtd-dotnet-default-20261116T064350.120660Z-000001.json",
+        "PACE-mse-set-at-6700-emrtd-dotnet-default-20261116T064351.620392Z-000001.json",
+        "PACE-mse-set-at-6800-emrtd-dotnet-default-20261116T064353.102540Z-000001.json",
+        "PACE-mse-set-at-6900-emrtd-dotnet-default-20261116T064354.593874Z-000001.json",
+        "PACE-mse-set-at-6982-emrtd-dotnet-default-20261116T064356.096257Z-000001.json",
+        "PACE-mse-set-at-6a00-emrtd-dotnet-default-20261116T064357.554879Z-000001.json",
+        "PACE-mse-set-at-6a80-emrtd-dotnet-default-20261116T064359.051841Z-000001.json",
+        "PACE-mse-set-at-6a88-emrtd-dotnet-default-20261116T064400.559232Z-000001.json",
+        "PACE-mse-set-at-6b00-emrtd-dotnet-default-20261116T064402.063245Z-000001.json",
+        "PACE-mse-set-at-6c00-emrtd-dotnet-default-20261116T064403.556811Z-000001.json",
+        "PACE-mse-set-at-6e00-emrtd-dotnet-default-20261116T064405.072045Z-000001.json",
+        "PACE-mse-set-at-6f00-emrtd-dotnet-default-20261116T064406.583386Z-000001.json",
+        "PACE-mse-set-at-6fff-emrtd-dotnet-default-20261116T064408.087604Z-000001.json",
+        "PACE-mse-set-at-no-response-emrtd-dotnet-default-20261116T064409.579295Z-000001.json",
+        "PACE-mse-set-at-timeout-emrtd-dotnet-default-20261116T064411.073290Z-000001.json",
+        "PACE-mse-set-at-transport-abort-emrtd-dotnet-default-20261116T064412.562978Z-000001.json"
+      ],
+      "bundle_sha256": "528cb186e14a09c1364b0679fa4aa757e0fc37944f3f208aabcc29b4079ac441"
+    },
+    "TABLE-01": {
+      "type": "table",
+      "path": "summary.md",
+      "sha256": "316c387dc26a6a58ebbb1d1b8041f1cf29d942d03519c17e40c8dcc072ba7f90",
+      "suite": "l3-pace",
+      "commit": "9816be88c1c2c02a039da8a82e8bf2cc6c3f30ea"
+    },
+    "SUMMARY-01": {
+      "type": "summary",
+      "path": "summary.json",
+      "sha256": "3852eb875342fbddfb979b09a9579d72ffc8369c9e63853be2134202efce9bf8",
+      "suite": "l3-pace",
+      "commit": "9816be88c1c2c02a039da8a82e8bf2cc6c3f30ea"
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "go": "go version go1.26.10 linux/amd64",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18"
+  }
+}
+Canonical manifest: /home/test/cbo/l3-run/l3-pace/artifact-manifest.json
+Derived: /home/test/cbo/l3-run/l3-pace/summary.json, /home/test/cbo/l3-run/l3-pace/summary.md
+
+SUITE OK — 32 runs under /home/test/cbo/l3-run/l3-pace/
+VERIFY OK — /home/test/cbo/l3-run/l3-pace/artifact-manifest.json
+SUITE OK (/home/test/cbo/l3-run/l3-pace)

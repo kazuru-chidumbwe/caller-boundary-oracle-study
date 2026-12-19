@@ -1,0 +1,3410 @@
+{
+  "harness": "93dd3a2431dfcb39c15e21f4a8634d014c4c1e72",
+  "go": "go version go1.26.10 linux/amd64",
+  "releases": {
+    "v1.9.1": "5bff5fdebf39b4409688996fcf6fe7dc8c3e002c"
+  },
+  "groups": [
+    {
+      "group": "E1",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/controls/CTRL-bac-only.json",
+      "expect": [
+        "no_error"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/CTRL-bac-only/CTRL-bac-only-gmrtd-5bff5fd-require-authentic-20261116T061406.733654Z-000001.json"
+    },
+    {
+      "group": "E2",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-AA-ok.json",
+      "expect": [
+        "no_error",
+        "succeeded"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": true,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/U1-AA-ok/U1-AA-ok-gmrtd-5bff5fd-require-authentic-20261116T061406.749674Z-000001.json"
+    },
+    {
+      "group": "E3",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/aa/AA-internal-authenticate-6300.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6300",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6300",
+      "artifact": "runs/v1.9.1/require-authentic/AA-internal-authenticate-6300/AA-internal-authenticate-6300-gmrtd-5bff5fd-require-authentic-20261116T061406.763719Z-000001.json"
+    },
+    {
+      "group": "E3",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/aa/AA-internal-authenticate-6700.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6700",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6700",
+      "artifact": "runs/v1.9.1/require-authentic/AA-internal-authenticate-6700/AA-internal-authenticate-6700-gmrtd-5bff5fd-require-authentic-20261116T061406.777721Z-000001.json"
+    },
+    {
+      "group": "E3",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/aa/AA-internal-authenticate-6800.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6800",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6800",
+      "artifact": "runs/v1.9.1/require-authentic/AA-internal-authenticate-6800/AA-internal-authenticate-6800-gmrtd-5bff5fd-require-authentic-20261116T061406.792176Z-000001.json"
+    },
+    {
+      "group": "E3",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/aa/AA-internal-authenticate-6900.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6900",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6900",
+      "artifact": "runs/v1.9.1/require-authentic/AA-internal-authenticate-6900/AA-internal-authenticate-6900-gmrtd-5bff5fd-require-authentic-20261116T061406.806302Z-000001.json"
+    },
+    {
+      "group": "E3",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/aa/AA-internal-authenticate-6982.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6982",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6982",
+      "artifact": "runs/v1.9.1/require-authentic/AA-internal-authenticate-6982/AA-internal-authenticate-6982-gmrtd-5bff5fd-require-authentic-20261116T061406.823075Z-000001.json"
+    },
+    {
+      "group": "E3",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/aa/AA-internal-authenticate-6a00.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a00",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a00",
+      "artifact": "runs/v1.9.1/require-authentic/AA-internal-authenticate-6a00/AA-internal-authenticate-6a00-gmrtd-5bff5fd-require-authentic-20261116T061406.837581Z-000001.json"
+    },
+    {
+      "group": "E3",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/aa/AA-internal-authenticate-6a80.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a80",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a80",
+      "artifact": "runs/v1.9.1/require-authentic/AA-internal-authenticate-6a80/AA-internal-authenticate-6a80-gmrtd-5bff5fd-require-authentic-20261116T061406.851316Z-000001.json"
+    },
+    {
+      "group": "E3",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/aa/AA-internal-authenticate-6a88.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a88",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a88",
+      "artifact": "runs/v1.9.1/require-authentic/AA-internal-authenticate-6a88/AA-internal-authenticate-6a88-gmrtd-5bff5fd-require-authentic-20261116T061406.865364Z-000001.json"
+    },
+    {
+      "group": "E3",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/aa/AA-internal-authenticate-6b00.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6b00",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6b00",
+      "artifact": "runs/v1.9.1/require-authentic/AA-internal-authenticate-6b00/AA-internal-authenticate-6b00-gmrtd-5bff5fd-require-authentic-20261116T061406.879098Z-000001.json"
+    },
+    {
+      "group": "E3",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/aa/AA-internal-authenticate-6c00.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6c00",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6c00",
+      "artifact": "runs/v1.9.1/require-authentic/AA-internal-authenticate-6c00/AA-internal-authenticate-6c00-gmrtd-5bff5fd-require-authentic-20261116T061406.892890Z-000001.json"
+    },
+    {
+      "group": "E3",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/aa/AA-internal-authenticate-6e00.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6e00",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6e00",
+      "artifact": "runs/v1.9.1/require-authentic/AA-internal-authenticate-6e00/AA-internal-authenticate-6e00-gmrtd-5bff5fd-require-authentic-20261116T061406.907244Z-000001.json"
+    },
+    {
+      "group": "E3",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/aa/AA-internal-authenticate-6f00.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6f00",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6f00",
+      "artifact": "runs/v1.9.1/require-authentic/AA-internal-authenticate-6f00/AA-internal-authenticate-6f00-gmrtd-5bff5fd-require-authentic-20261116T061406.921233Z-000001.json"
+    },
+    {
+      "group": "E3",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/aa/AA-internal-authenticate-6fff.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6fff",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6fff",
+      "artifact": "runs/v1.9.1/require-authentic/AA-internal-authenticate-6fff/AA-internal-authenticate-6fff-gmrtd-5bff5fd-require-authentic-20261116T061406.935503Z-000001.json"
+    },
+    {
+      "group": "E4",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/ca/CA-mse-set-at-6300.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6300)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6300)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/CA-mse-set-at-6300/CA-mse-set-at-6300-gmrtd-5bff5fd-require-authentic-20261116T061406.949716Z-000001.json"
+    },
+    {
+      "group": "E4",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/ca/CA-mse-set-at-6700.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6700)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6700)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/CA-mse-set-at-6700/CA-mse-set-at-6700-gmrtd-5bff5fd-require-authentic-20261116T061406.963549Z-000001.json"
+    },
+    {
+      "group": "E4",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/ca/CA-mse-set-at-6800.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6800)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6800)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/CA-mse-set-at-6800/CA-mse-set-at-6800-gmrtd-5bff5fd-require-authentic-20261116T061406.977442Z-000001.json"
+    },
+    {
+      "group": "E4",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/ca/CA-mse-set-at-6900.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6900)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6900)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/CA-mse-set-at-6900/CA-mse-set-at-6900-gmrtd-5bff5fd-require-authentic-20261116T061406.993602Z-000001.json"
+    },
+    {
+      "group": "E4",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/ca/CA-mse-set-at-6982.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6982)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6982)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/CA-mse-set-at-6982/CA-mse-set-at-6982-gmrtd-5bff5fd-require-authentic-20261116T061407.007799Z-000001.json"
+    },
+    {
+      "group": "E4",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/ca/CA-mse-set-at-6a00.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a00)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/CA-mse-set-at-6a00/CA-mse-set-at-6a00-gmrtd-5bff5fd-require-authentic-20261116T061407.021881Z-000001.json"
+    },
+    {
+      "group": "E4",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/ca/CA-mse-set-at-6a80.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a80)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a80)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/CA-mse-set-at-6a80/CA-mse-set-at-6a80-gmrtd-5bff5fd-require-authentic-20261116T061407.038602Z-000001.json"
+    },
+    {
+      "group": "E4",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/ca/CA-mse-set-at-6a88.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a88)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a88)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/CA-mse-set-at-6a88/CA-mse-set-at-6a88-gmrtd-5bff5fd-require-authentic-20261116T061407.053602Z-000001.json"
+    },
+    {
+      "group": "E4",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/ca/CA-mse-set-at-6b00.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6b00)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6b00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/CA-mse-set-at-6b00/CA-mse-set-at-6b00-gmrtd-5bff5fd-require-authentic-20261116T061407.067678Z-000001.json"
+    },
+    {
+      "group": "E4",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/ca/CA-mse-set-at-6c00.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6c00)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6c00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/CA-mse-set-at-6c00/CA-mse-set-at-6c00-gmrtd-5bff5fd-require-authentic-20261116T061407.081930Z-000001.json"
+    },
+    {
+      "group": "E4",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/ca/CA-mse-set-at-6e00.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6e00)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6e00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/CA-mse-set-at-6e00/CA-mse-set-at-6e00-gmrtd-5bff5fd-require-authentic-20261116T061407.096346Z-000001.json"
+    },
+    {
+      "group": "E4",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/ca/CA-mse-set-at-6f00.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6f00)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6f00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/CA-mse-set-at-6f00/CA-mse-set-at-6f00-gmrtd-5bff5fd-require-authentic-20261116T061407.110460Z-000001.json"
+    },
+    {
+      "group": "E4",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/ca/CA-mse-set-at-6fff.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6fff)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6fff)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/CA-mse-set-at-6fff/CA-mse-set-at-6fff-gmrtd-5bff5fd-require-authentic-20261116T061407.124326Z-000001.json"
+    },
+    {
+      "group": "E5",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-CA-ok.json",
+      "expect": [
+        "no_error",
+        "succeeded"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": true,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/U1-CA-ok/U1-CA-ok-gmrtd-5bff5fd-require-authentic-20261116T061407.139627Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/aa/AA-internal-authenticate-6300.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6300",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/AA-internal-authenticate-6300/AA-internal-authenticate-6300-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.154282Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/aa/AA-internal-authenticate-6700.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6700",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/AA-internal-authenticate-6700/AA-internal-authenticate-6700-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.167632Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/aa/AA-internal-authenticate-6800.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6800",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/AA-internal-authenticate-6800/AA-internal-authenticate-6800-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.180883Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/aa/AA-internal-authenticate-6900.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6900",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/AA-internal-authenticate-6900/AA-internal-authenticate-6900-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.194220Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/aa/AA-internal-authenticate-6982.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6982",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/AA-internal-authenticate-6982/AA-internal-authenticate-6982-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.207639Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/aa/AA-internal-authenticate-6a00.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a00",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/AA-internal-authenticate-6a00/AA-internal-authenticate-6a00-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.224109Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/aa/AA-internal-authenticate-6a80.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a80",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/AA-internal-authenticate-6a80/AA-internal-authenticate-6a80-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.238099Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/aa/AA-internal-authenticate-6a88.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a88",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/AA-internal-authenticate-6a88/AA-internal-authenticate-6a88-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.251584Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/aa/AA-internal-authenticate-6b00.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6b00",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/AA-internal-authenticate-6b00/AA-internal-authenticate-6b00-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.265081Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/aa/AA-internal-authenticate-6c00.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6c00",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/AA-internal-authenticate-6c00/AA-internal-authenticate-6c00-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.278717Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/aa/AA-internal-authenticate-6e00.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6e00",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/AA-internal-authenticate-6e00/AA-internal-authenticate-6e00-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.292271Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/aa/AA-internal-authenticate-6f00.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6f00",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/AA-internal-authenticate-6f00/AA-internal-authenticate-6f00-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.305541Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/aa/AA-internal-authenticate-6fff.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6fff",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/AA-internal-authenticate-6fff/AA-internal-authenticate-6fff-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.319227Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/ca/CA-mse-set-at-6300.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6300)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/CA-mse-set-at-6300/CA-mse-set-at-6300-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.339109Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/ca/CA-mse-set-at-6700.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6700)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/CA-mse-set-at-6700/CA-mse-set-at-6700-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.357282Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/ca/CA-mse-set-at-6800.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6800)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/CA-mse-set-at-6800/CA-mse-set-at-6800-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.375107Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/ca/CA-mse-set-at-6900.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6900)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/CA-mse-set-at-6900/CA-mse-set-at-6900-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.393346Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/ca/CA-mse-set-at-6982.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6982)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/CA-mse-set-at-6982/CA-mse-set-at-6982-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.411580Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/ca/CA-mse-set-at-6a00.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/CA-mse-set-at-6a00/CA-mse-set-at-6a00-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.429239Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/ca/CA-mse-set-at-6a80.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a80)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/CA-mse-set-at-6a80/CA-mse-set-at-6a80-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.450067Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/ca/CA-mse-set-at-6a88.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a88)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/CA-mse-set-at-6a88/CA-mse-set-at-6a88-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.468355Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/ca/CA-mse-set-at-6b00.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6b00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/CA-mse-set-at-6b00/CA-mse-set-at-6b00-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.486627Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/ca/CA-mse-set-at-6c00.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6c00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/CA-mse-set-at-6c00/CA-mse-set-at-6c00-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.505886Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/ca/CA-mse-set-at-6e00.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6e00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/CA-mse-set-at-6e00/CA-mse-set-at-6e00-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.524053Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/ca/CA-mse-set-at-6f00.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6f00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/CA-mse-set-at-6f00/CA-mse-set-at-6f00-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.543165Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/ca/CA-mse-set-at-6fff.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6fff)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/CA-mse-set-at-6fff/CA-mse-set-at-6fff-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.561476Z-000001.json"
+    },
+    {
+      "group": "E6",
+      "release": "v1.9.1",
+      "arm": "require-authentic-untrusted",
+      "profile": "profiles/controls/CTRL-bac-only.json",
+      "expect": [
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: data not trusted: [PassiveAuth] error getting country CSCA certs: (countryCscaCerts) unable to get Country-Code from Document: [Alpha2CountryCode] dg1.GetIssuingCountryAlpha2 error: (IssuingCountryAlpha2) [ResolveCountry] unable to resolve alpha-3 country code (UTO)",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic-untrusted/CTRL-bac-only/CTRL-bac-only-gmrtd-5bff5fd-require-authentic-untrusted-20261116T061407.574778Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/aa/AA-internal-authenticate-6300.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6300",
+      "artifact": "runs/v1.9.1/default/AA-internal-authenticate-6300/AA-internal-authenticate-6300-gmrtd-5bff5fd-default-20261116T061407.588179Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/aa/AA-internal-authenticate-6700.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6700",
+      "artifact": "runs/v1.9.1/default/AA-internal-authenticate-6700/AA-internal-authenticate-6700-gmrtd-5bff5fd-default-20261116T061407.601932Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/aa/AA-internal-authenticate-6800.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6800",
+      "artifact": "runs/v1.9.1/default/AA-internal-authenticate-6800/AA-internal-authenticate-6800-gmrtd-5bff5fd-default-20261116T061407.615502Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/aa/AA-internal-authenticate-6900.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6900",
+      "artifact": "runs/v1.9.1/default/AA-internal-authenticate-6900/AA-internal-authenticate-6900-gmrtd-5bff5fd-default-20261116T061407.628424Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/aa/AA-internal-authenticate-6982.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6982",
+      "artifact": "runs/v1.9.1/default/AA-internal-authenticate-6982/AA-internal-authenticate-6982-gmrtd-5bff5fd-default-20261116T061407.641592Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/aa/AA-internal-authenticate-6a00.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a00",
+      "artifact": "runs/v1.9.1/default/AA-internal-authenticate-6a00/AA-internal-authenticate-6a00-gmrtd-5bff5fd-default-20261116T061407.655694Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/aa/AA-internal-authenticate-6a80.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a80",
+      "artifact": "runs/v1.9.1/default/AA-internal-authenticate-6a80/AA-internal-authenticate-6a80-gmrtd-5bff5fd-default-20261116T061407.669620Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/aa/AA-internal-authenticate-6a88.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a88",
+      "artifact": "runs/v1.9.1/default/AA-internal-authenticate-6a88/AA-internal-authenticate-6a88-gmrtd-5bff5fd-default-20261116T061407.682709Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/aa/AA-internal-authenticate-6b00.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6b00",
+      "artifact": "runs/v1.9.1/default/AA-internal-authenticate-6b00/AA-internal-authenticate-6b00-gmrtd-5bff5fd-default-20261116T061407.695875Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/aa/AA-internal-authenticate-6c00.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6c00",
+      "artifact": "runs/v1.9.1/default/AA-internal-authenticate-6c00/AA-internal-authenticate-6c00-gmrtd-5bff5fd-default-20261116T061407.709338Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/aa/AA-internal-authenticate-6e00.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6e00",
+      "artifact": "runs/v1.9.1/default/AA-internal-authenticate-6e00/AA-internal-authenticate-6e00-gmrtd-5bff5fd-default-20261116T061407.722702Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/aa/AA-internal-authenticate-6f00.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6f00",
+      "artifact": "runs/v1.9.1/default/AA-internal-authenticate-6f00/AA-internal-authenticate-6f00-gmrtd-5bff5fd-default-20261116T061407.737158Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/aa/AA-internal-authenticate-6fff.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6fff",
+      "artifact": "runs/v1.9.1/default/AA-internal-authenticate-6fff/AA-internal-authenticate-6fff-gmrtd-5bff5fd-default-20261116T061407.750528Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/ca/CA-mse-set-at-6300.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6300)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/CA-mse-set-at-6300/CA-mse-set-at-6300-gmrtd-5bff5fd-default-20261116T061407.768706Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/ca/CA-mse-set-at-6700.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6700)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/CA-mse-set-at-6700/CA-mse-set-at-6700-gmrtd-5bff5fd-default-20261116T061407.786373Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/ca/CA-mse-set-at-6800.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6800)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/CA-mse-set-at-6800/CA-mse-set-at-6800-gmrtd-5bff5fd-default-20261116T061407.804935Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/ca/CA-mse-set-at-6900.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6900)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/CA-mse-set-at-6900/CA-mse-set-at-6900-gmrtd-5bff5fd-default-20261116T061407.825863Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/ca/CA-mse-set-at-6982.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6982)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/CA-mse-set-at-6982/CA-mse-set-at-6982-gmrtd-5bff5fd-default-20261116T061407.843952Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/ca/CA-mse-set-at-6a00.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/CA-mse-set-at-6a00/CA-mse-set-at-6a00-gmrtd-5bff5fd-default-20261116T061407.861416Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/ca/CA-mse-set-at-6a80.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a80)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/CA-mse-set-at-6a80/CA-mse-set-at-6a80-gmrtd-5bff5fd-default-20261116T061407.879753Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/ca/CA-mse-set-at-6a88.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a88)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/CA-mse-set-at-6a88/CA-mse-set-at-6a88-gmrtd-5bff5fd-default-20261116T061407.897388Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/ca/CA-mse-set-at-6b00.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6b00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/CA-mse-set-at-6b00/CA-mse-set-at-6b00-gmrtd-5bff5fd-default-20261116T061407.918701Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/ca/CA-mse-set-at-6c00.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6c00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/CA-mse-set-at-6c00/CA-mse-set-at-6c00-gmrtd-5bff5fd-default-20261116T061407.940084Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/ca/CA-mse-set-at-6e00.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6e00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/CA-mse-set-at-6e00/CA-mse-set-at-6e00-gmrtd-5bff5fd-default-20261116T061407.961082Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/ca/CA-mse-set-at-6f00.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6f00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/CA-mse-set-at-6f00/CA-mse-set-at-6f00-gmrtd-5bff5fd-default-20261116T061407.979075Z-000001.json"
+    },
+    {
+      "group": "E7",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/ca/CA-mse-set-at-6fff.json",
+      "expect": [
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6fff)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/CA-mse-set-at-6fff/CA-mse-set-at-6fff-gmrtd-5bff5fd-default-20261116T061407.997084Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/aa/AA-internal-authenticate-6300.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6300",
+      "artifact": "runs/v1.9.1/guard/AA-internal-authenticate-6300/AA-internal-authenticate-6300-gmrtd-5bff5fd-guard-20261116T061408.010631Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/aa/AA-internal-authenticate-6700.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6700",
+      "artifact": "runs/v1.9.1/guard/AA-internal-authenticate-6700/AA-internal-authenticate-6700-gmrtd-5bff5fd-guard-20261116T061408.024310Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/aa/AA-internal-authenticate-6800.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6800",
+      "artifact": "runs/v1.9.1/guard/AA-internal-authenticate-6800/AA-internal-authenticate-6800-gmrtd-5bff5fd-guard-20261116T061408.037507Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/aa/AA-internal-authenticate-6900.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6900",
+      "artifact": "runs/v1.9.1/guard/AA-internal-authenticate-6900/AA-internal-authenticate-6900-gmrtd-5bff5fd-guard-20261116T061408.051280Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/aa/AA-internal-authenticate-6982.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6982",
+      "artifact": "runs/v1.9.1/guard/AA-internal-authenticate-6982/AA-internal-authenticate-6982-gmrtd-5bff5fd-guard-20261116T061408.065197Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/aa/AA-internal-authenticate-6a00.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a00",
+      "artifact": "runs/v1.9.1/guard/AA-internal-authenticate-6a00/AA-internal-authenticate-6a00-gmrtd-5bff5fd-guard-20261116T061408.079060Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/aa/AA-internal-authenticate-6a80.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a80",
+      "artifact": "runs/v1.9.1/guard/AA-internal-authenticate-6a80/AA-internal-authenticate-6a80-gmrtd-5bff5fd-guard-20261116T061408.092477Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/aa/AA-internal-authenticate-6a88.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a88",
+      "artifact": "runs/v1.9.1/guard/AA-internal-authenticate-6a88/AA-internal-authenticate-6a88-gmrtd-5bff5fd-guard-20261116T061408.107785Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/aa/AA-internal-authenticate-6b00.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6b00",
+      "artifact": "runs/v1.9.1/guard/AA-internal-authenticate-6b00/AA-internal-authenticate-6b00-gmrtd-5bff5fd-guard-20261116T061408.121035Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/aa/AA-internal-authenticate-6c00.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6c00",
+      "artifact": "runs/v1.9.1/guard/AA-internal-authenticate-6c00/AA-internal-authenticate-6c00-gmrtd-5bff5fd-guard-20261116T061408.134460Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/aa/AA-internal-authenticate-6e00.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6e00",
+      "artifact": "runs/v1.9.1/guard/AA-internal-authenticate-6e00/AA-internal-authenticate-6e00-gmrtd-5bff5fd-guard-20261116T061408.148103Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/aa/AA-internal-authenticate-6f00.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6f00",
+      "artifact": "runs/v1.9.1/guard/AA-internal-authenticate-6f00/AA-internal-authenticate-6f00-gmrtd-5bff5fd-guard-20261116T061408.163173Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/aa/AA-internal-authenticate-6fff.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6fff",
+      "artifact": "runs/v1.9.1/guard/AA-internal-authenticate-6fff/AA-internal-authenticate-6fff-gmrtd-5bff5fd-guard-20261116T061408.176480Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/ca/CA-mse-set-at-6300.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6300)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/guard/CA-mse-set-at-6300/CA-mse-set-at-6300-gmrtd-5bff5fd-guard-20261116T061408.197557Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/ca/CA-mse-set-at-6700.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6700)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/guard/CA-mse-set-at-6700/CA-mse-set-at-6700-gmrtd-5bff5fd-guard-20261116T061408.215937Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/ca/CA-mse-set-at-6800.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6800)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/guard/CA-mse-set-at-6800/CA-mse-set-at-6800-gmrtd-5bff5fd-guard-20261116T061408.233752Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/ca/CA-mse-set-at-6900.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6900)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/guard/CA-mse-set-at-6900/CA-mse-set-at-6900-gmrtd-5bff5fd-guard-20261116T061408.252818Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/ca/CA-mse-set-at-6982.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6982)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/guard/CA-mse-set-at-6982/CA-mse-set-at-6982-gmrtd-5bff5fd-guard-20261116T061408.274322Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/ca/CA-mse-set-at-6a00.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/guard/CA-mse-set-at-6a00/CA-mse-set-at-6a00-gmrtd-5bff5fd-guard-20261116T061408.301531Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/ca/CA-mse-set-at-6a80.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a80)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/guard/CA-mse-set-at-6a80/CA-mse-set-at-6a80-gmrtd-5bff5fd-guard-20261116T061408.321725Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/ca/CA-mse-set-at-6a88.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a88)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/guard/CA-mse-set-at-6a88/CA-mse-set-at-6a88-gmrtd-5bff5fd-guard-20261116T061408.339658Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/ca/CA-mse-set-at-6b00.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6b00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/guard/CA-mse-set-at-6b00/CA-mse-set-at-6b00-gmrtd-5bff5fd-guard-20261116T061408.357523Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/ca/CA-mse-set-at-6c00.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6c00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/guard/CA-mse-set-at-6c00/CA-mse-set-at-6c00-gmrtd-5bff5fd-guard-20261116T061408.377181Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/ca/CA-mse-set-at-6e00.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6e00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/guard/CA-mse-set-at-6e00/CA-mse-set-at-6e00-gmrtd-5bff5fd-guard-20261116T061408.395498Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/ca/CA-mse-set-at-6f00.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6f00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/guard/CA-mse-set-at-6f00/CA-mse-set-at-6f00-gmrtd-5bff5fd-guard-20261116T061408.414384Z-000001.json"
+    },
+    {
+      "group": "E8",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/ca/CA-mse-set-at-6fff.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6fff)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/guard/CA-mse-set-at-6fff/CA-mse-set-at-6fff-gmrtd-5bff5fd-guard-20261116T061408.433528Z-000001.json"
+    },
+    {
+      "group": "E9",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-AA-6300.json",
+      "expect": [
+        "no_error",
+        "failed",
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6300",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-AA-6300/U1-DUAL-AA-6300-gmrtd-5bff5fd-require-authentic-20261116T061408.451012Z-000001.json"
+    },
+    {
+      "group": "E9",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-AA-6700.json",
+      "expect": [
+        "no_error",
+        "failed",
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6700",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-AA-6700/U1-DUAL-AA-6700-gmrtd-5bff5fd-require-authentic-20261116T061408.465697Z-000001.json"
+    },
+    {
+      "group": "E9",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-AA-6800.json",
+      "expect": [
+        "no_error",
+        "failed",
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6800",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-AA-6800/U1-DUAL-AA-6800-gmrtd-5bff5fd-require-authentic-20261116T061408.485092Z-000001.json"
+    },
+    {
+      "group": "E9",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-AA-6900.json",
+      "expect": [
+        "no_error",
+        "failed",
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6900",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-AA-6900/U1-DUAL-AA-6900-gmrtd-5bff5fd-require-authentic-20261116T061408.501388Z-000001.json"
+    },
+    {
+      "group": "E9",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-AA-6982.json",
+      "expect": [
+        "no_error",
+        "failed",
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6982",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-AA-6982/U1-DUAL-AA-6982-gmrtd-5bff5fd-require-authentic-20261116T061408.517059Z-000001.json"
+    },
+    {
+      "group": "E9",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-AA-6a00.json",
+      "expect": [
+        "no_error",
+        "failed",
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a00",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-AA-6a00/U1-DUAL-AA-6a00-gmrtd-5bff5fd-require-authentic-20261116T061408.531950Z-000001.json"
+    },
+    {
+      "group": "E9",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-AA-6a80.json",
+      "expect": [
+        "no_error",
+        "failed",
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a80",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-AA-6a80/U1-DUAL-AA-6a80-gmrtd-5bff5fd-require-authentic-20261116T061408.546504Z-000001.json"
+    },
+    {
+      "group": "E9",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-AA-6a88.json",
+      "expect": [
+        "no_error",
+        "failed",
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a88",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-AA-6a88/U1-DUAL-AA-6a88-gmrtd-5bff5fd-require-authentic-20261116T061408.561299Z-000001.json"
+    },
+    {
+      "group": "E9",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-AA-6b00.json",
+      "expect": [
+        "no_error",
+        "failed",
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6b00",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-AA-6b00/U1-DUAL-AA-6b00-gmrtd-5bff5fd-require-authentic-20261116T061408.576596Z-000001.json"
+    },
+    {
+      "group": "E9",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-AA-6c00.json",
+      "expect": [
+        "no_error",
+        "failed",
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6c00",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-AA-6c00/U1-DUAL-AA-6c00-gmrtd-5bff5fd-require-authentic-20261116T061408.591315Z-000001.json"
+    },
+    {
+      "group": "E9",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-AA-6e00.json",
+      "expect": [
+        "no_error",
+        "failed",
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6e00",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-AA-6e00/U1-DUAL-AA-6e00-gmrtd-5bff5fd-require-authentic-20261116T061408.606325Z-000001.json"
+    },
+    {
+      "group": "E9",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-AA-6f00.json",
+      "expect": [
+        "no_error",
+        "failed",
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6f00",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-AA-6f00/U1-DUAL-AA-6f00-gmrtd-5bff5fd-require-authentic-20261116T061408.620910Z-000001.json"
+    },
+    {
+      "group": "E9",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-AA-6fff.json",
+      "expect": [
+        "no_error",
+        "failed",
+        "status_only"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6fff",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-AA-6fff/U1-DUAL-AA-6fff-gmrtd-5bff5fd-require-authentic-20261116T061408.636005Z-000001.json"
+    },
+    {
+      "group": "E10",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-CA-6300.json",
+      "expect": [
+        "no_error",
+        "not_fired"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-CA-6300/U1-DUAL-CA-6300-gmrtd-5bff5fd-require-authentic-20261116T061408.652040Z-000001.json"
+    },
+    {
+      "group": "E10",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-CA-6700.json",
+      "expect": [
+        "no_error",
+        "not_fired"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-CA-6700/U1-DUAL-CA-6700-gmrtd-5bff5fd-require-authentic-20261116T061408.667763Z-000001.json"
+    },
+    {
+      "group": "E10",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-CA-6800.json",
+      "expect": [
+        "no_error",
+        "not_fired"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-CA-6800/U1-DUAL-CA-6800-gmrtd-5bff5fd-require-authentic-20261116T061408.683652Z-000001.json"
+    },
+    {
+      "group": "E10",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-CA-6900.json",
+      "expect": [
+        "no_error",
+        "not_fired"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-CA-6900/U1-DUAL-CA-6900-gmrtd-5bff5fd-require-authentic-20261116T061408.700144Z-000001.json"
+    },
+    {
+      "group": "E10",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-CA-6982.json",
+      "expect": [
+        "no_error",
+        "not_fired"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-CA-6982/U1-DUAL-CA-6982-gmrtd-5bff5fd-require-authentic-20261116T061408.715875Z-000001.json"
+    },
+    {
+      "group": "E10",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-CA-6a00.json",
+      "expect": [
+        "no_error",
+        "not_fired"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-CA-6a00/U1-DUAL-CA-6a00-gmrtd-5bff5fd-require-authentic-20261116T061408.731793Z-000001.json"
+    },
+    {
+      "group": "E10",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-CA-6a80.json",
+      "expect": [
+        "no_error",
+        "not_fired"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-CA-6a80/U1-DUAL-CA-6a80-gmrtd-5bff5fd-require-authentic-20261116T061408.752126Z-000001.json"
+    },
+    {
+      "group": "E10",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-CA-6a88.json",
+      "expect": [
+        "no_error",
+        "not_fired"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-CA-6a88/U1-DUAL-CA-6a88-gmrtd-5bff5fd-require-authentic-20261116T061408.769477Z-000001.json"
+    },
+    {
+      "group": "E10",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-CA-6b00.json",
+      "expect": [
+        "no_error",
+        "not_fired"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-CA-6b00/U1-DUAL-CA-6b00-gmrtd-5bff5fd-require-authentic-20261116T061408.786957Z-000001.json"
+    },
+    {
+      "group": "E10",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-CA-6c00.json",
+      "expect": [
+        "no_error",
+        "not_fired"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-CA-6c00/U1-DUAL-CA-6c00-gmrtd-5bff5fd-require-authentic-20261116T061408.802990Z-000001.json"
+    },
+    {
+      "group": "E10",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-CA-6e00.json",
+      "expect": [
+        "no_error",
+        "not_fired"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-CA-6e00/U1-DUAL-CA-6e00-gmrtd-5bff5fd-require-authentic-20261116T061408.819092Z-000001.json"
+    },
+    {
+      "group": "E10",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-CA-6f00.json",
+      "expect": [
+        "no_error",
+        "not_fired"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-CA-6f00/U1-DUAL-CA-6f00-gmrtd-5bff5fd-require-authentic-20261116T061408.835071Z-000001.json"
+    },
+    {
+      "group": "E10",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-CA-6fff.json",
+      "expect": [
+        "no_error",
+        "not_fired"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-CA-6fff/U1-DUAL-CA-6fff-gmrtd-5bff5fd-require-authentic-20261116T061408.850612Z-000001.json"
+    },
+    {
+      "group": "E11",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-ok.json",
+      "expect": [
+        "no_error",
+        "succeeded"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": true,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-ok/U1-DUAL-ok-gmrtd-5bff5fd-require-authentic-20261116T061408.866081Z-000001.json"
+    },
+    {
+      "group": "E12",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-BOTH-6300.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6300\n[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6300)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6300)",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6300",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-BOTH-6300/U1-DUAL-BOTH-6300-gmrtd-5bff5fd-require-authentic-20261116T061408.880577Z-000001.json"
+    },
+    {
+      "group": "E12",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-BOTH-6700.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6700\n[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6700)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6700)",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6700",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-BOTH-6700/U1-DUAL-BOTH-6700-gmrtd-5bff5fd-require-authentic-20261116T061408.895307Z-000001.json"
+    },
+    {
+      "group": "E12",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-BOTH-6800.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6800\n[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6800)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6800)",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6800",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-BOTH-6800/U1-DUAL-BOTH-6800-gmrtd-5bff5fd-require-authentic-20261116T061408.909771Z-000001.json"
+    },
+    {
+      "group": "E12",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-BOTH-6900.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6900\n[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6900)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6900)",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6900",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-BOTH-6900/U1-DUAL-BOTH-6900-gmrtd-5bff5fd-require-authentic-20261116T061408.924148Z-000001.json"
+    },
+    {
+      "group": "E12",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-BOTH-6982.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6982\n[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6982)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6982)",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6982",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-BOTH-6982/U1-DUAL-BOTH-6982-gmrtd-5bff5fd-require-authentic-20261116T061408.940034Z-000001.json"
+    },
+    {
+      "group": "E12",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-BOTH-6a00.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a00\n[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a00)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a00)",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a00",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-BOTH-6a00/U1-DUAL-BOTH-6a00-gmrtd-5bff5fd-require-authentic-20261116T061408.954561Z-000001.json"
+    },
+    {
+      "group": "E12",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-BOTH-6a80.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a80\n[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a80)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a80)",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a80",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-BOTH-6a80/U1-DUAL-BOTH-6a80-gmrtd-5bff5fd-require-authentic-20261116T061408.969060Z-000001.json"
+    },
+    {
+      "group": "E12",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-BOTH-6a88.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a88\n[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a88)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a88)",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a88",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-BOTH-6a88/U1-DUAL-BOTH-6a88-gmrtd-5bff5fd-require-authentic-20261116T061408.983684Z-000001.json"
+    },
+    {
+      "group": "E12",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-BOTH-6b00.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6b00\n[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6b00)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6b00)",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6b00",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-BOTH-6b00/U1-DUAL-BOTH-6b00-gmrtd-5bff5fd-require-authentic-20261116T061408.999063Z-000001.json"
+    },
+    {
+      "group": "E12",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-BOTH-6c00.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6c00\n[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6c00)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6c00)",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6c00",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-BOTH-6c00/U1-DUAL-BOTH-6c00-gmrtd-5bff5fd-require-authentic-20261116T061409.013680Z-000001.json"
+    },
+    {
+      "group": "E12",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-BOTH-6e00.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6e00\n[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6e00)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6e00)",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6e00",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-BOTH-6e00/U1-DUAL-BOTH-6e00-gmrtd-5bff5fd-require-authentic-20261116T061409.029124Z-000001.json"
+    },
+    {
+      "group": "E12",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-BOTH-6f00.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6f00\n[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6f00)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6f00)",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6f00",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-BOTH-6f00/U1-DUAL-BOTH-6f00-gmrtd-5bff5fd-require-authentic-20261116T061409.043366Z-000001.json"
+    },
+    {
+      "group": "E12",
+      "release": "v1.9.1",
+      "arm": "require-authentic",
+      "profile": "profiles/u1/U1-DUAL-BOTH-6fff.json",
+      "expect": [
+        "surfaced",
+        "error"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [checkAuthenticDocument] document is not authentic: chip authentication attempted but not verified: [DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6fff\n[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6fff)",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6fff)",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6fff",
+      "artifact": "runs/v1.9.1/require-authentic/U1-DUAL-BOTH-6fff/U1-DUAL-BOTH-6fff-gmrtd-5bff5fd-require-authentic-20261116T061409.058172Z-000001.json"
+    },
+    {
+      "group": "B1",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/u7/VSC-bac-only-wrong-mrz.json",
+      "expect": [
+        "status_only",
+        "no_error"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/VSC-bac-only-wrong-mrz/VSC-bac-only-wrong-mrz-gmrtd-5bff5fd-default-20261116T061409.174651Z-000001.json"
+    },
+    {
+      "group": "B1",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/u7b/VSC-bac-only-serving-wrong-mrz.json",
+      "expect": [
+        "status_only",
+        "no_error"
+      ],
+      "as_expected": true,
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/VSC-bac-only-serving-wrong-mrz/VSC-bac-only-serving-wrong-mrz-gmrtd-5bff5fd-default-20261116T061409.302861Z-000001.json"
+    },
+    {
+      "group": "B2",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/u7/VSC-bac-only-wrong-mrz.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/guard/VSC-bac-only-wrong-mrz/VSC-bac-only-wrong-mrz-gmrtd-5bff5fd-guard-20261116T061409.423550Z-000001.json"
+    },
+    {
+      "group": "B2",
+      "release": "v1.9.1",
+      "arm": "guard",
+      "profile": "profiles/u7b/VSC-bac-only-serving-wrong-mrz.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/guard/VSC-bac-only-serving-wrong-mrz/VSC-bac-only-serving-wrong-mrz-gmrtd-5bff5fd-guard-20261116T061409.539627Z-000001.json"
+    },
+    {
+      "group": "B3",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/u7b/VSC-bac-only-enforcing-wrong-mrz.json",
+      "expect": [
+        "surfaced"
+      ],
+      "as_expected": true,
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [readEfSod] ReadFile error: [ReadFile] SelectEF error: [SelectEF] Invalid status:6982",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/VSC-bac-only-enforcing-wrong-mrz/VSC-bac-only-enforcing-wrong-mrz-gmrtd-5bff5fd-default-20261116T061409.656447Z-000001.json"
+    },
+    {
+      "group": "B4",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/u7/VSC-bac-only-success.json",
+      "expect": [
+        "not_applicable"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/VSC-bac-only-success/VSC-bac-only-success-gmrtd-5bff5fd-default-20261116T061409.786111Z-000001.json"
+    },
+    {
+      "group": "B4",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/u7b/VSC-bac-only-serving-success.json",
+      "expect": [
+        "not_applicable"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/VSC-bac-only-serving-success/VSC-bac-only-serving-success-gmrtd-5bff5fd-default-20261116T061409.921898Z-000001.json"
+    },
+    {
+      "group": "B4",
+      "release": "v1.9.1",
+      "arm": "default",
+      "profile": "profiles/u7b/VSC-bac-only-enforcing-success.json",
+      "expect": [
+        "not_applicable"
+      ],
+      "as_expected": true,
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.9.1/default/VSC-bac-only-enforcing-success/VSC-bac-only-enforcing-success-gmrtd-5bff5fd-default-20261116T061410.052311Z-000001.json"
+    }
+  ],
+  "reference": {
+    "profiles/aa/AA-internal-authenticate-6300.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6300",
+      "artifact": "runs/v1.3.2/default/AA-internal-authenticate-6300/AA-internal-authenticate-6300-gmrtd-b861835-default-20261116T061400.654963Z-000001.json"
+    },
+    "profiles/aa/AA-internal-authenticate-6700.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6700",
+      "artifact": "runs/v1.3.2/default/AA-internal-authenticate-6700/AA-internal-authenticate-6700-gmrtd-b861835-default-20261116T061400.668887Z-000001.json"
+    },
+    "profiles/aa/AA-internal-authenticate-6800.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6800",
+      "artifact": "runs/v1.3.2/default/AA-internal-authenticate-6800/AA-internal-authenticate-6800-gmrtd-b861835-default-20261116T061400.682046Z-000001.json"
+    },
+    "profiles/aa/AA-internal-authenticate-6900.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6900",
+      "artifact": "runs/v1.3.2/default/AA-internal-authenticate-6900/AA-internal-authenticate-6900-gmrtd-b861835-default-20261116T061400.695980Z-000001.json"
+    },
+    "profiles/aa/AA-internal-authenticate-6982.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6982",
+      "artifact": "runs/v1.3.2/default/AA-internal-authenticate-6982/AA-internal-authenticate-6982-gmrtd-b861835-default-20261116T061400.709534Z-000001.json"
+    },
+    "profiles/aa/AA-internal-authenticate-6a00.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a00",
+      "artifact": "runs/v1.3.2/default/AA-internal-authenticate-6a00/AA-internal-authenticate-6a00-gmrtd-b861835-default-20261116T061400.722794Z-000001.json"
+    },
+    "profiles/aa/AA-internal-authenticate-6a80.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a80",
+      "artifact": "runs/v1.3.2/default/AA-internal-authenticate-6a80/AA-internal-authenticate-6a80-gmrtd-b861835-default-20261116T061400.735871Z-000001.json"
+    },
+    "profiles/aa/AA-internal-authenticate-6a88.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6a88",
+      "artifact": "runs/v1.3.2/default/AA-internal-authenticate-6a88/AA-internal-authenticate-6a88-gmrtd-b861835-default-20261116T061400.750067Z-000001.json"
+    },
+    "profiles/aa/AA-internal-authenticate-6b00.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6b00",
+      "artifact": "runs/v1.3.2/default/AA-internal-authenticate-6b00/AA-internal-authenticate-6b00-gmrtd-b861835-default-20261116T061400.764318Z-000001.json"
+    },
+    "profiles/aa/AA-internal-authenticate-6c00.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6c00",
+      "artifact": "runs/v1.3.2/default/AA-internal-authenticate-6c00/AA-internal-authenticate-6c00-gmrtd-b861835-default-20261116T061400.779827Z-000001.json"
+    },
+    "profiles/aa/AA-internal-authenticate-6e00.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6e00",
+      "artifact": "runs/v1.3.2/default/AA-internal-authenticate-6e00/AA-internal-authenticate-6e00-gmrtd-b861835-default-20261116T061400.794906Z-000001.json"
+    },
+    "profiles/aa/AA-internal-authenticate-6f00.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6f00",
+      "artifact": "runs/v1.3.2/default/AA-internal-authenticate-6f00/AA-internal-authenticate-6f00-gmrtd-b861835-default-20261116T061400.808993Z-000001.json"
+    },
+    "profiles/aa/AA-internal-authenticate-6fff.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "[DoActiveAuth] doInternalAuthenticate error: [InternalAuthenticate] Status:6fff",
+      "artifact": "runs/v1.3.2/default/AA-internal-authenticate-6fff/AA-internal-authenticate-6fff-gmrtd-b861835-default-20261116T061400.821931Z-000001.json"
+    },
+    "profiles/ca/CA-mse-set-at-6300.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6300)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/CA-mse-set-at-6300/CA-mse-set-at-6300-gmrtd-b861835-default-20261116T061400.840142Z-000001.json"
+    },
+    "profiles/ca/CA-mse-set-at-6700.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6700)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/CA-mse-set-at-6700/CA-mse-set-at-6700-gmrtd-b861835-default-20261116T061400.859232Z-000001.json"
+    },
+    "profiles/ca/CA-mse-set-at-6800.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6800)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/CA-mse-set-at-6800/CA-mse-set-at-6800-gmrtd-b861835-default-20261116T061400.878093Z-000001.json"
+    },
+    "profiles/ca/CA-mse-set-at-6900.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6900)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/CA-mse-set-at-6900/CA-mse-set-at-6900-gmrtd-b861835-default-20261116T061400.896741Z-000001.json"
+    },
+    "profiles/ca/CA-mse-set-at-6982.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6982)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/CA-mse-set-at-6982/CA-mse-set-at-6982-gmrtd-b861835-default-20261116T061400.914240Z-000001.json"
+    },
+    "profiles/ca/CA-mse-set-at-6a00.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/CA-mse-set-at-6a00/CA-mse-set-at-6a00-gmrtd-b861835-default-20261116T061400.932479Z-000001.json"
+    },
+    "profiles/ca/CA-mse-set-at-6a80.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a80)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/CA-mse-set-at-6a80/CA-mse-set-at-6a80-gmrtd-b861835-default-20261116T061400.950526Z-000001.json"
+    },
+    "profiles/ca/CA-mse-set-at-6a88.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6a88)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/CA-mse-set-at-6a88/CA-mse-set-at-6a88-gmrtd-b861835-default-20261116T061400.967868Z-000001.json"
+    },
+    "profiles/ca/CA-mse-set-at-6b00.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6b00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/CA-mse-set-at-6b00/CA-mse-set-at-6b00-gmrtd-b861835-default-20261116T061400.986172Z-000001.json"
+    },
+    "profiles/ca/CA-mse-set-at-6c00.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6c00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/CA-mse-set-at-6c00/CA-mse-set-at-6c00-gmrtd-b861835-default-20261116T061401.003655Z-000001.json"
+    },
+    "profiles/ca/CA-mse-set-at-6e00.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6e00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/CA-mse-set-at-6e00/CA-mse-set-at-6e00-gmrtd-b861835-default-20261116T061401.022518Z-000001.json"
+    },
+    "profiles/ca/CA-mse-set-at-6f00.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6f00)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/CA-mse-set-at-6f00/CA-mse-set-at-6f00-gmrtd-b861835-default-20261116T061401.040568Z-000001.json"
+    },
+    "profiles/ca/CA-mse-set-at-6fff.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "[DoChipAuth] executeCA error: [executeCA] doCaEcdh error: [doCaEcdh] doMseSetAT error: MSE:Set AT failed (Status:6fff)",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/CA-mse-set-at-6fff/CA-mse-set-at-6fff-gmrtd-b861835-default-20261116T061401.062399Z-000001.json"
+    },
+    "profiles/u7/VSC-bac-only-wrong-mrz.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/VSC-bac-only-wrong-mrz/VSC-bac-only-wrong-mrz-gmrtd-b861835-default-20261116T061401.179184Z-000001.json"
+    },
+    "profiles/u7b/VSC-bac-only-serving-wrong-mrz.json": {
+      "outcome": "status_only",
+      "read_err": "",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/VSC-bac-only-serving-wrong-mrz/VSC-bac-only-serving-wrong-mrz-gmrtd-b861835-default-20261116T061401.299939Z-000001.json"
+    },
+    "profiles/u7b/VSC-bac-only-enforcing-wrong-mrz.json": {
+      "outcome": "surfaced",
+      "read_err": "[ReadDocument] runSteps error: [runSteps] error: [readEfSod] ReadFile error: [ReadFile] SelectEF error: [SelectEF] Invalid status:6982",
+      "fired": true,
+      "failed": true,
+      "succeeded": false,
+      "returned_error": true,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/VSC-bac-only-enforcing-wrong-mrz/VSC-bac-only-enforcing-wrong-mrz-gmrtd-b861835-default-20261116T061401.418648Z-000001.json"
+    },
+    "profiles/u7/VSC-bac-only-success.json": {
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/VSC-bac-only-success/VSC-bac-only-success-gmrtd-b861835-default-20261116T061401.549458Z-000001.json"
+    },
+    "profiles/u7b/VSC-bac-only-serving-success.json": {
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/VSC-bac-only-serving-success/VSC-bac-only-serving-success-gmrtd-b861835-default-20261116T061401.678206Z-000001.json"
+    },
+    "profiles/u7b/VSC-bac-only-enforcing-success.json": {
+      "outcome": "not_applicable",
+      "read_err": "",
+      "fired": false,
+      "failed": false,
+      "succeeded": false,
+      "returned_error": false,
+      "chip_auth_err": "",
+      "active_auth_err": "",
+      "artifact": "runs/v1.3.2/default/VSC-bac-only-enforcing-success/VSC-bac-only-enforcing-success-gmrtd-b861835-default-20261116T061401.810026Z-000001.json"
+    }
+  }
+}

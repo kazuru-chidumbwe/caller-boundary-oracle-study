@@ -1,0 +1,8 @@
+{
+  "case": "A-CHAL",
+  "ceremony": "authentication",
+  "fault": "A-CHAL",
+  "injected": true,
+  "response_sha256": "047cf9f8669724e12d62bc35d51edc8710fd996087c0309339e172eb25724ec4",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

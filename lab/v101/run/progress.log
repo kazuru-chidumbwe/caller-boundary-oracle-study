@@ -1,0 +1,35 @@
+[2026-12-13T09:26:49Z] start: harness 40c96b7, dirty=0, go1.26.12, rustc 1.92.0
+[2026-12-13T09:26:49Z] pace: start (/home/test/cbo/v101c-run/logs/suite-pace-20261213T092649Z)
+[2026-12-13T09:36:06Z] pace: all entries verify (419 files)
+[2026-12-13T09:36:06Z] ca-aa: start (/home/test/cbo/v101c-run/logs/suite-ca-aa-20261213T093606Z)
+[2026-12-13T09:37:40Z] ca-aa: all entries verify (276 files)
+[2026-12-13T09:37:40Z] controls: start (/home/test/cbo/v101c-run/logs/suite-controls-20261213T093740Z)
+[2026-12-13T09:38:08Z] controls: all entries verify (29 files)
+[2026-12-13T09:38:08Z] independent: start (/home/test/cbo/v101c-run/logs/suite-independent-20261213T093808Z)
+[2026-12-13T09:41:47Z] independent: all entries verify (328 files)
+[2026-12-13T09:41:47Z] independent-repeat: start (/home/test/cbo/v101c-run/logs/suite-independent-repeat-20261213T094147Z)
+[2026-12-13T09:53:46Z] independent-repeat: all entries verify (703 files)
+[2026-12-13T09:53:46Z] pace-body-jmrtd: start (/home/test/cbo/v101c-run/logs/suite-pace-body-jmrtd-20261213T095346Z)
+[2026-12-13T09:54:10Z] pace-body-jmrtd: all entries verify (13 files)
+[2026-12-13T09:54:10Z] bac-only: start (/home/test/cbo/v101c-run/logs/suite-bac-only-20261213T095410Z)
+[2026-12-13T09:54:39Z] bac-only: all entries verify (29 files)
+[2026-12-13T09:54:39Z] bac-only-access: start (/home/test/cbo/v101c-run/logs/suite-bac-only-access-20261213T095439Z)
+[2026-12-13T09:55:18Z] bac-only-access: all entries verify (55 files)
+[2026-12-13T09:55:18Z] passauf-v021: start (/home/test/cbo/v101c-run/logs/suite-passauf-v021-20261213T095518Z)
+[2026-12-13T09:59:44Z] passauf-v021: all entries verify (151 files)
+[2026-12-13T09:59:44Z] independent-pace-steps: start (/home/test/cbo/v101c-run/logs/suite-independent-pace-steps-20261213T095944Z)
+[2026-12-13T10:26:56Z] independent-pace-steps: all entries verify (536 files)
+[2026-12-13T10:26:56Z] independent-ca: start (/home/test/cbo/v101c-run/logs/suite-independent-ca-20261213T102656Z)
+[2026-12-13T10:28:08Z] independent-ca: all entries verify (133 files)
+[2026-12-13T10:28:08Z] crosscheck: start (/home/test/cbo/v101c-run/logs/suite-crosscheck-20261213T102808Z)
+[2026-12-13T10:29:01Z] crosscheck: all entries verify (77 files)
+[2026-12-13T10:29:01Z] crosscheck: pairs 37: same 36, different 0, not applicable on one peer 1, unpaired 0 crosscheck PASSED
+[2026-12-13T10:29:01Z] crosscheck-passauf: start (/home/test/cbo/v101c-run/logs/suite-crosscheck-passauf-20261213T102901Z)
+[2026-12-13T10:32:22Z] crosscheck-passauf: all entries verify (67 files)
+[2026-12-13T10:32:22Z] crosscheck-passauf: pairs 32: same 32, different 0, not applicable on one peer 0, unpaired 0 crosscheck PASSED
+[2026-12-13T10:32:22Z] crosscheck-passauf-v021: start (/home/test/cbo/v101c-run/logs/suite-crosscheck-passauf-v021-20261213T103222Z)
+[2026-12-13T10:35:42Z] crosscheck-passauf-v021: all entries verify (67 files)
+[2026-12-13T10:35:43Z] crosscheck-passauf-v021: pairs 32: same 32, different 0, not applicable on one peer 0, unpaired 0 crosscheck PASSED
+[2026-12-13T10:35:43Z] passauf build check: {('v020', '48b7cc7'): 263, ('v021', '05098d8'): 212}
+[2026-12-13T10:35:43Z] post: dirty=0
+[2026-12-13T10:35:43Z] V101 RUN ALL DONE

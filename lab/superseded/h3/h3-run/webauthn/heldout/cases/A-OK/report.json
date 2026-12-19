@@ -1,0 +1,8 @@
+{
+  "case": "A-OK",
+  "ceremony": "authentication",
+  "fault": null,
+  "injected": false,
+  "response_sha256": "0faa252c6531d5b2acaa0bafcb8794909d44d606ad95988c584a5be0f77286c0",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

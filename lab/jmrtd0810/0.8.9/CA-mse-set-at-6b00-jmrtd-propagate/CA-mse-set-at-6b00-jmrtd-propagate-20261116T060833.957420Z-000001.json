@@ -1,0 +1,103 @@
+{
+  "run_id": "CA-mse-set-at-6b00-jmrtd-propagate-20261116T060833.957420Z-000001",
+  "test_case": "CA-mse-set-at-6b00",
+  "library": "jmrtd",
+  "mechanism": "CA",
+  "condition": "ca_reject_after_bac",
+  "tier": "wire",
+  "variant": "propagate",
+  "figure_id": null,
+  "provenance": {
+    "harness_commit": "6db4bbe65d8baab61298f1faa040bcbeb4a953e0",
+    "harness_dirty": false,
+    "jmrtd_version": "0.8.9",
+    "profile_path": "profiles/ca/CA-mse-set-at-6b00.json",
+    "profile_sha256": "e6fe143b77dc3542dc65c518a31af5dd141679869963acda9258934d08cda764",
+    "suite_id": "release-0.8.10",
+    "suite_seed": 1,
+    "suite_n": 1,
+    "run_index": 1,
+    "driver": "java/JmrtdRead",
+    "variant": "propagate",
+    "caller_options": "integrator\u003dpropagate",
+    "captured_at_utc": "2026-11-16T06:08:33.988608337Z"
+  },
+  "outcome": "surfaced",
+  "observability_score": 2,
+  "observability_meaning": "surfaced: error returned or thrown to the caller",
+  "integrator": "propagate",
+  "fault_point": "CA/mse_set_at",
+  "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": false
+  },
+  "step_exception": "org.jmrtd.CardServiceProtocolException",
+  "step_err": "Exception during MSE Set AT Int Auth (SW \u003d 0x6B00: WRONG P1P2) (step: 1)",
+  "read_err": "CA: Exception during MSE Set AT Int Auth (SW \u003d 0x6B00: WRONG P1P2) (step: 1)",
+  "bac_success": true,
+  "trace": [
+    {
+      "label": "INS A4",
+      "capdu": "00A4020C02011C",
+      "rapdu": "6A82",
+      "success": false
+    },
+    {
+      "label": "INS A4",
+      "capdu": "00A4040C07A0000002471001",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "label": "INS 84",
+      "capdu": "0084000008",
+      "rapdu": "4608F919887022129000",
+      "success": true
+    },
+    {
+      "label": "INS 82",
+      "capdu": "008200002828BBE4AC708E5B30DA66C22BE246043E5210553AE74A564AD53E6719DDCAEDE19E0D4A13B5D23D9A28",
+      "rapdu": "46B9342A41396CD70983C57BA572A244B883F21544E7B56C104BFD107055CF0D2795A0C8EA827A4E9000",
+      "success": true
+    },
+    {
+      "label": "INS A4",
+      "capdu": "0CA4020C1587090178AE6653F90BEF2C8E08A8C78E7E6881CE3700",
+      "rapdu": "990290008E08523709103576C7449000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "0CB000000D9701088E0843753CF9E57BA37800",
+      "rapdu": "8711015FBB79366227BF20A2AEDA1568A38D06990290008E08BE9DB94289AB160D9000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "0CB000080D9701D78E082C4AA964F00A9A9700",
+      "rapdu": "8781D9015F7F45A4179C5A754DF7F0A611FB32010B42EB829ECD2913C1B87E6C94888CE51EEBCD95BCCB7AADBD1C73FD97F2B5F76EA8AE1672D17D2372D75BA92505169CE99271C7AF137D49EFD5118545C4D90DC909280984A6643B62598C197B7C1D1F4DCE0D82B7240014EEDE2426B63A92D73D7BB0F191391FBC67420F404835974A14ADCF6B81DC8309D965E748023FC2FF0BE9D985144F099A0514935502CB8D991965EF16F6821E1578BA1159296C3B0AE049DA2B9443D885B3520024461BFFA47C75D84F468F7E30D35ACB6AA78145AF166F2E9FA30D6D6C990290008E0870576F150644C21C9000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "0CB000DF0D9701DF8E08CF0F01E896AC158A00",
+      "rapdu": "8781E10143CCF41001FA1F6A620FF6BC678513C3F8AFEC91252CF12BAA662ABF9E90E03BE2643C5BE38E6A1EB7C4EF76BF12F4273CCDFCE9775AD4B8AA268567B8E0940029A8D4073C348DE8C3D0DF867B36B607A2A038C5E75A36B41E644939464FC727BF1B441AC759DEF7164C8AA26C5D160ED79C11E08561E9AF14DE9DF764109382C1262BAEF4B11AB6B09045E77583E9EE91AF7AC0F7354A62FD54AE567135C8FDA79570C3D5E364A722BB98A914B8C859D84F38115F5AE3D55BB4E474BCBF682DB592D6FB8902B3EE8DA0987928F3014F163E8C6C647DDAE3E51E2EB369512DA4990290008E08A0D2EC0E548F970B9000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "0CB001BE0D97015A8E082963D00BD4E93FA200",
+      "rapdu": "876101027ABF100915D7EE91B52C1ADE738E3659F0FD7752A43DA4B7622987F8A4C100CDB242E5463764AFC92128DFA1C22C7103A9D10B1142E08191D9986F442632388E1ED53BE607DE3BAB9908A2A722D310730D564E9A6BCC1FD5DE040663823B12990290008E08DA2E3D9C7DEE557C9000",
+      "success": true
+    },
+    {
+      "label": "INS 22",
+      "capdu": "0C2241A41D871101DFBEA76861B26C7F89A3F4D1658399C38E08F2A740C73A7D2FCE00",
+      "rapdu": "99026B008E080D70D65EBFCEC78F6B00",
+      "success": false
+    }
+  ]
+}

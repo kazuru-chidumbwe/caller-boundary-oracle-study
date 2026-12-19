@@ -1,0 +1,405 @@
+31 cases written to /home/test/cbo/h3-run/webauthn/heldout/cases
+py_webauthn      A-BS         surfaced        InvalidBackupFlags
+py_webauthn      A-CHAL       surfaced        InvalidAuthenticationResponse
+py_webauthn      A-CNT        surfaced        InvalidAuthenticationResponse
+py_webauthn      A-CNTEQ      surfaced        InvalidAuthenticationResponse
+py_webauthn      A-CRED       silent          
+py_webauthn      A-OK         not_applicable  
+py_webauthn      A-ORIG       surfaced        InvalidAuthenticationResponse
+py_webauthn      A-ORIGPORT   surfaced        InvalidAuthenticationResponse
+py_webauthn      A-RPID       surfaced        InvalidAuthenticationResponse
+py_webauthn      A-SIG        surfaced        InvalidAuthenticationResponse
+py_webauthn      A-TYPE       surfaced        InvalidAuthenticationResponse
+py_webauthn      A-UH         silent          
+py_webauthn      A-UP         surfaced        InvalidAuthenticationResponse
+py_webauthn      A-UPUV       surfaced        InvalidAuthenticationResponse
+py_webauthn      A-UV         surfaced        InvalidAuthenticationResponse
+py_webauthn      A-XORIG      silent          
+py_webauthn      R-ALG        surfaced        InvalidRegistrationResponse
+py_webauthn      R-ASIG       surfaced        InvalidRegistrationResponse
+py_webauthn      R-BS         surfaced        InvalidBackupFlags
+py_webauthn      R-CHAL       surfaced        InvalidRegistrationResponse
+py_webauthn      R-NONESTMT   surfaced        InvalidRegistrationResponse
+py_webauthn      R-OK-NONE    not_applicable  
+py_webauthn      R-OK-PACKED  not_applicable  
+py_webauthn      R-ORIG       surfaced        InvalidRegistrationResponse
+py_webauthn      R-ORIGPORT   surfaced        InvalidRegistrationResponse
+py_webauthn      R-RPID       surfaced        InvalidRegistrationResponse
+py_webauthn      R-TYPE       surfaced        InvalidRegistrationResponse
+py_webauthn      R-UP         surfaced        InvalidRegistrationResponse
+py_webauthn      R-UPUV       surfaced        InvalidRegistrationResponse
+py_webauthn      R-UV         surfaced        InvalidRegistrationResponse
+py_webauthn      R-XORIG      silent          
+simplewebauthn   A-BS         surfaced        InvalidBackupFlags
+simplewebauthn   A-CHAL       surfaced        Error
+simplewebauthn   A-CNT        surfaced        Error
+simplewebauthn   A-CNTEQ      surfaced        Error
+simplewebauthn   A-CRED       silent          
+simplewebauthn   A-OK         not_applicable  
+simplewebauthn   A-ORIG       surfaced        Error
+simplewebauthn   A-ORIGPORT   surfaced        Error
+simplewebauthn   A-RPID       surfaced        UnexpectedRPIDHash
+simplewebauthn   A-SIG        status_only     
+simplewebauthn   A-TYPE       surfaced        Error
+simplewebauthn   A-UH         silent          
+simplewebauthn   A-UP         surfaced        Error
+simplewebauthn   A-UPUV       surfaced        Error
+simplewebauthn   A-UV         surfaced        Error
+simplewebauthn   A-XORIG      surfaced        Error
+simplewebauthn   R-ALG        surfaced        Error
+simplewebauthn   R-ASIG       status_only     
+simplewebauthn   R-BS         surfaced        InvalidBackupFlags
+simplewebauthn   R-CHAL       surfaced        Error
+simplewebauthn   R-NONESTMT   surfaced        Error
+simplewebauthn   R-OK-NONE    not_applicable  
+simplewebauthn   R-OK-PACKED  not_applicable  
+simplewebauthn   R-ORIG       surfaced        Error
+simplewebauthn   R-ORIGPORT   surfaced        Error
+simplewebauthn   R-RPID       surfaced        UnexpectedRPIDHash
+simplewebauthn   R-TYPE       surfaced        Error
+simplewebauthn   R-UP         surfaced        Error
+simplewebauthn   R-UPUV       surfaced        Error
+simplewebauthn   R-UV         surfaced        Error
+simplewebauthn   R-XORIG      silent          
+go-webauthn      A-BS         surfaced        *protocol.Error
+go-webauthn      A-CHAL       surfaced        *protocol.Error
+go-webauthn      A-CNT        status_only     
+go-webauthn      A-CNTEQ      status_only     
+go-webauthn      A-CRED       surfaced        *protocol.Error
+go-webauthn      A-OK         not_applicable  
+go-webauthn      A-ORIG       surfaced        *protocol.Error
+go-webauthn      A-ORIGPORT   surfaced        *protocol.Error
+go-webauthn      A-RPID       surfaced        *protocol.Error
+go-webauthn      A-SIG        surfaced        *protocol.Error
+go-webauthn      A-TYPE       surfaced        *protocol.Error
+go-webauthn      A-UH         surfaced        *protocol.Error
+go-webauthn      A-UP         surfaced        *protocol.Error
+go-webauthn      A-UPUV       surfaced        *protocol.Error
+go-webauthn      A-UV         surfaced        *protocol.Error
+go-webauthn      A-XORIG      surfaced        *protocol.Error
+go-webauthn      R-ALG        surfaced        *protocol.Error
+go-webauthn      R-ASIG       surfaced        *protocol.Error
+go-webauthn      R-BS         surfaced        *protocol.Error
+go-webauthn      R-CHAL       surfaced        *protocol.Error
+go-webauthn      R-NONESTMT   surfaced        *protocol.Error
+go-webauthn      R-OK-NONE    not_applicable  
+go-webauthn      R-OK-PACKED  not_applicable  
+go-webauthn      R-ORIG       surfaced        *protocol.Error
+go-webauthn      R-ORIGPORT   surfaced        *protocol.Error
+go-webauthn      R-RPID       surfaced        *protocol.Error
+go-webauthn      R-TYPE       surfaced        *protocol.Error
+go-webauthn      R-UP         surfaced        *protocol.Error
+go-webauthn      R-UPUV       surfaced        *protocol.Error
+go-webauthn      R-UV         surfaced        *protocol.Error
+go-webauthn      R-XORIG      surfaced        *protocol.Error
+java-webauthn-server A-BS         surfaced        ValueInstantiationException
+java-webauthn-server A-CHAL       surfaced        AssertionFailedException
+java-webauthn-server A-CNT        surfaced        InvalidSignatureCountException
+java-webauthn-server A-CNTEQ      surfaced        InvalidSignatureCountException
+java-webauthn-server A-CRED       surfaced        AssertionFailedException
+java-webauthn-server A-OK         not_applicable  
+java-webauthn-server A-ORIG       surfaced        AssertionFailedException
+java-webauthn-server A-ORIGPORT   surfaced        AssertionFailedException
+java-webauthn-server A-RPID       surfaced        AssertionFailedException
+java-webauthn-server A-SIG        surfaced        AssertionFailedException
+java-webauthn-server A-TYPE       surfaced        AssertionFailedException
+java-webauthn-server A-UH         surfaced        AssertionFailedException
+java-webauthn-server A-UP         surfaced        AssertionFailedException
+java-webauthn-server A-UPUV       surfaced        AssertionFailedException
+java-webauthn-server A-UV         surfaced        AssertionFailedException
+java-webauthn-server A-XORIG      silent          
+java-webauthn-server R-ALG        surfaced        RegistrationFailedException
+java-webauthn-server R-ASIG       surfaced        RegistrationFailedException
+java-webauthn-server R-BS         surfaced        ValueInstantiationException
+java-webauthn-server R-CHAL       surfaced        RegistrationFailedException
+java-webauthn-server R-NONESTMT   silent          
+java-webauthn-server R-OK-NONE    not_applicable  
+java-webauthn-server R-OK-PACKED  not_applicable  
+java-webauthn-server R-ORIG       surfaced        RegistrationFailedException
+java-webauthn-server R-ORIGPORT   surfaced        RegistrationFailedException
+java-webauthn-server R-RPID       surfaced        RegistrationFailedException
+java-webauthn-server R-TYPE       surfaced        RegistrationFailedException
+java-webauthn-server R-UP         surfaced        RegistrationFailedException
+java-webauthn-server R-UPUV       surfaced        RegistrationFailedException
+java-webauthn-server R-UV         surfaced        RegistrationFailedException
+java-webauthn-server R-XORIG      silent          
+webauthn4j-nonstrict A-BS         surfaced        IllegalBackupStateException
+webauthn4j-nonstrict A-CHAL       surfaced        BadChallengeException
+webauthn4j-nonstrict A-CNT        surfaced        MaliciousCounterValueException
+webauthn4j-nonstrict A-CNTEQ      surfaced        MaliciousCounterValueException
+webauthn4j-nonstrict A-CRED       surfaced        NotAllowedCredentialIdException
+webauthn4j-nonstrict A-OK         not_applicable  
+webauthn4j-nonstrict A-ORIG       surfaced        BadOriginException
+webauthn4j-nonstrict A-ORIGPORT   surfaced        BadOriginException
+webauthn4j-nonstrict A-RPID       surfaced        BadRpIdException
+webauthn4j-nonstrict A-SIG        surfaced        BadSignatureException
+webauthn4j-nonstrict A-TYPE       surfaced        InconsistentClientDataTypeException
+webauthn4j-nonstrict A-UH         silent          
+webauthn4j-nonstrict A-UP         surfaced        UserNotPresentException
+webauthn4j-nonstrict A-UPUV       surfaced        UserNotPresentException
+webauthn4j-nonstrict A-UV         surfaced        UserNotVerifiedException
+webauthn4j-nonstrict A-XORIG      surfaced        BadTopOriginException
+webauthn4j-nonstrict R-ALG        surfaced        NotAllowedAlgorithmException
+webauthn4j-nonstrict R-ASIG       silent          
+webauthn4j-nonstrict R-BS         surfaced        IllegalBackupStateException
+webauthn4j-nonstrict R-CHAL       surfaced        BadChallengeException
+webauthn4j-nonstrict R-NONESTMT   surfaced        BadAttestationStatementException
+webauthn4j-nonstrict R-OK-NONE    not_applicable  
+webauthn4j-nonstrict R-OK-PACKED  not_applicable  
+webauthn4j-nonstrict R-ORIG       surfaced        BadOriginException
+webauthn4j-nonstrict R-ORIGPORT   surfaced        BadOriginException
+webauthn4j-nonstrict R-RPID       surfaced        BadRpIdException
+webauthn4j-nonstrict R-TYPE       surfaced        InconsistentClientDataTypeException
+webauthn4j-nonstrict R-UP         surfaced        UserNotPresentException
+webauthn4j-nonstrict R-UPUV       surfaced        UserNotPresentException
+webauthn4j-nonstrict R-UV         surfaced        UserNotVerifiedException
+webauthn4j-nonstrict R-XORIG      surfaced        BadTopOriginException
+webauthn4j-strict A-BS         surfaced        IllegalBackupStateException
+webauthn4j-strict A-CHAL       surfaced        BadChallengeException
+webauthn4j-strict A-CNT        surfaced        MaliciousCounterValueException
+webauthn4j-strict A-CNTEQ      surfaced        MaliciousCounterValueException
+webauthn4j-strict A-CRED       surfaced        NotAllowedCredentialIdException
+webauthn4j-strict A-OK         not_applicable  
+webauthn4j-strict A-ORIG       surfaced        BadOriginException
+webauthn4j-strict A-ORIGPORT   surfaced        BadOriginException
+webauthn4j-strict A-RPID       surfaced        BadRpIdException
+webauthn4j-strict A-SIG        surfaced        BadSignatureException
+webauthn4j-strict A-TYPE       surfaced        InconsistentClientDataTypeException
+webauthn4j-strict A-UH         silent          
+webauthn4j-strict A-UP         surfaced        UserNotPresentException
+webauthn4j-strict A-UPUV       surfaced        UserNotPresentException
+webauthn4j-strict A-UV         surfaced        UserNotVerifiedException
+webauthn4j-strict A-XORIG      surfaced        BadTopOriginException
+webauthn4j-strict R-ALG        surfaced        NotAllowedAlgorithmException
+webauthn4j-strict R-ASIG       surfaced        BadSignatureException
+webauthn4j-strict R-BS         surfaced        IllegalBackupStateException
+webauthn4j-strict R-CHAL       surfaced        BadChallengeException
+webauthn4j-strict R-NONESTMT   surfaced        BadAttestationStatementException
+webauthn4j-strict R-OK-NONE    not_applicable  
+webauthn4j-strict R-OK-PACKED  not_applicable  
+webauthn4j-strict R-ORIG       surfaced        BadOriginException
+webauthn4j-strict R-ORIGPORT   surfaced        BadOriginException
+webauthn4j-strict R-RPID       surfaced        BadRpIdException
+webauthn4j-strict R-TYPE       surfaced        InconsistentClientDataTypeException
+webauthn4j-strict R-UP         surfaced        UserNotPresentException
+webauthn4j-strict R-UPUV       surfaced        UserNotPresentException
+webauthn4j-strict R-UV         surfaced        UserNotVerifiedException
+webauthn4j-strict R-XORIG      surfaced        BadTopOriginException
+fido2-net-lib    A-BS         silent          
+fido2-net-lib    A-CHAL       surfaced        Fido2VerificationException
+fido2-net-lib    A-CNT        surfaced        Fido2VerificationException
+fido2-net-lib    A-CNTEQ      surfaced        Fido2VerificationException
+fido2-net-lib    A-CRED       surfaced        Fido2VerificationException
+fido2-net-lib    A-OK         not_applicable  
+fido2-net-lib    A-ORIG       surfaced        Fido2VerificationException
+fido2-net-lib    A-ORIGPORT   surfaced        Fido2VerificationException
+fido2-net-lib    A-RPID       surfaced        Fido2VerificationException
+fido2-net-lib    A-SIG        surfaced        Fido2VerificationException
+fido2-net-lib    A-TYPE       surfaced        Fido2VerificationException
+fido2-net-lib    A-UH         surfaced        Fido2VerificationException
+fido2-net-lib    A-UP         surfaced        Fido2VerificationException
+fido2-net-lib    A-UPUV       surfaced        Fido2VerificationException
+fido2-net-lib    A-UV         surfaced        Fido2VerificationException
+fido2-net-lib    A-XORIG      silent          
+fido2-net-lib    R-ALG        surfaced        Fido2VerificationException
+fido2-net-lib    R-ASIG       surfaced        Fido2VerificationException
+fido2-net-lib    R-BS         silent          
+fido2-net-lib    R-CHAL       surfaced        Fido2VerificationException
+fido2-net-lib    R-NONESTMT   surfaced        Fido2VerificationException
+fido2-net-lib    R-OK-NONE    not_applicable  
+fido2-net-lib    R-OK-PACKED  not_applicable  
+fido2-net-lib    R-ORIG       surfaced        Fido2VerificationException
+fido2-net-lib    R-ORIGPORT   surfaced        Fido2VerificationException
+fido2-net-lib    R-RPID       surfaced        Fido2VerificationException
+fido2-net-lib    R-TYPE       surfaced        Fido2VerificationException
+fido2-net-lib    R-UP         surfaced        Fido2VerificationException
+fido2-net-lib    R-UPUV       surfaced        Fido2VerificationException
+fido2-net-lib    R-UV         surfaced        Fido2VerificationException
+fido2-net-lib    R-XORIG      silent          
+go-webauthn@v0.17.4 A-BS         surfaced        *protocol.Error
+go-webauthn@v0.17.4 A-CHAL       surfaced        *protocol.Error
+go-webauthn@v0.17.4 A-CNT        status_only     
+go-webauthn@v0.17.4 A-CNTEQ      status_only     
+go-webauthn@v0.17.4 A-CRED       surfaced        *protocol.Error
+go-webauthn@v0.17.4 A-OK         not_applicable  
+go-webauthn@v0.17.4 A-ORIG       surfaced        *protocol.Error
+go-webauthn@v0.17.4 A-ORIGPORT   surfaced        *protocol.Error
+go-webauthn@v0.17.4 A-RPID       surfaced        *protocol.Error
+go-webauthn@v0.17.4 A-SIG        surfaced        *protocol.Error
+go-webauthn@v0.17.4 A-TYPE       surfaced        *protocol.Error
+go-webauthn@v0.17.4 A-UH         surfaced        *protocol.Error
+go-webauthn@v0.17.4 A-UP         surfaced        *protocol.Error
+go-webauthn@v0.17.4 A-UPUV       surfaced        *protocol.Error
+go-webauthn@v0.17.4 A-UV         surfaced        *protocol.Error
+go-webauthn@v0.17.4 A-XORIG      surfaced        *protocol.Error
+go-webauthn@v0.17.4 R-ALG        surfaced        *protocol.Error
+go-webauthn@v0.17.4 R-ASIG       surfaced        *protocol.Error
+go-webauthn@v0.17.4 R-BS         silent          
+go-webauthn@v0.17.4 R-CHAL       surfaced        *protocol.Error
+go-webauthn@v0.17.4 R-NONESTMT   surfaced        *protocol.Error
+go-webauthn@v0.17.4 R-OK-NONE    not_applicable  
+go-webauthn@v0.17.4 R-OK-PACKED  not_applicable  
+go-webauthn@v0.17.4 R-ORIG       surfaced        *protocol.Error
+go-webauthn@v0.17.4 R-ORIGPORT   surfaced        *protocol.Error
+go-webauthn@v0.17.4 R-RPID       surfaced        *protocol.Error
+go-webauthn@v0.17.4 R-TYPE       surfaced        *protocol.Error
+go-webauthn@v0.17.4 R-UP         surfaced        *protocol.Error
+go-webauthn@v0.17.4 R-UPUV       surfaced        *protocol.Error
+go-webauthn@v0.17.4 R-UV         surfaced        *protocol.Error
+go-webauthn@v0.17.4 R-XORIG      surfaced        *protocol.Error
+webauthn4j-strict@0.30.3.RELEASE A-BS         surfaced        IllegalBackupStateException
+webauthn4j-strict@0.30.3.RELEASE A-CHAL       surfaced        BadChallengeException
+webauthn4j-strict@0.30.3.RELEASE A-CNT        surfaced        MaliciousCounterValueException
+webauthn4j-strict@0.30.3.RELEASE A-CNTEQ      surfaced        MaliciousCounterValueException
+webauthn4j-strict@0.30.3.RELEASE A-CRED       surfaced        NotAllowedCredentialIdException
+webauthn4j-strict@0.30.3.RELEASE A-OK         not_applicable  
+webauthn4j-strict@0.30.3.RELEASE A-ORIG       surfaced        BadOriginException
+webauthn4j-strict@0.30.3.RELEASE A-ORIGPORT   surfaced        BadOriginException
+webauthn4j-strict@0.30.3.RELEASE A-RPID       surfaced        BadRpIdException
+webauthn4j-strict@0.30.3.RELEASE A-SIG        surfaced        BadSignatureException
+webauthn4j-strict@0.30.3.RELEASE A-TYPE       surfaced        InconsistentClientDataTypeException
+webauthn4j-strict@0.30.3.RELEASE A-UH         silent          
+webauthn4j-strict@0.30.3.RELEASE A-UP         surfaced        UserNotPresentException
+webauthn4j-strict@0.30.3.RELEASE A-UPUV       surfaced        UserNotPresentException
+webauthn4j-strict@0.30.3.RELEASE A-UV         surfaced        UserNotVerifiedException
+webauthn4j-strict@0.30.3.RELEASE A-XORIG      surfaced        BadTopOriginException
+webauthn4j-strict@0.30.3.RELEASE R-ALG        surfaced        NotAllowedAlgorithmException
+webauthn4j-strict@0.30.3.RELEASE R-ASIG       surfaced        BadSignatureException
+webauthn4j-strict@0.30.3.RELEASE R-BS         surfaced        IllegalBackupStateException
+webauthn4j-strict@0.30.3.RELEASE R-CHAL       surfaced        BadChallengeException
+webauthn4j-strict@0.30.3.RELEASE R-NONESTMT   surfaced        BadAttestationStatementException
+webauthn4j-strict@0.30.3.RELEASE R-OK-NONE    not_applicable  
+webauthn4j-strict@0.30.3.RELEASE R-OK-PACKED  not_applicable  
+webauthn4j-strict@0.30.3.RELEASE R-ORIG       surfaced        BadOriginException
+webauthn4j-strict@0.30.3.RELEASE R-ORIGPORT   surfaced        BadOriginException
+webauthn4j-strict@0.30.3.RELEASE R-RPID       surfaced        BadRpIdException
+webauthn4j-strict@0.30.3.RELEASE R-TYPE       surfaced        InconsistentClientDataTypeException
+webauthn4j-strict@0.30.3.RELEASE R-UP         surfaced        UserNotPresentException
+webauthn4j-strict@0.30.3.RELEASE R-UPUV       surfaced        UserNotPresentException
+webauthn4j-strict@0.30.3.RELEASE R-UV         surfaced        UserNotVerifiedException
+webauthn4j-strict@0.30.3.RELEASE R-XORIG      surfaced        BadTopOriginException
+webauthn4j-nonstrict@0.30.3.RELEASE A-BS         surfaced        IllegalBackupStateException
+webauthn4j-nonstrict@0.30.3.RELEASE A-CHAL       surfaced        BadChallengeException
+webauthn4j-nonstrict@0.30.3.RELEASE A-CNT        surfaced        MaliciousCounterValueException
+webauthn4j-nonstrict@0.30.3.RELEASE A-CNTEQ      surfaced        MaliciousCounterValueException
+webauthn4j-nonstrict@0.30.3.RELEASE A-CRED       surfaced        NotAllowedCredentialIdException
+webauthn4j-nonstrict@0.30.3.RELEASE A-OK         not_applicable  
+webauthn4j-nonstrict@0.30.3.RELEASE A-ORIG       surfaced        BadOriginException
+webauthn4j-nonstrict@0.30.3.RELEASE A-ORIGPORT   surfaced        BadOriginException
+webauthn4j-nonstrict@0.30.3.RELEASE A-RPID       surfaced        BadRpIdException
+webauthn4j-nonstrict@0.30.3.RELEASE A-SIG        surfaced        BadSignatureException
+webauthn4j-nonstrict@0.30.3.RELEASE A-TYPE       surfaced        InconsistentClientDataTypeException
+webauthn4j-nonstrict@0.30.3.RELEASE A-UH         silent          
+webauthn4j-nonstrict@0.30.3.RELEASE A-UP         surfaced        UserNotPresentException
+webauthn4j-nonstrict@0.30.3.RELEASE A-UPUV       surfaced        UserNotPresentException
+webauthn4j-nonstrict@0.30.3.RELEASE A-UV         surfaced        UserNotVerifiedException
+webauthn4j-nonstrict@0.30.3.RELEASE A-XORIG      surfaced        BadTopOriginException
+webauthn4j-nonstrict@0.30.3.RELEASE R-ALG        surfaced        NotAllowedAlgorithmException
+webauthn4j-nonstrict@0.30.3.RELEASE R-ASIG       silent          
+webauthn4j-nonstrict@0.30.3.RELEASE R-BS         surfaced        IllegalBackupStateException
+webauthn4j-nonstrict@0.30.3.RELEASE R-CHAL       surfaced        BadChallengeException
+webauthn4j-nonstrict@0.30.3.RELEASE R-NONESTMT   surfaced        BadAttestationStatementException
+webauthn4j-nonstrict@0.30.3.RELEASE R-OK-NONE    not_applicable  
+webauthn4j-nonstrict@0.30.3.RELEASE R-OK-PACKED  not_applicable  
+webauthn4j-nonstrict@0.30.3.RELEASE R-ORIG       surfaced        BadOriginException
+webauthn4j-nonstrict@0.30.3.RELEASE R-ORIGPORT   surfaced        BadOriginException
+webauthn4j-nonstrict@0.30.3.RELEASE R-RPID       surfaced        BadRpIdException
+webauthn4j-nonstrict@0.30.3.RELEASE R-TYPE       surfaced        InconsistentClientDataTypeException
+webauthn4j-nonstrict@0.30.3.RELEASE R-UP         surfaced        UserNotPresentException
+webauthn4j-nonstrict@0.30.3.RELEASE R-UPUV       surfaced        UserNotPresentException
+webauthn4j-nonstrict@0.30.3.RELEASE R-UV         surfaced        UserNotVerifiedException
+webauthn4j-nonstrict@0.30.3.RELEASE R-XORIG      surfaced        BadTopOriginException
+fido2-net-lib@5.0.0-preview.7 A-BS         surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 A-CHAL       surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 A-CNT        surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 A-CNTEQ      surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 A-CRED       surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 A-OK         not_applicable  
+fido2-net-lib@5.0.0-preview.7 A-ORIG       surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 A-ORIGPORT   surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 A-RPID       surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 A-SIG        surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 A-TYPE       surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 A-UH         surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 A-UP         surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 A-UPUV       surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 A-UV         surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 A-XORIG      surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 R-ALG        surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 R-ASIG       surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 R-BS         surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 R-CHAL       surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 R-NONESTMT   surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 R-OK-NONE    not_applicable  
+fido2-net-lib@5.0.0-preview.7 R-OK-PACKED  not_applicable  
+fido2-net-lib@5.0.0-preview.7 R-ORIG       surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 R-ORIGPORT   surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 R-RPID       surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 R-TYPE       surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 R-UP         surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 R-UPUV       surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 R-UV         surfaced        Fido2VerificationException
+fido2-net-lib@5.0.0-preview.7 R-XORIG      surfaced        Fido2VerificationException
+simplewebauthn@13.3.3 A-BS         surfaced        InvalidBackupFlags
+simplewebauthn@13.3.3 A-CHAL       surfaced        Error
+simplewebauthn@13.3.3 A-CNT        surfaced        Error
+simplewebauthn@13.3.3 A-CNTEQ      surfaced        Error
+simplewebauthn@13.3.3 A-CRED       silent          
+simplewebauthn@13.3.3 A-OK         not_applicable  
+simplewebauthn@13.3.3 A-ORIG       surfaced        Error
+simplewebauthn@13.3.3 A-ORIGPORT   surfaced        Error
+simplewebauthn@13.3.3 A-RPID       surfaced        UnexpectedRPIDHash
+simplewebauthn@13.3.3 A-SIG        status_only     
+simplewebauthn@13.3.3 A-TYPE       surfaced        Error
+simplewebauthn@13.3.3 A-UH         silent          
+simplewebauthn@13.3.3 A-UP         surfaced        Error
+simplewebauthn@13.3.3 A-UPUV       surfaced        Error
+simplewebauthn@13.3.3 A-UV         surfaced        Error
+simplewebauthn@13.3.3 A-XORIG      silent          
+simplewebauthn@13.3.3 R-ALG        surfaced        Error
+simplewebauthn@13.3.3 R-ASIG       status_only     
+simplewebauthn@13.3.3 R-BS         surfaced        InvalidBackupFlags
+simplewebauthn@13.3.3 R-CHAL       surfaced        Error
+simplewebauthn@13.3.3 R-NONESTMT   surfaced        Error
+simplewebauthn@13.3.3 R-OK-NONE    not_applicable  
+simplewebauthn@13.3.3 R-OK-PACKED  not_applicable  
+simplewebauthn@13.3.3 R-ORIG       surfaced        Error
+simplewebauthn@13.3.3 R-ORIGPORT   surfaced        Error
+simplewebauthn@13.3.3 R-RPID       surfaced        UnexpectedRPIDHash
+simplewebauthn@13.3.3 R-TYPE       surfaced        Error
+simplewebauthn@13.3.3 R-UP         surfaced        Error
+simplewebauthn@13.3.3 R-UPUV       surfaced        Error
+simplewebauthn@13.3.3 R-UV         surfaced        Error
+simplewebauthn@13.3.3 R-XORIG      silent          
+py_webauthn@2.8.0 A-BS         surfaced        InvalidBackupFlags
+py_webauthn@2.8.0 A-CHAL       surfaced        InvalidAuthenticationResponse
+py_webauthn@2.8.0 A-CNT        surfaced        InvalidAuthenticationResponse
+py_webauthn@2.8.0 A-CNTEQ      surfaced        InvalidAuthenticationResponse
+py_webauthn@2.8.0 A-CRED       silent          
+py_webauthn@2.8.0 A-OK         not_applicable  
+py_webauthn@2.8.0 A-ORIG       surfaced        InvalidAuthenticationResponse
+py_webauthn@2.8.0 A-ORIGPORT   surfaced        InvalidAuthenticationResponse
+py_webauthn@2.8.0 A-RPID       surfaced        InvalidAuthenticationResponse
+py_webauthn@2.8.0 A-SIG        surfaced        InvalidAuthenticationResponse
+py_webauthn@2.8.0 A-TYPE       surfaced        InvalidAuthenticationResponse
+py_webauthn@2.8.0 A-UH         silent          
+py_webauthn@2.8.0 A-UP         surfaced        InvalidAuthenticationResponse
+py_webauthn@2.8.0 A-UPUV       surfaced        InvalidAuthenticationResponse
+py_webauthn@2.8.0 A-UV         surfaced        InvalidAuthenticationResponse
+py_webauthn@2.8.0 A-XORIG      silent          
+py_webauthn@2.8.0 R-ALG        surfaced        InvalidRegistrationResponse
+py_webauthn@2.8.0 R-ASIG       surfaced        InvalidRegistrationResponse
+py_webauthn@2.8.0 R-BS         surfaced        InvalidBackupFlags
+py_webauthn@2.8.0 R-CHAL       surfaced        InvalidRegistrationResponse
+py_webauthn@2.8.0 R-NONESTMT   surfaced        InvalidRegistrationResponse
+py_webauthn@2.8.0 R-OK-NONE    not_applicable  
+py_webauthn@2.8.0 R-OK-PACKED  not_applicable  
+py_webauthn@2.8.0 R-ORIG       surfaced        InvalidRegistrationResponse
+py_webauthn@2.8.0 R-ORIGPORT   surfaced        InvalidRegistrationResponse
+py_webauthn@2.8.0 R-RPID       surfaced        InvalidRegistrationResponse
+py_webauthn@2.8.0 R-TYPE       surfaced        InvalidRegistrationResponse
+py_webauthn@2.8.0 R-UP         surfaced        InvalidRegistrationResponse
+py_webauthn@2.8.0 R-UPUV       surfaced        InvalidRegistrationResponse
+py_webauthn@2.8.0 R-UV         surfaced        InvalidRegistrationResponse
+py_webauthn@2.8.0 R-XORIG      silent          
+verify: 0 mismatches

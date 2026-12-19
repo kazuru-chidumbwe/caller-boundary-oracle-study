@@ -1,0 +1,85 @@
+From f7e0a0a62819b48151cc43e92d0b447cca129aca Mon Sep 17 00:00:00 2001
+From: Seke Kazuru <kazuruuni@gmail.com>
+Date: Sat, 19 Dec 2026 13:06:57 +0200
+Subject: [PATCH] N10b: deliver tag completions asynchronously in the callback
+ era
+
+CoreNFC never completes sendCommand on the caller's stack, and the 2022
+reader relies on it: a failed CA finished before DG14 was removed, so it
+read DG14 and retried CA until the stack overflowed. Legacy rows only.
+---
+ .../SocketTag.swift                           | 19 ++++++++++++++++---
+ n10b/PREDICTIONS.md                           | 12 ++++++++++++
+ 2 files changed, 28 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/ios/Tests/NFCPassportReaderOracleTests/SocketTag.swift b/drivers/ios/Tests/NFCPassportReaderOracleTests/SocketTag.swift
+index 3b34fca..ea2fa3a 100644
+--- a/drivers/ios/Tests/NFCPassportReaderOracleTests/SocketTag.swift
++++ b/drivers/ios/Tests/NFCPassportReaderOracleTests/SocketTag.swift
+@@ -7,6 +7,12 @@ import OracleSupport
+ final class SocketTag: NSObject, NFCISO7816Tag {
+     private let socket: VpcdSocket
+     private(set) var trace: [[String: Any]] = []
++    #if HUSHPROBE_NFCPR_LEGACY
++    // CoreNFC never calls a sendCommand completion on the caller's stack; the callback-era reader depends on
++    // that (c526b42 PassportReader.swift: removeFirst() after doChipAuthentication starts). One serial queue,
++    // as a reader session has. The async-era builds wrap the callback in a continuation and keep the direct call.
++    private let delivery = DispatchQueue(label: "hushprobe.sockettag.delivery")
++    #endif
+ 
+     init(socket: VpcdSocket) {
+         self.socket = socket
+@@ -21,20 +27,27 @@ final class SocketTag: NSObject, NFCISO7816Tag {
+     var proprietaryApplicationDataCoding: Bool { false }
+ 
+     func sendCommand(apdu: NFCISO7816APDU, completionHandler: @escaping (Data, UInt8, UInt8, Error?) -> Void) {
++        #if HUSHPROBE_NFCPR_LEGACY
++        let complete: (Data, UInt8, UInt8, Error?) -> Void = { [delivery] data, sw1, sw2, error in
++            delivery.async { completionHandler(data, sw1, sw2, error) }
++        }
++        #else
++        let complete = completionHandler
++        #endif
+         let encoded = Self.encode(apdu)
+         do {
+             let rsp = try socket.transmit(encoded)
+             guard rsp.count >= 2 else {
+                 trace.append(["label": String(format: "INS %02X", apdu.instructionCode), "capdu": encoded.hex, "rapdu": rsp.hex, "success": false])
+-                completionHandler(Data(), 0, 0, NSError(domain: "SocketTag", code: 1, userInfo: [NSLocalizedDescriptionKey: "empty response"]))
++                complete(Data(), 0, 0, NSError(domain: "SocketTag", code: 1, userInfo: [NSLocalizedDescriptionKey: "empty response"]))
+                 return
+             }
+             let sw1 = rsp[rsp.count - 2], sw2 = rsp[rsp.count - 1]
+             trace.append(["label": String(format: "INS %02X", apdu.instructionCode), "capdu": encoded.hex, "rapdu": rsp.hex,
+                           "success": sw1 == 0x90 && sw2 == 0x00])
+-            completionHandler(rsp.prefix(rsp.count - 2), sw1, sw2, nil)
++            complete(rsp.prefix(rsp.count - 2), sw1, sw2, nil)
+         } catch {
+-            completionHandler(Data(), 0, 0, error)
++            complete(Data(), 0, 0, error)
+         }
+     }
+ 
+diff --git a/n10b/PREDICTIONS.md b/n10b/PREDICTIONS.md
+index bc35743..0ef8081 100644
+--- a/n10b/PREDICTIONS.md
++++ b/n10b/PREDICTIONS.md
+@@ -97,3 +97,15 @@ result at all on the c526b42 and 4541285 rows. Two harness faults, fixed without
+   socket, so a stuck read no longer blocks the runs after it.
+ - The stand-in does not model a session the system invalidates (tag lost, session time limit), which on a
+   device reports an unexpected error; that concerns only transport cells, which N10b leaves out.
++
++## Harness change after the third run (19 December 2026; predictions above unchanged)
++
++Run 50479291954 (head c3d23ea) crashed on c526b42: the test tag called each `sendCommand` completion on the
++caller's stack, which CoreNFC never does. In the callback era the reader starts Chip Authentication from the DG14
++branch and removes DG14 from its list only afterwards (c526b42 `PassportReader.swift`, `removeFirst()` after
++`doChipAuthentication`). With a direct completion, a Chip Authentication that fails on its first command finished
++before that removal, so the reader read DG14 again and restarted Chip Authentication until the stack overflowed.
++Under `HUSHPROBE_NFCPR_LEGACY` the test tag now delivers every completion asynchronously on one serial queue, as
++a reader session does. The async-era builds wrap the callback in a continuation and keep the direct call, so
++the run of record is unchanged. All four callback-era rows (c30b19b, 35a2e4f, c526b42, 4541285) are rerun with
++this ordering and that run is their record; the earlier c30b19b and 35a2e4f results serve as a comparison.
+-- 
+2.51.0.windows.1
+

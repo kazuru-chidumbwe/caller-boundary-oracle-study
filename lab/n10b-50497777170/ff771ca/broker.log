@@ -1,0 +1,16 @@
+chip broker listening on 127.0.0.1:35963
+Traceback (most recent call last):
+  File "/Users/runner/work/hushprobe-replay-2022/hushprobe-replay-2022/harness/tools/chip_broker.py", line 157, in <module>
+    main()
+    ~~~~^^
+  File "/Users/runner/work/hushprobe-replay-2022/hushprobe-replay-2022/harness/tools/chip_broker.py", line 153, in main
+    serve_one(reader, args.chip_serve, args.out)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/hushprobe-replay-2022/hushprobe-replay-2022/harness/tools/chip_broker.py", line 106, in serve_one
+    chip, _ = listener.accept()
+              ~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.15/3.15.3/Frameworks/Python.framework/Versions/3.15/lib/python3.15/socket.py", line 299, in accept
+    fd, addr = self._accept()
+               ~~~~~~~~~~~~^^
+TimeoutError: timed out
+chip-serve serve: read tcp 127.0.0.1:49354->127.0.0.1:49301: read: connection reset by peer

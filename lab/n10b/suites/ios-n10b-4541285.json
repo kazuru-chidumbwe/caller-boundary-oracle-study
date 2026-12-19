@@ -1,0 +1,167 @@
+{
+  "suite_id": "ios-n10b-4541285",
+  "description": "N10b: NFCPassportReader 4541285, Chip Authentication status-word cells on the harness chip, the new no-fault CA control and CTRL-bac-only. Predictions in n10b/PREDICTIONS.md.",
+  "seed": 1,
+  "n": 1,
+  "entries": [
+    {
+      "scenario_id": "CA-mse-set-at-6300-nfcpassportreader-default",
+      "test_case": "CA-mse-set-at-6300",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "CA",
+      "driver": "ios",
+      "profile": "profiles/ca/CA-mse-set-at-6300.json",
+      "expect_outcome": "status_only",
+      "icao_p4": "ISO7816_G_15a"
+    },
+    {
+      "scenario_id": "CA-mse-set-at-6700-nfcpassportreader-default",
+      "test_case": "CA-mse-set-at-6700",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "CA",
+      "driver": "ios",
+      "profile": "profiles/ca/CA-mse-set-at-6700.json",
+      "expect_outcome": "status_only",
+      "icao_p4": "ISO7816_G_15b"
+    },
+    {
+      "scenario_id": "CA-mse-set-at-6800-nfcpassportreader-default",
+      "test_case": "CA-mse-set-at-6800",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "CA",
+      "driver": "ios",
+      "profile": "profiles/ca/CA-mse-set-at-6800.json",
+      "expect_outcome": "status_only",
+      "icao_p4": "ISO7816_G_15c"
+    },
+    {
+      "scenario_id": "CA-mse-set-at-6900-nfcpassportreader-default",
+      "test_case": "CA-mse-set-at-6900",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "CA",
+      "driver": "ios",
+      "profile": "profiles/ca/CA-mse-set-at-6900.json",
+      "expect_outcome": "status_only",
+      "icao_p4": "ISO7816_G_15d"
+    },
+    {
+      "scenario_id": "CA-mse-set-at-6982-nfcpassportreader-default",
+      "test_case": "CA-mse-set-at-6982",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "CA",
+      "driver": "ios",
+      "profile": "profiles/ca/CA-mse-set-at-6982.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "CA-mse-set-at-6a00-nfcpassportreader-default",
+      "test_case": "CA-mse-set-at-6a00",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "CA",
+      "driver": "ios",
+      "profile": "profiles/ca/CA-mse-set-at-6a00.json",
+      "expect_outcome": "status_only",
+      "icao_p4": "ISO7816_G_15e"
+    },
+    {
+      "scenario_id": "CA-mse-set-at-6a80-nfcpassportreader-default",
+      "test_case": "CA-mse-set-at-6a80",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "CA",
+      "driver": "ios",
+      "profile": "profiles/ca/CA-mse-set-at-6a80.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "CA-mse-set-at-6a88-nfcpassportreader-default",
+      "test_case": "CA-mse-set-at-6a88",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "CA",
+      "driver": "ios",
+      "profile": "profiles/ca/CA-mse-set-at-6a88.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "CA-mse-set-at-6b00-nfcpassportreader-default",
+      "test_case": "CA-mse-set-at-6b00",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "CA",
+      "driver": "ios",
+      "profile": "profiles/ca/CA-mse-set-at-6b00.json",
+      "expect_outcome": "status_only",
+      "icao_p4": "ISO7816_G_15f"
+    },
+    {
+      "scenario_id": "CA-mse-set-at-6c00-nfcpassportreader-default",
+      "test_case": "CA-mse-set-at-6c00",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "CA",
+      "driver": "ios",
+      "profile": "profiles/ca/CA-mse-set-at-6c00.json",
+      "expect_outcome": "status_only",
+      "icao_p4": "ISO7816_G_15g"
+    },
+    {
+      "scenario_id": "CA-mse-set-at-6e00-nfcpassportreader-default",
+      "test_case": "CA-mse-set-at-6e00",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "CA",
+      "driver": "ios",
+      "profile": "profiles/ca/CA-mse-set-at-6e00.json",
+      "expect_outcome": "status_only",
+      "icao_p4": "ISO7816_G_15h"
+    },
+    {
+      "scenario_id": "CA-mse-set-at-6f00-nfcpassportreader-default",
+      "test_case": "CA-mse-set-at-6f00",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "CA",
+      "driver": "ios",
+      "profile": "profiles/ca/CA-mse-set-at-6f00.json",
+      "expect_outcome": "status_only",
+      "icao_p4": "ISO7816_G_15i"
+    },
+    {
+      "scenario_id": "CA-mse-set-at-6fff-nfcpassportreader-default",
+      "test_case": "CA-mse-set-at-6fff",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "CA",
+      "driver": "ios",
+      "profile": "profiles/ca/CA-mse-set-at-6fff.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "CTRL-ca-success-nfcpassportreader-default",
+      "test_case": "CTRL-ca-success",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "CTRL-ca-success",
+      "driver": "ios",
+      "profile": "n10b/profiles/CTRL-ca-success.json",
+      "expect_outcome": "not_applicable"
+    },
+    {
+      "scenario_id": "CTRL-bac-only-nfcpassportreader-default",
+      "test_case": "CTRL-bac-only",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "CTRL-bac-only",
+      "driver": "ios",
+      "profile": "profiles/controls/CTRL-bac-only.json",
+      "expect_outcome": "not_applicable"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+From 7c748ddd5684f9f616246107df4fdc76d07eb36e Mon Sep 17 00:00:00 2001
+From: Seke Kazuru <kazuruuni@gmail.com>
+Date: Sat, 19 Dec 2026 12:34:03 +0200
+Subject: [PATCH 3/5] N10b: let the chip broker serve the replay's CA control
+
+The broker served only profiles/, so CTRL-ca-success got no chip in the first
+replay run (io recv). n10b/profiles is now allowed too; the rest stays refused.
+---
+ tests/test_chip_broker.py | 7 ++++++-
+ tools/chip_broker.py      | 6 ++++--
+ 2 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/tests/test_chip_broker.py b/tests/test_chip_broker.py
+index 9eed8fc..aa3a23d 100644
+--- a/tests/test_chip_broker.py
++++ b/tests/test_chip_broker.py
+@@ -24,8 +24,13 @@ class TestCheckHeader(unittest.TestCase):
+             with self.subTest(run_id=run_id), self.assertRaises(ValueError):
+                 check_header({"run_id": run_id, "profile": PROFILE})
+ 
++    def test_accepts_the_replay_control(self) -> None:
++        ctrl = "n10b/profiles/CTRL-ca-success.json"
++        self.assertEqual(check_header({"run_id": "r1", "profile": ctrl}), ("r1", ctrl))
++
+     def test_refuses_a_profile_outside_profiles(self) -> None:
+-        for profile in ("../outside.json", "profiles/../pyproject.toml", "suites/pace.json", "/etc/passwd", None):
++        for profile in ("../outside.json", "profiles/../pyproject.toml", "suites/pace.json", "/etc/passwd", None,
++                        "n10b/suites/ios-n10b-c526b42.json", "n10b/profiles/../PREDICTIONS.md", "n10b/PREDICTIONS.md"):
+             with self.subTest(profile=profile), self.assertRaises(ValueError):
+                 check_header({"run_id": "r1", "profile": profile})
+ 
+diff --git a/tools/chip_broker.py b/tools/chip_broker.py
+index ca20830..d790ced 100644
+--- a/tools/chip_broker.py
++++ b/tools/chip_broker.py
+@@ -72,8 +72,10 @@ def check_header(header: dict) -> tuple[str, str]:
+     if not isinstance(profile_path, str):
+         raise ValueError("profile: not a path")
+     resolved = (ROOT / profile_path).resolve()
+-    if resolved.suffix != ".json" or not resolved.is_relative_to((ROOT / "profiles").resolve()):
+-        raise ValueError(f"profile {profile_path!r}: not a JSON file under profiles/")
++    # n10b/profiles holds the replay's own control, kept out of the run-of-record catalogue (n10b/PREDICTIONS.md).
++    allowed = [(ROOT / "profiles").resolve(), (ROOT / "n10b" / "profiles").resolve()]
++    if resolved.suffix != ".json" or not any(resolved.is_relative_to(a) for a in allowed):
++        raise ValueError(f"profile {profile_path!r}: not a JSON file under profiles/ or n10b/profiles/")
+     return run_id, profile_path
+ 
+ 
+-- 
+2.51.0.windows.1
+

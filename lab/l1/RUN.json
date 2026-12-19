@@ -1,0 +1,13 @@
+{
+  "harness_commit": "9816be88c1c2c02a039da8a82e8bf2cc6c3f30ea",
+  "harness_dirty": true,
+  "oracle_sha256": "e29e03eca5bfd6b935453a5bac7af68a6449564ede074e284c6156e4014a1bb9",
+  "drivers": {
+    "webauthn4j-strict@0.32.0.RELEASE": "java -cp /home/test/cbo/l1-wa/webauthn/heldout/build-l1/java-webauthn4j-0.32.0.RELEASE/target/webauthn-drivers-1.0.0.jar:/home/test/cbo/l1-wa/webauthn/heldout/build-l1/java-webauthn4j-0.32.0.RELEASE/target/lib/* org.callerboundary.webauthn.Webauthn4jDriver strict",
+    "simplewebauthn@14.1.0": "/home/test/cbo/_vendor/node/bin/node /home/test/cbo/l1-wa/webauthn/heldout/build-l1/simplewebauthn-14.1.0/simplewebauthn_driver.js",
+    "fido2-net-lib@4.3.3": "/home/test/cbo/_vendor/dotnet/dotnet /home/test/cbo/l1-wa/webauthn/heldout/build-l1/fido2-4.3.3/out/Fido2Driver.dll",
+    "fido2-net-lib@5.0.0-preview.10": "/home/test/cbo/_vendor/dotnet/dotnet /home/test/cbo/l1-wa/webauthn/heldout/build-l1/fido2-5.0.0-preview.10/out/Fido2Driver.dll",
+    "java-webauthn-server@2.10.1": "java -cp /home/test/cbo/l1-wa/webauthn/heldout/build-l1/java-java-webauthn-server-2.10.1/target/webauthn-drivers-1.0.0.jar:/home/test/cbo/l1-wa/webauthn/heldout/build-l1/java-java-webauthn-server-2.10.1/target/lib/* org.callerboundary.webauthn.YubicoDriver",
+    "webauthn4j-nonstrict@0.32.0.RELEASE": "java -cp /home/test/cbo/l1-wa/webauthn/heldout/build-l1/java-webauthn4j-0.32.0.RELEASE/target/webauthn-drivers-1.0.0.jar:/home/test/cbo/l1-wa/webauthn/heldout/build-l1/java-webauthn4j-0.32.0.RELEASE/target/lib/* org.callerboundary.webauthn.Webauthn4jDriver nonstrict"
+  }
+}

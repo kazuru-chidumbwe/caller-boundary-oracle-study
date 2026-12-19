@@ -1,0 +1,9 @@
+{
+  "C1": ["ReadDocument \"gmrtd/gmrtd\" language:Go"],
+  "C2": ["readPassport NFCPassportReader language:Swift"],
+  "C3": ["\"go-webauthn/webauthn\" ValidateLogin language:Go", "\"go-webauthn/webauthn\" FinishLogin language:Go", "\"go-webauthn/webauthn\" ValidateDiscoverableLogin language:Go", "\"go-webauthn/webauthn\" FinishDiscoverableLogin language:Go"],
+  "C4": ["rejectUnauthorized false language:JavaScript", "rejectUnauthorized false language:TypeScript"],
+  "C5": ["SSL_VERIFY_NONE SSL_connect language:C", "SSL_VERIFY_NONE SSL_connect language:C++", "SSL_VERIFY_NONE SSL_set_connect_state language:C", "SSL_VERIFY_NONE SSL_set_connect_state language:C++"],
+  "C6": ["MBEDTLS_SSL_VERIFY_OPTIONAL language:C", "MBEDTLS_SSL_VERIFY_OPTIONAL language:C++"],
+  "C7": ["gnutls_handshake GNUTLS_CLIENT language:C", "gnutls_handshake GNUTLS_CLIENT language:C++"]
+}

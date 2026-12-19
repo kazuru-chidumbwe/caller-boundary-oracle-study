@@ -1,0 +1,8 @@
+{
+  "case": "A-RPID",
+  "ceremony": "authentication",
+  "fault": "A-RPID",
+  "injected": true,
+  "response_sha256": "8003544445a3ec0c0a350cc9da025380fa7992b06636762098a8bcd69393dae0",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

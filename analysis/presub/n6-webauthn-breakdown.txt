@@ -1,0 +1,16 @@
+| arm | pairs | development | held_out | as_predicted | faults | surfaced | status_only | silent | not_applicable | controls | controls_accepted |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| py_webauthn | 31 | 20 | 11 | 11 | 11 | 7 | 0 | 4 | 0 | 0 | 0 |
+| simplewebauthn | 31 | 20 | 11 | 11 | 11 | 8 | 0 | 3 | 0 | 0 | 0 |
+| go-webauthn | 31 | 20 | 11 | 11 | 11 | 10 | 1 | 0 | 0 | 0 | 0 |
+| java-webauthn-server | 31 | 20 | 11 | 11 | 11 | 8 | 0 | 3 | 0 | 0 | 0 |
+| webauthn4j-nonstrict | 31 | 20 | 11 | 11 | 11 | 10 | 0 | 1 | 0 | 0 | 0 |
+| webauthn4j-strict | 31 | 20 | 11 | 11 | 11 | 10 | 0 | 1 | 0 | 0 | 0 |
+| fido2-net-lib | 31 | 20 | 11 | 11 | 11 | 9 | 0 | 2 | 0 | 0 | 0 |
+| go-webauthn@v0.17.4 | 31 | 0 | 31 | 31 | 28 | 25 | 2 | 1 | 0 | 3 | 3 |
+| webauthn4j-strict@0.30.3.RELEASE | 31 | 0 | 31 | 31 | 28 | 27 | 0 | 1 | 0 | 3 | 3 |
+| webauthn4j-nonstrict@0.30.3.RELEASE | 31 | 0 | 31 | 31 | 28 | 26 | 0 | 2 | 0 | 3 | 3 |
+| fido2-net-lib@5.0.0-preview.7 | 31 | 0 | 31 | 31 | 28 | 28 | 0 | 0 | 0 | 3 | 3 |
+| simplewebauthn@13.3.3 | 31 | 0 | 31 | 31 | 28 | 22 | 2 | 4 | 0 | 3 | 3 |
+| py_webauthn@2.8.0 | 31 | 0 | 31 | 31 | 28 | 24 | 0 | 4 | 0 | 3 | 3 |
+| all | 403 | 140 | 263 | 263 | 245 | 214 | 5 | 26 | 0 | 18 | 18 |

@@ -1,0 +1,8 @@
+{
+  "case": "R-XORIG",
+  "ceremony": "registration",
+  "fault": "R-XORIG",
+  "injected": true,
+  "response_sha256": "74dd1bfbe032aee419e7307a757c8f49ecd4fad33cb031d2f85c5c47a0482ca4",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

@@ -1,0 +1,8 @@
+{
+  "case": "R-UP",
+  "ceremony": "registration",
+  "fault": "R-UP",
+  "injected": true,
+  "response_sha256": "1261759077c46ce08bb3d7ee166e3f23c2b6aab22860a2c3ce10ac509164f6dd",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

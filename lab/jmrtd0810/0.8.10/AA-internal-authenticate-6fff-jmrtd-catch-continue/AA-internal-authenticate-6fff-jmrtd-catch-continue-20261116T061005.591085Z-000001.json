@@ -1,0 +1,73 @@
+{
+  "run_id": "AA-internal-authenticate-6fff-jmrtd-catch-continue-20261116T061005.591085Z-000001",
+  "test_case": "AA-internal-authenticate-6fff",
+  "library": "jmrtd",
+  "mechanism": "AA",
+  "condition": "aa_reject_after_bac",
+  "tier": "wire",
+  "variant": "catch-continue",
+  "figure_id": null,
+  "provenance": {
+    "harness_commit": "6db4bbe65d8baab61298f1faa040bcbeb4a953e0",
+    "harness_dirty": false,
+    "jmrtd_version": "0.8.10",
+    "profile_path": "profiles/aa/AA-internal-authenticate-6fff.json",
+    "profile_sha256": "dbac7ce94c074985b669020f5147f22cf539e938de57f984d84eccfd971e30a5",
+    "suite_id": "release-0.8.10",
+    "suite_seed": 1,
+    "suite_n": 1,
+    "run_index": 1,
+    "driver": "java/JmrtdRead",
+    "variant": "catch-continue",
+    "caller_options": "integrator\u003dcatch-continue",
+    "captured_at_utc": "2026-11-16T06:10:05.622527678Z"
+  },
+  "outcome": "silent",
+  "observability_score": 0,
+  "observability_meaning": "silent: call succeeded, failure not reachable by the caller",
+  "integrator": "catch-continue",
+  "fault_point": "AA/internal_authenticate",
+  "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": false
+  },
+  "step_exception": "org.jmrtd.CardServiceProtocolException",
+  "step_err": "Exception (SW \u003d 0x6FFF: CARD TERMINATED) (step: 1)",
+  "read_err": "",
+  "bac_success": true,
+  "trace": [
+    {
+      "label": "INS A4",
+      "capdu": "00A4020C02011C",
+      "rapdu": "6A82",
+      "success": false
+    },
+    {
+      "label": "INS A4",
+      "capdu": "00A4040C07A0000002471001",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "label": "INS 84",
+      "capdu": "0084000008",
+      "rapdu": "4608F919887022129000",
+      "success": true
+    },
+    {
+      "label": "INS 82",
+      "capdu": "00820000285E25C4D223D2E5B59D6D752763278CBC622B87370F146FAD0AAFAC1C88C820201F28C0D0E9DCF21B28",
+      "rapdu": "46B9342A41396CD7F009D5B61C701C5AAE2BFA59E6AB162D064A8A3A4947DA5F86A2C4BF36B85E949000",
+      "success": true
+    },
+    {
+      "label": "INS 88",
+      "capdu": "0C8800000000218711019F57FF0EB72A45C85E474049D97095C7970200008E0891065AAFCDF248A20000",
+      "rapdu": "99026FFF8E081E295DBF179B45EC6FFF",
+      "success": false
+    }
+  ]
+}

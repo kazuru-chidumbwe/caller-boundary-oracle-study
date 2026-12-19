@@ -1,0 +1,8 @@
+{
+  "case": "R-ALG",
+  "ceremony": "registration",
+  "fault": "R-ALG",
+  "injected": true,
+  "response_sha256": "310d668968d27396b276689895a5fd6370c3fa06858c12cf401c73092f7159f6",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

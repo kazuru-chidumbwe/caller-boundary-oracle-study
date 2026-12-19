@@ -1,0 +1,64 @@
+31 cases written to /home/test/cbo/a59b-run/webauthn/u3/cases
+fido2-net-lib    A-BS         silent          
+fido2-net-lib    A-CHAL       surfaced        Fido2VerificationException
+fido2-net-lib    A-CNT        surfaced        Fido2VerificationException
+fido2-net-lib    A-CNTEQ      surfaced        Fido2VerificationException
+fido2-net-lib    A-CRED       surfaced        Fido2VerificationException
+fido2-net-lib    A-OK         not_applicable  
+fido2-net-lib    A-ORIG       surfaced        Fido2VerificationException
+fido2-net-lib    A-ORIGPORT   surfaced        Fido2VerificationException
+fido2-net-lib    A-RPID       surfaced        Fido2VerificationException
+fido2-net-lib    A-SIG        surfaced        Fido2VerificationException
+fido2-net-lib    A-TYPE       surfaced        Fido2VerificationException
+fido2-net-lib    A-UH         surfaced        Fido2VerificationException
+fido2-net-lib    A-UP         surfaced        Fido2VerificationException
+fido2-net-lib    A-UPUV       surfaced        Fido2VerificationException
+fido2-net-lib    A-UV         surfaced        Fido2VerificationException
+fido2-net-lib    A-XORIG      silent          
+fido2-net-lib    R-ALG        surfaced        Fido2VerificationException
+fido2-net-lib    R-ASIG       surfaced        Fido2VerificationException
+fido2-net-lib    R-BS         silent          
+fido2-net-lib    R-CHAL       surfaced        Fido2VerificationException
+fido2-net-lib    R-NONESTMT   surfaced        Fido2VerificationException
+fido2-net-lib    R-OK-NONE    not_applicable  
+fido2-net-lib    R-OK-PACKED  not_applicable  
+fido2-net-lib    R-ORIG       surfaced        Fido2VerificationException
+fido2-net-lib    R-ORIGPORT   surfaced        Fido2VerificationException
+fido2-net-lib    R-RPID       surfaced        Fido2VerificationException
+fido2-net-lib    R-TYPE       surfaced        Fido2VerificationException
+fido2-net-lib    R-UP         surfaced        Fido2VerificationException
+fido2-net-lib    R-UPUV       surfaced        Fido2VerificationException
+fido2-net-lib    R-UV         surfaced        Fido2VerificationException
+fido2-net-lib    R-XORIG      silent          
+fido2-net-lib@4.3.2 A-BS         surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 A-CHAL       surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 A-CNT        surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 A-CNTEQ      surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 A-CRED       surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 A-OK         not_applicable  
+fido2-net-lib@4.3.2 A-ORIG       surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 A-ORIGPORT   surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 A-RPID       surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 A-SIG        surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 A-TYPE       surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 A-UH         surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 A-UP         surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 A-UPUV       surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 A-UV         surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 A-XORIG      surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 R-ALG        surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 R-ASIG       surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 R-BS         surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 R-CHAL       surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 R-NONESTMT   surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 R-OK-NONE    not_applicable  
+fido2-net-lib@4.3.2 R-OK-PACKED  not_applicable  
+fido2-net-lib@4.3.2 R-ORIG       surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 R-ORIGPORT   surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 R-RPID       surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 R-TYPE       surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 R-UP         surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 R-UPUV       surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 R-UV         surfaced        Fido2VerificationException
+fido2-net-lib@4.3.2 R-XORIG      surfaced        Fido2VerificationException
+verify: 0 mismatches

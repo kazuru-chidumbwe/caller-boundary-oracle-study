@@ -1,0 +1,8 @@
+{
+  "case": "R-TYPE",
+  "ceremony": "registration",
+  "fault": "R-TYPE",
+  "injected": true,
+  "response_sha256": "b6cb6ec35a7f4a49f42760386398015bd4c0672aa4d6dd84762e4ca847b1f05e",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

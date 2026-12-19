@@ -1,0 +1,8 @@
+{
+  "case": "A-ORIG",
+  "ceremony": "authentication",
+  "fault": "A-ORIG",
+  "injected": true,
+  "response_sha256": "0ea3dd20a0329a1da988ba6278eb48204935816f69b5e6c909b54400c3b2aca0",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

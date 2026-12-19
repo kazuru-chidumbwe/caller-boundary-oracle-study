@@ -1,0 +1,8 @@
+{
+  "case": "R-RPID",
+  "ceremony": "registration",
+  "fault": "R-RPID",
+  "injected": true,
+  "response_sha256": "011eb3def577ce46bbb4a53ae93577fe6ef0558f1b661e640d29a56697fb78ab",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}

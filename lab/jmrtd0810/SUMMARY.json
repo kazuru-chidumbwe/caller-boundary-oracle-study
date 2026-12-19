@@ -1,0 +1,2501 @@
+{
+ "version": "0.8.10",
+ "pinned": "0.8.9",
+ "ts": "20261116T060510Z",
+ "manifests": [
+  "suites/pace.json",
+  "suites/ca-aa.json",
+  "suites/controls.json",
+  "suites/independent.json",
+  "suites/independent-repeat.json",
+  "suites/u6-jmrtd.json",
+  "suites/u7-bac.json",
+  "suites/u7b-bac.json"
+ ],
+ "provenance": {
+  "pinned": {
+   "version": "0.8.9",
+   "driver_jar_sha256": "b4ee0a6cc791a6888dcafbd658fa3b5af27538886d65233a2d37f973d5e4bd9b",
+   "jmrtd_jar_sha256": "89959d0c8cb8cf7b93699b18d135675a7b8760489bddd924ee3174c447fa5409"
+  },
+  "release": {
+   "version": "0.8.10",
+   "driver_jar_sha256": "4953f42f685cde0e58797633b72dfa4b0bf88080b2b7189fbc11e1fba8b94b1f",
+   "jmrtd_jar_sha256": "a912d148b88ed0df787da70b2de86d641d7bf43c1a765bc1332317aacf5041ee"
+  }
+ },
+ "n_entries": 197,
+ "changed": [
+  "CA-mse-set-at-6700-jmrtd-catch-continue",
+  "CA-mse-set-at-6f00-jmrtd-catch-continue",
+  "CA-mse-set-at-6fff-jmrtd-catch-continue",
+  "AA-internal-authenticate-6300-jmrtd-propagate",
+  "AA-internal-authenticate-6700-jmrtd-propagate",
+  "AA-internal-authenticate-6800-jmrtd-propagate",
+  "AA-internal-authenticate-6900-jmrtd-propagate",
+  "AA-internal-authenticate-6982-jmrtd-propagate",
+  "AA-internal-authenticate-6a00-jmrtd-propagate",
+  "AA-internal-authenticate-6a80-jmrtd-propagate",
+  "AA-internal-authenticate-6a88-jmrtd-propagate",
+  "AA-internal-authenticate-6b00-jmrtd-propagate",
+  "AA-internal-authenticate-6c00-jmrtd-propagate",
+  "AA-internal-authenticate-6e00-jmrtd-propagate",
+  "AA-internal-authenticate-6f00-jmrtd-propagate",
+  "AA-internal-authenticate-6fff-jmrtd-propagate",
+  "VSC-aa-internal-authenticate-6300-jmrtd-propagate",
+  "VSC-aa-internal-authenticate-6700-jmrtd-propagate",
+  "VSC-aa-internal-authenticate-6800-jmrtd-propagate",
+  "VSC-aa-internal-authenticate-6900-jmrtd-propagate",
+  "VSC-aa-internal-authenticate-6982-jmrtd-propagate",
+  "VSC-aa-internal-authenticate-6a00-jmrtd-propagate",
+  "VSC-aa-internal-authenticate-6a80-jmrtd-propagate",
+  "VSC-aa-internal-authenticate-6a88-jmrtd-propagate",
+  "VSC-aa-internal-authenticate-6b00-jmrtd-propagate",
+  "VSC-aa-internal-authenticate-6c00-jmrtd-propagate",
+  "VSC-aa-internal-authenticate-6e00-jmrtd-propagate",
+  "VSC-aa-internal-authenticate-6f00-jmrtd-propagate",
+  "VSC-aa-internal-authenticate-6fff-jmrtd-propagate",
+  "VSC-pace-ga4body-empty-7c-jmrtd-propagate",
+  "VSC-pace-ga4body-empty-7c-jmrtd-catch-continue",
+  "VSC-pace-ga4body-truncated-86-jmrtd-propagate",
+  "VSC-pace-ga4body-truncated-86-jmrtd-catch-continue"
+ ],
+ "rollup": {
+  "PACE/propagate": {
+   "0.8.9": {
+    "surfaced": 32
+   },
+   "0.8.10": {
+    "surfaced": 32
+   }
+  },
+  "PACE/catch-continue": {
+   "0.8.9": {
+    "silent": 32
+   },
+   "0.8.10": {
+    "silent": 32
+   }
+  },
+  "CA/propagate": {
+   "0.8.9": {
+    "surfaced": 13
+   },
+   "0.8.10": {
+    "surfaced": 13
+   }
+  },
+  "CA/catch-continue": {
+   "0.8.9": {
+    "silent": 10,
+    "surfaced": 3
+   },
+   "0.8.10": {
+    "silent": 13
+   }
+  },
+  "AA/propagate": {
+   "0.8.9": {
+    "silent": 13
+   },
+   "0.8.10": {
+    "surfaced": 13
+   }
+  },
+  "AA/catch-continue": {
+   "0.8.9": {
+    "silent": 13
+   },
+   "0.8.10": {
+    "silent": 13
+   }
+  },
+  "CTRL-bac-only/propagate": {
+   "0.8.9": {
+    "not_applicable": 1
+   },
+   "0.8.10": {
+    "not_applicable": 1
+   }
+  },
+  "CTRL-bac-only/catch-continue": {
+   "0.8.9": {
+    "not_applicable": 1
+   },
+   "0.8.10": {
+    "not_applicable": 1
+   }
+  },
+  "CTRL-pace-proprietary-params/propagate": {
+   "0.8.9": {
+    "not_applicable": 1
+   },
+   "0.8.10": {
+    "not_applicable": 1
+   }
+  },
+  "CTRL-pace-proprietary-params/catch-continue": {
+   "0.8.9": {
+    "not_applicable": 1
+   },
+   "0.8.10": {
+    "not_applicable": 1
+   }
+  },
+  "VSC-AA/propagate": {
+   "0.8.9": {
+    "silent": 13
+   },
+   "0.8.10": {
+    "surfaced": 13
+   }
+  },
+  "VSC-AA/catch-continue": {
+   "0.8.9": {
+    "silent": 13
+   },
+   "0.8.10": {
+    "silent": 13
+   }
+  },
+  "VSC-PACE/propagate": {
+   "0.8.9": {
+    "surfaced": 12
+   },
+   "0.8.10": {
+    "surfaced": 12
+   }
+  },
+  "VSC-PACE/catch-continue": {
+   "0.8.9": {
+    "silent": 12
+   },
+   "0.8.10": {
+    "silent": 12
+   }
+  },
+  "VSC-pace-success-multi-info/propagate": {
+   "0.8.9": {
+    "not_applicable": 1
+   },
+   "0.8.10": {
+    "not_applicable": 1
+   }
+  },
+  "VSC-pace-success-multi-info/catch-continue": {
+   "0.8.9": {
+    "not_applicable": 1
+   },
+   "0.8.10": {
+    "not_applicable": 1
+   }
+  },
+  "VSC-pace-success/propagate": {
+   "0.8.9": {
+    "not_applicable": 2
+   },
+   "0.8.10": {
+    "not_applicable": 2
+   }
+  },
+  "VSC-pace-success/catch-continue": {
+   "0.8.9": {
+    "not_applicable": 2
+   },
+   "0.8.10": {
+    "not_applicable": 2
+   }
+  },
+  "VSC-PACE-REPEAT/propagate": {
+   "0.8.9": {
+    "not_applicable": 1
+   },
+   "0.8.10": {
+    "not_applicable": 1
+   }
+  },
+  "VSC-PACE-GA4BODY/propagate": {
+   "0.8.9": {
+    "silent": 2,
+    "surfaced": 2
+   },
+   "0.8.10": {
+    "surfaced": 4
+   }
+  },
+  "VSC-PACE-GA4BODY/catch-continue": {
+   "0.8.9": {
+    "silent": 2,
+    "surfaced": 2
+   },
+   "0.8.10": {
+    "surfaced": 4
+   }
+  },
+  "VSC-bac-only-success/propagate": {
+   "0.8.9": {
+    "not_applicable": 1
+   },
+   "0.8.10": {
+    "not_applicable": 1
+   }
+  },
+  "VSC-bac-only-success/catch-continue": {
+   "0.8.9": {
+    "not_applicable": 1
+   },
+   "0.8.10": {
+    "not_applicable": 1
+   }
+  },
+  "VSC-bac-only-wrong-mrz/propagate": {
+   "0.8.9": {
+    "surfaced": 1
+   },
+   "0.8.10": {
+    "surfaced": 1
+   }
+  },
+  "VSC-bac-only-wrong-mrz/catch-continue": {
+   "0.8.9": {
+    "surfaced": 1
+   },
+   "0.8.10": {
+    "surfaced": 1
+   }
+  },
+  "VSC-bac-only-serving-success/propagate": {
+   "0.8.9": {
+    "not_applicable": 1
+   },
+   "0.8.10": {
+    "not_applicable": 1
+   }
+  },
+  "VSC-bac-only-serving-success/catch-continue": {
+   "0.8.9": {
+    "not_applicable": 1
+   },
+   "0.8.10": {
+    "not_applicable": 1
+   }
+  },
+  "VSC-bac-only-serving-wrong-mrz/propagate": {
+   "0.8.9": {
+    "surfaced": 1
+   },
+   "0.8.10": {
+    "surfaced": 1
+   }
+  },
+  "VSC-bac-only-serving-wrong-mrz/catch-continue": {
+   "0.8.9": {
+    "surfaced": 1
+   },
+   "0.8.10": {
+    "surfaced": 1
+   }
+  },
+  "VSC-bac-only-enforcing-success/propagate": {
+   "0.8.9": {
+    "not_applicable": 1
+   },
+   "0.8.10": {
+    "not_applicable": 1
+   }
+  },
+  "VSC-bac-only-enforcing-success/catch-continue": {
+   "0.8.9": {
+    "not_applicable": 1
+   },
+   "0.8.10": {
+    "not_applicable": 1
+   }
+  },
+  "VSC-bac-only-enforcing-wrong-mrz/propagate": {
+   "0.8.9": {
+    "surfaced": 1
+   },
+   "0.8.10": {
+    "surfaced": 1
+   }
+  },
+  "VSC-bac-only-enforcing-wrong-mrz/catch-continue": {
+   "0.8.9": {
+    "surfaced": 1
+   },
+   "0.8.10": {
+    "surfaced": 1
+   }
+  }
+ },
+ "rows": [
+  {
+   "scenario": "PACE-general-authenticate-6300-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6300",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6300-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6300",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6700-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6700",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6700-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6700",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6800-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6800",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6800-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6800",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6900-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6900",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6900-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6900",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6982-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6982",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6982-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6982",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6a00-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6a00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6a00-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6a00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6a80-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6a80",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6a80-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6a80",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6a88-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6a88",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6a88-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6a88",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6b00-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6b00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6b00-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6b00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6c00-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6c00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6c00-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6c00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6e00-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6e00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6e00-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6e00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6f00-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6f00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6f00-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6f00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6fff-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6fff",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-6fff-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-6fff",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-no-response-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-no-response",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-no-response-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-no-response",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-timeout-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-timeout",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-timeout-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-timeout",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-transport-abort-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-transport-abort",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-general-authenticate-transport-abort-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-general-authenticate-transport-abort",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6300-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6300",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6300-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6300",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6700-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6700",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6700-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6700",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6800-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6800",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6800-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6800",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6900-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6900",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6900-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6900",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6982-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6982",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6982-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6982",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6a00-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6a00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6a00-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6a00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6a80-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6a80",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6a80-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6a80",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6a88-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6a88",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6a88-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6a88",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6b00-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6b00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6b00-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6b00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6c00-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6c00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6c00-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6c00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6e00-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6e00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6e00-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6e00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6f00-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6f00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6f00-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6f00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6fff-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6fff",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-6fff-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-6fff",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-no-response-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-no-response",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-no-response-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-no-response",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-timeout-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-timeout",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-timeout-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-timeout",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-transport-abort-jmrtd-propagate",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-transport-abort",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "PACE-mse-set-at-transport-abort-jmrtd-catch-continue",
+   "cell": "PACE",
+   "test_case": "PACE-mse-set-at-transport-abort",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6300-jmrtd-propagate",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6300",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6300-jmrtd-catch-continue",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6300",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6700-jmrtd-propagate",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6700",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6700-jmrtd-catch-continue",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6700",
+   "integrator": "catch-continue",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "CA-mse-set-at-6800-jmrtd-propagate",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6800",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6800-jmrtd-catch-continue",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6800",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6900-jmrtd-propagate",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6900",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6900-jmrtd-catch-continue",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6900",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6982-jmrtd-propagate",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6982",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6982-jmrtd-catch-continue",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6982",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6a00-jmrtd-propagate",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6a00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6a00-jmrtd-catch-continue",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6a00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6a80-jmrtd-propagate",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6a80",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6a80-jmrtd-catch-continue",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6a80",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6a88-jmrtd-propagate",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6a88",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6a88-jmrtd-catch-continue",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6a88",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6b00-jmrtd-propagate",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6b00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6b00-jmrtd-catch-continue",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6b00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6c00-jmrtd-propagate",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6c00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6c00-jmrtd-catch-continue",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6c00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6e00-jmrtd-propagate",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6e00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6e00-jmrtd-catch-continue",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6e00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6f00-jmrtd-propagate",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6f00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6f00-jmrtd-catch-continue",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6f00",
+   "integrator": "catch-continue",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "CA-mse-set-at-6fff-jmrtd-propagate",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6fff",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CA-mse-set-at-6fff-jmrtd-catch-continue",
+   "cell": "CA",
+   "test_case": "CA-mse-set-at-6fff",
+   "integrator": "catch-continue",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "AA-internal-authenticate-6300-jmrtd-propagate",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6300",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "AA-internal-authenticate-6300-jmrtd-catch-continue",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6300",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "AA-internal-authenticate-6700-jmrtd-propagate",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6700",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "AA-internal-authenticate-6700-jmrtd-catch-continue",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6700",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "AA-internal-authenticate-6800-jmrtd-propagate",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6800",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "AA-internal-authenticate-6800-jmrtd-catch-continue",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6800",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "AA-internal-authenticate-6900-jmrtd-propagate",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6900",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "AA-internal-authenticate-6900-jmrtd-catch-continue",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6900",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "AA-internal-authenticate-6982-jmrtd-propagate",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6982",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "AA-internal-authenticate-6982-jmrtd-catch-continue",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6982",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "AA-internal-authenticate-6a00-jmrtd-propagate",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6a00",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "AA-internal-authenticate-6a00-jmrtd-catch-continue",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6a00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "AA-internal-authenticate-6a80-jmrtd-propagate",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6a80",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "AA-internal-authenticate-6a80-jmrtd-catch-continue",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6a80",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "AA-internal-authenticate-6a88-jmrtd-propagate",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6a88",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "AA-internal-authenticate-6a88-jmrtd-catch-continue",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6a88",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "AA-internal-authenticate-6b00-jmrtd-propagate",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6b00",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "AA-internal-authenticate-6b00-jmrtd-catch-continue",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6b00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "AA-internal-authenticate-6c00-jmrtd-propagate",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6c00",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "AA-internal-authenticate-6c00-jmrtd-catch-continue",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6c00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "AA-internal-authenticate-6e00-jmrtd-propagate",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6e00",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "AA-internal-authenticate-6e00-jmrtd-catch-continue",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6e00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "AA-internal-authenticate-6f00-jmrtd-propagate",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6f00",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "AA-internal-authenticate-6f00-jmrtd-catch-continue",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6f00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "AA-internal-authenticate-6fff-jmrtd-propagate",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6fff",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "AA-internal-authenticate-6fff-jmrtd-catch-continue",
+   "cell": "AA",
+   "test_case": "AA-internal-authenticate-6fff",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "CTRL-bac-only-jmrtd-propagate",
+   "cell": "CTRL-bac-only",
+   "test_case": "CTRL-bac-only",
+   "integrator": "propagate",
+   "expect_outcome": "not_applicable",
+   "0.8.9": "not_applicable",
+   "0.8.10": "not_applicable",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "CTRL-bac-only-jmrtd-catch-continue",
+   "cell": "CTRL-bac-only",
+   "test_case": "CTRL-bac-only",
+   "integrator": "catch-continue",
+   "expect_outcome": "not_applicable",
+   "0.8.9": "not_applicable",
+   "0.8.10": "not_applicable",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "CTRL-pace-proprietary-params-jmrtd-propagate",
+   "cell": "CTRL-pace-proprietary-params",
+   "test_case": "CTRL-pace-proprietary-params",
+   "integrator": "propagate",
+   "expect_outcome": "not_applicable",
+   "0.8.9": "not_applicable",
+   "0.8.10": "not_applicable",
+   "release_step_exception": "java.lang.NumberFormatException",
+   "changed": false
+  },
+  {
+   "scenario": "CTRL-pace-proprietary-params-jmrtd-catch-continue",
+   "cell": "CTRL-pace-proprietary-params",
+   "test_case": "CTRL-pace-proprietary-params",
+   "integrator": "catch-continue",
+   "expect_outcome": "not_applicable",
+   "0.8.9": "not_applicable",
+   "0.8.10": "not_applicable",
+   "release_step_exception": "java.lang.NumberFormatException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6300-jmrtd-propagate",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6300",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6300-jmrtd-catch-continue",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6300",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6700-jmrtd-propagate",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6700",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6700-jmrtd-catch-continue",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6700",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6800-jmrtd-propagate",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6800",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6800-jmrtd-catch-continue",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6800",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6900-jmrtd-propagate",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6900",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6900-jmrtd-catch-continue",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6900",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6982-jmrtd-propagate",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6982",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6982-jmrtd-catch-continue",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6982",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6a00-jmrtd-propagate",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6a00",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6a00-jmrtd-catch-continue",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6a00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6a80-jmrtd-propagate",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6a80",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6a80-jmrtd-catch-continue",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6a80",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6a88-jmrtd-propagate",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6a88",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6a88-jmrtd-catch-continue",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6a88",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6b00-jmrtd-propagate",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6b00",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6b00-jmrtd-catch-continue",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6b00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6c00-jmrtd-propagate",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6c00",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6c00-jmrtd-catch-continue",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6c00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6e00-jmrtd-propagate",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6e00",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6e00-jmrtd-catch-continue",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6e00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6f00-jmrtd-propagate",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6f00",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6f00-jmrtd-catch-continue",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6f00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6fff-jmrtd-propagate",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6fff",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "VSC-aa-internal-authenticate-6fff-jmrtd-catch-continue",
+   "cell": "VSC-AA",
+   "test_case": "VSC-aa-internal-authenticate-6fff",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga1-6a80-jmrtd-propagate",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-ga1-6a80",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga1-6a80-jmrtd-catch-continue",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-ga1-6a80",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga1-6f00-jmrtd-propagate",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-ga1-6f00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga1-6f00-jmrtd-catch-continue",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-ga1-6f00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga2-6a80-jmrtd-propagate",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-ga2-6a80",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga2-6a80-jmrtd-catch-continue",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-ga2-6a80",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga2-6f00-jmrtd-propagate",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-ga2-6f00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga2-6f00-jmrtd-catch-continue",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-ga2-6f00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga3-6a80-jmrtd-propagate",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-ga3-6a80",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga3-6a80-jmrtd-catch-continue",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-ga3-6a80",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga3-6f00-jmrtd-propagate",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-ga3-6f00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga3-6f00-jmrtd-catch-continue",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-ga3-6f00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga4-6300-jmrtd-propagate",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-ga4-6300",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga4-6300-jmrtd-catch-continue",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-ga4-6300",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga4-6a80-jmrtd-propagate",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-ga4-6a80",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga4-6a80-jmrtd-catch-continue",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-ga4-6a80",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga4-6f00-jmrtd-propagate",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-ga4-6f00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga4-6f00-jmrtd-catch-continue",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-ga4-6f00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-mse-6a80-jmrtd-propagate",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-mse-6a80",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-mse-6a80-jmrtd-catch-continue",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-mse-6a80",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-mse-6a88-jmrtd-propagate",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-mse-6a88",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-mse-6a88-jmrtd-catch-continue",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-mse-6a88",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-mse-6f00-jmrtd-propagate",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-mse-6f00",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-mse-6f00-jmrtd-catch-continue",
+   "cell": "VSC-PACE",
+   "test_case": "VSC-pace-mse-6f00",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "silent",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-success-multi-info-jmrtd-propagate",
+   "cell": "VSC-pace-success-multi-info",
+   "test_case": "VSC-pace-success-multi-info",
+   "integrator": "propagate",
+   "expect_outcome": "not_applicable",
+   "0.8.9": "not_applicable",
+   "0.8.10": "not_applicable",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-success-multi-info-jmrtd-catch-continue",
+   "cell": "VSC-pace-success-multi-info",
+   "test_case": "VSC-pace-success-multi-info",
+   "integrator": "catch-continue",
+   "expect_outcome": "not_applicable",
+   "0.8.9": "not_applicable",
+   "0.8.10": "not_applicable",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-success-jmrtd-propagate",
+   "cell": "VSC-pace-success",
+   "test_case": "VSC-pace-success",
+   "integrator": "propagate",
+   "expect_outcome": "not_applicable",
+   "0.8.9": "not_applicable",
+   "0.8.10": "not_applicable",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-success-jmrtd-catch-continue",
+   "cell": "VSC-pace-success",
+   "test_case": "VSC-pace-success",
+   "integrator": "catch-continue",
+   "expect_outcome": "not_applicable",
+   "0.8.9": "not_applicable",
+   "0.8.10": "not_applicable",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-success-jmrtd-propagate",
+   "cell": "VSC-PACE-REPEAT",
+   "test_case": "VSC-pace-success",
+   "integrator": "propagate",
+   "expect_outcome": "not_applicable",
+   "0.8.9": "not_applicable",
+   "0.8.10": "not_applicable",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga4body-empty-7c-jmrtd-propagate",
+   "cell": "VSC-PACE-GA4BODY",
+   "test_case": "VSC-pace-ga4body-empty-7c",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "VSC-pace-ga4body-empty-7c-jmrtd-catch-continue",
+   "cell": "VSC-PACE-GA4BODY",
+   "test_case": "VSC-pace-ga4body-empty-7c",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "VSC-pace-ga4body-truncated-86-jmrtd-propagate",
+   "cell": "VSC-PACE-GA4BODY",
+   "test_case": "VSC-pace-ga4body-truncated-86",
+   "integrator": "propagate",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "VSC-pace-ga4body-truncated-86-jmrtd-catch-continue",
+   "cell": "VSC-PACE-GA4BODY",
+   "test_case": "VSC-pace-ga4body-truncated-86",
+   "integrator": "catch-continue",
+   "expect_outcome": "silent",
+   "0.8.9": "silent",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": true
+  },
+  {
+   "scenario": "VSC-pace-ga4body-wrong-token-jmrtd-propagate",
+   "cell": "VSC-PACE-GA4BODY",
+   "test_case": "VSC-pace-ga4body-wrong-token",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga4body-wrong-token-jmrtd-catch-continue",
+   "cell": "VSC-PACE-GA4BODY",
+   "test_case": "VSC-pace-ga4body-wrong-token",
+   "integrator": "catch-continue",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga4body-no-data-jmrtd-propagate",
+   "cell": "VSC-PACE-GA4BODY",
+   "test_case": "VSC-pace-ga4body-no-data",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-ga4body-no-data-jmrtd-catch-continue",
+   "cell": "VSC-PACE-GA4BODY",
+   "test_case": "VSC-pace-ga4body-no-data",
+   "integrator": "catch-continue",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "org.jmrtd.CardServiceProtocolException",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-success-jmrtd-propagate",
+   "cell": "VSC-pace-success",
+   "test_case": "VSC-pace-success",
+   "integrator": "propagate",
+   "expect_outcome": "not_applicable",
+   "0.8.9": "not_applicable",
+   "0.8.10": "not_applicable",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-pace-success-jmrtd-catch-continue",
+   "cell": "VSC-pace-success",
+   "test_case": "VSC-pace-success",
+   "integrator": "catch-continue",
+   "expect_outcome": "not_applicable",
+   "0.8.9": "not_applicable",
+   "0.8.10": "not_applicable",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-bac-only-success-jmrtd-propagate",
+   "cell": "VSC-bac-only-success",
+   "test_case": "VSC-bac-only-success",
+   "integrator": "propagate",
+   "expect_outcome": "not_applicable",
+   "0.8.9": "not_applicable",
+   "0.8.10": "not_applicable",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-bac-only-success-jmrtd-catch-continue",
+   "cell": "VSC-bac-only-success",
+   "test_case": "VSC-bac-only-success",
+   "integrator": "catch-continue",
+   "expect_outcome": "not_applicable",
+   "0.8.9": "not_applicable",
+   "0.8.10": "not_applicable",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-bac-only-wrong-mrz-jmrtd-propagate",
+   "cell": "VSC-bac-only-wrong-mrz",
+   "test_case": "VSC-bac-only-wrong-mrz",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-bac-only-wrong-mrz-jmrtd-catch-continue",
+   "cell": "VSC-bac-only-wrong-mrz",
+   "test_case": "VSC-bac-only-wrong-mrz",
+   "integrator": "catch-continue",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-bac-only-serving-success-jmrtd-propagate",
+   "cell": "VSC-bac-only-serving-success",
+   "test_case": "VSC-bac-only-serving-success",
+   "integrator": "propagate",
+   "expect_outcome": "not_applicable",
+   "0.8.9": "not_applicable",
+   "0.8.10": "not_applicable",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-bac-only-serving-success-jmrtd-catch-continue",
+   "cell": "VSC-bac-only-serving-success",
+   "test_case": "VSC-bac-only-serving-success",
+   "integrator": "catch-continue",
+   "expect_outcome": "not_applicable",
+   "0.8.9": "not_applicable",
+   "0.8.10": "not_applicable",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-bac-only-serving-wrong-mrz-jmrtd-propagate",
+   "cell": "VSC-bac-only-serving-wrong-mrz",
+   "test_case": "VSC-bac-only-serving-wrong-mrz",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-bac-only-serving-wrong-mrz-jmrtd-catch-continue",
+   "cell": "VSC-bac-only-serving-wrong-mrz",
+   "test_case": "VSC-bac-only-serving-wrong-mrz",
+   "integrator": "catch-continue",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-bac-only-enforcing-success-jmrtd-propagate",
+   "cell": "VSC-bac-only-enforcing-success",
+   "test_case": "VSC-bac-only-enforcing-success",
+   "integrator": "propagate",
+   "expect_outcome": "not_applicable",
+   "0.8.9": "not_applicable",
+   "0.8.10": "not_applicable",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-bac-only-enforcing-success-jmrtd-catch-continue",
+   "cell": "VSC-bac-only-enforcing-success",
+   "test_case": "VSC-bac-only-enforcing-success",
+   "integrator": "catch-continue",
+   "expect_outcome": "not_applicable",
+   "0.8.9": "not_applicable",
+   "0.8.10": "not_applicable",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-bac-only-enforcing-wrong-mrz-jmrtd-propagate",
+   "cell": "VSC-bac-only-enforcing-wrong-mrz",
+   "test_case": "VSC-bac-only-enforcing-wrong-mrz",
+   "integrator": "propagate",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "",
+   "changed": false
+  },
+  {
+   "scenario": "VSC-bac-only-enforcing-wrong-mrz-jmrtd-catch-continue",
+   "cell": "VSC-bac-only-enforcing-wrong-mrz",
+   "test_case": "VSC-bac-only-enforcing-wrong-mrz",
+   "integrator": "catch-continue",
+   "expect_outcome": "surfaced",
+   "0.8.9": "surfaced",
+   "0.8.10": "surfaced",
+   "release_step_exception": "",
+   "changed": false
+  }
+ ]
+}

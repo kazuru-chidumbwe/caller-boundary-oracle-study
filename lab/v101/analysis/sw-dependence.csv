@@ -1,0 +1,19 @@
+arm,mechanism,chip,fault point,outcome by failure kind
+JMRTD 0.8.9 catch-and-continue,CA,harness,CA/mse_set_at,silent: 6300 6800 6900 6982 6A00 6A80 6A88 6B00 6C00 6E00; surfaced: 6700 6F00 6FFF
+JMRTD 0.8.9 catch-and-continue,CA,independent,CA/mse_set_at,silent: 6300 6800 6900 6982 6A00 6A80 6A88 6B00 6C00 6E00; surfaced: 6700 6F00 6FFF
+JMRTD 0.8.9 catch-and-continue,PACE,harness,PACE/general_authenticate,silent: 6300 6700 6800 6900 6982 6A00 6A80 6A88 6B00 6C00 6E00 6F00 6FFF no-response timeout; surfaced: transport-abort
+JMRTD 0.8.9 catch-and-continue,PACE,harness,PACE/mse_set_at,silent: 6300 6700 6800 6900 6982 6A00 6A80 6A88 6B00 6C00 6E00 6F00 6FFF no-response timeout; surfaced: transport-abort
+NFCPassportReader,AA,harness,AA/internal_authenticate,status_only: 6300 6700 6800 6900 6A00 6B00 6C00 6E00 6F00; surfaced: 6982 6A80 6A88 6FFF
+NFCPassportReader,AA,independent,AA/internal_authenticate,status_only: 6300 6700 6800 6900 6A00 6B00 6C00 6E00 6F00; surfaced: 6982 6A80 6A88 6FFF
+NFCPassportReader,PACE,harness,PACE/general_authenticate,status_only: 6300 6700 6800 6900 6982 6A00 6A80 6A88 6B00 6C00 6E00 6F00 6FFF no-response timeout; surfaced: transport-abort
+NFCPassportReader,PACE,harness,PACE/mse_set_at,not_applicable: 6300 6700 6800 6900 6A00 6B00 6C00 6E00 6F00; status_only: 6982 6A80 6A88 6FFF no-response timeout; surfaced: transport-abort
+emrtd-dotnet,PACE,harness,PACE/general_authenticate,not_applicable: 6C00; status_only: 6300 6700 6800 6900 6982 6A00 6A80 6A88 6B00 6E00 6F00 6FFF no-response; surfaced: timeout transport-abort
+emrtd-dotnet,PACE,harness,PACE/mse_set_at,not_applicable: 6C00; status_only: 6300 6700 6800 6900 6982 6A00 6A80 6A88 6B00 6E00 6F00 6FFF no-response; surfaced: timeout transport-abort
+gmrtd 0.45.0 default,PACE,harness,PACE/general_authenticate,status_only: 6300 6700 6800 6900 6982 6A00 6A80 6A88 6B00 6C00 6E00 6F00 6FFF no-response timeout; surfaced: transport-abort
+gmrtd 0.45.0 default,PACE,harness,PACE/mse_set_at,status_only: 6300 6700 6800 6900 6982 6A00 6A80 6A88 6B00 6C00 6E00 6F00 6FFF no-response timeout; surfaced: transport-abort
+gmrtd 1.1.3 opt-in fallback,PACE,harness,PACE/general_authenticate,status_only: 6300 6700 6800 6900 6982 6A00 6A80 6A88 6B00 6C00 6E00 6F00 6FFF no-response timeout; surfaced: transport-abort
+gmrtd 1.1.3 opt-in fallback,PACE,harness,PACE/mse_set_at,status_only: 6300 6700 6800 6900 6982 6A00 6A80 6A88 6B00 6C00 6E00 6F00 6FFF no-response timeout; surfaced: transport-abort
+gmrtd 1.3.2 opt-in fallback,PACE,harness,PACE/general_authenticate,status_only: 6300 6700 6800 6900 6982 6A00 6A80 6A88 6B00 6C00 6E00 6F00 6FFF no-response timeout; surfaced: transport-abort
+gmrtd 1.3.2 opt-in fallback,PACE,harness,PACE/mse_set_at,status_only: 6300 6700 6800 6900 6982 6A00 6A80 6A88 6B00 6C00 6E00 6F00 6FFF no-response timeout; surfaced: transport-abort
+passauf (held out),PACE,harness,PACE/general_authenticate,not_applicable: 6C00; status_only: 6300 6700 6800 6900 6982 6A00 6A80 6A88 6B00 6E00 6F00 6FFF; surfaced: no-response timeout transport-abort
+passauf (held out),PACE,harness,PACE/mse_set_at,not_applicable: 6C00; status_only: 6300 6700 6800 6900 6982 6A00 6A80 6A88 6B00 6E00 6F00 6FFF; surfaced: no-response timeout transport-abort

@@ -1,0 +1,85 @@
+{
+  "run_id": "VSC-bac-only-success-jmrtd-propagate-20261116T061329.729329Z-000001",
+  "test_case": "VSC-bac-only-success",
+  "library": "jmrtd",
+  "mechanism": "PACE",
+  "condition": "bac_only_success",
+  "tier": "independent",
+  "variant": "propagate",
+  "figure_id": null,
+  "provenance": {
+    "harness_commit": "6db4bbe65d8baab61298f1faa040bcbeb4a953e0",
+    "harness_dirty": false,
+    "jmrtd_version": "0.8.9",
+    "profile_path": "profiles/u7/VSC-bac-only-success.json",
+    "profile_sha256": "04416d54efc0b6136b3461278ed3c60230c0f45b3149abd32904ac0d79217cae",
+    "suite_id": "release-0.8.10",
+    "suite_seed": 1,
+    "suite_n": 1,
+    "run_index": 1,
+    "driver": "java/JmrtdRead",
+    "variant": "propagate",
+    "caller_options": "integrator\u003dpropagate",
+    "captured_at_utc": "2026-11-16T06:13:29.772673880Z"
+  },
+  "outcome": "not_applicable",
+  "observability_score": null,
+  "observability_meaning": "not applicable: injected failure did not fire",
+  "integrator": "propagate",
+  "fault_point": "",
+  "observation": {
+    "fired": false,
+    "failed": false,
+    "succeeded": false,
+    "returned_error": false,
+    "status_signal": false
+  },
+  "step_exception": "",
+  "step_err": "",
+  "read_err": "",
+  "bac_success": true,
+  "trace": [
+    {
+      "label": "INS A4",
+      "capdu": "00A4020C02011C",
+      "rapdu": "6A82",
+      "success": false
+    },
+    {
+      "label": "INS A4",
+      "capdu": "00A4040C07A0000002471001",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "label": "INS 84",
+      "capdu": "0084000008",
+      "rapdu": "83809DC0E155F9199000",
+      "success": true
+    },
+    {
+      "label": "INS 82",
+      "capdu": "008200002892C478F04F2868FCACDCC0091C19246FC15986726CACD5FF104ECAEE6BF4DEB3DE33A88F12474B1028",
+      "rapdu": "CB373D71C04D7C1C71F02C55E767FD2F004ECD8AD567EC6076EC7B71294F227C91A9270CCDC05AB39000",
+      "success": true
+    },
+    {
+      "label": "INS A4",
+      "capdu": "0CA4020C15870901C9A006B7DC4883008E08B181A63E97C692FB00",
+      "rapdu": "990290008E08E88C508153DF55849000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "0CB000000D9701088E08A36CA4E73A4C635300",
+      "rapdu": "871101F7A3E1A0F79CB446B9C292AA814F3202990290008E08541AD9D226997AFD9000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "0CB000080D97010D8E080E31E8CA78F95C9600",
+      "rapdu": "871101714A4966C049D618F55917B49C6D4D66990290008E089FFF3CF81B1F16149000",
+      "success": true
+    }
+  ]
+}

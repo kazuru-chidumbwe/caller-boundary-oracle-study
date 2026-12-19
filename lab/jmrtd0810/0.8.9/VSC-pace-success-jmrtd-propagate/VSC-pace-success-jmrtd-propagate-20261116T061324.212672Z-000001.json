@@ -1,0 +1,115 @@
+{
+  "run_id": "VSC-pace-success-jmrtd-propagate-20261116T061324.212672Z-000001",
+  "test_case": "VSC-pace-success",
+  "library": "jmrtd",
+  "mechanism": "PACE",
+  "condition": "pace_success",
+  "tier": "independent",
+  "variant": "propagate",
+  "figure_id": null,
+  "provenance": {
+    "harness_commit": "6db4bbe65d8baab61298f1faa040bcbeb4a953e0",
+    "harness_dirty": false,
+    "jmrtd_version": "0.8.9",
+    "profile_path": "profiles/independent/VSC-pace-success.json",
+    "profile_sha256": "ade2e69d793b22e3807e4be3bf052cb459e1fbafbe07b75e7997b8deafe0d551",
+    "suite_id": "release-0.8.10",
+    "suite_seed": 1,
+    "suite_n": 1,
+    "run_index": 1,
+    "driver": "java/JmrtdRead",
+    "variant": "propagate",
+    "caller_options": "integrator\u003dpropagate",
+    "captured_at_utc": "2026-11-16T06:13:24.252520614Z"
+  },
+  "outcome": "not_applicable",
+  "observability_score": null,
+  "observability_meaning": "not applicable: injected failure did not fire",
+  "integrator": "propagate",
+  "fault_point": "",
+  "observation": {
+    "fired": false,
+    "failed": false,
+    "succeeded": true,
+    "returned_error": false,
+    "status_signal": false
+  },
+  "step_exception": "",
+  "step_err": "",
+  "read_err": "",
+  "bac_success": false,
+  "trace": [
+    {
+      "label": "INS A4",
+      "capdu": "00A4020C02011C",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "00B0000008",
+      "rapdu": "31143012060A04009000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "00B000080E",
+      "rapdu": "7F0007020204020202010202010D9000",
+      "success": true
+    },
+    {
+      "label": "INS 22",
+      "capdu": "0022C1A412800A04007F0007020204020283010184010D",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "label": "INS 86",
+      "capdu": "10860000027C0000",
+      "rapdu": "7C12801092314B4D8977D7ADAA483ED8D7CC17599000",
+      "success": true
+    },
+    {
+      "label": "INS 86",
+      "capdu": "10860000457C438141043BE7567B22419309FB0417B7F38EE60385AD38531F7BFFC8D4487F90D489924A5B8375FF0BE9762637A9341B3D9292063D1025BE0ED2680E48E2AC3A6BF1496B00",
+      "rapdu": "7C4382410411F5A06A5B66B65E1F04B35E707BFD85D9571D64861AB0159DEFB8729663B058003ECCCE884674DBC7077B34E93C432B92B9E4DD09C4663122FE11A4356912C59000",
+      "success": true
+    },
+    {
+      "label": "INS 86",
+      "capdu": "10860000457C438341041BB28ED85A1FE7A897D2E770F1C628DAD895970E7BBCBC8B0EF1986142AD65E16D8D3E96B9AB0DD9BE7D5EA2AC305B52F9867230A7D88A12CEB06CB87EAA619E00",
+      "rapdu": "7C438441041648ACDF335B3F68FB93E1A84160FD3F2A3008F9ED00F1BCA71B33DB23EF7C420E168B8C0C3BDE46EE48DB8D91F04055CBD579E50C916DF9C0668529BA4C48C59000",
+      "success": true
+    },
+    {
+      "label": "INS 86",
+      "capdu": "008600000C7C0A8508AB45952A8468E5F500",
+      "rapdu": "7C0A86080D6BE0D69F87E9C49000",
+      "success": true
+    },
+    {
+      "label": "INS A4",
+      "capdu": "0CA4040C1D871101D2A420383FB037FB91733FB45F6546CA8E085C2752FC3432FB6F00",
+      "rapdu": "990290008E08AF2DD60F499499889000",
+      "success": true
+    },
+    {
+      "label": "INS A4",
+      "capdu": "0CA4020C1D8711014572CDBCA473310DE89D66EB6E52DE018E0837628D54F38D4F7300",
+      "rapdu": "990290008E08C60E10C04F588CA89000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "0CB000000D9701088E08E8DAC5F972EE627900",
+      "rapdu": "871101B49C4D4851128BBC6EE9BA9D36B6A0F3990290008E08B442903AE3335A769000",
+      "success": true
+    },
+    {
+      "label": "INS B0",
+      "capdu": "0CB000080D97010D8E080B6CD8E26FB7FF5B00",
+      "rapdu": "8711018F12564B8C9975ADC22EA86DE36D6D40990290008E08EFCC4ABD611BA06A9000",
+      "success": true
+    }
+  ]
+}

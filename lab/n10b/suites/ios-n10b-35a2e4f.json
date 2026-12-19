@@ -1,0 +1,293 @@
+{
+  "suite_id": "ios-n10b-35a2e4f",
+  "description": "N10b: NFCPassportReader 35a2e4f, PACE status-word cells on the harness chip and two controls. Predictions in n10b/PREDICTIONS.md.",
+  "seed": 1,
+  "n": 1,
+  "entries": [
+    {
+      "scenario_id": "PACE-mse-set-at-6300-nfcpassportreader-default",
+      "test_case": "PACE-mse-set-at-6300",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-mse-set-at-6300.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-mse-set-at-6700-nfcpassportreader-default",
+      "test_case": "PACE-mse-set-at-6700",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-mse-set-at-6700.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-mse-set-at-6800-nfcpassportreader-default",
+      "test_case": "PACE-mse-set-at-6800",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-mse-set-at-6800.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-mse-set-at-6900-nfcpassportreader-default",
+      "test_case": "PACE-mse-set-at-6900",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-mse-set-at-6900.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-mse-set-at-6982-nfcpassportreader-default",
+      "test_case": "PACE-mse-set-at-6982",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-mse-set-at-6982.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-mse-set-at-6a00-nfcpassportreader-default",
+      "test_case": "PACE-mse-set-at-6a00",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-mse-set-at-6a00.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-mse-set-at-6a80-nfcpassportreader-default",
+      "test_case": "PACE-mse-set-at-6a80",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-mse-set-at-6a80.json",
+      "expect_outcome": "status_only",
+      "icao_p4": "ISO7816_C_08a"
+    },
+    {
+      "scenario_id": "PACE-mse-set-at-6a88-nfcpassportreader-default",
+      "test_case": "PACE-mse-set-at-6a88",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-mse-set-at-6a88.json",
+      "expect_outcome": "status_only",
+      "icao_p4": "ISO7816_C_08b"
+    },
+    {
+      "scenario_id": "PACE-mse-set-at-6b00-nfcpassportreader-default",
+      "test_case": "PACE-mse-set-at-6b00",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-mse-set-at-6b00.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-mse-set-at-6c00-nfcpassportreader-default",
+      "test_case": "PACE-mse-set-at-6c00",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-mse-set-at-6c00.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-mse-set-at-6e00-nfcpassportreader-default",
+      "test_case": "PACE-mse-set-at-6e00",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-mse-set-at-6e00.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-mse-set-at-6f00-nfcpassportreader-default",
+      "test_case": "PACE-mse-set-at-6f00",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-mse-set-at-6f00.json",
+      "expect_outcome": "status_only",
+      "icao_p4": "ISO7816_C_08c"
+    },
+    {
+      "scenario_id": "PACE-mse-set-at-6fff-nfcpassportreader-default",
+      "test_case": "PACE-mse-set-at-6fff",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-mse-set-at-6fff.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-general-authenticate-6300-nfcpassportreader-default",
+      "test_case": "PACE-general-authenticate-6300",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-general-authenticate-6300.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-general-authenticate-6700-nfcpassportreader-default",
+      "test_case": "PACE-general-authenticate-6700",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-general-authenticate-6700.json",
+      "expect_outcome": "not_applicable"
+    },
+    {
+      "scenario_id": "PACE-general-authenticate-6800-nfcpassportreader-default",
+      "test_case": "PACE-general-authenticate-6800",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-general-authenticate-6800.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-general-authenticate-6900-nfcpassportreader-default",
+      "test_case": "PACE-general-authenticate-6900",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-general-authenticate-6900.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-general-authenticate-6982-nfcpassportreader-default",
+      "test_case": "PACE-general-authenticate-6982",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-general-authenticate-6982.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-general-authenticate-6a00-nfcpassportreader-default",
+      "test_case": "PACE-general-authenticate-6a00",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-general-authenticate-6a00.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-general-authenticate-6a80-nfcpassportreader-default",
+      "test_case": "PACE-general-authenticate-6a80",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-general-authenticate-6a80.json",
+      "expect_outcome": "status_only",
+      "icao_p4": "ISO7816_C_10a"
+    },
+    {
+      "scenario_id": "PACE-general-authenticate-6a88-nfcpassportreader-default",
+      "test_case": "PACE-general-authenticate-6a88",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-general-authenticate-6a88.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-general-authenticate-6b00-nfcpassportreader-default",
+      "test_case": "PACE-general-authenticate-6b00",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-general-authenticate-6b00.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-general-authenticate-6c00-nfcpassportreader-default",
+      "test_case": "PACE-general-authenticate-6c00",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-general-authenticate-6c00.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-general-authenticate-6e00-nfcpassportreader-default",
+      "test_case": "PACE-general-authenticate-6e00",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-general-authenticate-6e00.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "PACE-general-authenticate-6f00-nfcpassportreader-default",
+      "test_case": "PACE-general-authenticate-6f00",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-general-authenticate-6f00.json",
+      "expect_outcome": "status_only",
+      "icao_p4": "ISO7816_C_10b"
+    },
+    {
+      "scenario_id": "PACE-general-authenticate-6fff-nfcpassportreader-default",
+      "test_case": "PACE-general-authenticate-6fff",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "PACE",
+      "driver": "ios",
+      "profile": "profiles/pace/PACE-general-authenticate-6fff.json",
+      "expect_outcome": "status_only"
+    },
+    {
+      "scenario_id": "CTRL-bac-only-nfcpassportreader-default",
+      "test_case": "CTRL-bac-only",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "CTRL-bac-only",
+      "driver": "ios",
+      "profile": "profiles/controls/CTRL-bac-only.json",
+      "expect_outcome": "not_applicable"
+    },
+    {
+      "scenario_id": "CTRL-pace-proprietary-params-nfcpassportreader-default",
+      "test_case": "CTRL-pace-proprietary-params",
+      "library": "nfcpassportreader",
+      "variant": "default",
+      "cell": "CTRL-pace-proprietary-params",
+      "driver": "ios",
+      "profile": "profiles/controls/CTRL-pace-proprietary-params.json",
+      "expect_outcome": "not_applicable"
+    }
+  ]
+}

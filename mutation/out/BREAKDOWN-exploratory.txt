@@ -1,0 +1,12 @@
+Mutants with a change, by run type and oracle (a mutant can appear in several types):
+  delivered {'any': 58, 'output': 58, 'p4': 21, 'cbo': 58, 'any_error': 58}
+  delivery  {'any': 146, 'cbo': 146, 'output': 16, 'p4': 13, 'any_error': 16}
+  control   {'any': 141, 'output': 141, 'p4': 131, 'any_error': 140}
+
+Delivered runs whose CBO outcome changed (reference -> mutant): runs, and how many each baseline also saw
+  status_only -> silent       156   seen by any_error 0, output 0, p4 156
+     surfaced -> silent       132   seen by any_error 132, output 132, p4 132
+  status_only -> surfaced      98   seen by any_error 98, output 98, p4 0
+     surfaced -> status_only   48   seen by any_error 48, output 48, p4 0
+
+Mutants with a delivered-run outcome change, by library: {'gmrtd': 58}

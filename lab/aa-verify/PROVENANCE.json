@@ -1,0 +1,24 @@
+{
+ "harness_commit": "b6ba9847caccd4b834a4781676dcc730bef901dc",
+ "label": "run",
+ "only": "",
+ "ts": "20261211T155412Z",
+ "host": "lab",
+ "kernel": "6.12.86+deb13-amd64",
+ "java": "openjdk version \"21.0.12.1\" 2026-08-18",
+ "go": "go version go1.26.0 linux/amd64",
+ "chip_serve_sha256": "43770c89603d23d981c673a2e5d86318fd0d6acadca31af0c613c419b9df284d",
+ "suite_sha256": "716e40b2435924ee5aac4d79f14233502b87bf428cbe06b8fa0603f79a41e61e",
+ "releases": {
+  "0.8.9": {
+   "driver_jar_sha256": "e8e54a6b993d1d157502217d8d3f043305da3e5ced792a3b28eb2a032ea5868e",
+   "jmrtd_version": "0.8.9",
+   "jmrtd_jar_sha256": "89959d0c8cb8cf7b93699b18d135675a7b8760489bddd924ee3174c447fa5409"
+  },
+  "0.8.10": {
+   "driver_jar_sha256": "08a070d66f6b7cf7526ccfc0b1cb8dbefb1b61f6ba7241ae42ceac47ab1b4d18",
+   "jmrtd_version": "0.8.10",
+   "jmrtd_jar_sha256": "a912d148b88ed0df787da70b2de86d641d7bf43c1a765bc1332317aacf5041ee"
+  }
+ }
+}

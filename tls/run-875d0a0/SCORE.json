@@ -1,0 +1,33 @@
+{
+  "runs": 874,
+  "as_predicted": 872,
+  "mismatches": [
+    {
+      "key": "go-default|T-KU",
+      "pass": 1,
+      "expected": {
+        "outcome": "silent",
+        "accepted": true,
+        "reason": "crypto/x509/verify.go: KeyUsage is ignored (comment at 479); basicConstraints, path length, name constraints, unhandled critical extensions, EKU serverAuth by default (615-630) are enforced"
+      },
+      "observed": "surfaced",
+      "accepted": false,
+      "error": "tls: failed to verify certificate: x509: certificate signed by unknown authority (possibly because of \"x509: invalid signature: parent certificate cannot sign this kind of certificate\" while trying to verify candidate authority certificate \"CBO Intermediate keyUsage digitalSignature\")",
+      "status": {}
+    },
+    {
+      "key": "go-default|T-KU",
+      "pass": 2,
+      "expected": {
+        "outcome": "silent",
+        "accepted": true,
+        "reason": "crypto/x509/verify.go: KeyUsage is ignored (comment at 479); basicConstraints, path length, name constraints, unhandled critical extensions, EKU serverAuth by default (615-630) are enforced"
+      },
+      "observed": "surfaced",
+      "accepted": false,
+      "error": "tls: failed to verify certificate: x509: certificate signed by unknown authority (possibly because of \"x509: invalid signature: parent certificate cannot sign this kind of certificate\" while trying to verify candidate authority certificate \"CBO Intermediate keyUsage digitalSignature\")",
+      "status": {}
+    }
+  ],
+  "invalid_runs": 0
+}

@@ -1,0 +1,73 @@
+{
+  "run_id": "AA-internal-authenticate-6982-jmrtd-propagate-20261116T060922.710632Z-000001",
+  "test_case": "AA-internal-authenticate-6982",
+  "library": "jmrtd",
+  "mechanism": "AA",
+  "condition": "aa_reject_after_bac",
+  "tier": "wire",
+  "variant": "propagate",
+  "figure_id": null,
+  "provenance": {
+    "harness_commit": "6db4bbe65d8baab61298f1faa040bcbeb4a953e0",
+    "harness_dirty": false,
+    "jmrtd_version": "0.8.10",
+    "profile_path": "profiles/aa/AA-internal-authenticate-6982.json",
+    "profile_sha256": "3ce4353deddb080c9ba6652a9eecc228f588a7033a166518a89fa570de716a9a",
+    "suite_id": "release-0.8.10",
+    "suite_seed": 1,
+    "suite_n": 1,
+    "run_index": 1,
+    "driver": "java/JmrtdRead",
+    "variant": "propagate",
+    "caller_options": "integrator\u003dpropagate",
+    "captured_at_utc": "2026-11-16T06:09:22.753531204Z"
+  },
+  "outcome": "surfaced",
+  "observability_score": 2,
+  "observability_meaning": "surfaced: error returned or thrown to the caller",
+  "integrator": "propagate",
+  "fault_point": "AA/internal_authenticate",
+  "observation": {
+    "fired": true,
+    "failed": true,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": false
+  },
+  "step_exception": "org.jmrtd.CardServiceProtocolException",
+  "step_err": "Exception (SW \u003d 0x6982: SECURITY STATUS NOT SATISFIED) (step: 1)",
+  "read_err": "AA: Exception (SW \u003d 0x6982: SECURITY STATUS NOT SATISFIED) (step: 1)",
+  "bac_success": true,
+  "trace": [
+    {
+      "label": "INS A4",
+      "capdu": "00A4020C02011C",
+      "rapdu": "6A82",
+      "success": false
+    },
+    {
+      "label": "INS A4",
+      "capdu": "00A4040C07A0000002471001",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "label": "INS 84",
+      "capdu": "0084000008",
+      "rapdu": "4608F919887022129000",
+      "success": true
+    },
+    {
+      "label": "INS 82",
+      "capdu": "0082000028A49076D90D3916E0966F691D5EA01EF696D6AC0771A4613A3E2DA263CF54DE74D04042BA13E4E45F28",
+      "rapdu": "46B9342A41396CD71BEDCC7C863A74E27CD5A930FEFCCF698D343B2B4F70725C59D579DC671DBC609000",
+      "success": true
+    },
+    {
+      "label": "INS 88",
+      "capdu": "0C88000000002187110111CB47A0E50A4BC96F880CA50D598886970200008E086A72676A24E6A1570000",
+      "rapdu": "990269828E082816297D49BD21756982",
+      "success": false
+    }
+  ]
+}

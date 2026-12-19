@@ -1,0 +1,191 @@
+From 87fdf35a670cd2aad8e6407fe711644da26906cf Mon Sep 17 00:00:00 2001
+From: Seke Kazuru <kazuruuni@gmail.com>
+Date: Sat, 19 Dec 2026 12:51:47 +0200
+Subject: [PATCH 4/5] N10b: stand in for the NFC session on the 2022 reader
+
+0921281 stops reading data groups when readerSession is nil, which it always
+is in the simulator, so c526b42 and 4541285 never finished. A harness flag
+now stands for the open session until the library invalidates it, and a
+timed-out read closes its socket so it cannot block the next run.
+---
+ .github/workflows/ios.yml                     |  4 +--
+ .../RunPlanTests.swift                        |  8 +++++
+ ...ssportreader-test-visibility-4541285.patch | 29 +++++++++++++++++--
+ ...ssportreader-test-visibility-c526b42.patch | 29 +++++++++++++++++--
+ n10b/PREDICTIONS.md                           | 14 +++++++++
+ 5 files changed, 76 insertions(+), 8 deletions(-)
+
+diff --git a/.github/workflows/ios.yml b/.github/workflows/ios.yml
+index 1d939c2..a154631 100644
+--- a/.github/workflows/ios.yml
++++ b/.github/workflows/ios.yml
+@@ -42,11 +42,11 @@ jobs:
+           - nfcpr: "c526b42"
+             manifest: n10b/suites/ios-n10b-c526b42.json
+             suite: ios-n10b-c526b42
+-            swift_flags: "-DHUSHPROBE_NFCPR_LEGACY -DHUSHPROBE_NFCPR_NO_AA_CHALLENGE"
++            swift_flags: "-DHUSHPROBE_NFCPR_LEGACY -DHUSHPROBE_NFCPR_NO_AA_CHALLENGE -DHUSHPROBE_NFCPR_SESSION_GUARD"
+           - nfcpr: "4541285"
+             manifest: n10b/suites/ios-n10b-4541285.json
+             suite: ios-n10b-4541285
+-            swift_flags: "-DHUSHPROBE_NFCPR_LEGACY -DHUSHPROBE_NFCPR_NO_AA_CHALLENGE"
++            swift_flags: "-DHUSHPROBE_NFCPR_LEGACY -DHUSHPROBE_NFCPR_NO_AA_CHALLENGE -DHUSHPROBE_NFCPR_SESSION_GUARD"
+           - nfcpr: "ff771ca"
+             manifest: n10b/suites/ios-n10b-ff771ca.json
+             suite: ios-n10b-ff771ca
+diff --git a/drivers/ios/Tests/NFCPassportReaderOracleTests/RunPlanTests.swift b/drivers/ios/Tests/NFCPassportReaderOracleTests/RunPlanTests.swift
+index 17b4331..fe44979 100644
+--- a/drivers/ios/Tests/NFCPassportReaderOracleTests/RunPlanTests.swift
++++ b/drivers/ios/Tests/NFCPassportReaderOracleTests/RunPlanTests.swift
+@@ -66,10 +66,18 @@ final class RunPlanTests: XCTestCase {
+                     }
+                     reader.scanCompletedHandler = { _, error in finish(error.map { "\($0)" } ?? "") }
+                     reader.tagReader = TagReader(tag: tag)
++                    #if HUSHPROBE_NFCPR_SESSION_GUARD
++                    // 0921281 (2022-06-01) stops reading data groups once readerSession is nil, which it always
++                    // is in the simulator; the patch's hushprobeHarnessSession stands for an open session until
++                    // the library invalidates it.
++                    reader.hushprobeHarnessSession = true
++                    #endif
+                     DispatchQueue.global().async { reader.startReading() }
+                     DispatchQueue.global().asyncAfter(deadline: .now() + 120) { finish(nil) }
+                 }
+                 guard let legacyErr = legacy else {
++                    // Free the chip broker for the next run: the stuck read still holds this connection.
++                    socket.close()
+                     throw NSError(domain: "hushprobe", code: 1,
+                                   userInfo: [NSLocalizedDescriptionKey: "legacy read did not complete within 120 s"])
+                 }
+diff --git a/drivers/ios/nfcpassportreader-test-visibility-4541285.patch b/drivers/ios/nfcpassportreader-test-visibility-4541285.patch
+index a72d450..7e50f0e 100644
+--- a/drivers/ios/nfcpassportreader-test-visibility-4541285.patch
++++ b/drivers/ios/nfcpassportreader-test-visibility-4541285.patch
+@@ -1,11 +1,14 @@
+ --- a/Sources/NFCPassportReader/PassportReader.swift
+ +++ b/Sources/NFCPassportReader/PassportReader.swift
+-@@ -16,3 +16,3 @@
++@@ -16,4 +16,6 @@
+  public class PassportReader : NSObject {
+ -    private var passport : NFCPassportModel = NFCPassportModel()
+ +    var passport : NFCPassportModel = NFCPassportModel()
+      private var readerSession: NFCTagReaderSession?
+-@@ -21,9 +21,9 @@
+++    // HushProbe: stands for an open NFC session in the simulator, where readerSession is always nil.
+++    var hushprobeHarnessSession = false
++     private var elementReadAttempts = 0
++@@ -21,9 +23,9 @@
+      
+ -    private var dataGroupsToRead : [DataGroupId] = []
+ -    private var readAllDatagroups = false
+@@ -22,7 +25,7 @@
+ +
+ +    var tagReader : TagReader?
+      private var bacHandler : BACHandler?
+-@@ -31,6 +31,6 @@
++@@ -31,6 +33,6 @@
+      private var paceHandler : PACEHandler?
+ -    private var mrzKey : String = ""
+ +    var mrzKey : String = ""
+@@ -31,3 +34,23 @@
+ -    private var scanCompletedHandler: ((NFCPassportModel?, NFCPassportReaderError?)->())!
+ +    var scanCompletedHandler: ((NFCPassportModel?, NFCPassportReaderError?)->())!
+      private var nfcViewDisplayMessageHandler: ((NFCViewDisplayMessage) -> String?)?
++@@ -289,3 +291,3 @@
++         self.readNextDataGroup( ) { [weak self] error in
++-            guard self?.readerSession != nil else { return }
+++            guard (self?.readerSession != nil || self?.hushprobeHarnessSession == true) else { return }
++ 
++@@ -309,3 +311,3 @@
++                         self?.shouldNotReportNextReaderSessionInvalidationErrorUserCanceled = true
++-                        self?.readerSession?.invalidate()
+++                        self?.hushprobeHarnessSession = false; self?.readerSession?.invalidate()
++                         
++@@ -325,3 +327,3 @@
++         self.shouldNotReportNextReaderSessionInvalidationErrorUserCanceled = true
++-        self.readerSession?.invalidate(errorMessage: self.nfcViewDisplayMessageHandler?(errorMessage) ?? errorMessage.description)
+++        self.hushprobeHarnessSession = false; self.readerSession?.invalidate(errorMessage: self.nfcViewDisplayMessageHandler?(errorMessage) ?? errorMessage.description)
++         self.scanCompletedHandler(nil, error)
++@@ -392,3 +394,3 @@
++     func readNextDataGroup( completedReadingGroups completed : @escaping (NFCPassportReaderError?)->() ) {
++-        guard readerSession != nil else { return }
+++        guard (readerSession != nil || hushprobeHarnessSession) else { return }
++ 
+diff --git a/drivers/ios/nfcpassportreader-test-visibility-c526b42.patch b/drivers/ios/nfcpassportreader-test-visibility-c526b42.patch
+index a72d450..7e50f0e 100644
+--- a/drivers/ios/nfcpassportreader-test-visibility-c526b42.patch
++++ b/drivers/ios/nfcpassportreader-test-visibility-c526b42.patch
+@@ -1,11 +1,14 @@
+ --- a/Sources/NFCPassportReader/PassportReader.swift
+ +++ b/Sources/NFCPassportReader/PassportReader.swift
+-@@ -16,3 +16,3 @@
++@@ -16,4 +16,6 @@
+  public class PassportReader : NSObject {
+ -    private var passport : NFCPassportModel = NFCPassportModel()
+ +    var passport : NFCPassportModel = NFCPassportModel()
+      private var readerSession: NFCTagReaderSession?
+-@@ -21,9 +21,9 @@
+++    // HushProbe: stands for an open NFC session in the simulator, where readerSession is always nil.
+++    var hushprobeHarnessSession = false
++     private var elementReadAttempts = 0
++@@ -21,9 +23,9 @@
+      
+ -    private var dataGroupsToRead : [DataGroupId] = []
+ -    private var readAllDatagroups = false
+@@ -22,7 +25,7 @@
+ +
+ +    var tagReader : TagReader?
+      private var bacHandler : BACHandler?
+-@@ -31,6 +31,6 @@
++@@ -31,6 +33,6 @@
+      private var paceHandler : PACEHandler?
+ -    private var mrzKey : String = ""
+ +    var mrzKey : String = ""
+@@ -31,3 +34,23 @@
+ -    private var scanCompletedHandler: ((NFCPassportModel?, NFCPassportReaderError?)->())!
+ +    var scanCompletedHandler: ((NFCPassportModel?, NFCPassportReaderError?)->())!
+      private var nfcViewDisplayMessageHandler: ((NFCViewDisplayMessage) -> String?)?
++@@ -289,3 +291,3 @@
++         self.readNextDataGroup( ) { [weak self] error in
++-            guard self?.readerSession != nil else { return }
+++            guard (self?.readerSession != nil || self?.hushprobeHarnessSession == true) else { return }
++ 
++@@ -309,3 +311,3 @@
++                         self?.shouldNotReportNextReaderSessionInvalidationErrorUserCanceled = true
++-                        self?.readerSession?.invalidate()
+++                        self?.hushprobeHarnessSession = false; self?.readerSession?.invalidate()
++                         
++@@ -325,3 +327,3 @@
++         self.shouldNotReportNextReaderSessionInvalidationErrorUserCanceled = true
++-        self.readerSession?.invalidate(errorMessage: self.nfcViewDisplayMessageHandler?(errorMessage) ?? errorMessage.description)
+++        self.hushprobeHarnessSession = false; self.readerSession?.invalidate(errorMessage: self.nfcViewDisplayMessageHandler?(errorMessage) ?? errorMessage.description)
++         self.scanCompletedHandler(nil, error)
++@@ -392,3 +394,3 @@
++     func readNextDataGroup( completedReadingGroups completed : @escaping (NFCPassportReaderError?)->() ) {
++-        guard readerSession != nil else { return }
+++        guard (readerSession != nil || hushprobeHarnessSession) else { return }
++ 
+diff --git a/n10b/PREDICTIONS.md b/n10b/PREDICTIONS.md
+index 0df815f..8f1f17c 100644
+--- a/n10b/PREDICTIONS.md
++++ b/n10b/PREDICTIONS.md
+@@ -81,3 +81,17 @@ Each run is scored by the caller-boundary oracle and, from the same records, by
+ ICAO P4 (`mutation/score.py` verdicts). Expected: pair 1 is seen by the caller-boundary oracle and by any error and
+ accept-or-reject, not by ICAO P4 (surfaced and status-only both indicate the failure); pair 2 is seen by the
+ caller-boundary oracle and ICAO P4, not by any error or accept-or-reject (no error on either side).
++
++## Harness changes after the first run (19 December 2026; predictions above unchanged)
++
++Run 50476231251 (head 09afd00) gave no scorable result for the Chip Authentication control on four rows and no
++result at all on the c526b42 and 4541285 rows. Two harness faults, fixed without touching any prediction:
++
++- The chip broker served only `profiles/`, so `CTRL-ca-success` under `n10b/profiles/` got no chip (7c748dd).
++- Upstream 0921281 (2022-06-01, "Fixed issue with continuing scan after read session has been invalidated")
++  stops reading data groups when `readerSession` is nil. In the simulator it is always nil, so c526b42 and
++  4541285 never called `scanCompletedHandler`. The two patches for those commits add `hushprobeHarnessSession`,
++  true while the read is open and set false where the library invalidates its session, and the two guards test
++  `readerSession != nil || hushprobeHarnessSession`. The driver sets it under `HUSHPROBE_NFCPR_SESSION_GUARD`.
++  c30b19b and 35a2e4f predate 0921281 and are unchanged. When the 120 s guard fires, the driver now closes the
++  socket, so a stuck read no longer blocks the runs after it.
+-- 
+2.51.0.windows.1
+

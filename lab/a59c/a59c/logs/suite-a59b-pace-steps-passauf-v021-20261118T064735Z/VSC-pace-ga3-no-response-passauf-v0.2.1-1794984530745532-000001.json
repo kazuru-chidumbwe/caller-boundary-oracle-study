@@ -1,0 +1,128 @@
+{
+  "access_control": "",
+  "call_limit_s": 120,
+  "condition": "pace_fail_independent",
+  "fault_point": "PACE/general_authenticate_step3",
+  "hang": false,
+  "library": "passauf",
+  "library_log": [
+    "06:48:50 [INFO] \u001b[2mSelecting EF.CardAccess (SecurityInfos (PACE))\u001b[0m",
+    "06:48:50 [INFO] \u001b[2mReading EF.CardAccess (SecurityInfos (PACE))\u001b[0m",
+    "06:48:50 [INFO] \u001b[2mSelecting EF.COM (Header and Data Group Presence Information)\u001b[0m",
+    "06:48:50 [WARN] EF.COM not found (this is probably fine).",
+    "06:48:50 [INFO] \u001b[2mSelecting EF.ATR/INFO (Answer to Reset File)\u001b[0m",
+    "06:48:50 [WARN] EF.ATR/INFO not found (this is probably fine).",
+    "06:48:50 [INFO] \u001b[2mSelecting EF.DIR (Directory)\u001b[0m",
+    "06:48:50 [INFO] \u001b[2mReading EF.DIR (Directory)\u001b[0m",
+    "06:48:50 [INFO] \u001b[2mStarting PACE with PACE-ECDH-Generic Mapping with AES-CBC-CMAC-128\u001b[0m",
+    "06:48:50 [INFO] \u001b[2mUsing BrainpoolP256r1 with the MRZ password\u001b[0m"
+  ],
+  "library_log_dropped": 0,
+  "mechanism": "PACE",
+  "observability_meaning": "surfaced: error returned or thrown to the caller",
+  "observability_score": 2,
+  "observation": {
+    "failed": false,
+    "fired": true,
+    "returned_error": true,
+    "status_signal": false,
+    "succeeded": false
+  },
+  "outcome": "surfaced",
+  "provenance": {
+    "caller_options": null,
+    "captured_at_utc": "2026-11-18T06:48:50Z",
+    "driver": "rust/passauf_read",
+    "harness_commit": "2a4b71a2ee0c539aa0f3fceb8f1499e90203c752",
+    "harness_dirty": false,
+    "passauf_commit": "05098d8a629cf6122492166146aa7a8bda4b49ba",
+    "profile_path": "profiles/a59b/VSC-pace-ga3-no-response.json",
+    "profile_sha256": "5cedb510a0298d242f1b1676ee21f24678df0a04f67a078c4945feb3c8f99baf",
+    "run_index": 1,
+    "rust_version": "rustc 1.92.0 (ded5c06cf 2025-12-08)",
+    "suite_id": "a59b-pace-steps-passauf-v021",
+    "suite_n": 1,
+    "suite_seed": 1,
+    "variant": "v0.2.1"
+  },
+  "read_err": "SessionError::cardLost: The document stopped responding part way through, most likely because it moved out of the reader's field.",
+  "run_id": "VSC-pace-ga3-no-response-passauf-v0.2.1-1794984530745532-000001",
+  "test_case": "VSC-pace-ga3-no-response",
+  "tier": "independent",
+  "trace": [
+    {
+      "capdu": "00A4020C02011C",
+      "label": "INS A4",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "capdu": "00B0000005",
+      "label": "INS B0",
+      "rapdu": "31143012069000",
+      "success": true
+    },
+    {
+      "capdu": "00B0000511",
+      "label": "INS B0",
+      "rapdu": "0A04007F0007020204020202010202010D9000",
+      "success": true
+    },
+    {
+      "capdu": "00A4020C02011E",
+      "label": "INS A4",
+      "rapdu": "6A82",
+      "success": false
+    },
+    {
+      "capdu": "00A4020C022F01",
+      "label": "INS A4",
+      "rapdu": "6A82",
+      "success": false
+    },
+    {
+      "capdu": "00A4020C022F00",
+      "label": "INS A4",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "capdu": "00B0000005",
+      "label": "INS B0",
+      "rapdu": "61324F0FE89000",
+      "success": true
+    },
+    {
+      "capdu": "00B000052F",
+      "label": "INS B0",
+      "rapdu": "28BD080FA000000167455349474E500F434941207A752044462E655369676E5100730C4F0AA000000167455349474E9000",
+      "success": true
+    },
+    {
+      "capdu": "0022C1A412800A04007F0007020204020283010184010D",
+      "label": "INS 22",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "capdu": "10860000027C0000",
+      "label": "INS 86",
+      "rapdu": "7C1280100178FEF35CE15797CCB2A38AF1F651EE9000",
+      "success": true
+    },
+    {
+      "capdu": "10860000457C438141043CF91A42FD87DFE30046BF0EC8C0C363BA4392C1667A7878B9BE8BBE988B9B0B95BD5735C226C49908A3C150FAC396A12FBCF5E8D5B76E8F858AEC8CA4E9E76200",
+      "label": "INS 86",
+      "rapdu": "7C4382410480E9234FD53A86FD7FB2E2F57154B2F7E7DA081F4B955125B224E680FD02D17700509E8BCB9B7E5BAA236F323BDA76B2CCB24DD3A5FE48F9DEF83288ED1B95BE9000",
+      "success": true
+    },
+    {
+      "capdu": "10860000457C4383410412872CCE684C1A58B0F8BA6BFC87A698CB55750DD5BE6870C36DEF17361CE364062FC736F961FA6FB5AF89E1B396F290006D231ED563050696EE1D08BEB90F2600",
+      "label": "INS 86",
+      "rapdu": "",
+      "success": false
+    }
+  ],
+  "trace_dropped": 0,
+  "variant": "v0.2.1"
+}

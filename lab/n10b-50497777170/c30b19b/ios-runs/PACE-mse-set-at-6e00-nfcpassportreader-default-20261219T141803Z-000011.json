@@ -1,0 +1,73 @@
+{
+  "run_id": "PACE-mse-set-at-6e00-nfcpassportreader-default-20261219T141803Z-000011",
+  "scenario_id": "PACE-mse-set-at-6e00-nfcpassportreader-default",
+  "test_case": "PACE-mse-set-at-6e00",
+  "library": "nfcpassportreader",
+  "mechanism": "PACE",
+  "condition": "pace_fail_then_bac",
+  "tier": "wire",
+  "variant": "default",
+  "provenance": {
+    "harness_commit": "395128acf586a0ff813061be142a4ccd2341e704",
+    "harness_dirty": false,
+    "nfcpassportreader_commit": "c30b19bad01d638ae9deb1c40677309192b89a54",
+    "xcode_version": "Xcode 16.4",
+    "profile_path": "profiles/pace/PACE-mse-set-at-6e00.json",
+    "profile_sha256": "192ffb9b28aba54da9ba1e8c04b85c03e0daef9c1d516ab5a1e60706e0cbb79c",
+    "suite_id": "ios-n10b-c30b19b",
+    "suite_seed": 1,
+    "suite_n": 1,
+    "run_index": 11,
+    "driver": "ios/NFCPassportReaderOracleTests",
+    "variant": "default",
+    "caller_options": null,
+    "captured_at_utc": "2026-12-19T14:22:40Z"
+  },
+  "outcome": "surfaced",
+  "observability_score": 2,
+  "observability_meaning": "surfaced: error returned or thrown to the caller",
+  "observation": {
+    "fired": true,
+    "failed": false,
+    "succeeded": false,
+    "returned_error": true,
+    "status_signal": false
+  },
+  "fault_point": "PACE/mse_set_at",
+  "pace_status": "notDone",
+  "chip_authentication_status": "notDone",
+  "active_authentication_passed": false,
+  "read_err": "InvalidDataPassed(\"PACE Failed\")",
+  "trace": [
+    {
+      "capdu": "00A4000C023F0000",
+      "label": "INS A4",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "capdu": "00A4020C02011C",
+      "label": "INS A4",
+      "rapdu": "9000",
+      "success": true
+    },
+    {
+      "capdu": "00B0000004",
+      "label": "INS B0",
+      "rapdu": "311430129000",
+      "success": true
+    },
+    {
+      "capdu": "00B0000214",
+      "label": "INS B0",
+      "rapdu": "3012060A04007F0007020204020402010202010D9000",
+      "success": true
+    },
+    {
+      "capdu": "0022C1A40F800A04007F0007020204020483010100",
+      "label": "INS 22",
+      "rapdu": "6E00",
+      "success": false
+    }
+  ]
+}

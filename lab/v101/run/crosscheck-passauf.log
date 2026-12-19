@@ -1,0 +1,1310 @@
+warning: unused import: `describe_protocol_oid`
+  --> /home/test/cbo/_vendor/passauf/src/dg_parsers/ef_cardaccess.rs:12:5
+   |
+12 |     describe_protocol_oid, format_oid, EFCardAccess, PaceInfo, SecurityInfo, UnknownSecurityInfo,
+   |     ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+PACE-mse-set-at-6300 default passauf: status_only
+13.12.2026 12:29:04  [CRITICAL] 
+VSC-pace-mse-6300 default passauf: status_only
+PACE-mse-set-at-6700 default passauf: status_only
+13.12.2026 12:29:07  [CRITICAL] 
+VSC-pace-mse-6700 default passauf: status_only
+PACE-mse-set-at-6800 default passauf: status_only
+13.12.2026 12:29:10  [CRITICAL] 
+VSC-pace-mse-6800 default passauf: status_only
+PACE-mse-set-at-6900 default passauf: status_only
+13.12.2026 12:29:12  [CRITICAL] 
+VSC-pace-mse-6900 default passauf: status_only
+PACE-mse-set-at-6982 default passauf: status_only
+13.12.2026 12:29:15  [CRITICAL] 
+VSC-pace-mse-6982 default passauf: status_only
+PACE-mse-set-at-6a00 default passauf: status_only
+13.12.2026 12:29:17  [CRITICAL] 
+VSC-pace-mse-6a00 default passauf: status_only
+PACE-mse-set-at-6a80 default passauf: status_only
+13.12.2026 12:29:20  [CRITICAL] 
+VSC-pace-mse-6a80 default passauf: status_only
+PACE-mse-set-at-6a88 default passauf: status_only
+13.12.2026 12:29:23  [CRITICAL] 
+VSC-pace-mse-6a88 default passauf: status_only
+PACE-mse-set-at-6b00 default passauf: status_only
+13.12.2026 12:29:25  [CRITICAL] 
+VSC-pace-mse-6b00 default passauf: status_only
+PACE-mse-set-at-6c00 default passauf: not_applicable
+13.12.2026 12:29:28  [CRITICAL] 
+Established PACE channel
+VSC-pace-mse-6c00 default passauf: not_applicable
+PACE-mse-set-at-6e00 default passauf: status_only
+13.12.2026 12:29:31  [CRITICAL] 
+VSC-pace-mse-6e00 default passauf: status_only
+PACE-mse-set-at-6f00 default passauf: status_only
+13.12.2026 12:29:33  [CRITICAL] 
+VSC-pace-mse-6f00 default passauf: status_only
+PACE-mse-set-at-6fff default passauf: status_only
+13.12.2026 12:29:36  [CRITICAL] 
+VSC-pace-mse-6fff default passauf: status_only
+
+thread '<unnamed>' (2757553) panicked at /home/test/cbo/_vendor/passauf/src/iso7816.rs:301:63:
+The card stopped responding mid-exchange, most likely because it moved out of the reader's field.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+PACE-mse-set-at-no-response default passauf: surfaced
+
+thread '<unnamed>' (2757561) panicked at /home/test/cbo/_vendor/passauf/src/iso7816.rs:301:63:
+The card stopped responding mid-exchange, most likely because it moved out of the reader's field.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+13.12.2026 12:29:37  [CRITICAL] 
+VSC-pace-mse-no-response default passauf: surfaced
+
+thread '<unnamed>' (2757573) panicked at /home/test/cbo/_vendor/passauf/src/iso7816.rs:301:63:
+The card stopped responding mid-exchange, most likely because it moved out of the reader's field.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+PACE-mse-set-at-timeout default passauf: surfaced
+
+thread '<unnamed>' (2757618) panicked at /home/test/cbo/_vendor/passauf/src/iso7816.rs:301:63:
+The card stopped responding mid-exchange, most likely because it moved out of the reader's field.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+13.12.2026 12:30:40  [CRITICAL] 
+VSC-pace-mse-timeout default passauf: surfaced
+
+thread '<unnamed>' (2757667) panicked at /home/test/cbo/_vendor/passauf/src/iso7816.rs:301:63:
+The card stopped responding mid-exchange, most likely because it moved out of the reader's field.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+PACE-mse-set-at-transport-abort default passauf: surfaced
+
+thread '<unnamed>' (2757675) panicked at /home/test/cbo/_vendor/passauf/src/iso7816.rs:301:63:
+The card stopped responding mid-exchange, most likely because it moved out of the reader's field.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+VSC-pace-mse-transport-abort default passauf: surfaced
+PACE-general-authenticate-6300 default passauf: status_only
+13.12.2026 12:30:43  [CRITICAL] 
+VSC-pace-ga1-6300 default passauf: status_only
+PACE-general-authenticate-6700 default passauf: status_only
+13.12.2026 12:30:46  [CRITICAL] 
+VSC-pace-ga1-6700 default passauf: status_only
+PACE-general-authenticate-6800 default passauf: status_only
+13.12.2026 12:30:49  [CRITICAL] 
+VSC-pace-ga1-6800 default passauf: status_only
+PACE-general-authenticate-6900 default passauf: status_only
+13.12.2026 12:30:52  [CRITICAL] 
+VSC-pace-ga1-6900 default passauf: status_only
+PACE-general-authenticate-6982 default passauf: status_only
+13.12.2026 12:30:54  [CRITICAL] 
+VSC-pace-ga1-6982 default passauf: status_only
+PACE-general-authenticate-6a00 default passauf: status_only
+13.12.2026 12:30:57  [CRITICAL] 
+VSC-pace-ga1-6a00 default passauf: status_only
+PACE-general-authenticate-6a80 default passauf: status_only
+13.12.2026 12:31:00  [CRITICAL] 
+VSC-pace-ga1-6a80 default passauf: status_only
+PACE-general-authenticate-6a88 default passauf: status_only
+13.12.2026 12:31:02  [CRITICAL] 
+VSC-pace-ga1-6a88 default passauf: status_only
+PACE-general-authenticate-6b00 default passauf: status_only
+13.12.2026 12:31:05  [CRITICAL] 
+VSC-pace-ga1-6b00 default passauf: status_only
+PACE-general-authenticate-6c00 default passauf: not_applicable
+13.12.2026 12:31:08  [CRITICAL] 
+VSC-pace-ga1-6c00 default passauf: not_applicable
+PACE-general-authenticate-6e00 default passauf: status_only
+13.12.2026 12:31:10  [CRITICAL] 
+VSC-pace-ga1-6e00 default passauf: status_only
+PACE-general-authenticate-6f00 default passauf: status_only
+13.12.2026 12:31:13  [CRITICAL] 
+VSC-pace-ga1-6f00 default passauf: status_only
+PACE-general-authenticate-6fff default passauf: status_only
+13.12.2026 12:31:16  [CRITICAL] 
+VSC-pace-ga1-6fff default passauf: status_only
+
+thread '<unnamed>' (2757997) panicked at /home/test/cbo/_vendor/passauf/src/iso7816.rs:301:63:
+The card stopped responding mid-exchange, most likely because it moved out of the reader's field.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+PACE-general-authenticate-no-response default passauf: surfaced
+
+thread '<unnamed>' (2758005) panicked at /home/test/cbo/_vendor/passauf/src/iso7816.rs:301:63:
+The card stopped responding mid-exchange, most likely because it moved out of the reader's field.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+13.12.2026 12:31:17  [CRITICAL] 
+VSC-pace-ga1-no-response default passauf: surfaced
+
+thread '<unnamed>' (2758017) panicked at /home/test/cbo/_vendor/passauf/src/iso7816.rs:301:63:
+The card stopped responding mid-exchange, most likely because it moved out of the reader's field.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+PACE-general-authenticate-timeout default passauf: surfaced
+
+thread '<unnamed>' (2758064) panicked at /home/test/cbo/_vendor/passauf/src/iso7816.rs:301:63:
+The card stopped responding mid-exchange, most likely because it moved out of the reader's field.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+13.12.2026 12:32:20  [CRITICAL] 
+VSC-pace-ga1-timeout default passauf: surfaced
+
+thread '<unnamed>' (2758093) panicked at /home/test/cbo/_vendor/passauf/src/iso7816.rs:301:63:
+The card stopped responding mid-exchange, most likely because it moved out of the reader's field.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+PACE-general-authenticate-transport-abort default passauf: surfaced
+
+thread '<unnamed>' (2758101) panicked at /home/test/cbo/_vendor/passauf/src/iso7816.rs:301:63:
+The card stopped responding mid-exchange, most likely because it moved out of the reader's field.
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+VSC-pace-ga1-transport-abort default passauf: surfaced
+{
+  "artifact_version": 1,
+  "provenance_version": 1,
+  "run_schema_version": 1,
+  "suite": "crosscheck-passauf",
+  "commit": "40c96b7d2e042733a96ee250e6b729a23aa597fe",
+  "harness_dirty": false,
+  "suite_seed": 1,
+  "generated_at": "2026-12-13T10:32:21Z",
+  "methodology_note": "Each profile is run suite_n times (default 1). A cell's finding threshold (95% of its scored runs in one outcome) applies only to cells with at least two scored runs; single-run cells are reported with the threshold marked not applicable.",
+  "pipeline": {},
+  "per_run": [
+    {
+      "run_id": "PACE-general-authenticate-6300-passauf-default-1797157842596178-000001",
+      "path": "PACE-general-authenticate-6300-passauf-default-1797157842596178-000001.json",
+      "sha256": "c897061a7bcd8b1f604f115018322d724f2659c3294c80641b32ba0558a26da6",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-general-authenticate-6300-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6700-passauf-default-1797157845276153-000001",
+      "path": "PACE-general-authenticate-6700-passauf-default-1797157845276153-000001.json",
+      "sha256": "ed1952d7d6f007759dd5d10baee7adf78aaf9e9dfc57c17a7525a052dc93f70b",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-general-authenticate-6700-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6800-passauf-default-1797157848000190-000001",
+      "path": "PACE-general-authenticate-6800-passauf-default-1797157848000190-000001.json",
+      "sha256": "40de1abaf980a8a1f679f7766336022cafc17e1df6d21237133decbe145a588c",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-general-authenticate-6800-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6900-passauf-default-1797157850684121-000001",
+      "path": "PACE-general-authenticate-6900-passauf-default-1797157850684121-000001.json",
+      "sha256": "3407f9b601d98fd0ba4067b1d3c4076333534f4f616f287cbb1e23a890a73cc8",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-general-authenticate-6900-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6982-passauf-default-1797157853372217-000001",
+      "path": "PACE-general-authenticate-6982-passauf-default-1797157853372217-000001.json",
+      "sha256": "87fe62453e0eced9d38d2f84380dfacbdf4ad07a1d6ab3de70fe7a9eebc3cb2d",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-general-authenticate-6982-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6a00-passauf-default-1797157856056154-000001",
+      "path": "PACE-general-authenticate-6a00-passauf-default-1797157856056154-000001.json",
+      "sha256": "b6ce610a46958af6a8cd19c653616bfb109639f198a8485c5fbb1f611cb32e30",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-general-authenticate-6a00-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6a80-passauf-default-1797157858740250-000001",
+      "path": "PACE-general-authenticate-6a80-passauf-default-1797157858740250-000001.json",
+      "sha256": "b0a43be64347781c099aad3b75b366ce07de2fc95a25586b303f88976bed8ecc",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-general-authenticate-6a80-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6a88-passauf-default-1797157861460204-000001",
+      "path": "PACE-general-authenticate-6a88-passauf-default-1797157861460204-000001.json",
+      "sha256": "dc09135bdc3b86e23d6467a739090b9fbf189c03745d063880b0f05f1865d5bf",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-general-authenticate-6a88-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6b00-passauf-default-1797157864128179-000001",
+      "path": "PACE-general-authenticate-6b00-passauf-default-1797157864128179-000001.json",
+      "sha256": "e2480d9166de5d22df050973b29dedd21d1bb71c8b12aa40d7a8fa1323d75e47",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-general-authenticate-6b00-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6c00-passauf-default-1797157866860289-000001",
+      "path": "PACE-general-authenticate-6c00-passauf-default-1797157866860289-000001.json",
+      "sha256": "bd344d8566c7b1bcd5a1c62f6fd830be6aec07cf6557bc014ad0c162a64bee4d",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-general-authenticate-6c00-passauf-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "PACE-general-authenticate-6e00-passauf-default-1797157869580208-000001",
+      "path": "PACE-general-authenticate-6e00-passauf-default-1797157869580208-000001.json",
+      "sha256": "93519b266f957cd28d1bc2eb576dc5f5f70363542d2e0866c1ab139a36355018",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-general-authenticate-6e00-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6f00-passauf-default-1797157872280170-000001",
+      "path": "PACE-general-authenticate-6f00-passauf-default-1797157872280170-000001.json",
+      "sha256": "7809dc623384cb6c6f468d324f1eb13cc940812142614f1274d9c34ea3419cb5",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-general-authenticate-6f00-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-6fff-passauf-default-1797157874976119-000001",
+      "path": "PACE-general-authenticate-6fff-passauf-default-1797157874976119-000001.json",
+      "sha256": "5a209eca0c2ab88f95b3a63c80d04b82cd83892aa6594f01a7b4c6f37c4022af",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-general-authenticate-6fff-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-general-authenticate-no-response-passauf-default-1797157876908034-000001",
+      "path": "PACE-general-authenticate-no-response-passauf-default-1797157876908034-000001.json",
+      "sha256": "9003ecd611770aae2e77634e51079a375ead8f9fb7935336ee7652356e85c5b8",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-general-authenticate-no-response-passauf-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-timeout-passauf-default-1797157909947999-000001",
+      "path": "PACE-general-authenticate-timeout-passauf-default-1797157909947999-000001.json",
+      "sha256": "22c045bc950f37e35133d5dcb83d9f38378a77986903f94e8713f039be4b69fd",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-general-authenticate-timeout-passauf-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-general-authenticate-transport-abort-passauf-default-1797157941196162-000001",
+      "path": "PACE-general-authenticate-transport-abort-passauf-default-1797157941196162-000001.json",
+      "sha256": "cc0f461ef398465154e117bf7cd82b7a4598259be5ad74bbba977f15f6ce24f4",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-general-authenticate-transport-abort-passauf-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-6300-passauf-default-1797157743548285-000001",
+      "path": "PACE-mse-set-at-6300-passauf-default-1797157743548285-000001.json",
+      "sha256": "d3d456b0300dfe5f84d89d9317771fc6f1ca4afd217d0b065c155854f31bcff8",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-6300-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6700-passauf-default-1797157746136229-000001",
+      "path": "PACE-mse-set-at-6700-passauf-default-1797157746136229-000001.json",
+      "sha256": "b8c17cbf80be269300310e6fe34b57f3ab86df39fef14b750755c6312e6b2e0d",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-6700-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6800-passauf-default-1797157748736255-000001",
+      "path": "PACE-mse-set-at-6800-passauf-default-1797157748736255-000001.json",
+      "sha256": "1250018e545ea10a2bf0a0358c68216646dd172f7a62dd62c738bcbe67a616a7",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-6800-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6900-passauf-default-1797157751316187-000001",
+      "path": "PACE-mse-set-at-6900-passauf-default-1797157751316187-000001.json",
+      "sha256": "38e5e6afc90819406ee8f94a81b8ca120b5923323008323c6f2dc5f047e3551a",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-6900-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6982-passauf-default-1797157753896116-000001",
+      "path": "PACE-mse-set-at-6982-passauf-default-1797157753896116-000001.json",
+      "sha256": "0b95adada26a23133f3533f9b40ce3ed261ae6a9028c8525c1536dbc7d8fa6ef",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-6982-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a00-passauf-default-1797157756524213-000001",
+      "path": "PACE-mse-set-at-6a00-passauf-default-1797157756524213-000001.json",
+      "sha256": "c31e92adf2d7a57affb0a68ad75d6fcc74f804106f7f8b51ddb6c9da895e9f3f",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-6a00-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a80-passauf-default-1797157759112243-000001",
+      "path": "PACE-mse-set-at-6a80-passauf-default-1797157759112243-000001.json",
+      "sha256": "bab2ec53140728288d0aa5814687178101f261d7860230eaa05f6d1770d65105",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-6a80-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6a88-passauf-default-1797157761736058-000001",
+      "path": "PACE-mse-set-at-6a88-passauf-default-1797157761736058-000001.json",
+      "sha256": "f3efa5eea2fd1fbc757f63e781f39088280f14da720df1b0caff85646e393909",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-6a88-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6b00-passauf-default-1797157764408159-000001",
+      "path": "PACE-mse-set-at-6b00-passauf-default-1797157764408159-000001.json",
+      "sha256": "4a740a375d285751affd52a523e3bbf4f886b9bf44ec2e1967e961557636f088",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-6b00-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6c00-passauf-default-1797157767064277-000001",
+      "path": "PACE-mse-set-at-6c00-passauf-default-1797157767064277-000001.json",
+      "sha256": "fdec92697a251147d6381d201a5dda39fbc488720936fd922225fa98d0b97b3c",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-6c00-passauf-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "PACE-mse-set-at-6e00-passauf-default-1797157769780243-000001",
+      "path": "PACE-mse-set-at-6e00-passauf-default-1797157769780243-000001.json",
+      "sha256": "fdfcb25a049b6cb7c130649f8f8769f4aa71d3810ed143202cfb602ec4d5cc8e",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-6e00-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6f00-passauf-default-1797157772372144-000001",
+      "path": "PACE-mse-set-at-6f00-passauf-default-1797157772372144-000001.json",
+      "sha256": "7f0aa161f26b9756114e0daa20e0797a4028c569811862998d28bf25af7eac4e",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-6f00-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-6fff-passauf-default-1797157774968219-000001",
+      "path": "PACE-mse-set-at-6fff-passauf-default-1797157774968219-000001.json",
+      "sha256": "6fad027bd4ddcf07c9da96def966ebc10146763f633e64d721af474458bd8fd1",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-6fff-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "PACE-mse-set-at-no-response-passauf-default-1797157776804075-000001",
+      "path": "PACE-mse-set-at-no-response-passauf-default-1797157776804075-000001.json",
+      "sha256": "3ecdaa714bcda99e8bf6f9847dab27655783b6dfefae7e5e1f89a80012b5dbdf",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-no-response-passauf-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-timeout-passauf-default-1797157809595974-000001",
+      "path": "PACE-mse-set-at-timeout-passauf-default-1797157809595974-000001.json",
+      "sha256": "4aa0179ae262c7f94ff00532845c044601cee00de5e81d89ba58e4039dcce75e",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-timeout-passauf-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "PACE-mse-set-at-transport-abort-passauf-default-1797157840758666-000001",
+      "path": "PACE-mse-set-at-transport-abort-passauf-default-1797157840758666-000001.json",
+      "sha256": "29b04b16440a0d916cd9af907f0cbe450413945aa5f3348b843a8a080b6381c8",
+      "figure_id": "CELL-PACE-passauf-default",
+      "scenario_id": "PACE-mse-set-at-transport-abort-passauf-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga1-6300-passauf-default-1797157843982802-000001",
+      "path": "VSC-pace-ga1-6300-passauf-default-1797157843982802-000001.json",
+      "sha256": "66d6ff267f7a3a285992d14d9a9cba36bfe6233fbdcc632b06328c2fdd92001a",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-ga1-6300-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga1-6700-passauf-default-1797157846695805-000001",
+      "path": "VSC-pace-ga1-6700-passauf-default-1797157846695805-000001.json",
+      "sha256": "539f69657e1a4cd132b0b5ee5d219103aaf5de82c935cde3386e5a1337f17e75",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-ga1-6700-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga1-6800-passauf-default-1797157849398886-000001",
+      "path": "VSC-pace-ga1-6800-passauf-default-1797157849398886-000001.json",
+      "sha256": "ae8064d7777d3b3148d58f7cb4d95a2657b4e09a090cc4d90e2ed31e735f7dfd",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-ga1-6800-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga1-6900-passauf-default-1797157852090902-000001",
+      "path": "VSC-pace-ga1-6900-passauf-default-1797157852090902-000001.json",
+      "sha256": "ea3c92699f233417242851c54d5bac99192dee0bee72b6fa803897770af4b1f1",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-ga1-6900-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga1-6982-passauf-default-1797157854770879-000001",
+      "path": "VSC-pace-ga1-6982-passauf-default-1797157854770879-000001.json",
+      "sha256": "4878e6d19876a67ee51b457f82bb76a2926b35d3b3a5e2dde34ccc421d458ac3",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-ga1-6982-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga1-6a00-passauf-default-1797157857450783-000001",
+      "path": "VSC-pace-ga1-6a00-passauf-default-1797157857450783-000001.json",
+      "sha256": "5b5307375773b70a9b6535c4ac0ebcec91f2fe40730cc4b1e68340302cc7edb6",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-ga1-6a00-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga1-6a80-passauf-default-1797157860162823-000001",
+      "path": "VSC-pace-ga1-6a80-passauf-default-1797157860162823-000001.json",
+      "sha256": "a732c7d817bce9dfb37dfdb9106f072810d375eb0bb4dac4eeef8dffa94e1397",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-ga1-6a80-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga1-6a88-passauf-default-1797157862846889-000001",
+      "path": "VSC-pace-ga1-6a88-passauf-default-1797157862846889-000001.json",
+      "sha256": "562d41fc9c3f065e9d02820245993a352b3237213c9c94e756d22bde7532d8c0",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-ga1-6a88-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga1-6b00-passauf-default-1797157865526693-000001",
+      "path": "VSC-pace-ga1-6b00-passauf-default-1797157865526693-000001.json",
+      "sha256": "28bd9920ecc5e6c3735de4fd519c4827ed3565c6541863c488b233cf4cee2a39",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-ga1-6b00-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga1-6c00-passauf-default-1797157868298675-000001",
+      "path": "VSC-pace-ga1-6c00-passauf-default-1797157868298675-000001.json",
+      "sha256": "2f8246203ca9099af2e6d71bf901e10ead69877f7c6a66035eca669d682f861c",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-ga1-6c00-passauf-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-pace-ga1-6e00-passauf-default-1797157870982726-000001",
+      "path": "VSC-pace-ga1-6e00-passauf-default-1797157870982726-000001.json",
+      "sha256": "cb19108782615e6a90e127a76b1e15aae65e1826567683f7f6ebfc7c94f71fd8",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-ga1-6e00-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga1-6f00-passauf-default-1797157873683071-000001",
+      "path": "VSC-pace-ga1-6f00-passauf-default-1797157873683071-000001.json",
+      "sha256": "2ca032ec3ef7d014490febe9ac3f597ae5c0a205d32aedc4f692daedcf77d020",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-ga1-6f00-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga1-6fff-passauf-default-1797157876374622-000001",
+      "path": "VSC-pace-ga1-6fff-passauf-default-1797157876374622-000001.json",
+      "sha256": "846709d080a843c9a5fd899b808e3df42b06eddd1063dd84f0f115ed1e6a888f",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-ga1-6fff-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-ga1-no-response-passauf-default-1797157877512659-000001",
+      "path": "VSC-pace-ga1-no-response-passauf-default-1797157877512659-000001.json",
+      "sha256": "e91043a48be9962f9ee0065ada0f5ec56d46d1664ad4d11dc25008d0d2fe0850",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-ga1-no-response-passauf-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga1-timeout-passauf-default-1797157940667954-000001",
+      "path": "VSC-pace-ga1-timeout-passauf-default-1797157940667954-000001.json",
+      "sha256": "ff0c4385292d8a8e7ad145b9c55039912e99e0e7dbe02c29487753045d76cad9",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-ga1-timeout-passauf-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-ga1-transport-abort-passauf-default-1797157941800929-000001",
+      "path": "VSC-pace-ga1-transport-abort-passauf-default-1797157941800929-000001.json",
+      "sha256": "c1c275e998bf300461dfc806dc27c57085c2fb548b60dca7e3ec8ed66cff75b5",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-ga1-transport-abort-passauf-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-mse-6300-passauf-default-1797157744891132-000001",
+      "path": "VSC-pace-mse-6300-passauf-default-1797157744891132-000001.json",
+      "sha256": "2d98cb1bc98130440a8b6b979b7e92da7eb885d7b18619e65a912237fdcb0569",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-mse-6300-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6700-passauf-default-1797157747494926-000001",
+      "path": "VSC-pace-mse-6700-passauf-default-1797157747494926-000001.json",
+      "sha256": "7b2c7d65798c80c574c1668a6c58aa09e9ff4aa39041c61aca9e03d0c16649ca",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-mse-6700-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6800-passauf-default-1797157750082829-000001",
+      "path": "VSC-pace-mse-6800-passauf-default-1797157750082829-000001.json",
+      "sha256": "2e4a9d88688263047d21ac849fcf96f76d94dfa4063bd348c23b90315f2f5a5e",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-mse-6800-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6900-passauf-default-1797157752663210-000001",
+      "path": "VSC-pace-mse-6900-passauf-default-1797157752663210-000001.json",
+      "sha256": "065251f4afaa4eb573bfb1ddd92baf8c5ba096f66f458d20dae781bf93447456",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-mse-6900-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6982-passauf-default-1797157755278875-000001",
+      "path": "VSC-pace-mse-6982-passauf-default-1797157755278875-000001.json",
+      "sha256": "1311d1954cae649211ccea39fc94f8950a4f4d40ecef76529304be99d8ad27db",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-mse-6982-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6a00-passauf-default-1797157757875168-000001",
+      "path": "VSC-pace-mse-6a00-passauf-default-1797157757875168-000001.json",
+      "sha256": "67b2eafc88051c83ad2d4b1f7c23892b07863c7ab68272803a03be0b6465c27d",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-mse-6a00-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6a80-passauf-default-1797157760474825-000001",
+      "path": "VSC-pace-mse-6a80-passauf-default-1797157760474825-000001.json",
+      "sha256": "0940f2c5ae1b9b07d1a1c25e2ef01c44f4c33d9b6c41f8e7929e48838f4ebb20",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-mse-6a80-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6a88-passauf-default-1797157763143584-000001",
+      "path": "VSC-pace-mse-6a88-passauf-default-1797157763143584-000001.json",
+      "sha256": "8c9d47646f9cf2da8cbe829b1606be643e5ead32f196f9b38cf20d3bddf8066d",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-mse-6a88-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6b00-passauf-default-1797157765783477-000001",
+      "path": "VSC-pace-mse-6b00-passauf-default-1797157765783477-000001.json",
+      "sha256": "de06ddfed02cda52ac24dd9ea7096bf867d74fa15129839c0a92e05eb52281b6",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-mse-6b00-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6c00-passauf-default-1797157768550234-000001",
+      "path": "VSC-pace-mse-6c00-passauf-default-1797157768550234-000001.json",
+      "sha256": "a8b075a3b18069392b381719113970ba8089bc742261f32978049a5a738d5176",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-mse-6c00-passauf-default",
+      "outcome": "not_applicable",
+      "observability_score": null
+    },
+    {
+      "run_id": "VSC-pace-mse-6e00-passauf-default-1797157771134854-000001",
+      "path": "VSC-pace-mse-6e00-passauf-default-1797157771134854-000001.json",
+      "sha256": "3059276402246eb16cd7dd23f2de1e1051322a1ae6bf7fa4a6f1a44bcfb374c3",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-mse-6e00-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6f00-passauf-default-1797157773730816-000001",
+      "path": "VSC-pace-mse-6f00-passauf-default-1797157773730816-000001.json",
+      "sha256": "ffc24f346cf11937d0da99cc05f68495d421009c34171d170affafa0ff69f052",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-mse-6f00-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-6fff-passauf-default-1797157776319171-000001",
+      "path": "VSC-pace-mse-6fff-passauf-default-1797157776319171-000001.json",
+      "sha256": "b71b43f1f9bde82ffaf3c528ad511e4f6a6b66c9d5736fa1d303cf870105fb55",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-mse-6fff-passauf-default",
+      "outcome": "status_only",
+      "observability_score": 1
+    },
+    {
+      "run_id": "VSC-pace-mse-no-response-passauf-default-1797157777380783-000001",
+      "path": "VSC-pace-mse-no-response-passauf-default-1797157777380783-000001.json",
+      "sha256": "e4fe6d0cde1905ed41800d89edc5d19b155d6ae6232b166923bd95e0b3d29f43",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-mse-no-response-passauf-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-mse-timeout-passauf-default-1797157840315928-000001",
+      "path": "VSC-pace-mse-timeout-passauf-default-1797157840315928-000001.json",
+      "sha256": "2cc6df7e6869e4a2e474d8b793924df4b800b5bcbb34de19dadd423ae5f44cc7",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-mse-timeout-passauf-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    },
+    {
+      "run_id": "VSC-pace-mse-transport-abort-passauf-default-1797157841320982-000001",
+      "path": "VSC-pace-mse-transport-abort-passauf-default-1797157841320982-000001.json",
+      "sha256": "f5fbeb80250fc968fb3798b966275fbd8923a95865c53df0d8872fbe45aa1eba",
+      "figure_id": "CELL-VSC-PACE-passauf-default",
+      "scenario_id": "VSC-pace-mse-transport-abort-passauf-default",
+      "outcome": "surfaced",
+      "observability_score": 2
+    }
+  ],
+  "entries": {
+    "CELL-PACE-passauf-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-PACE-passauf-default",
+        "cell": "PACE",
+        "test_cases": [
+          "PACE-general-authenticate-6300",
+          "PACE-general-authenticate-6700",
+          "PACE-general-authenticate-6800",
+          "PACE-general-authenticate-6900",
+          "PACE-general-authenticate-6982",
+          "PACE-general-authenticate-6a00",
+          "PACE-general-authenticate-6a80",
+          "PACE-general-authenticate-6a88",
+          "PACE-general-authenticate-6b00",
+          "PACE-general-authenticate-6c00",
+          "PACE-general-authenticate-6e00",
+          "PACE-general-authenticate-6f00",
+          "PACE-general-authenticate-6fff",
+          "PACE-general-authenticate-no-response",
+          "PACE-general-authenticate-timeout",
+          "PACE-general-authenticate-transport-abort",
+          "PACE-mse-set-at-6300",
+          "PACE-mse-set-at-6700",
+          "PACE-mse-set-at-6800",
+          "PACE-mse-set-at-6900",
+          "PACE-mse-set-at-6982",
+          "PACE-mse-set-at-6a00",
+          "PACE-mse-set-at-6a80",
+          "PACE-mse-set-at-6a88",
+          "PACE-mse-set-at-6b00",
+          "PACE-mse-set-at-6c00",
+          "PACE-mse-set-at-6e00",
+          "PACE-mse-set-at-6f00",
+          "PACE-mse-set-at-6fff",
+          "PACE-mse-set-at-no-response",
+          "PACE-mse-set-at-timeout",
+          "PACE-mse-set-at-transport-abort"
+        ],
+        "library": "passauf",
+        "mechanism": "PACE",
+        "condition": "pace_fail_then_bac",
+        "variant": "default",
+        "tier": "wire",
+        "profiles": [
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6300.json",
+            "sha256": "bbb131ca76e10584e3fe4648704048d881bd28393a3aa29d8a5b9ef96fa14aa6"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6700.json",
+            "sha256": "97f878c5c8e76e497f4ce1f52a5fa5ae843def22d2f9a2a6e76924e797be0fc8"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6800.json",
+            "sha256": "9f17cbe7e53721b2e3598ca0d56d8d6d23466293387fd0cf88f954bf3e8d26d0"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6900.json",
+            "sha256": "395c5acb6182f022fb6f9b53238499263698b4b076031ce8c66a535122401e72"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6982.json",
+            "sha256": "0c663ad32b0cf55ed9e9add6f783bd546d9a094f0c4d4545d22caed48c9c759a"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6a00.json",
+            "sha256": "658488ddb1b0e3114a771b3c3211798c5b6d10519559f59dda27ab7ddde76949"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6a80.json",
+            "sha256": "c020169ee5aa6b0544c70d0c8f52a9ce8d69c3240796250de75db45407151e91"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6a88.json",
+            "sha256": "963c9a7c8c0314e5fc6f26f492926ba6a8821b49510b2fad9d19508c974b6718"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6b00.json",
+            "sha256": "6d107d7da4f4557f11e6061723740a5ea8b37af121464459faed2dd6ce54c9a5"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6c00.json",
+            "sha256": "b84d1f45641a7deabf084ee69a4c2e0a940feab70aef93cc4696f1f6e8819279"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6e00.json",
+            "sha256": "9389c4721e57583c3768a098659bda07b862126159d666c32ea1e759cc8a32c4"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6f00.json",
+            "sha256": "6f899321fc654d9c343e05058b157955db30f29d164010a389a4908d60e8b9cb"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-6fff.json",
+            "sha256": "9acfb232606d99268c201048ab933ee3538e288ddec3f9164b75de9b1aa717d8"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-no-response.json",
+            "sha256": "0b38712f29501cdac3a571eb773bb41d84873816745d5b72ec7c2d91b5d747b4"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-timeout.json",
+            "sha256": "4399620ccb1a456cff8dbef277b7af4760ef5b78c7d660eb5b049961c7f41afb"
+          },
+          {
+            "path": "profiles/pace/PACE-general-authenticate-transport-abort.json",
+            "sha256": "321b87014f45a393d04f7ffcc7feb3592f378b190c8f229dd2957433858123f8"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6300.json",
+            "sha256": "b259f24aaaf61031cac7405dd495f42f5d644fb02f900582b49957a0387a1638"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6700.json",
+            "sha256": "e0f136f14998061a017995e4b0a08ea6c3f698cf3bb07fb5fdf27b1329ee9242"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6800.json",
+            "sha256": "b2406ab8262c4d4887ddba44c585ff6265cc328c297a5135982bce54b0986546"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6900.json",
+            "sha256": "3dd3350f61ea8039a6e31c80fbe3df0b64fd3b36621d28cc28e7f1e9cb48295a"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6982.json",
+            "sha256": "d9bcff884628a78a59ab7abfc9548146a6c53618c8ee93f95e2136a3eb2e28f4"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a00.json",
+            "sha256": "0d5891143be59de98849582f9531e693492e57852c088939dd62683fe4d551f3"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a80.json",
+            "sha256": "2cf932196f90cec74948a72a7167c0a2af155923c904c08433d08c1242a79ea0"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6a88.json",
+            "sha256": "a6b23960e8a880e1c23a46633ff105bba571c2f5a1edee11bdb303e199e824bc"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6b00.json",
+            "sha256": "ff260fad6a0ad899f420207213da31f1780298d821f87a86f97de3ca7238c3ed"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6c00.json",
+            "sha256": "f8de65990894334a595231a3edc87766ccc05bdcbdc3b7c9b2876ad9ace563c2"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6e00.json",
+            "sha256": "192ffb9b28aba54da9ba1e8c04b85c03e0daef9c1d516ab5a1e60706e0cbb79c"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6f00.json",
+            "sha256": "52704da88e9640b8aadfe59b211d05be7206f4779218ebbd45ce85d843b53651"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-6fff.json",
+            "sha256": "9e14a671293e62f2e5232a0f6fdfc20fe4c210fa94ce70e50a6fe9b7f8dc7932"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-no-response.json",
+            "sha256": "b94ed00d77b068ee563db83fbaab5b92c58407d48ddd4a4576ddd2b32ec73e6e"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-timeout.json",
+            "sha256": "e5656fe0905a99c9644835a0b176f0ea7e967d37819f09c8707dc214262d67a8"
+          },
+          {
+            "path": "profiles/pace/PACE-mse-set-at-transport-abort.json",
+            "sha256": "10386516523353c1ac4ec8dc697a79b7d666f61d0147b0f4b7f4e2c6c8e6375d"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "rust/passauf_read",
+        "middleware": null,
+        "suite_n": 32
+      },
+      "observation": {
+        "n": 32,
+        "n_scored": 30,
+        "counts": {
+          "silent": 0,
+          "status_only": 24,
+          "surfaced": 6,
+          "not_applicable": 2,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 80.0,
+          "surfaced": 20.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/general_authenticate",
+            "count": 12,
+            "example_run": "PACE-general-authenticate-6300-passauf-default-1797157842596178-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 12,
+            "example_run": "PACE-mse-set-at-6300-passauf-default-1797157743548285-000001"
+          },
+          {
+            "signature": "surfaced|10010|PACE/general_authenticate",
+            "count": 3,
+            "example_run": "PACE-general-authenticate-no-response-passauf-default-1797157876908034-000001"
+          },
+          {
+            "signature": "surfaced|10010|PACE/mse_set_at",
+            "count": 3,
+            "example_run": "PACE-mse-set-at-no-response-passauf-default-1797157776804075-000001"
+          },
+          {
+            "signature": "not_applicable|01001|PACE/general_authenticate",
+            "count": 1,
+            "example_run": "PACE-general-authenticate-6c00-passauf-default-1797157866860289-000001"
+          },
+          {
+            "signature": "not_applicable|01001|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "PACE-mse-set-at-6c00-passauf-default-1797157767064277-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": false
+      },
+      "artifact_refs": [
+        "PACE-general-authenticate-6300-passauf-default-1797157842596178-000001.json",
+        "PACE-general-authenticate-6700-passauf-default-1797157845276153-000001.json",
+        "PACE-general-authenticate-6800-passauf-default-1797157848000190-000001.json",
+        "PACE-general-authenticate-6900-passauf-default-1797157850684121-000001.json",
+        "PACE-general-authenticate-6982-passauf-default-1797157853372217-000001.json",
+        "PACE-general-authenticate-6a00-passauf-default-1797157856056154-000001.json",
+        "PACE-general-authenticate-6a80-passauf-default-1797157858740250-000001.json",
+        "PACE-general-authenticate-6a88-passauf-default-1797157861460204-000001.json",
+        "PACE-general-authenticate-6b00-passauf-default-1797157864128179-000001.json",
+        "PACE-general-authenticate-6c00-passauf-default-1797157866860289-000001.json",
+        "PACE-general-authenticate-6e00-passauf-default-1797157869580208-000001.json",
+        "PACE-general-authenticate-6f00-passauf-default-1797157872280170-000001.json",
+        "PACE-general-authenticate-6fff-passauf-default-1797157874976119-000001.json",
+        "PACE-general-authenticate-no-response-passauf-default-1797157876908034-000001.json",
+        "PACE-general-authenticate-timeout-passauf-default-1797157909947999-000001.json",
+        "PACE-general-authenticate-transport-abort-passauf-default-1797157941196162-000001.json",
+        "PACE-mse-set-at-6300-passauf-default-1797157743548285-000001.json",
+        "PACE-mse-set-at-6700-passauf-default-1797157746136229-000001.json",
+        "PACE-mse-set-at-6800-passauf-default-1797157748736255-000001.json",
+        "PACE-mse-set-at-6900-passauf-default-1797157751316187-000001.json",
+        "PACE-mse-set-at-6982-passauf-default-1797157753896116-000001.json",
+        "PACE-mse-set-at-6a00-passauf-default-1797157756524213-000001.json",
+        "PACE-mse-set-at-6a80-passauf-default-1797157759112243-000001.json",
+        "PACE-mse-set-at-6a88-passauf-default-1797157761736058-000001.json",
+        "PACE-mse-set-at-6b00-passauf-default-1797157764408159-000001.json",
+        "PACE-mse-set-at-6c00-passauf-default-1797157767064277-000001.json",
+        "PACE-mse-set-at-6e00-passauf-default-1797157769780243-000001.json",
+        "PACE-mse-set-at-6f00-passauf-default-1797157772372144-000001.json",
+        "PACE-mse-set-at-6fff-passauf-default-1797157774968219-000001.json",
+        "PACE-mse-set-at-no-response-passauf-default-1797157776804075-000001.json",
+        "PACE-mse-set-at-timeout-passauf-default-1797157809595974-000001.json",
+        "PACE-mse-set-at-transport-abort-passauf-default-1797157840758666-000001.json"
+      ],
+      "bundle_sha256": "b52c8f0a29286aae1c74aa9fd767ffebf199a5f820989fbbb2f1bb07a3e0f2d9"
+    },
+    "CELL-VSC-PACE-passauf-default": {
+      "type": "finding",
+      "scenario": {
+        "id": "SCN-VSC-PACE-passauf-default",
+        "cell": "VSC-PACE",
+        "test_cases": [
+          "VSC-pace-ga1-6300",
+          "VSC-pace-ga1-6700",
+          "VSC-pace-ga1-6800",
+          "VSC-pace-ga1-6900",
+          "VSC-pace-ga1-6982",
+          "VSC-pace-ga1-6a00",
+          "VSC-pace-ga1-6a80",
+          "VSC-pace-ga1-6a88",
+          "VSC-pace-ga1-6b00",
+          "VSC-pace-ga1-6c00",
+          "VSC-pace-ga1-6e00",
+          "VSC-pace-ga1-6f00",
+          "VSC-pace-ga1-6fff",
+          "VSC-pace-ga1-no-response",
+          "VSC-pace-ga1-timeout",
+          "VSC-pace-ga1-transport-abort",
+          "VSC-pace-mse-6300",
+          "VSC-pace-mse-6700",
+          "VSC-pace-mse-6800",
+          "VSC-pace-mse-6900",
+          "VSC-pace-mse-6982",
+          "VSC-pace-mse-6a00",
+          "VSC-pace-mse-6a80",
+          "VSC-pace-mse-6a88",
+          "VSC-pace-mse-6b00",
+          "VSC-pace-mse-6c00",
+          "VSC-pace-mse-6e00",
+          "VSC-pace-mse-6f00",
+          "VSC-pace-mse-6fff",
+          "VSC-pace-mse-no-response",
+          "VSC-pace-mse-timeout",
+          "VSC-pace-mse-transport-abort"
+        ],
+        "library": "passauf",
+        "mechanism": "PACE",
+        "condition": "pace_fail_independent",
+        "variant": "default",
+        "tier": "independent",
+        "profiles": [
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-ga1-6300.json",
+            "sha256": "fe24a47b7d3af7e87d370dd51376b5ecde7c31878ed7f256859c588ee0e303b7"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-ga1-6700.json",
+            "sha256": "39af7ef269ec618b0f4934be79ce7e9ab838d5befe70809fe727d2f544b00e68"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-ga1-6800.json",
+            "sha256": "9dd6e5e7b7a705d423514a04c2c7004b0bf7b79ca80ad053aa8d12b90f71aefa"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-ga1-6900.json",
+            "sha256": "b6c7769e5418ee338bf6097e53f4c863d34a113c7a4d1f72789b7d249c4e5d69"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-ga1-6982.json",
+            "sha256": "b64cd4c5da2e5cec8677e633eae0eacecb4474c323029fe7162d7b772ad40629"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-ga1-6a00.json",
+            "sha256": "3f843556edc2e30ad59ed61ad033381d091e1383536fb423efe88a07b21007f6"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-ga1-6a88.json",
+            "sha256": "a0d4f26ef0600632dd14a302385c1df8b09471d837ae8cea8eb4f8cb7f727e70"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-ga1-6b00.json",
+            "sha256": "4a649f2c69eae768264c500bf30bc04d751283e4b7a301cbf4093351167b736f"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-ga1-6c00.json",
+            "sha256": "02e12fda0dd38f825f2fcba8eddb7150507f739a418df2d3297520833934df22"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-ga1-6e00.json",
+            "sha256": "eeb60a5db68fb7901271c777d222791c0abd91d27be1916539811650f96abbe4"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-ga1-6fff.json",
+            "sha256": "302aa2ba9fd3627657815d02be37dd49ba1f56677ade85dbad55a5bb2bfdbd8c"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-ga1-no-response.json",
+            "sha256": "bd323af014b61b014bd31d06db92eafbdf61a41143bf554265c4dc48642af720"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-ga1-timeout.json",
+            "sha256": "dab99f5b893603038fd5a78ec3a1f5c8b5aef4a8b20de372ce7c219919dd6c93"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-ga1-transport-abort.json",
+            "sha256": "603fbed040e4d2491fa04353797fdccde573f50a63ed76600f21ae8d7ced8a5b"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-mse-6300.json",
+            "sha256": "a2c295749570d6a173773787717a17eceba352cc00504747a199337966a48ffa"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-mse-6700.json",
+            "sha256": "a3c911ff31e9e2e9fc938228840bd480edad6431f06961d51b499f82498e0cdd"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-mse-6800.json",
+            "sha256": "63b550fd2dc810210a50dff5ec69c1059934fc2086c007a727c798a6174fd509"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-mse-6900.json",
+            "sha256": "9eded8544d62995af73d10261a5c8df815f0c7245f5fb8698309269c8c52be7c"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-mse-6982.json",
+            "sha256": "d929f649a63e9081e31105953c9991c2c8cd7d44fe0fc88b321164ab493934c9"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-mse-6a00.json",
+            "sha256": "1ca7a0e6a45b295bdba3c1e42504fa01878e43ebb0ef76ef23c9424137f4e2f6"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-mse-6b00.json",
+            "sha256": "61bb6e1c13933bc8b80507f7528fd906f1a6e776627f06eb6b8752554d33d477"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-mse-6c00.json",
+            "sha256": "1206a310477dc3a0b6d12cab6473c7d1d2760b4a454eac00f1fbfc9966657b77"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-mse-6e00.json",
+            "sha256": "64f7dadd7377ab4ffa2c4b3e1731a6b865a42314544fe8d90917d6302f0f3edf"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-mse-6fff.json",
+            "sha256": "9e1e101e87b7cb0535df457137fb3a4c9207534097d383873da37eb015eccab5"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-mse-no-response.json",
+            "sha256": "8feef9140ff053b8a6458470706ef1d34600a0af0bbbb77e2e690f7ffbd804a4"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-mse-timeout.json",
+            "sha256": "d73e0ac3285721e45456b20eefea860e9edd6142832692dcbd147e31b6eabe9a"
+          },
+          {
+            "path": "profiles/crosscheck-passauf/VSC-pace-mse-transport-abort.json",
+            "sha256": "1c4888585bb2a4039098754d9a7a2bec4ebfa27bc08c6d2641d33feebcb06a2f"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-ga1-6a80.json",
+            "sha256": "04cee71ef61a5a38b7e06587d6743b7b816bd554b22d87c6f9e6946ff4d88b10"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-ga1-6f00.json",
+            "sha256": "2cfc1e255d658131b1ae61dec453cf61882b4ac866a279e3fd042397fb14b57e"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6a80.json",
+            "sha256": "35d04ea7b3f119ce44604d0b58bbb38ccdac1c344a003b469fb83495b5475d24"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6a88.json",
+            "sha256": "70a66208dd5a122e1f1e1e5cd3d266e235411154662d9bf9bf3fe450d63502a7"
+          },
+          {
+            "path": "profiles/independent/VSC-pace-mse-6f00.json",
+            "sha256": "083b56f46a4b01141b98b5a0367a621653aa6300690d5b1ea099b7dd2d87dbda"
+          }
+        ]
+      },
+      "execution": {
+        "driver": "rust/passauf_read",
+        "middleware": null,
+        "suite_n": 32
+      },
+      "observation": {
+        "n": 32,
+        "n_scored": 30,
+        "counts": {
+          "silent": 0,
+          "status_only": 24,
+          "surfaced": 6,
+          "not_applicable": 2,
+          "invalid": 0
+        },
+        "scored_pct": {
+          "silent": 0.0,
+          "status_only": 80.0,
+          "surfaced": 20.0
+        },
+        "dominant_outcome": "status_only",
+        "behaviour_classes": [
+          {
+            "signature": "status_only|11001|PACE/general_authenticate_step1",
+            "count": 12,
+            "example_run": "VSC-pace-ga1-6300-passauf-default-1797157843982802-000001"
+          },
+          {
+            "signature": "status_only|11001|PACE/mse_set_at",
+            "count": 12,
+            "example_run": "VSC-pace-mse-6300-passauf-default-1797157744891132-000001"
+          },
+          {
+            "signature": "surfaced|10010|PACE/general_authenticate_step1",
+            "count": 3,
+            "example_run": "VSC-pace-ga1-no-response-passauf-default-1797157877512659-000001"
+          },
+          {
+            "signature": "surfaced|10010|PACE/mse_set_at",
+            "count": 3,
+            "example_run": "VSC-pace-mse-no-response-passauf-default-1797157777380783-000001"
+          },
+          {
+            "signature": "not_applicable|00100|PACE/mse_set_at",
+            "count": 1,
+            "example_run": "VSC-pace-mse-6c00-passauf-default-1797157768550234-000001"
+          },
+          {
+            "signature": "not_applicable|01001|PACE/general_authenticate_step1",
+            "count": 1,
+            "example_run": "VSC-pace-ga1-6c00-passauf-default-1797157868298675-000001"
+          }
+        ]
+      },
+      "finding": {
+        "threshold_pct": 95.0,
+        "min_n": 2,
+        "applicable": true,
+        "met": false
+      },
+      "artifact_refs": [
+        "VSC-pace-ga1-6300-passauf-default-1797157843982802-000001.json",
+        "VSC-pace-ga1-6700-passauf-default-1797157846695805-000001.json",
+        "VSC-pace-ga1-6800-passauf-default-1797157849398886-000001.json",
+        "VSC-pace-ga1-6900-passauf-default-1797157852090902-000001.json",
+        "VSC-pace-ga1-6982-passauf-default-1797157854770879-000001.json",
+        "VSC-pace-ga1-6a00-passauf-default-1797157857450783-000001.json",
+        "VSC-pace-ga1-6a80-passauf-default-1797157860162823-000001.json",
+        "VSC-pace-ga1-6a88-passauf-default-1797157862846889-000001.json",
+        "VSC-pace-ga1-6b00-passauf-default-1797157865526693-000001.json",
+        "VSC-pace-ga1-6c00-passauf-default-1797157868298675-000001.json",
+        "VSC-pace-ga1-6e00-passauf-default-1797157870982726-000001.json",
+        "VSC-pace-ga1-6f00-passauf-default-1797157873683071-000001.json",
+        "VSC-pace-ga1-6fff-passauf-default-1797157876374622-000001.json",
+        "VSC-pace-ga1-no-response-passauf-default-1797157877512659-000001.json",
+        "VSC-pace-ga1-timeout-passauf-default-1797157940667954-000001.json",
+        "VSC-pace-ga1-transport-abort-passauf-default-1797157941800929-000001.json",
+        "VSC-pace-mse-6300-passauf-default-1797157744891132-000001.json",
+        "VSC-pace-mse-6700-passauf-default-1797157747494926-000001.json",
+        "VSC-pace-mse-6800-passauf-default-1797157750082829-000001.json",
+        "VSC-pace-mse-6900-passauf-default-1797157752663210-000001.json",
+        "VSC-pace-mse-6982-passauf-default-1797157755278875-000001.json",
+        "VSC-pace-mse-6a00-passauf-default-1797157757875168-000001.json",
+        "VSC-pace-mse-6a80-passauf-default-1797157760474825-000001.json",
+        "VSC-pace-mse-6a88-passauf-default-1797157763143584-000001.json",
+        "VSC-pace-mse-6b00-passauf-default-1797157765783477-000001.json",
+        "VSC-pace-mse-6c00-passauf-default-1797157768550234-000001.json",
+        "VSC-pace-mse-6e00-passauf-default-1797157771134854-000001.json",
+        "VSC-pace-mse-6f00-passauf-default-1797157773730816-000001.json",
+        "VSC-pace-mse-6fff-passauf-default-1797157776319171-000001.json",
+        "VSC-pace-mse-no-response-passauf-default-1797157777380783-000001.json",
+        "VSC-pace-mse-timeout-passauf-default-1797157840315928-000001.json",
+        "VSC-pace-mse-transport-abort-passauf-default-1797157841320982-000001.json"
+      ],
+      "bundle_sha256": "8b2085bf2f4fe2a7bec3d60f4988e9316fba06ba01e65248076b1e0df4513fe3"
+    },
+    "TABLE-01": {
+      "type": "table",
+      "path": "summary.md",
+      "sha256": "aa08a33c5d771ed6df755da4febfe01ad76b453d99ce35e417977e3702513717",
+      "suite": "crosscheck-passauf",
+      "commit": "40c96b7d2e042733a96ee250e6b729a23aa597fe"
+    },
+    "SUMMARY-01": {
+      "type": "summary",
+      "path": "summary.json",
+      "sha256": "55b41395c6b58ada622003f29bea52ab5337d471149db765055664ff414ef74d",
+      "suite": "crosscheck-passauf",
+      "commit": "40c96b7d2e042733a96ee250e6b729a23aa597fe"
+    }
+  },
+  "environment": {
+    "python": "3.13.5",
+    "go": "go version go1.26.12 linux/amd64",
+    "java": "openjdk version \"21.0.12.1\" 2026-08-18"
+  }
+}
+Canonical manifest: /home/test/cbo/v101c-run/logs/suite-crosscheck-passauf-20261213T102901Z/artifact-manifest.json
+Derived: /home/test/cbo/v101c-run/logs/suite-crosscheck-passauf-20261213T102901Z/summary.json, /home/test/cbo/v101c-run/logs/suite-crosscheck-passauf-20261213T102901Z/summary.md
+
+SUITE OK — 64 runs under /home/test/cbo/v101c-run/logs/suite-crosscheck-passauf-20261213T102901Z/
+VERIFY OK — /home/test/cbo/v101c-run/logs/suite-crosscheck-passauf-20261213T102901Z/artifact-manifest.json
+SUITE OK (/home/test/cbo/v101c-run/logs/suite-crosscheck-passauf-20261213T102901Z)

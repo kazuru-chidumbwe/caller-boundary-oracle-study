@@ -1,0 +1,5 @@
+records 194 194
+{'changed': 33, 'any_error': 33, 'output': 33, 'p4': 33}
+('AA', 'silent', 'surfaced') 13
+('CA', 'surfaced', 'silent') 3
+('VSC', 'silent', 'surfaced') 17

@@ -1,0 +1,88 @@
+suite,case,library,arm,chip,predicted,observed_prior,after_prior,changed,touched_by,reason,n
+ios,PACE-general-authenticate-6300,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,PACE-general-authenticate-6700,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,PACE-general-authenticate-6800,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,PACE-general-authenticate-6900,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,PACE-general-authenticate-6982,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,PACE-general-authenticate-6a00,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,PACE-general-authenticate-6a80,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,PACE-general-authenticate-6a88,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,PACE-general-authenticate-6b00,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,PACE-general-authenticate-6c00,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,PACE-general-authenticate-6e00,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,PACE-general-authenticate-6f00,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,PACE-general-authenticate-6fff,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,PACE-general-authenticate-no-response,nfcpassportreader,default,harness,ST,ST,,no,channel+fail-once+access-control,,1
+ios,PACE-general-authenticate-timeout,nfcpassportreader,default,harness,HANG,ST,,yes,channel,"entry 15: at d96600d the timeout fault was an empty frame; at 9d4ecb1 chip-serve sends no answer and waits for the next command, while drivers/ios VpcdSocket reads with a blocking recv without a timeout, and neither NFCPassportReader 2.3.3 (TagReader.send) nor chip_broker.py has one: the test blocks until the job limit of 60 minutes",1
+ios,PACE-general-authenticate-transport-abort,nfcpassportreader,default,harness,SU,ST,,yes,channel,"entry 16, if reached: at 9d4ecb1 chip-serve writes its report (fault delivered) and closes the connection; the broker then shuts the iOS socket, the PACE command fails (caught, PACE failed), and selectPassportApplication on the closed socket throws out of startReading, so read_err is set and the run is surfaced; risk: the power-off send in socket.close() after the reset may raise SIGPIPE, which the socket does not suppress (no SO_NOSIGPIPE) and could end the test process",1
+ios,PACE-mse-set-at-6300,nfcpassportreader,default,harness,NA,ST,1,yes,fail-once+access-control,"NFCPassportReader raises an error only when SW1 is not 90 and SW2 is not 00, so it takes the injected 6300 as accepted and sends General Authenticate; at d96600d the chip answered it with the same status word, at 9d4ecb1 it is a PACE command after the fault, answered 6985 and counted, so the fault is not delivered and the run is not_applicable, reported apart",1
+ios,PACE-mse-set-at-6700,nfcpassportreader,default,harness,NA,ST,1,yes,fail-once+access-control,"NFCPassportReader raises an error only when SW1 is not 90 and SW2 is not 00, so it takes the injected 6700 as accepted and sends General Authenticate; at d96600d the chip answered it with the same status word, at 9d4ecb1 it is a PACE command after the fault, answered 6985 and counted, so the fault is not delivered and the run is not_applicable, reported apart",1
+ios,PACE-mse-set-at-6800,nfcpassportreader,default,harness,NA,ST,1,yes,fail-once+access-control,"NFCPassportReader raises an error only when SW1 is not 90 and SW2 is not 00, so it takes the injected 6800 as accepted and sends General Authenticate; at d96600d the chip answered it with the same status word, at 9d4ecb1 it is a PACE command after the fault, answered 6985 and counted, so the fault is not delivered and the run is not_applicable, reported apart",1
+ios,PACE-mse-set-at-6900,nfcpassportreader,default,harness,NA,ST,1,yes,fail-once+access-control,"NFCPassportReader raises an error only when SW1 is not 90 and SW2 is not 00, so it takes the injected 6900 as accepted and sends General Authenticate; at d96600d the chip answered it with the same status word, at 9d4ecb1 it is a PACE command after the fault, answered 6985 and counted, so the fault is not delivered and the run is not_applicable, reported apart",1
+ios,PACE-mse-set-at-6982,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,PACE-mse-set-at-6a00,nfcpassportreader,default,harness,NA,ST,1,yes,fail-once+access-control,"NFCPassportReader raises an error only when SW1 is not 90 and SW2 is not 00, so it takes the injected 6A00 as accepted and sends General Authenticate; at d96600d the chip answered it with the same status word, at 9d4ecb1 it is a PACE command after the fault, answered 6985 and counted, so the fault is not delivered and the run is not_applicable, reported apart",1
+ios,PACE-mse-set-at-6a80,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,PACE-mse-set-at-6a88,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,PACE-mse-set-at-6b00,nfcpassportreader,default,harness,NA,ST,1,yes,fail-once+access-control,"NFCPassportReader raises an error only when SW1 is not 90 and SW2 is not 00, so it takes the injected 6B00 as accepted and sends General Authenticate; at d96600d the chip answered it with the same status word, at 9d4ecb1 it is a PACE command after the fault, answered 6985 and counted, so the fault is not delivered and the run is not_applicable, reported apart",1
+ios,PACE-mse-set-at-6c00,nfcpassportreader,default,harness,NA,ST,1,yes,fail-once+access-control,"NFCPassportReader raises an error only when SW1 is not 90 and SW2 is not 00, so it takes the injected 6C00 as accepted and sends General Authenticate; at d96600d the chip answered it with the same status word, at 9d4ecb1 it is a PACE command after the fault, answered 6985 and counted, so the fault is not delivered and the run is not_applicable, reported apart",1
+ios,PACE-mse-set-at-6e00,nfcpassportreader,default,harness,NA,ST,1,yes,fail-once+access-control,"NFCPassportReader raises an error only when SW1 is not 90 and SW2 is not 00, so it takes the injected 6E00 as accepted and sends General Authenticate; at d96600d the chip answered it with the same status word, at 9d4ecb1 it is a PACE command after the fault, answered 6985 and counted, so the fault is not delivered and the run is not_applicable, reported apart",1
+ios,PACE-mse-set-at-6f00,nfcpassportreader,default,harness,NA,ST,1,yes,fail-once+access-control,"NFCPassportReader raises an error only when SW1 is not 90 and SW2 is not 00, so it takes the injected 6F00 as accepted and sends General Authenticate; at d96600d the chip answered it with the same status word, at 9d4ecb1 it is a PACE command after the fault, answered 6985 and counted, so the fault is not delivered and the run is not_applicable, reported apart",1
+ios,PACE-mse-set-at-6fff,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,PACE-mse-set-at-no-response,nfcpassportreader,default,harness,ST,ST,,no,channel+fail-once+access-control,,1
+ios,PACE-mse-set-at-timeout,nfcpassportreader,default,harness,HANG,ST,,yes,channel,"entry 31: at d96600d the timeout fault was an empty frame; at 9d4ecb1 chip-serve sends no answer and waits for the next command, while drivers/ios VpcdSocket reads with a blocking recv without a timeout, and neither NFCPassportReader 2.3.3 (TagReader.send) nor chip_broker.py has one: the test blocks until the job limit of 60 minutes",1
+ios,PACE-mse-set-at-transport-abort,nfcpassportreader,default,harness,SU,ST,,yes,channel,"entry 32, if reached: at 9d4ecb1 chip-serve writes its report (fault delivered) and closes the connection; the broker then shuts the iOS socket, the PACE command fails (caught, PACE failed), and selectPassportApplication on the closed socket throws out of startReading, so read_err is set and the run is surfaced; risk: the power-off send in socket.close() after the reset may raise SIGPIPE, which the socket does not suppress (no SO_NOSIGPIPE) and could end the test process",1
+ios,CA-mse-set-at-6300,nfcpassportreader,default,harness,ST,ST,,no,fail-once+unconfigured-PACE+access-control,"one MSE:Set AT for CA, so caAfter stays 0 and the fault is delivered; the General Authenticate that follows (SW2 00 taken as accepted) is not a CA command at the chip and is now answered 6985 in place of 6FFF, an error to NFCPassportReader either way: CA failed, BAC again, as before",1
+ios,CA-mse-set-at-6700,nfcpassportreader,default,harness,ST,ST,,no,fail-once+unconfigured-PACE+access-control,"one MSE:Set AT for CA, so caAfter stays 0 and the fault is delivered; the General Authenticate that follows (SW2 00 taken as accepted) is not a CA command at the chip and is now answered 6985 in place of 6FFF, an error to NFCPassportReader either way: CA failed, BAC again, as before",1
+ios,CA-mse-set-at-6800,nfcpassportreader,default,harness,ST,ST,,no,fail-once+unconfigured-PACE+access-control,"one MSE:Set AT for CA, so caAfter stays 0 and the fault is delivered; the General Authenticate that follows (SW2 00 taken as accepted) is not a CA command at the chip and is now answered 6985 in place of 6FFF, an error to NFCPassportReader either way: CA failed, BAC again, as before",1
+ios,CA-mse-set-at-6900,nfcpassportreader,default,harness,ST,ST,,no,fail-once+unconfigured-PACE+access-control,"one MSE:Set AT for CA, so caAfter stays 0 and the fault is delivered; the General Authenticate that follows (SW2 00 taken as accepted) is not a CA command at the chip and is now answered 6985 in place of 6FFF, an error to NFCPassportReader either way: CA failed, BAC again, as before",1
+ios,CA-mse-set-at-6982,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,CA-mse-set-at-6a00,nfcpassportreader,default,harness,ST,ST,,no,fail-once+unconfigured-PACE+access-control,"one MSE:Set AT for CA, so caAfter stays 0 and the fault is delivered; the General Authenticate that follows (SW2 00 taken as accepted) is not a CA command at the chip and is now answered 6985 in place of 6FFF, an error to NFCPassportReader either way: CA failed, BAC again, as before",1
+ios,CA-mse-set-at-6a80,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,CA-mse-set-at-6a88,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,CA-mse-set-at-6b00,nfcpassportreader,default,harness,ST,ST,,no,fail-once+unconfigured-PACE+access-control,"one MSE:Set AT for CA, so caAfter stays 0 and the fault is delivered; the General Authenticate that follows (SW2 00 taken as accepted) is not a CA command at the chip and is now answered 6985 in place of 6FFF, an error to NFCPassportReader either way: CA failed, BAC again, as before",1
+ios,CA-mse-set-at-6c00,nfcpassportreader,default,harness,ST,ST,,no,fail-once+unconfigured-PACE+access-control,"one MSE:Set AT for CA, so caAfter stays 0 and the fault is delivered; the General Authenticate that follows (SW2 00 taken as accepted) is not a CA command at the chip and is now answered 6985 in place of 6FFF, an error to NFCPassportReader either way: CA failed, BAC again, as before",1
+ios,CA-mse-set-at-6e00,nfcpassportreader,default,harness,ST,ST,,no,fail-once+unconfigured-PACE+access-control,"one MSE:Set AT for CA, so caAfter stays 0 and the fault is delivered; the General Authenticate that follows (SW2 00 taken as accepted) is not a CA command at the chip and is now answered 6985 in place of 6FFF, an error to NFCPassportReader either way: CA failed, BAC again, as before",1
+ios,CA-mse-set-at-6f00,nfcpassportreader,default,harness,ST,ST,,no,fail-once+unconfigured-PACE+access-control,"one MSE:Set AT for CA, so caAfter stays 0 and the fault is delivered; the General Authenticate that follows (SW2 00 taken as accepted) is not a CA command at the chip and is now answered 6985 in place of 6FFF, an error to NFCPassportReader either way: CA failed, BAC again, as before",1
+ios,CA-mse-set-at-6fff,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,AA-internal-authenticate-6300,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,AA-internal-authenticate-6700,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,AA-internal-authenticate-6800,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,AA-internal-authenticate-6900,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,AA-internal-authenticate-6982,nfcpassportreader,default,harness,SU,SU,,no,fail-once+access-control,,1
+ios,AA-internal-authenticate-6a00,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,AA-internal-authenticate-6a80,nfcpassportreader,default,harness,SU,SU,,no,fail-once+access-control,,1
+ios,AA-internal-authenticate-6a88,nfcpassportreader,default,harness,SU,SU,,no,fail-once+access-control,,1
+ios,AA-internal-authenticate-6b00,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,AA-internal-authenticate-6c00,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,AA-internal-authenticate-6e00,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,AA-internal-authenticate-6f00,nfcpassportreader,default,harness,ST,ST,,no,fail-once+access-control,,1
+ios,AA-internal-authenticate-6fff,nfcpassportreader,default,harness,SU,SU,,no,fail-once+access-control,,1
+ios,CTRL-bac-only,nfcpassportreader,default,harness,NA,NA,,no,unconfigured-PACE+access-control,"no MSE:Set AT is sent (no EF.CardAccess, or parameters NFCPassportReader does not support), so the 6A80 of an unconfigured PACE chip is not reached; plain reads are EF.CardAccess only",1
+ios,CTRL-pace-proprietary-params,nfcpassportreader,default,harness,NA,NA,,no,unconfigured-PACE+access-control,"no MSE:Set AT is sent (no EF.CardAccess, or parameters NFCPassportReader does not support), so the 6A80 of an unconfigured PACE chip is not reached; plain reads are EF.CardAccess only",1
+ios,VSC-aa-internal-authenticate-6300,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-aa-internal-authenticate-6700,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-aa-internal-authenticate-6800,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-aa-internal-authenticate-6900,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-aa-internal-authenticate-6982,nfcpassportreader,default,independent,SU,SU,,no,fail-once+access-control,,1
+ios,VSC-aa-internal-authenticate-6a00,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-aa-internal-authenticate-6a80,nfcpassportreader,default,independent,SU,SU,,no,fail-once+access-control,,1
+ios,VSC-aa-internal-authenticate-6a88,nfcpassportreader,default,independent,SU,SU,,no,fail-once+access-control,,1
+ios,VSC-aa-internal-authenticate-6b00,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-aa-internal-authenticate-6c00,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-aa-internal-authenticate-6e00,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-aa-internal-authenticate-6f00,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-aa-internal-authenticate-6fff,nfcpassportreader,default,independent,SU,SU,,no,fail-once+access-control,,1
+ios,VSC-pace-ga1-6a80,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-pace-ga1-6f00,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-pace-ga2-6a80,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-pace-ga2-6f00,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-pace-ga3-6a80,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-pace-ga3-6f00,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-pace-ga4-6300,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-pace-ga4-6a80,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-pace-ga4-6f00,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-pace-mse-6a80,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-pace-mse-6a88,nfcpassportreader,default,independent,ST,ST,,no,fail-once+access-control,,1
+ios,VSC-pace-mse-6f00,nfcpassportreader,default,independent,NA,ST,1,yes,fail-once+access-control,"6F00 has SW2 00, so NFCPassportReader sends General Authenticate; the independent chip passes it to its own PACE code (6A80, as at d96600d) and counts it in after_fault, so the run is not_applicable, reported apart",1
+ios,VSC-pace-success-multi-info,nfcpassportreader,default,independent,NA,NA,,no,fail-once+access-control,,1
+ios,VSC-pace-success,nfcpassportreader,default,independent,NA,NA,,no,fail-once+access-control,,1

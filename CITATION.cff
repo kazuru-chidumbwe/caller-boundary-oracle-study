@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "Caller-boundary oracles: study materials"
+message: >-
+  If you use these materials, please cite them using the metadata below.
+type: dataset
+authors:
+  - family-names: Kazuru
+    given-names: Seke
+    orcid: "https://orcid.org/0009-0002-4099-1059"
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/kazuru-chidumbwe/caller-boundary-oracle-study"
+doi: "10.5281/zenodo.24726702"
+version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: >-
+  Expected outcomes, run results, mutation analysis, analysis scripts and checks of a
+  study that tests whether security libraries tell their callers about failures, across
+  six eMRTD reader libraries, six WebAuthn relying-party libraries and nine TLS client
+  libraries. The harness is HushProbe 1.0.1 (https://doi.org/10.5281/zenodo.25132564).
+keywords:
+  - test oracle
+  - fault injection
+  - error reporting
+  - security libraries
+  - eMRTD
+  - WebAuthn
+  - TLS

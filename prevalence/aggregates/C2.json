@@ -1,0 +1,42 @@
+{
+ "channel": "C2",
+ "date": "2026-12-12",
+ "queries": [
+  "readPassport NFCPassportReader language:Swift"
+ ],
+ "search_log": [
+  {
+   "reused_hits": "C2-hits.json",
+   "items": 106
+  }
+ ],
+ "hits": 106,
+ "unique_files": 106,
+ "excluded": {
+  "self": 0,
+  "test": 1,
+  "vendor": 0,
+  "own": 26,
+  "nofilter": 5,
+  "fetchfail": 0,
+  "neg": 0,
+  "copy": 15
+ },
+ "population_repos": 54,
+ "sampled_repos": 54,
+ "sampled": false,
+ "r_file": 16,
+ "r_file_pct": 29.6,
+ "r_file_wilson95": [
+  0.1914,
+  0.4283
+ ],
+ "r_repo": 19,
+ "r_repo_pct": 35.2,
+ "r_repo_wilson95": [
+  0.2382,
+  0.4852
+ ],
+ "non_example_repos": 51,
+ "r_repo_non_example": 19
+}

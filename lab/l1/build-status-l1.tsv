@@ -1,0 +1,6 @@
+arm	release	built	note
+simplewebauthn	14.1.0	yes	
+java-webauthn-server	2.10.1	yes	
+webauthn4j	0.32.0.RELEASE	yes	
+fido2-net-lib	4.3.3	yes	
+fido2-net-lib	5.0.0-preview.10	yes	

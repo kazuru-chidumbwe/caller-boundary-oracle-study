@@ -1,0 +1,8 @@
+{
+  "case": "R-OK-PACKED",
+  "ceremony": "registration",
+  "fault": null,
+  "injected": false,
+  "response_sha256": "186cf0cec381be748c00cb7d96b62f3737f53ae8d40da198b34a1625fc26476e",
+  "peer_sha256": "89f416b32b0948603cdba0aeb78fadd20c82c671d4c13fc0244193d5e7404219"
+}
